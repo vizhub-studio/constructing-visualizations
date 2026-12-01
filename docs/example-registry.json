@@ -401,5 +401,109 @@
       "url": null,
       "status": "not-published"
     }
+  },
+  {
+    "id": "033",
+    "title": "Simple County Map",
+    "directory": "src/examples/033-simple-county-map",
+    "component": "SimpleCountyMap",
+    "chapter": 8,
+    "teachingOrder": 33,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "034",
+    "title": "County Choropleth",
+    "directory": "src/examples/034-county-choropleth",
+    "component": "CountyChoropleth",
+    "chapter": 8,
+    "teachingOrder": 34,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "035",
+    "title": "Force-Directed Network",
+    "directory": "src/examples/035-force-directed-network",
+    "component": "ForceDirectedNetwork",
+    "chapter": 9,
+    "teachingOrder": 35,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "036",
+    "title": "Tree of World Countries",
+    "directory": "src/examples/036-tree-of-world-countries",
+    "component": "TreeOfWorldCountries",
+    "chapter": 9,
+    "teachingOrder": 36,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "037",
+    "title": "Treemap",
+    "directory": "src/examples/037-treemap",
+    "component": "Treemap",
+    "chapter": 9,
+    "teachingOrder": 37,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "038",
+    "title": "Scatterplot Matrix",
+    "directory": "src/examples/038-scatterplot-matrix",
+    "component": "ScatterplotMatrix",
+    "chapter": 12,
+    "teachingOrder": 38,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "039",
+    "title": "Parallel Coordinates with Brushing",
+    "directory": "src/examples/039-parallel-coordinates-with-brushing",
+    "component": "ParallelCoordinatesWithBrushing",
+    "chapter": 12,
+    "teachingOrder": 39,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "040",
+    "title": "Coordinated Map and Time Histogram",
+    "directory": "src/examples/040-coordinated-map-time-histogram",
+    "component": "CoordinatedMapTimeHistogram",
+    "chapter": 12,
+    "teachingOrder": 40,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
   }
 ]

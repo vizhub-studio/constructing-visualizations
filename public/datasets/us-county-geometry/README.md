@@ -1,0 +1,3 @@
+# US county polygon geometry
+
+Exact copy of [Plotly datasets geojson-counties-fips.json](https://github.com/plotly/datasets/blob/master/geojson-counties-fips.json), Git blob c8dbfc0dc4920aae2c3ba1dae290ab986a6b44fd, inspected 2026-12-01. 3,221 unique feature IDs, GeoJSON Polygon/MultiPolygon. Properties include Census GEO_ID, STATE, COUNTY and CENSUSAREA. Repository MIT license retained in LICENSE. The original Census boundary vintage is not established by this file; do not call it a current county boundary release. A production or historical-comparison map needs verified vintage and a boundary concordance. The examples explicitly describe the geography as a historical snapshot and report unmatched IDs; they do not claim exact 2023 geography.

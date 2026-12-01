@@ -1,0 +1,31 @@
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {extent} from 'd3-array';
+import {scaleLinear,scalePoint,scaleOrdinal} from 'd3-scale';
+import {axisLeft} from 'd3-axis';
+import {brushY,type D3BrushEvent} from 'd3-brush';
+import {line} from 'd3-shape';
+import {select} from 'd3-selection';
+import {useDimensions} from './useDimensions';
+import {usePenguinsDataset,type PenguinRow} from './usePenguinsDataset';
+const fields=[{label:'Bill length (mm)',value:(d:PenguinRow)=>d.bill_length_mm},{label:'Bill depth (mm)',value:(d:PenguinRow)=>d.bill_depth_mm},{label:'Flipper length (mm)',value:(d:PenguinRow)=>d.flipper_length_mm},{label:'Body mass (g)',value:(d:PenguinRow)=>d.body_mass_g}];
+type Interval=[number,number];
+export function ParallelCoordinatesWithBrushing(){
+ const data=usePenguinsDataset(),{ref,dimensions:{width,height}}=useDimensions(),marks=useRef<SVGGElement>(null),axes=useRef<SVGGElement>(null);
+ const [filters,setFilters]=useState<Record<string,Interval>>({});
+ const selected=useMemo(()=>data?.filter(d=>fields.every(f=>{const interval=filters[f.label],v=f.value(d);return Number.isFinite(v)&&(!interval||(v>=interval[0]&&v<=interval[1]));}))??[],[data,filters]);
+ const scales=useMemo(()=>{if(!data||width<220||height<150)return null;return {x:scalePoint<string>().domain(fields.map(f=>f.label)).range([55,width-55]),ys:fields.map(f=>{const [a,b]=extent(data.map(f.value).filter(Number.isFinite));return scaleLinear().domain([a??0,b??1]).nice().range([height-30,40]);})};},[data,width,height]);
+ useEffect(()=>{if(!scales||!axes.current)return;const {x,ys}=scales;
+ const groups=select(axes.current).selectAll<SVGGElement,typeof fields[number]>('g.axis').data(fields,f=>f.label).join('g').attr('class','axis').attr('transform',f=>'translate('+x(f.label)+',0)');
+ groups.each(function(f,i){const g=select(this),y=ys[i];g.selectAll<SVGGElement,unknown>('g.ticks').data([null]).join('g').attr('class','ticks').call(axisLeft(y).ticks(5));
+ g.selectAll('text.label').data([f]).join('text').attr('class','label').attr('y',20).attr('text-anchor','middle').attr('font-size',10).text(d=>d.label);
+ const b=brushY().extent([[-12,40],[12,height-30]]).on('end',(event:D3BrushEvent<unknown>)=>{if(!event.sourceEvent)return;const v=event.selection as [number,number]|null;setFilters(old=>{const next={...old};if(v)next[f.label]=[y.invert(v[1]),y.invert(v[0])];else delete next[f.label];return next;});});
+ const overlay=g.selectAll<SVGGElement,unknown>('g.brush').data([null]).join('g').attr('class','brush').call(b);
+ const range=filters[f.label];overlay.call(b.move,range?[y(range[1]),y(range[0])]:null);
+ });
+ },[scales,height,filters]);
+ useEffect(()=>{if(!data||!scales||!marks.current)return;const {x,ys}=scales,set=new Set(selected);const color=scaleOrdinal<string,string>().range(['#4c78a8','#f58518','#54a24b']);
+ const path=(d:PenguinRow)=>line<[number,number]>().defined(p=>Number.isFinite(p[1]))(fields.map((f,i)=>[x(f.label)??0,ys[i](f.value(d))] as [number,number]));
+ select(marks.current).selectAll<SVGPathElement,PenguinRow>('path').data(data).join('path').attr('d',path).attr('fill','none').attr('stroke',d=>set.has(d)?color(d.species):'#ddd').attr('stroke-opacity',d=>set.has(d)?.65:.18);
+ },[data,scales,selected]);
+ return <main className="flex flex-col w-full h-full"><header className="p-2 flex gap-2"><span>{selected.length} / {data?.length??0} complete matching rows</span><button onClick={()=>setFilters({})}>Clear filters</button></header><div ref={ref} className="relative flex-1 min-h-0"><svg className="absolute inset-0 w-full h-full" role="img" aria-label="Parallel coordinates with independent axis brushes"><g ref={marks}/><g ref={axes}/></svg></div></main>;
+}
