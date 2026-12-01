@@ -43,6 +43,7 @@ Total: **24 datasets**, **33 CSV files** (~49 MB combined).
 - All datasets were downloaded from public APIs or portals — no authentication required
   for most sources. Exceptions noted in each dataset's README.
 - **ga4-ecommerce** uses realistic synthetic data (BigQuery access unavailable).
+- [UN population by language preparation](un-population-by-language/README.md) is pending source verification and redistribution review; no CSV is published.
 - **un-wpp-2024** uses the UN World Population Prospects 2024 estimates.
 - **atus** aggregates the official BLS 2024 ATUS microdata into weighted,
   minute-by-minute activity shares for stream graphs (the "rhythm of daily life").
