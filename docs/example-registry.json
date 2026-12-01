@@ -297,5 +297,109 @@
       "url": null,
       "status": "not-published"
     }
+  },
+  {
+    "id": "025",
+    "title": "Labeled Marks and Channels",
+    "directory": "src/examples/025-labeled-marks-and-channels",
+    "component": "LabeledMarksAndChannels",
+    "chapter": 3,
+    "teachingOrder": 6.5,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "026",
+    "title": "Ranked Population Bar Chart",
+    "directory": "src/examples/026-ranked-population-bar-chart",
+    "component": "RankedPopulationBarChart",
+    "chapter": 5,
+    "teachingOrder": 16.5,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "027",
+    "title": "Grouped Bar Chart",
+    "directory": "src/examples/027-grouped-bar-chart",
+    "component": "GroupedBarChart",
+    "chapter": 7,
+    "teachingOrder": 27,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "028",
+    "title": "Stacked Bar Chart",
+    "directory": "src/examples/028-stacked-bar-chart",
+    "component": "StackedBarChart",
+    "chapter": 7,
+    "teachingOrder": 28,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "029",
+    "title": "Normalized Stacked Bar Chart",
+    "directory": "src/examples/029-normalized-stacked-bar-chart",
+    "component": "NormalizedStackedBarChart",
+    "chapter": 7,
+    "teachingOrder": 29,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "030",
+    "title": "Simple Line Chart",
+    "directory": "src/examples/030-simple-line-chart",
+    "component": "SimpleLineChart",
+    "chapter": 7,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "031",
+    "title": "Multi-Line Chart",
+    "directory": "src/examples/031-multi-line-chart",
+    "component": "MultiLineChart",
+    "chapter": 7,
+    "teachingOrder": 31,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "032",
+    "title": "Stacked Area and Streamgraph",
+    "directory": "src/examples/032-stacked-area-and-streamgraph",
+    "component": "StackedAreaAndStreamgraph",
+    "chapter": 7,
+    "teachingOrder": 32,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
   }
 ]

@@ -24,6 +24,15 @@ import { HistogramWithBrushing } from './022-histogram-with-brushing/HistogramWi
 import { CrossfilteredHistograms } from './023-crossfiltered-histograms/CrossfilteredHistograms';
 import { CrossfilteringRecordsTable } from './024-crossfiltering-records-table/CrossfilteringRecordsTable';
 
+import { LabeledMarksAndChannels } from './025-labeled-marks-and-channels/LabeledMarksAndChannels';
+import { RankedPopulationBarChart } from './026-ranked-population-bar-chart/RankedPopulationBarChart';
+import { GroupedBarChart } from './027-grouped-bar-chart/GroupedBarChart';
+import { StackedBarChart } from './028-stacked-bar-chart/StackedBarChart';
+import { NormalizedStackedBarChart } from './029-normalized-stacked-bar-chart/NormalizedStackedBarChart';
+import { SimpleLineChart } from './030-simple-line-chart/SimpleLineChart';
+import { MultiLineChart } from './031-multi-line-chart/MultiLineChart';
+import { StackedAreaAndStreamgraph } from './032-stacked-area-and-streamgraph/StackedAreaAndStreamgraph';
+
 export interface Example {
   id: string;
   name: string;
@@ -134,6 +143,14 @@ export const examples: Example[] = [
   { id: '22', name: 'Histogram with Brushing', component: HistogramWithBrushing },
   { id: '23', name: 'Crossfiltered Histograms', component: CrossfilteredHistograms },
   { id: '24', name: 'Crossfiltering with a Records Table', component: CrossfilteringRecordsTable },
+  { id: '25', name: 'Labeled Marks and Channels', component: LabeledMarksAndChannels },
+  { id: '26', name: 'Ranked Population Bar Chart', component: RankedPopulationBarChart },
+  { id: '27', name: 'Grouped Bar Chart', component: GroupedBarChart },
+  { id: '28', name: 'Stacked Bar Chart', component: StackedBarChart },
+  { id: '29', name: 'Normalized Stacked Bar Chart', component: NormalizedStackedBarChart },
+  { id: '30', name: 'Simple Line Chart', component: SimpleLineChart },
+  { id: '31', name: 'Multi-Line Chart', component: MultiLineChart },
+  { id: '32', name: 'Stacked Area and Streamgraph', component: StackedAreaAndStreamgraph },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

@@ -1,0 +1,5 @@
+# Recovered examples: source decisions
+
+025 is a synthetic visual-channel laboratory. 026 uses the checked-in World Bank WDI-derived population file, with ISO3 country filtering from the M49 table; verify the checked-in values and units against the generator before recording. 027–029 use Palmer Penguins island × species counts rather than unverified Pew composition: the Pew preparation script converts invalid/suppressed percentages to zero, and population fields represent country totals, not religion counts. 030–031 use existing FRED US rates rather than copying the private Keeling CSV; inspect source and coverage before publication. 032 uses checked-in BLS ATUS minute shares, with conventional and silhouette offsets. Validate missing-category semantics and share totals against the preparation script.
+
+All examples use existing public course datasets, not copied private assets. Dependency lock entries are copied from the VizHub AI Studio lock for D3 modules/types and their transitive dependencies; npm ci must verify them. Source is unexecuted in this connector-only environment. VizHub IDs are not assigned until actual publication.
