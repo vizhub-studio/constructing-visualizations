@@ -1,0 +1,71 @@
+{
+  "title": "Pew rounded religious population counts — provisional normalized CSV schema",
+  "primaryKey": [
+    "country",
+    "year",
+    "religion"
+  ],
+  "fields": [
+    {
+      "name": "country",
+      "type": "string",
+      "description": "Source country or territory name"
+    },
+    {
+      "name": "countryCode",
+      "type": "string",
+      "nullable": true,
+      "description": "Source identifier, not assumed to be ISO"
+    },
+    {
+      "name": "year",
+      "type": "integer",
+      "enum": [
+        2010,
+        2020,
+        2030,
+        2040,
+        2050,
+        2060,
+        2070
+      ]
+    },
+    {
+      "name": "religion",
+      "type": "string",
+      "enum": [
+        "Christian",
+        "Muslim",
+        "Hindu",
+        "Buddhist",
+        "Jewish",
+        "Other religions",
+        "Unaffiliated"
+      ]
+    },
+    {
+      "name": "population",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "unit": "people",
+      "description": "Rounded source count"
+    },
+    {
+      "name": "populationUpperBound",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "unit": "people",
+      "description": "Exclusive upper bound for a censored count"
+    },
+    {
+      "name": "estimateType",
+      "type": "string",
+      "enum": [
+        "estimate",
+        "projection"
+      ]
+    }
+  ]
+}
