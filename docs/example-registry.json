@@ -1,0 +1,262 @@
+[
+  {
+    "id": "001",
+    "title": "Pseudo Scatter Plot",
+    "directory": "src/examples/001-pseudo-scatter-plot",
+    "component": "PseudoScatterPlot",
+    "chapter": 1,
+    "teachingOrder": 1,
+    "vizhub": {
+      "id": "cv-001-pseudo-scatter-plot",
+      "url": "https://vizhub.com/viz/cv-001-pseudo-scatter-plot",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "002",
+    "title": "Pseudo Bar Chart",
+    "directory": "src/examples/002-pseudo-bar-chart",
+    "component": "PseudoBarChart",
+    "chapter": 1,
+    "teachingOrder": 2,
+    "vizhub": {
+      "id": "cv-002-pseudo-bar-chart",
+      "url": "https://vizhub.com/viz/cv-002-pseudo-bar-chart",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "003",
+    "title": "Pseudo Line Chart",
+    "directory": "src/examples/003-pseudo-line-chart",
+    "component": "PseudoLineChart",
+    "chapter": 1,
+    "teachingOrder": 3,
+    "vizhub": {
+      "id": "cv-003-pseudo-line-chart",
+      "url": "https://vizhub.com/viz/cv-003-pseudo-line-chart",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "004",
+    "title": "Responding to Resize",
+    "directory": "src/examples/004-responding-to-resize",
+    "component": "RespondingToResize",
+    "chapter": 1,
+    "teachingOrder": 4,
+    "vizhub": {
+      "id": "cv-004-responding-to-resize",
+      "url": "https://vizhub.com/viz/cv-004-responding-to-resize",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "005",
+    "title": "Responsive Pseudo Scatter Plot",
+    "directory": "src/examples/005-responsive-pseudo-scatter-plot",
+    "component": "ResponsivePseudoScatterPlot",
+    "chapter": 1,
+    "teachingOrder": 5,
+    "vizhub": {
+      "id": "cv-005-responsive-pseudo-scatter-plot",
+      "url": "https://vizhub.com/viz/cv-005-responsive-pseudo-scatter-plot",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "006",
+    "title": "Loading and Summarizing Data",
+    "directory": "src/examples/006-loading-and-summarizing-data",
+    "component": "LoadingAndSummarizingData",
+    "chapter": 2,
+    "teachingOrder": 6,
+    "vizhub": {
+      "id": "cv-006-loading-and-summarizing-data",
+      "url": "https://vizhub.com/viz/cv-006-loading-and-summarizing-data",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "007",
+    "title": "Scatterplot Basic",
+    "directory": "src/examples/007-scatterplot-basic",
+    "component": "ScatterplotBasic",
+    "chapter": 3,
+    "teachingOrder": 7,
+    "vizhub": {
+      "id": "cv-007-scatterplot-basic",
+      "url": "https://vizhub.com/viz/cv-007-scatterplot-basic",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "008",
+    "title": "Scatter Plot",
+    "directory": "src/examples/008-scatter-plot",
+    "component": "ScatterPlot",
+    "chapter": 3,
+    "teachingOrder": 8,
+    "vizhub": {
+      "id": "cv-008-scatter-plot",
+      "url": "https://vizhub.com/viz/cv-008-scatter-plot",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "009",
+    "title": "Clickable Circles",
+    "directory": "src/examples/009-clickable-circles",
+    "component": "ClickableCircles",
+    "chapter": 4,
+    "teachingOrder": 9,
+    "vizhub": {
+      "id": "cv-009-clickable-circles",
+      "url": "https://vizhub.com/viz/cv-009-clickable-circles",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "010",
+    "title": "Hovering",
+    "directory": "src/examples/010-hovering",
+    "component": "Hovering",
+    "chapter": 4,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": "cv-010-hovering",
+      "url": "https://vizhub.com/viz/cv-010-hovering",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "011",
+    "title": "Tooltips",
+    "directory": "src/examples/011-tooltips",
+    "component": "Tooltips",
+    "chapter": 4,
+    "teachingOrder": 11,
+    "vizhub": {
+      "id": "cv-011-tooltips",
+      "url": "https://vizhub.com/viz/cv-011-tooltips",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "012",
+    "title": "Vanilla Tooltips",
+    "directory": "src/examples/012-vanilla-tooltips",
+    "component": "VanillaTooltips",
+    "chapter": 4,
+    "teachingOrder": 12,
+    "vizhub": {
+      "id": "cv-012-vanilla-tooltips",
+      "url": "https://vizhub.com/viz/cv-012-vanilla-tooltips",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "013",
+    "title": "Interactive Color Legend",
+    "directory": "src/examples/013-interactive-color-legend",
+    "component": "InteractiveColorLegend",
+    "chapter": 5,
+    "teachingOrder": 13,
+    "vizhub": {
+      "id": "cv-013-interactive-color-legend",
+      "url": "https://vizhub.com/viz/cv-013-interactive-color-legend",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "014",
+    "title": "Scatter Plot with Menus",
+    "directory": "src/examples/014-scatter-plot-with-menus",
+    "component": "ScatterPlotWithMenus",
+    "chapter": 5,
+    "teachingOrder": 14,
+    "vizhub": {
+      "id": "cv-014-scatter-plot-with-menus",
+      "url": "https://vizhub.com/viz/cv-014-scatter-plot-with-menus",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "015",
+    "title": "Scatter Plot Explorer",
+    "directory": "src/examples/015-scatter-plot-explorer",
+    "component": "ScatterPlotExplorer",
+    "chapter": 5,
+    "teachingOrder": 15,
+    "vizhub": {
+      "id": "cv-015-scatter-plot-explorer",
+      "url": "https://vizhub.com/viz/cv-015-scatter-plot-explorer",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "016",
+    "title": "Species Bar Chart",
+    "directory": "src/examples/016-species-bar-chart",
+    "component": "SpeciesBarChart",
+    "chapter": 5,
+    "teachingOrder": 16,
+    "vizhub": {
+      "id": "cv-016-species-bar-chart",
+      "url": "https://vizhub.com/viz/cv-016-species-bar-chart",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "017",
+    "title": "Scatter Plot and Bar Chart",
+    "directory": "src/examples/017-scatter-plot-and-bar-chart",
+    "component": "ScatterPlotAndBarChart",
+    "chapter": 5,
+    "teachingOrder": 17,
+    "vizhub": {
+      "id": "cv-017-scatter-plot-and-bar-chart",
+      "url": "https://vizhub.com/viz/cv-017-scatter-plot-and-bar-chart",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "018",
+    "title": "Brush Scatter to Bars",
+    "directory": "src/examples/018-brush-scatter-to-bars",
+    "component": "BrushScatterToBars",
+    "chapter": 5,
+    "teachingOrder": 18,
+    "vizhub": {
+      "id": "cv-018-brush-scatter-to-bars",
+      "url": "https://vizhub.com/viz/cv-018-brush-scatter-to-bars",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "019",
+    "title": "Single Histogram",
+    "directory": "src/examples/019-single-histogram",
+    "component": "SingleHistogram",
+    "chapter": 6,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": "cv-019-single-histogram",
+      "url": "https://vizhub.com/viz/cv-019-single-histogram",
+      "status": "located-not-runtime-verified"
+    }
+  },
+  {
+    "id": "020",
+    "title": "Basic Histogram",
+    "directory": "src/examples/020-basic-histogram",
+    "component": "BasicHistogram",
+    "chapter": 6,
+    "teachingOrder": 19,
+    "vizhub": {
+      "id": "cv-020-basic-histogram",
+      "url": "https://vizhub.com/viz/cv-020-basic-histogram",
+      "status": "located-not-runtime-verified"
+    }
+  }
+]
