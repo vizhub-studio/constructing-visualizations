@@ -44,6 +44,7 @@ Total: **24 datasets**, **33 CSV files** (~49 MB combined).
   for most sources. Exceptions noted in each dataset's README.
 - **ga4-ecommerce** uses realistic synthetic data (BigQuery access unavailable).
 - **un-wpp-2024** uses the UN World Population Prospects 2024 estimates.
+- [Pew Global Religious Futures preparation](pew-global-religious-futures/README.md) is pending authorized source verification and redistribution review; no CSV is published.
 - **atus** aggregates the official BLS 2024 ATUS microdata into weighted,
   minute-by-minute activity shares for stream graphs (the "rhythm of daily life").
 - **acs-migration-flows** contains the ACS 2016-2020 county-to-county migration
