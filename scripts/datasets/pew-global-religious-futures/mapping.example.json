@@ -1,0 +1,15 @@
+{
+  "sheet": "Rounded counts (replace with actual sheet name)",
+  "headerRow": 1,
+  "country": "Country",
+  "year": "Year",
+  "religions": {
+    "Christian": "Christians",
+    "Muslim": "Muslims",
+    "Hindu": "Hindus",
+    "Buddhist": "Buddhists",
+    "Jewish": "Jews",
+    "Other religions": "Other religions",
+    "Unaffiliated": "Religiously unaffiliated"
+  }
+}
