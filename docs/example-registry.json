@@ -258,5 +258,44 @@
       "url": "https://vizhub.com/viz/cv-020-basic-histogram",
       "status": "located-not-runtime-verified"
     }
+  },
+  {
+    "id": "022",
+    "title": "Histogram with Brushing",
+    "directory": "src/examples/022-histogram-with-brushing",
+    "component": "HistogramWithBrushing",
+    "chapter": 6,
+    "teachingOrder": 22,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "023",
+    "title": "Crossfiltered Histograms",
+    "directory": "src/examples/023-crossfiltered-histograms",
+    "component": "CrossfilteredHistograms",
+    "chapter": 6,
+    "teachingOrder": 23,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
+    "id": "024",
+    "title": "Crossfiltering with a Records Table",
+    "directory": "src/examples/024-crossfiltering-records-table",
+    "component": "CrossfilteringRecordsTable",
+    "chapter": 6,
+    "teachingOrder": 24,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
   }
 ]

@@ -20,6 +20,10 @@ import { BrushScatterToBars } from './018-brush-scatter-to-bars/BrushScatterToBa
 import { SingleHistogram } from './019-single-histogram/SingleHistogram';
 import { BasicHistogram } from './020-basic-histogram/BasicHistogram';
 
+import { HistogramWithBrushing } from './022-histogram-with-brushing/HistogramWithBrushing';
+import { CrossfilteredHistograms } from './023-crossfiltered-histograms/CrossfilteredHistograms';
+import { CrossfilteringRecordsTable } from './024-crossfiltering-records-table/CrossfilteringRecordsTable';
+
 export interface Example {
   id: string;
   name: string;
@@ -127,6 +131,9 @@ export const examples: Example[] = [
     name: 'Basic Histogram',
     component: BasicHistogram,
   },
+  { id: '22', name: 'Histogram with Brushing', component: HistogramWithBrushing },
+  { id: '23', name: 'Crossfiltered Histograms', component: CrossfilteredHistograms },
+  { id: '24', name: 'Crossfiltering with a Records Table', component: CrossfilteringRecordsTable },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));
