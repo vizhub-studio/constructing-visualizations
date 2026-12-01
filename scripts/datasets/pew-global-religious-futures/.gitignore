@@ -1,0 +1,10 @@
+*.xlsx
+*.xls
+*.zip
+data.csv
+mapping.local.json
+.venv/
+__pycache__/
+*.csv
+*.xlsm
+.env
