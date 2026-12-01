@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
-import { examplesMap, defaultExample } from './examples';
+import { examples, examplesMap, defaultExample } from './examples';
 import registry from '../docs/example-registry.json';
 
 const chapterNames = ["Introduction","Loading and Transforming Data","Scatter Plots","Interaction and Tooltips","Aggregation and Coordinated Views","Histograms and Crossfiltering","Composition and Time","Geographic Visualization","Networks, Flows and Hierarchies","Color, Shape and Perception","Scalable Computation","Exploratory Systems","Embeddings","Focus and Context","Integration"];
@@ -11,6 +11,7 @@ function App() {
   const selectedExampleId = searchParams.get('example') || defaultExample;
   const selectedExample = examplesMap.get(selectedExampleId);
   const SelectedComponent = selectedExample?.component;
+  const vizhubUrl = registry.find(entry => Number(entry.id) === Number(selectedExampleId))?.vizhub?.url;
   const hideSidebar = searchParams.has('hideSidebar');
 
   const handleSelectExample = useCallback(
@@ -68,7 +69,8 @@ function App() {
                 );
               })}</section>;
             })}
-            {registry.find(entry => Number(entry.id) === Number(selectedExampleId))?.vizhub?.url && <a className="block text-sm underline mt-4" href={registry.find(entry => Number(entry.id) === Number(selectedExampleId))?.vizhub?.url} target="_blank" rel="noreferrer">Open in VizHub</a>}
+            {examples.filter(example => !registry.some(entry => Number(entry.id) === Number(example.id))).map(example => <button key={example.id} onClick={() => handleSelectExample(example.id)} className="w-full text-left px-3 py-2">{example.name}</button>)}
+            {vizhubUrl && <a className="block text-sm underline mt-4" href={vizhubUrl} target="_blank" rel="noreferrer">Open in VizHub</a>}
           </nav>
         </div>
       )}

@@ -11,7 +11,7 @@ interface Row {minute:number;values:Map<string,number>}
 const minute=(r:Activity)=>r.minute_of_day,key=(r:Activity)=>r.tier_code;
 export function StackedAreaAndStreamgraph(){
  const [data,setData]=useState<Activity[]|null>(null),[error,setError]=useState('');
- useEffect(()=>{let active=true;csv<Activity>(import.meta.env.BASE_URL+'datasets/atus/atus_streamgraph.csv',r=>({...r,minute_of_day:Number(r.minute_of_day),share:r.share?.trim()?Number(r.share):NaN})).then(rows=>{if(active)setData(rows);}).catch(e=>{if(active)setError(String(e));});return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;csv<Activity>(import.meta.env.BASE_URL+'datasets/atus/atus_streamgraph.csv',r=>({...r,tier_code:r.tier_code,tier_label:r.tier_label,minute_of_day:Number(r.minute_of_day),share:r.share?.trim()?Number(r.share):NaN})).then(rows=>{if(active)setData(rows);}).catch(e=>{if(active)setError(String(e));});return()=>{active=false;};},[]);
  const {ref,dimensions:{width,height}}=useDimensions(),[stream,setStream]=useState(false);
  const marks=useRef<SVGGElement>(null),xAxis=useRef<SVGGElement>(null),yAxis=useRef<SVGGElement>(null);
  const model=useMemo(()=>{if(!data)return null;const keys=[...new Set(data.map(key))].sort();const rows:Row[]=[...group(data,minute)].sort((a,b)=>a[0]-b[0]).map(([minute,records])=>({minute,values:new Map(records.filter(r=>Number.isFinite(r.share)).map(r=>[key(r),r.share]))}));return {keys,rows,labels:new Map(data.map(r=>[key(r),r.tier_label]))};},[data]);

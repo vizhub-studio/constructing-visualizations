@@ -11,7 +11,7 @@ export function CountyChoropleth(){
  const [geo,setGeo]=useState<Counties|null>(null),[error,setError]=useState('');
  const [rows,setRows]=useState<CountyRow[]|null>(null);
  useEffect(()=>{let active=true;json<Counties>(import.meta.env.BASE_URL+'datasets/us-county-geometry/geojson-counties-fips.json').then(d=>{if(active&&d)setGeo(orientCounties(d));}).catch(e=>{if(active)setError(String(e));});
- csv<CountyRow>(import.meta.env.BASE_URL+'datasets/acs-5yr-county/acs_5yr_county.csv',r=>({...r,median_household_income:r.median_household_income?.trim()?Number(r.median_household_income):NaN})).then(d=>{if(active)setRows(d);}).catch(e=>{if(active)setError(String(e));});return()=>{active=false;};},[]);
+ csv<CountyRow>(import.meta.env.BASE_URL+'datasets/acs-5yr-county/acs_5yr_county.csv',r=>({...r,GEOID:r.GEOID,median_household_income:r.median_household_income?.trim()?Number(r.median_household_income):NaN})).then(d=>{if(active)setRows(d);}).catch(e=>{if(active)setError(String(e));});return()=>{active=false;};},[]);
  const {ref,dimensions:{width,height}}=useDimensions(),marks=useRef<SVGGElement>(null);
  const lookup=useMemo(()=>rows?new Map(rows.filter(r=>Number.isFinite(income(r))&&income(r)>0).map(r=>[r.GEOID.padStart(5,'0'),income(r)])):null,[rows]);
  const matched=geo&&lookup?geo.features.filter(f=>lookup.has(countyId(f))).length:0;

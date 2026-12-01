@@ -16,3 +16,7 @@ IDs above are provisional until all conflicting PRs are reconciled; do not asser
 
 ## Recording
 Track example, episode, exact code revision, recorded/published status, URL and duration separately. #51 records instructor-confirmed coverage through 020, but URLs and durations remain unaudited. No new recording or publication is asserted. Preserve broad syllabus and record only after verified runtime.
+
+## Implementation snapshot
+
+022–040 have source implementations and registry entries on this branch. Existing #49 reserves 021; merge/index reconciliation remains necessary. These are unvalidated source drafts, not claims of successful runtime, published VizHub examples or recorded videos. Data substitutions and provenance gates are in RECOVERED_EXAMPLES_DATA_NOTES.md. The PR validation workflow checks install, registry, example manifest, lint, TypeScript/Vite build and representative packaging; interactive browser checks remain required.

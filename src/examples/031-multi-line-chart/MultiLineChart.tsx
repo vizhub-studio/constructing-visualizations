@@ -12,7 +12,7 @@ const date=(r:MacroRow)=>new Date(r.date+'T00:00:00Z');
 const series=[{label:'Federal funds rate',value:(r:MacroRow)=>r.fed_funds_rate,color:'#4c78a8'},{label:'10-year Treasury rate',value:(r:MacroRow)=>r.treasury_10y,color:'#e17c24'}];
 export function MultiLineChart(){
  const [data,setData]=useState<MacroRow[]|null>(null),[error,setError]=useState('');
- useEffect(()=>{let active=true;csv<MacroRow>(import.meta.env.BASE_URL+'datasets/fred-macro/fred_macro.csv',r=>({...r,fed_funds_rate:number(r.fed_funds_rate),unemployment_rate:number(r.unemployment_rate),treasury_10y:number(r.treasury_10y)})).then(rows=>{if(active)setData(rows);}).catch(e=>{if(active)setError(String(e));});return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;csv<MacroRow>(import.meta.env.BASE_URL+'datasets/fred-macro/fred_macro.csv',r=>({...r,date:r.date,fed_funds_rate:number(r.fed_funds_rate),unemployment_rate:number(r.unemployment_rate),treasury_10y:number(r.treasury_10y)})).then(rows=>{if(active)setData(rows);}).catch(e=>{if(active)setError(String(e));});return()=>{active=false;};},[]);
  const {ref,dimensions:{width,height}}=useDimensions();
  const marks=useRef<SVGGElement>(null),xAxis=useRef<SVGGElement>(null),yAxis=useRef<SVGGElement>(null),legend=useRef<SVGGElement>(null);
  const rows=useMemo(()=>data?.filter(r=>Number.isFinite(+date(r))).slice().sort((a,b)=>+date(a)-+date(b))??null,[data]);

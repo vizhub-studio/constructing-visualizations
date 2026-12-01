@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { bin, extent } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
-import { brushX, type D3BrushEvent } from 'd3-brush';
+import { brushX, brushSelection, type D3BrushEvent } from 'd3-brush';
 import { scaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
 import { useDimensions } from './useDimensions';
@@ -27,6 +27,8 @@ export function Histogram({ data, filteredData, value, label, interval, onInterv
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
   const brushLayer = useRef<SVGGElement>(null);
+  const onIntervalRef = useRef(onInterval);
+  useEffect(() => { onIntervalRef.current = onInterval; }, [onInterval]);
   const plot = useMemo(() => {
     const validData = data.filter(d => Number.isFinite(value(d)));
     const [min, max] = extent(validData, value);
@@ -35,34 +37,45 @@ export function Histogram({ data, filteredData, value, label, interval, onInterv
     const domain = x.domain() as [number, number];
     const generator = bin<PenguinRow, number>().value(value).domain(domain).thresholds(x.ticks(targetBinCount));
     const baseline = generator(validData) as HistogramBin[];
-    const selected = generator(filteredData.filter(d => Number.isFinite(value(d)))) as HistogramBin[];
     const y = scaleLinear().domain([0, Math.max(1, ...baseline.map(b => b.length))]).nice().range([height - margin.bottom, margin.top]);
-    return { x, y, baseline, selected };
-  }, [data, filteredData, value, width, height]);
+    return { x, y, baseline, generator };
+  }, [data, value, width, height]);
+  const selected = useMemo(() => plot ? plot.generator(filteredData.filter(d => Number.isFinite(value(d)))) as HistogramBin[] : [], [plot, filteredData, value]);
 
   useEffect(() => {
     if (!plot || !marks.current || !xAxis.current || !yAxis.current) return;
-    renderMarks(select(marks.current), plot);
+    renderMarks(select(marks.current), { ...plot, selected });
     select(xAxis.current).call(axisBottom(plot.x).ticks(5));
     select(yAxis.current).call(axisLeft(plot.y).ticks(4));
-  }, [plot]);
+  }, [plot, selected]);
 
-  // Only user-generated events update data-space filters. Restoring the brush
-  // after resize or external clear must not feed back into state.
-  useEffect(() => {
-    if (!plot || !brushLayer.current) return;
-    const layer = select(brushLayer.current);
-    const behavior = brushX<unknown>()
-      .extent([[margin.left, margin.top], [width - margin.right, height - margin.bottom]])
+  // Keep the brush behavior stable while selected records change. Move the
+  // overlay only when a resize or external state update actually changes it.
+  const behavior = useMemo(() => {
+    if (!plot) return null;
+    return brushX<unknown>()
+      .extent([[margin.left, margin.top], [width-margin.right, height-margin.bottom]])
       .on('brush end', (event: D3BrushEvent<unknown>) => {
         if (!event.sourceEvent) return;
-        const pixels = event.selection as [number, number] | null;
-        onInterval(pixels ? [plot.x.invert(pixels[0]), plot.x.invert(pixels[1])] : null);
+        const pixels=event.selection as Interval|null;
+        onIntervalRef.current(pixels?[plot.x.invert(pixels[0]),plot.x.invert(pixels[1])]:null);
       });
+  }, [plot, width, height]);
+  useEffect(() => {
+    if (!behavior || !brushLayer.current) return;
+    const layer=select(brushLayer.current);
     layer.call(behavior);
-    layer.call(behavior.move, interval ? interval.map(plot.x) as Interval : null);
     return () => { layer.on('.brush', null); };
-  }, [plot, interval, onInterval, width, height]);
+  }, [behavior]);
+  useEffect(() => {
+    if (!behavior || !plot || !brushLayer.current) return;
+    const layer=select(brushLayer.current);
+    const current=brushSelection(brushLayer.current) as Interval|null;
+    const next=interval?interval.map(plot.x) as Interval:null;
+    if (current===null&&next===null) return;
+    if (current&&next&&current.every((v,i)=>Math.abs(v-next[i])<0.001)) return;
+    layer.call(behavior.move,next);
+  }, [behavior, plot, interval]);
 
   return <div ref={ref} className="relative w-full h-full min-h-[180px]">
     <svg className="absolute inset-0 w-full h-full" role="img" aria-label={label + ' histogram'}>
