@@ -18,18 +18,23 @@ python3 -m unittest -v
 ```
 
 Check the current source record count and substitute it when refreshing a newer
-release. The script's direct download URL is provisional. If it fails, use the
-source page's Download > Comma option (unfiltered) to save the ZIP locally:
+release. The download handler is the UNdata legacy export endpoint
+(`https://data.un.org/legacy/Handlers/DownloadHandler.ashx`); the site root now
+serves the UN System Data Commons single-page app, so the old `/Handlers/` path
+returns HTML instead of the ZIP. If the live fetch fails, use the source page's
+Download > Comma option (unfiltered) to save the ZIP locally:
 
 ```sh
 python3 download.py --input /path/to/download.zip --expected-rows 43861
 ```
 
-The source page limits exports to 100,000 records. If coverage grows to that
-limit, partition the download by country or year and reconcile counts before
-using the data. The script rejects exports at or above the cap, empty data,
-unexpected schemas and unrecognized count formats. It writes atomically after
-validation and reports repeated dimensional keys without discarding them.
+The export ends with a blank line and a `footnoteSeqID,Footnote` table; the
+converter maps the per-row `Value Footnotes` ids onto that text. The source page
+limits exports to 100,000 records. If coverage grows to that limit, partition
+the download by country or year and reconcile counts before using the data. The
+script rejects exports at or above the cap, empty data, unexpected schemas and
+unrecognized count formats. It writes atomically after validation and reports
+repeated dimensional keys without discarding them.
 
 ## Output schema
 
@@ -40,12 +45,13 @@ validation and reports repeated dimensional keys without discarding them.
 | area | Total, Urban or Rural |
 | sex | Both Sexes, Male or Female |
 | language | Reported language or aggregate category |
-| population | Nonnegative integer count; blank for recognized missing values |
+| population | Nonnegative count; usually an integer, but a few 2008 estimates (Algeria, Cayman Islands, Switzerland) carry decimals; blank for recognized missing values |
 | recordType | Census/reporting methodology |
 | reliability | Reported reliability category |
 | sourceYear | Source publication year, distinct from reference year |
 | rawValue | Original count text (trimmed) |
-| sourceMetadata | JSON of extra columns, including any codes or footnote fields |
+| footnotes | Text of the source footnotes referenced by the row's `Value Footnotes` id(s), joined with `\|` |
+| sourceMetadata | JSON of extra columns, including the raw `Value Footnotes` ids |
 
 No country/language concordance, interpolation, deduplication, or estimation
 is applied. The five dimensions alone may not uniquely identify an observation.
@@ -63,14 +69,25 @@ Population by language, sex and urban/rural residence, UNdata table 27.
 Review the [UNdata conditions of use](https://data.un.org/Host.aspx?Content=TermsOfUse)
 and source-specific notes before redistribution; retain attribution.
 
-The actual ZIP and generated CSV have not been verified. The generated
-`data.csv` is intentionally not committed in this initial PR. Before adding
-it, run the live refresh, confirm the headers, inspect any footnotes (including
-any notes in separate files or footer sections), reconcile record counts and
-coverage, inspect repeated dimensional keys and missing values, and confirm
-redistribution conditions. Synthetic offline tests cover the intended parser,
-not the upstream export itself.
+The published CSV was refreshed from the live legacy export on 2026-12-02 and
+matches the source page: 43,861 records, 92 countries/areas, reference years
+1995–2024, no missing counts and no repeated dimensional keys. The export ships
+two identical `Value Footnotes` columns; both are retained in `sourceMetadata`,
+and the footnote text is expanded into the `footnotes` column. Synthetic offline
+tests cover the parser, including duplicate headers, the trailing footnote
+table and decimal counts.
 
 ## Course repository integration
 
-This is a preparation-only dataset; it is not yet available as a published CSV. From the repository root, use `node scripts/datasets/un-population-by-language/fetch-un-language.mjs` (forward any arguments shown above); set `PYTHON` to the absolute path of the configured Python executable if needed. The existing Python converter and offline tests are retained to avoid changing unverified parsing behavior. Keep raw and generated files in `scripts/datasets/un-population-by-language/`, outside Vite's public assets. Do not pass an output path under `public/` before verifying the source, coverage, mappings and redistribution rights. Once approved, publish the validated CSV as `un_population_by_language.csv` here and update the central dataset index with measured size and row count. No example registration is needed until an example consumes it.
+The validated CSV is published as `un_population_by_language.csv` (43,861 rows,
+~14 MB). To regenerate, run from the repository root:
+
+```sh
+node scripts/datasets/un-population-by-language/fetch-un-language.mjs --expected-rows 43861 \
+  --output public/datasets/un-population-by-language/un_population_by_language.csv
+```
+
+Set `PYTHON` to the absolute path of the configured Python executable if needed.
+Raw downloads and the working converter stay in
+`scripts/datasets/un-population-by-language/`. No example registration is needed
+until an example consumes the dataset.

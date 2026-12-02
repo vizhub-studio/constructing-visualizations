@@ -11,7 +11,9 @@ from collections import Counter
 from pathlib import Path
 from urllib.request import urlopen
 
-URL = ("https://data.un.org/Handlers/DownloadHandler.ashx"
+# data.un.org now serves the "UN System Data Commons" SPA at the site root;
+# the live UNdata export handler is reachable under the /legacy/ prefix.
+URL = ("https://data.un.org/legacy/Handlers/DownloadHandler.ashx"
        "?DataFilter=tableCode%3A27&DataMartId=POP&Format=csv")
 COLUMNS = {
     "Country or Area": "country", "Year": "year", "Area": "area",
@@ -20,8 +22,44 @@ COLUMNS = {
     "Source Year": "sourceYear",
 }
 DIMENSIONS = ("country", "year", "area", "sex", "language")
-FIELDS = [*COLUMNS.values(), "rawValue", "sourceMetadata"]
+FIELDS = [*COLUMNS.values(), "rawValue", "footnotes", "sourceMetadata"]
 MAX_ROWS = 100_000
+FOOTNOTE_HEADER = "footnoteseqid"
+
+
+def unique_headers(headers):
+    """Disambiguate duplicate source column names (e.g. two Value Footnotes)."""
+    counts = Counter()
+    unique = []
+    for header in headers:
+        header = header.strip()
+        counts[header] += 1
+        suffix = "" if counts[header] == 1 else f" ({counts[header]})"
+        unique.append(f"{header}{suffix}")
+    return unique
+
+
+def split_footnote_section(rows):
+    """Return (data rows, footnote rows) split at the trailing footnote table."""
+    for index, row in enumerate(rows):
+        if not row or row[0].strip().lower() == FOOTNOTE_HEADER:
+            return rows[:index], rows[index:]
+    return rows, []
+
+
+def parse_footnotes(section):
+    """Map footnote sequence ids to their text."""
+    footnotes = {}
+    for row in section:
+        if len(row) == 2 and row[0].strip().isdigit():
+            footnotes[row[0].strip()] = row[1].strip()
+    return footnotes
+
+
+def resolve_footnotes(value, footnotes):
+    """Expand a comma-separated footnote id string into readable text."""
+    ids = [part.strip() for part in value.split(",") if part.strip()]
+    return " | ".join(footnotes.get(fid, fid) for fid in ids)
 
 
 def normalize(payload, expected_rows=None):
@@ -30,29 +68,41 @@ def normalize(payload, expected_rows=None):
         if len(names) != 1:
             raise ValueError("Expected exactly one CSV in the ZIP")
         contents = archive.read(names[0]).decode("utf-8-sig")
-    reader = csv.DictReader(io.StringIO(contents, newline=""))
-    headers = reader.fieldnames or []
-    if len(headers) != len(set(headers)) or not set(COLUMNS).issubset(headers):
+    reader = csv.reader(io.StringIO(contents, newline=""))
+    try:
+        headers = unique_headers(next(reader))
+    except StopIteration:
+        raise ValueError("Empty source CSV")
+    if not set(COLUMNS).issubset(headers):
         raise ValueError(f"Unexpected source headers: {headers}")
+    data_rows, footnote_rows = split_footnote_section(list(reader))
+    footnotes = parse_footnotes(footnote_rows)
     rows = []
-    for source in reader:
-        if None in source or any(v is None for v in source.values()):
-            raise ValueError(f"Malformed CSV row {reader.line_num}")
-        if not any(v.strip() for v in source.values()):
+    for line_number, source_row in enumerate(data_rows, start=2):
+        if len(source_row) != len(headers):
+            raise ValueError(f"Malformed CSV row {line_number}")
+        source = dict(zip(headers, source_row))
+        if not any(value.strip() for value in source.values()):
             continue
         row = {dst: source[src].strip() for src, dst in COLUMNS.items()}
         if any(not row[k] for k in DIMENSIONS):
-            raise ValueError(f"Missing dimension at row {reader.line_num}")
+            raise ValueError(f"Missing dimension at row {line_number}")
         if not re.fullmatch(r"[0-9]{4}", row["year"]):
-            raise ValueError(f"Invalid year at row {reader.line_num}")
+            raise ValueError(f"Invalid year at row {line_number}")
         raw = row["population"]
         row["rawValue"] = raw
         if raw in ("", "..", "...", "…"):
             row["population"] = ""
-        elif re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", raw):
-            row["population"] = int(raw.replace(",", ""))
+        elif re.fullmatch(
+                r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?",
+                raw):
+            cleaned = raw.replace(",", "")
+            row["population"] = float(cleaned) if "." in cleaned else int(cleaned)
         else:
-            raise ValueError(f"Unexpected count at row {reader.line_num}: {raw!r}")
+            raise ValueError(
+                f"Unexpected count at row {line_number}: {raw!r}")
+        row["footnotes"] = resolve_footnotes(
+            source.get("Value Footnotes", ""), footnotes)
         row["sourceMetadata"] = json.dumps(
             {k: v for k, v in source.items() if k not in COLUMNS},
             ensure_ascii=False, sort_keys=True,
