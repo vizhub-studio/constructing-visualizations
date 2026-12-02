@@ -8,7 +8,12 @@ import { useActivityDataset } from './useActivityDataset';
 import { useDimensions } from './useDimensions';
 
 interface Minute { minute: number; shares: Map<string, number> }
-const left = 64, right = 22, top = 16, bottom = 46;
+const margin = { top: 60, right: 20, bottom: 60, left: 85 };
+const { left, right, top, bottom } = margin;
+const titleFontSize = 20;
+const axisLabelFontSize = 14;
+const xAxisLabelOffset = 40;
+const yAxisLabelOffset = 50;
 
 function renderAreas(layer: SVGGElement, layers: Series<Minute, string>[], x: (v: number) => number,
   y: (v: number) => number, color: (key: string) => string, labels: Map<string, string>) {
@@ -50,18 +55,28 @@ export function StackedAreaAndStreamgraph() {
     renderAreas(marks.current, layers, scales.x, scales.y, model.color, model.labels);
     select(xAxis.current).call(axisBottom(scales.x).tickValues([0,360,720,1080,1439])
       .tickFormat(n => Math.floor(Number(n)/60) + ':' + String(Number(n)%60).padStart(2,'0')));
-    select(yAxis.current).call(axisLeft(scales.y).ticks(stream ? 0 : 4, '.0%'));
+    if (stream) select(yAxis.current).selectAll('*').remove();
+    else select(yAxis.current).call(axisLeft(scales.y).ticks(4, '.0%'));
   }, [model, layers, scales, stream]);
+  const plotCenterX = left + (width - left - right) / 2;
+  const plotCenterY = top + (height - top - bottom) / 2;
   return <main className="w-full h-full flex flex-col">
-    <header className="p-2 flex flex-wrap gap-3">American Time Use Survey, 2024
+    <header className="p-2 flex flex-wrap gap-3">
       <label><input type="checkbox" checked={stream} onChange={event => setStream(event.target.checked)} /> Streamgraph</label>
     </header>
     <div ref={ref} className="relative flex-1 min-h-0">
       {error ? <p role="alert">{error}</p> : !model ? <p>Loading activity shares…</p> :
-      <svg width={width} height={height} role="img" aria-label="Weighted activity shares over a day">
-        <text x={(left + width - right) / 2} y={height - 5} textAnchor="middle" fontSize={14}>Time of day</text>
-        <text transform={`translate(14,${(top + height - bottom) / 2}) rotate(-90)`} textAnchor="middle" fontSize={14}>{stream ? 'Share (band thickness)' : 'Weighted share (%)'}</text>
-        <g ref={marks} /><g ref={xAxis} transform={`translate(0,${height-bottom})`} /><g ref={yAxis} transform={`translate(${left},0)`} />
+      <svg className="absolute inset-0 w-full h-full" role="img" aria-label="Weighted activity shares over a day">
+        <g ref={marks} className="marks" />
+        <g className="axes">
+          <g ref={xAxis} className="x-axis" transform={`translate(0,${height - bottom})`} />
+          <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
+        </g>
+        <g className="labels">
+          <text className="title" x={width / 2} y={top / 2} textAnchor="middle" fontSize={titleFontSize}>American Time Use Survey, 2024</text>
+          <text className="x-axis-label" x={plotCenterX} y={height - bottom + xAxisLabelOffset} textAnchor="middle" fontSize={axisLabelFontSize}>Time of day</text>
+          <text className="y-axis-label" transform={`translate(${left - yAxisLabelOffset},${plotCenterY}) rotate(-90)`} textAnchor="middle" fontSize={axisLabelFontSize}>{stream ? 'Share (band thickness)' : 'Weighted share (%)'}</text>
+        </g>
       </svg>}
     </div>
     <details className="p-2 max-h-32 overflow-auto"><summary>Activity legend</summary>
