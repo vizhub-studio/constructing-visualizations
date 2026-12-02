@@ -23,10 +23,10 @@ export function usePenguinsDataset() {
     csv<PenguinRow>(DATA_URL, (rawRow) => {
       // Mutate the row in place and return it, rather than minting new objects.
       const row = rawRow as unknown as PenguinRow;
-      row.bill_length_mm = +row.bill_length_mm;
-      row.bill_depth_mm = +row.bill_depth_mm;
-      row.flipper_length_mm = +row.flipper_length_mm;
-      row.body_mass_g = +row.body_mass_g;
+      row.bill_length_mm = rawRow.bill_length_mm?.trim() ? Number(rawRow.bill_length_mm) : NaN;
+      row.bill_depth_mm = rawRow.bill_depth_mm?.trim() ? Number(rawRow.bill_depth_mm) : NaN;
+      row.flipper_length_mm = rawRow.flipper_length_mm?.trim() ? Number(rawRow.flipper_length_mm) : NaN;
+      row.body_mass_g = rawRow.body_mass_g?.trim() ? Number(rawRow.body_mass_g) : NaN;
       return row;
     })
       .then((rows) => {
