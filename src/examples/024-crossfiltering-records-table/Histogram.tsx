@@ -9,7 +9,7 @@ import { renderMarks, type HistogramBin } from './renderMarks';
 import type { PenguinRow } from './usePenguinsDataset';
 
 export type Interval = [number, number];
-const margin = { top: 28, right: 12, bottom: 32, left: 42 };
+const margin = { top: 28, right: 12, bottom: 44, left: 54 };
 const targetBinCount = 20;
 
 interface Props {
@@ -41,10 +41,10 @@ export function Histogram({ data, filteredData, value, label, interval, onInterv
     const y = scaleLinear().domain([0, Math.max(1, ...baseline.map(b => b.length))]).nice().range([height - margin.bottom, margin.top]);
     return { x, y, baseline, generator };
   }, [data, value, width, height]);
-  const selected = useMemo(() => plot ? plot.generator(filteredData.filter(d => Number.isFinite(value(d)))) as HistogramBin[] : [], [plot, filteredData, value]);
+  const selected = useMemo(() => plot ? plot.generator(filteredData.filter(d => Number.isFinite(value(d)))) as HistogramBin[] : null, [plot, filteredData, value]);
 
   useEffect(() => {
-    if (!plot || !marks.current || !xAxis.current || !yAxis.current) return;
+    if (!plot || !selected || !marks.current || !xAxis.current || !yAxis.current) return;
     renderMarks(select(marks.current), { ...plot, selected });
     select(xAxis.current).call(axisBottom(plot.x).ticks(5));
     select(yAxis.current).call(axisLeft(plot.y).ticks(4));
@@ -80,7 +80,8 @@ export function Histogram({ data, filteredData, value, label, interval, onInterv
 
   return <div ref={ref} className="relative w-full h-full min-h-[180px]">
     <svg className="absolute inset-0 w-full h-full" role="img" aria-label={label + ' histogram'}>
-      <text x={width / 2} y={18} textAnchor="middle">{label}</text>
+      <text x={(margin.left + width - margin.right) / 2} y={height - 5} fontSize={14} textAnchor="middle">{label}</text>
+      <text transform={`translate(14,${(height + margin.top - margin.bottom) / 2}) rotate(-90)`} fontSize={14} textAnchor="middle">Count</text>
       <g ref={marks} /><g ref={xAxis} transform={'translate(0,'+(height-margin.bottom)+')'} />
       <g ref={yAxis} transform={'translate('+margin.left+',0)'} /><g ref={brushLayer} />
     </svg>
