@@ -1,18 +1,49 @@
-import { useEffect,useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import { symbol,symbolCircle,symbolSquare,symbolTriangle,symbolDiamond,symbolCross } from 'd3-shape';
+import { symbol, symbolCircle, symbolSquare, symbolTriangle, symbolDiamond, symbolCross } from 'd3-shape';
 import { hsl } from 'd3-color';
-const labels=['X position','Y position','Size (area)','Length','Shape','Hue','Lightness','Saturation'];
-const shapes=[symbolCircle,symbolSquare,symbolTriangle,symbolDiamond,symbolCross];
-export function LabeledMarksAndChannels(){
- const ref=useRef<SVGGElement>(null);
- useEffect(()=>{
-  if(!ref.current)return;
-  const rows=select(ref.current).selectAll<SVGGElement,string>('g.row').data(labels).join('g').attr('class','row').attr('transform',(_,i)=>'translate(0,'+(25+i*49)+')');
-  rows.selectAll('text').data(d=>[d]).join('text').attr('x',8).attr('y',4).text(d=>d);
-  rows.each(function(label){
-   select(this).selectAll<SVGPathElement,number>('path').data([0,1,2,3,4]).join('path').attr('d',i=>label==='Length'?'M0,0 h'+(8+i*8)+' v8 h-'+(8+i*8)+'Z':symbol().type(label==='Shape'?shapes[i]:symbolCircle).size(label==='Size (area)'?35+i*70:125)()).attr('transform',i=>'translate('+(165+(label==='X position'?i*i*23:i*100))+','+(label==='Y position'?12-i*6:0)+')').attr('fill',i=>label==='Hue'?hsl(i*72,.7,.46).formatHex():label==='Lightness'?hsl(210,0,.15+i*.18).formatHex():label==='Saturation'?hsl(210,i*.23,.5).formatHex():'#333');
-  });
- },[]);
- return <svg viewBox="0 0 600 410" className="w-full h-full" role="img" aria-label="Eight visual channels illustrated with five marks each"><g ref={ref}/></svg>;
+
+const channels = ['X position', 'Y position', 'Size (area)', 'Length', 'Shape', 'Hue', 'Lightness', 'Saturation'] as const;
+type Channel = typeof channels[number];
+const steps = [0, 1, 2, 3, 4];
+const shapes = [symbolCircle, symbolSquare, symbolTriangle, symbolDiamond, symbolCross];
+
+function renderMarks(layer: SVGGElement, channel: Channel) {
+  const shape = symbol<number>()
+    .type(i => channel === 'Shape' ? shapes[i] : symbolCircle)
+    .size(i => channel === 'Size (area)' ? 100 + 155 * i : 360);
+
+  select(layer).selectAll<SVGPathElement, number>('path')
+    .data(steps).join('path')
+    .attr('d', i => channel === 'Length' ? `M0,-7h${10 + 9*i}v14H0Z` : shape(i))
+    .attr('transform', i => {
+      const x = channel === 'X position' ? 22 + 8*i + 13*i*i : 24 + 66*i;
+      const y = channel === 'Y position' ? 48 - 9*i : 30;
+      return `translate(${x},${y})`;
+    })
+    .attr('fill', i => {
+      if (channel === 'Hue') return hsl(72*i, 0.7, 0.46).formatHex();
+      if (channel === 'Lightness') return hsl(210, 0, 0.14 + 0.17*i).formatHex();
+      if (channel === 'Saturation') return hsl(210, i/4, 0.5).formatHex();
+      return '#333';
+    });
+}
+
+function ChannelPanel({ channel }: { channel: Channel }) {
+  const layer = useRef<SVGGElement>(null);
+  useEffect(() => {
+    if (layer.current) renderMarks(layer.current, channel);
+  }, [channel]);
+  return <figure className="border border-gray-400 rounded p-3">
+    <figcaption>{channel}</figcaption>
+    <svg viewBox="0 0 340 64" className="w-full" role="img" aria-label={channel}>
+      <g ref={layer} />
+    </svg>
+  </figure>;
+}
+
+export function LabeledMarksAndChannels() {
+  return <main className="grid sm:grid-cols-2 gap-3 p-3 h-full overflow-auto content-start">
+    {channels.map(channel => <ChannelPanel key={channel} channel={channel} />)}
+  </main>;
 }
