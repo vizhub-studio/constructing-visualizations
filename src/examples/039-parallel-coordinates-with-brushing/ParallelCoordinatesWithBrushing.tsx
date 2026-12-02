@@ -105,7 +105,7 @@ export function ParallelCoordinatesWithBrushing() {
     </header>
     <div ref={ref} className="relative flex-1 min-h-0">
       <svg width={width} height={height} role="img" aria-label="Parallel coordinates of OpenRouter models: context length, input price and output price, with axis brushes">
-        {scales && <><g ref={marks} /><g ref={axesLayer} /></>}
+        {scales && <><g ref={marks} className="marks" /><g ref={axesLayer} /></>}
       </svg>
     </div>
     {model && <p className="note px-2 pb-1 text-xs">

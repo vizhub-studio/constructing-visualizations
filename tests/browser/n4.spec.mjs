@@ -7,11 +7,12 @@ const example = 'http://localhost:5173/constructing-visualizations/?hideSidebar=
 test('draws 335 models with snapshot and exclusion notes', async ({ page }) => {
   await page.goto(example);
   await expect(page.locator('.count')).toHaveText('335 / 335 models match');
-  await expect(page.locator('svg path[d]').filter({ hasNot: page.locator('xpath=ancestor::g[contains(@class,"ticks")]') })).not.toHaveCount(0);
+  await expect(page.locator('g.marks path')).toHaveCount(335);
   await expect(page.locator('.snapshot')).toContainText('2026-06-26');
   await expect(page.locator('.snapshot')).toContainText('26 free models');
   await expect(page.locator('.snapshot')).toContainText('4 negative-price records excluded');
   await expect(page.locator('g.axis')).toHaveCount(3);
+  await expect(page.locator('.note')).toContainText('$0–600');
 });
 
 test('brushing an axis filters, survives resize, and clears', async ({ page }) => {
