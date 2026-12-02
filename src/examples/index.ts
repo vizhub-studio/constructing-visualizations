@@ -82,7 +82,7 @@ export const examples: Example[] = [
   },
   {
     id: '7',
-    name: 'Scatterplot Basic',
+    name: 'Basic Scatter Plot',
     component: ScatterplotBasic,
   },
   {
@@ -142,7 +142,7 @@ export const examples: Example[] = [
   },
   {
     id: '19',
-    name: 'Single Histogram',
+    name: 'Interactive Histogram',
     component: SingleHistogram,
   },
   {
@@ -152,19 +152,19 @@ export const examples: Example[] = [
   },
   {
     id: '21',
-    name: 'Small Multiples Histograms',
+    name: 'Small Multiples of Histograms',
     component: SmallMultiplesHistograms,
   },
   { id: '22', name: 'Histogram with Brushing', component: HistogramWithBrushing },
   { id: '23', name: 'Crossfiltered Histograms', component: CrossfilteredHistograms },
-  { id: '24', name: 'Crossfiltering with a Records Table', component: CrossfilteringRecordsTable },
+  { id: '24', name: 'Matching Records Table', component: CrossfilteringRecordsTable },
   { id: '25', name: 'Labeled Marks and Channels', component: LabeledMarksAndChannels },
   { id: '26', name: 'Ranked Population Bar Chart', component: RankedPopulationBarChart },
   { id: '27', name: 'Grouped Bar Chart', component: GroupedBarChart },
   { id: '28', name: 'Stacked Bar Chart', component: StackedBarChart },
   { id: '29', name: 'Normalized Stacked Bar Chart', component: NormalizedStackedBarChart },
   { id: '30', name: 'Simple Line Chart', component: SimpleLineChart },
-  { id: '31', name: 'Multi-Line Chart', component: MultiLineChart },
+  { id: '31', name: 'Multiple-Line Chart', component: MultiLineChart },
   { id: '32', name: 'Stacked Area and Streamgraph', component: StackedAreaAndStreamgraph },
   { id: '33', name: 'Simple County Map', component: SimpleCountyMap },
   { id: '34', name: 'County Choropleth', component: CountyChoropleth },

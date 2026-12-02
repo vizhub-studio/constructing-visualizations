@@ -1,9 +1,10 @@
 import { useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
-import { examples, examplesMap, defaultExample } from './examples';
+import { examplesMap, defaultExample } from './examples';
 import registry from '../docs/example-registry.json';
+import curriculum from '../docs/course-curriculum.json';
 
-const chapterNames = ["Introduction","Loading and Transforming Data","Scatter Plots","Interaction and Tooltips","Aggregation and Coordinated Views","Histograms and Crossfiltering","Composition and Time","Geographic Visualization","Networks, Flows and Hierarchies","Color, Shape and Perception","Scalable Computation","Exploratory Systems","Embeddings","Focus and Context","Integration"];
+const chapters = [...curriculum.chapters].sort((a, b) => a.id - b.id);
 const ordered = [...registry].sort((a,b) => a.chapter-b.chapter || a.teachingOrder-b.teachingOrder);
 
 function App() {
@@ -49,10 +50,10 @@ function App() {
         <div className="w-[250px] border-r border-gray-300 p-4 overflow-y-auto">
           <h2 className="text-lg font-semibold mb-4">Examples</h2>
           <nav className="space-y-2">
-            {chapterNames.map((name, i) => {
-              const entries = ordered.filter((entry) => entry.chapter === i + 1);
+            {chapters.map(({ id, title }) => {
+              const entries = ordered.filter((entry) => entry.chapter === id);
               if (!entries.length) return null;
-              return <section key={name}><h3 className="mt-4 mb-1 text-xs font-semibold text-gray-600">{i + 1}. {name}</h3>
+              return <section key={id}><h3 className="mt-4 mb-1 text-xs font-semibold text-gray-600">{id}. {title}</h3>
               {entries.map((entry) => {
                 const example = examplesMap.get(String(Number(entry.id)));
                 if (!example) return null;
@@ -69,7 +70,6 @@ function App() {
                 );
               })}</section>;
             })}
-            {examples.filter(example => !registry.some(entry => Number(entry.id) === Number(example.id))).map(example => <button key={example.id} onClick={() => handleSelectExample(example.id)} className="w-full text-left px-3 py-2">{example.name}</button>)}
             {vizhubUrl && <a className="block text-sm underline mt-4" href={vizhubUrl} target="_blank" rel="noreferrer">Open in VizHub</a>}
           </nav>
         </div>

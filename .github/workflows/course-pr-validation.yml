@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run validate:examples
       - run: npm run vizhub:validate
+      - run: node --test scripts/course-curriculum.test.mjs
       - run: npm run lint
       - run: npm run build
       - name: Package representative examples
@@ -24,4 +25,5 @@ jobs:
           npm run vizhub:package -- 020
           npm run vizhub:package -- 024
           npm run vizhub:package -- 033
+          npm run vizhub:package -- 036
           npm run vizhub:package -- 040
