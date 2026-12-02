@@ -21,9 +21,9 @@ N8–N13 merged on 2026-12-02 (#99–#104); each PR passed all required checks o
 - The N13 concordance figures are printed by its test (CI annotations and the Example validation log) but not yet copied into the review.
 - 042 and 043 each load the full 14 MB language CSV; measure load time before publication.
 
-## Next wave: N14–N20
+## Next wave: N14–N21
 
-All target main; no stacked branches. **N16 and N17 both register lessons and merge in ID order: N16 (045), then N17 (046).** The other five are disjoint from each other and from the registry. Only N14 edits `package.json`, the lockfile or workflows.
+All target main; no stacked branches. **N16 and N17 both register lessons and merge in ID order: N16 (045), then N17 (046).** The other six are disjoint from each other and from the registry. Only N14 edits `package.json`, the lockfile or workflows; only N21 edits `src/App.tsx`.
 
 | PR | Scope | Acceptance criteria |
 | --- | --- | --- |
@@ -34,10 +34,11 @@ All target main; no stacked branches. **N16 and N17 both register lessons and me
 | N18 | County migration flows data review (V94/V95) | Review only. `acs-migration-flows`: survey years and ACS table, flow direction (origin/destination), units and margins of error, self-flows, suppressed or missing flows, foreign and Puerto Rico rows, and joins to `county_geoids.csv` and county geometry by five-character FIPS. Choose a teachable subset (e.g. flows above a threshold for one state) and record pass or hold with reproducible DuckDB SQL in `docs/data-reviews/county-migration.md`. |
 | N19 | LAUS time-series data review (V141) | Review only. `bls-laus`: series coverage, monthly vs annual, seasonal adjustment, preliminary vs revised values, missing months and county FIPS validity. Choose a series set for an overview-and-detail chart (e.g. one state's counties or a national series) and record pass or hold in `docs/data-reviews/laus-time-series.md`. |
 | N20 | 025 Labeled Marks and Channels: larger marks, HCL hues | From review of main. **Larger marks:** about 1.5× the current symbol areas in every panel (default 480 → ~720; shape panel 780 → ~1,170; size ramp 100 + 155·i → ~150 + 230·i; position marks 100 → ~150) and length bars 14 → ~20 px tall; widen spacing and enlarge each panel's `viewBox` so no mark clips or overlaps at any breakpoint. **Hue:** replace `hsl(72·i, 0.7, 0.46)` with five colors from D3's HCL space (`hcl` from `d3-color`), evenly spaced in hue (72° apart), with one shared chroma and one shared luminance so only hue varies. Make them clearly brighter than today: target luminance around 70 and chroma as high as stays in sRGB, checked with `displayable()` and lowered uniformly until all five pass. Lightness and Saturation panels unchanged. Tests: five distinct hues 72° apart, equal L and C, every color displayable, luminance ≥ 65, and new mark sizes within each panel's `viewBox`. Visual check of all eight panels at narrow and wide widths. No registry change. |
+| N21 | Sidebar selection without layout shift | From review of main: arrow-key navigation makes the sidebar jump. In `src/App.tsx` the selected button switches to `font-bold` (wider text, so long names such as “Ranked Languages by Census Population” can re-wrap to another line) and the programmatically focused button gets the browser's default focus outline. **The selected and focused states must not change any button's size or position:** same font weight, padding, border width and line wrapping in every state; mark the selection with background color, text color and/or an inset `box-shadow` (no border, margin or padding change); replace the default outline with a `focus-visible` ring that draws inside the box (inset shadow or negative `outline-offset`). Keep `aria-current="page"` and visible keyboard focus with sufficient contrast. Tests: a browser spec that records every sidebar button's bounding box, presses ArrowDown through the whole list and ArrowUp back, and asserts no box moves or resizes (and the nav's scroll height is unchanged); plus a check that the selected and unselected class lists differ only in non-layout utilities. |
 
 ### Merge order
 
-1. N14, N15, N16, N18, N19 and N20 in any order.
+1. N14, N15, N16, N18, N19, N20 and N21 in any order.
 2. N17 after N16 (registry IDs).
 3. Merge nothing that animates or changes 022–024 until N14 records their visual check.
 
