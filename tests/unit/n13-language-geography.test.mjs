@@ -14,8 +14,14 @@ const leafByCode = new Map(leaves.map(row => [row.m49_code, row]));
 const countries = [...new Set(rows.map(row => row.country))].sort();
 
 // Census name -> M49 code, for names that differ between UNSD and ISO style.
-// Reviewed entries only; no fuzzy matching. Empty until the hold is lifted.
-const aliases = new Map([]);
+// Reviewed against M49 ISO3 leaves; no fuzzy matching.
+const aliases = new Map(Object.entries({
+  "Bolivia (Plurinational State of)": "068",
+  "China, Hong Kong SAR": "344",
+  "China, Macao SAR": "446",
+  "Micronesia (Federated States of)": "583",
+  "Republic of Moldova": "498"
+}));
 
 const resolve = name => leafByName.get(name) ?? leafByCode.get(aliases.get(name));
 
@@ -48,8 +54,8 @@ test('concordance to M49 leaves (exact names plus reviewed aliases)', () => {
   report('concordance', { countries: countries.length, matched: matched.length, aliases: aliases.size, unmatched });
   const codes = matched.map(name => resolve(name).m49_code);
   assert.equal(new Set(codes).size, codes.length, 'no two census names map to one M49 leaf');
-  // Hold: V86 stays blocked until this list is empty (see the review).
-  assert.equal(matched.length + unmatched.length, 92);
+  assert.deepEqual(unmatched, []);
+  assert.equal(matched.length, 92);
 });
 
 test('census coverage per country', () => {

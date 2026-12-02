@@ -2,17 +2,17 @@
 
 **Scope:** whether V86 (Geographic Distribution of Languages) can map the UNSD
 language table: world geometry, a country concordance, and a comparable mapped
-measure. Review only; no implementation and no new dataset in this PR.
+measure. N15 adds the concordance and geometry; no lesson implementation.
 
 ## Decision
 
 | Item | Outcome |
 | --- | --- |
-| World geometry | **Choose** Natural Earth admin-0 countries at 1:110m (public domain) as packaged by `world-atlas` (ISC), whose country IDs are ISO 3166-1 numeric codes. Add it in a separate dataset PR, converted to GeoJSON at generation time so the course needs no new runtime dependency, with the Natural Earth and package versions recorded in the dataset README. |
+| World geometry | Natural Earth admin-0 countries at 1:110m, pinned upstream GeoJSON v5.1.2 (public domain). The planned `world-atlas` 2.0.2 npm artifact could not be retrieved through GitHub-only tooling; direct upstream GeoJSON avoids an unverified mirror. No new runtime dependency. |
 | Geometry join | **Pass by design.** ISO 3166-1 numeric codes equal the M49 country codes already in `un_m49_hierarchy.csv` (three digits, leading zeros), so geometry joins M49 by code, never by name. Any feature without an M49 leaf is listed, not dropped silently. |
-| Census → M49 concordance | **Hold.** The census table names countries the UNSD way; the M49 file was built from the ISO 3166 list (its README cites `lukes/ISO-3166-Countries-with-Regional-Codes`), which names them the ISO way (e.g. “Bolivia, Plurinational State of”). Exact matching therefore leaves names unmatched. No fuzzy matching: add an explicit, reviewed alias table until the concordance test reports no unmatched names. |
+| Census → M49 concordance | **Five reviewed aliases added; zero-unmatched test required.** The census table names countries the UNSD way; the M49 file was built from the ISO 3166 list (its README cites `lukes/ISO-3166-Countries-with-Regional-Codes`), which names them the ISO way (e.g. “Bolivia, Plurinational State of”). Exact matching therefore leaves names unmatched. No fuzzy matching: add an explicit, reviewed alias table until the concordance test reports no unmatched names. |
 | Mapped measure | **Defined, conditional on the concordance.** For one selected language: its share of the `Total` language row in each country's most recent census, `Total` area and `Both Sexes`. Show the census year per country. Three states are distinct: share reported, language not reported in that census, and no census in the table. Never fill the last two with zero. |
-| V86 | **Hold** until the concordance has no unmatched names and the geometry dataset PR merges. |
+| V86 | **Conditional pass** after N15 CI confirms all 92 names resolve uniquely and the geometry dataset merges. Geographic coverage is incomplete at 1:110m; never treat an absent polygon as zero. |
 
 ## Why only a share, with disclosure
 
@@ -55,3 +55,19 @@ annotations and `N13 …` log lines:
 ```sh
 npm run test:unit
 ```
+
+## N15 findings (PR #105 CI, run 46984621063)
+
+The existing Example validation job reported 87/92 exact matches; five unmatched names, all reviewed below against the checked-in M49 leaves.
+
+| Census name | M49 | ISO3 |
+| --- | --- | --- |
+| Bolivia (Plurinational State of) | 068 | BOL |
+| China, Hong Kong SAR | 344 | HKG |
+| China, Macao SAR | 446 | MAC |
+| Micronesia (Federated States of) | 583 | FSM |
+| Republic of Moldova | 498 | MDA |
+
+Latest census years: 1999–2024; 53 since 2015, 15 before 2005. Seven areas lack exactly one total row: Australia, Bahamas, Ecuador, Mayotte, Mozambique, Togo, Tokelau. 55 latest slices are footnoted; category counts range from 1–438. Leading reported categories: Other 73, English 51, Unknown/French/German 29 each, Russian 28, Spanish 25, Not stated/Chinese 23 each, Portuguese 21, Italian 21, Ukrainian 20. Do not interpret residual categories as comparable named languages.
+
+Geometry exceptions are explicitly listed in `public/datasets/world-country-geometry/unmatched.json`. The coarse geometry also omits many small areas, including some census areas; disclose coverage and do not impute missing shapes or census measurements. The V86 lesson must distinguish missing geometry from no census and not-reported values. CI must verify the new test before lifting the hold.
