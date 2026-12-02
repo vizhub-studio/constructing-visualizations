@@ -2,7 +2,7 @@
 
 Planning snapshot: **2026-12-02**. Source coverage, not a publication ledger.
 
-| Registered on main | Of these, cleanup planned | New planned | Total |
+| Registered on main | Covered by merged cleanup PRs | New planned | Total |
 | ---: | ---: | ---: | ---: |
 | 40 | 19 | 43 | 83 |
 
@@ -10,7 +10,7 @@ Planning snapshot: **2026-12-02**. Source coverage, not a publication ledger.
 
 ## Full dependency graph
 
-Green: registered; amber: registered, cleanup planned; gray: planned new.
+Green indicates registered examples. Gray indicates planned lessons.
 
 ```mermaid
 flowchart TD
@@ -245,10 +245,9 @@ flowchart TD
   V152 --> V153
   V114 --> V153
   classDef merged fill:#dcfce7,stroke:#16a34a,color:#14532d
-  classDef rework fill:#fef3c7,stroke:#ca8a04,color:#713f12
   classDef planned fill:#f3f4f6,stroke:#9ca3af,color:#374151
   class A001,A002,A003,A004,A005,A006,A007,A008,A009,A010,A011,A012,A013,A014,A015,A016,A017,A018,A020,A019,A021 merged
-  class A025,A026,A022,A023,A024,A027,A028,A029,A030,A031,A032,A033,A034,A040,A035,A036,A037,A038,A039 rework
+  class A025,A026,A022,A023,A024,A027,A028,A029,A030,A031,A032,A033,A034,A040,A035,A036,A037,A038,A039 merged
   class V56,V76,V78,V79,V83,V84,V85,V86,V92,V93,V94,V95,V96,V97,V98,V910,V912,V913,V914,V101,V102,V103,V111,V112,V113,V114,V121,V122,V123,V124,V131,V132,V133,V134,V135,V136,V137,V141,V142,V143,V151,V152,V153 planned
 ```
 
@@ -272,7 +271,7 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 
 - [x] **A007 — Basic Scatter Plot** — Merged. Prerequisites: `A005`, `A006`.
 - [x] **A008 — Scatter Plot** — Merged. Prerequisites: `A007`.
-- [x] **A025 — Labeled Marks and Channels** — Merged; cleanup planned. Prerequisites: `A008`, `A002`, `A003`.
+- [x] **A025 — Labeled Marks and Channels** — Cleanup PR merged. Prerequisites: `A008`, `A002`, `A003`.
 
 ### 4. Interaction
 
@@ -287,7 +286,7 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [x] **A014 — Scatter Plot with Menus** — Merged. Prerequisites: `A013`.
 - [x] **A015 — Scatter Plot Explorer** — Merged. Prerequisites: `A014`.
 - [x] **A016 — Species Bar Chart** — Merged. Prerequisites: `A006`, `A002`.
-- [x] **A026 — Ranked Population Bar Chart** — Merged; cleanup planned. Prerequisites: `A016`.
+- [x] **A026 — Ranked Population Bar Chart** — Cleanup PR merged. Prerequisites: `A016`.
 - [x] **A017 — Scatter Plot and Bar Chart** — Merged. Prerequisites: `A015`, `A016`.
 - [x] **A018 — Brush Scatter to Bars** — Merged. Prerequisites: `A017`.
 - [ ] **V56 — Ranked Languages by Census Population** — Planned. Prerequisites: `A026`.
@@ -297,27 +296,27 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [x] **A020 — Basic Histogram** — Merged. Prerequisites: `A016`.
 - [x] **A019 — Interactive Histogram** — Merged. Prerequisites: `A020`.
 - [x] **A021 — Small Multiples of Histograms** — Merged. Prerequisites: `A019`.
-- [x] **A022 — Histogram with Brushing** — Merged; cleanup planned. Prerequisites: `A019`.
-- [x] **A023 — Crossfiltered Histograms** — Merged; cleanup planned. Prerequisites: `A021`, `A022`.
-- [x] **A024 — Matching Records Table** — Merged; cleanup planned. Prerequisites: `A023`.
+- [x] **A022 — Histogram with Brushing** — Cleanup PR merged. Prerequisites: `A019`.
+- [x] **A023 — Crossfiltered Histograms** — Cleanup PR merged. Prerequisites: `A021`, `A022`.
+- [x] **A024 — Matching Records Table** — Cleanup PR merged. Prerequisites: `A023`.
 
 ### 7. Composition and Time
 
-- [x] **A027 — Grouped Bar Chart** — Merged; cleanup planned. Prerequisites: `A016`, `A026`.
-- [x] **A028 — Stacked Bar Chart** — Merged; cleanup planned. Prerequisites: `A027`.
-- [x] **A029 — Normalized Stacked Bar Chart** — Merged; cleanup planned. Prerequisites: `A028`.
-- [x] **A030 — Simple Line Chart** — Merged; cleanup planned. Prerequisites: `A006`, `A003`.
-- [x] **A031 — Multiple-Line Chart** — Merged; cleanup planned. Prerequisites: `A030`, `A013`.
+- [x] **A027 — Grouped Bar Chart** — Cleanup PR merged. Prerequisites: `A016`, `A026`.
+- [x] **A028 — Stacked Bar Chart** — Cleanup PR merged. Prerequisites: `A027`.
+- [x] **A029 — Normalized Stacked Bar Chart** — Cleanup PR merged. Prerequisites: `A028`.
+- [x] **A030 — Simple Line Chart** — Cleanup PR merged. Prerequisites: `A006`, `A003`.
+- [x] **A031 — Multiple-Line Chart** — Cleanup PR merged. Prerequisites: `A030`, `A013`.
 - [ ] **V76 — Quantized Voronoi Tooltip** — Planned. Prerequisites: `A031`, `A012`.
-- [x] **A032 — Stacked Area and Streamgraph** — Merged; cleanup planned. Prerequisites: `A028`, `A031`.
+- [x] **A032 — Stacked Area and Streamgraph** — Cleanup PR merged. Prerequisites: `A028`, `A031`.
 - [ ] **V78 — Language Population Grouped Bars** — Planned. Prerequisites: `V56`, `A027`.
 - [ ] **V79 — Linguistic Composition** — Planned. Prerequisites: `V78`, `A029`.
 
 ### 8. Geography
 
-- [x] **A033 — Simple County Map** — Merged; cleanup planned. Prerequisites: `A008`.
-- [x] **A034 — County Choropleth** — Merged; cleanup planned. Prerequisites: `A033`, `A026`.
-- [x] **A040 — Coordinated Map and Time Histogram** — Merged; cleanup planned. Prerequisites: `A020`, `A034`.
+- [x] **A033 — Simple County Map** — Cleanup PR merged. Prerequisites: `A008`.
+- [x] **A034 — County Choropleth** — Cleanup PR merged. Prerequisites: `A033`, `A026`.
+- [x] **A040 — Coordinated Map and Time Histogram** — Cleanup PR merged. Prerequisites: `A020`, `A034`.
 - [ ] **V83 — Migrant Deaths Point Map** — Planned. Prerequisites: `A033`, `A011`.
 - [ ] **V84 — Migrant Deaths Time Histogram** — Planned. Prerequisites: `V83`, `A020`.
 - [ ] **V85 — Brush Time to Filter Map** — Planned. Prerequisites: `V84`, `A022`.
@@ -325,7 +324,7 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 
 ### 9. Networks, Flows and Hierarchy
 
-- [x] **A035 — Force-Directed Network** — Merged; cleanup planned. Prerequisites: `A008`.
+- [x] **A035 — Force-Directed Network** — Cleanup PR merged. Prerequisites: `A008`.
 - [ ] **V92 — Interactive Star Wars Network** — Planned. Prerequisites: `A035`, `A010`.
 - [ ] **V93 — Reorderable Adjacency Matrix** — Planned. Prerequisites: `A035`.
 - [ ] **V94 — County Migration Flows** — Planned. Prerequisites: `A034`.
@@ -333,9 +332,9 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [ ] **V96 — Global Airport Network** — Planned. Prerequisites: `V95`.
 - [ ] **V97 — US State Choropleth** — Planned. Prerequisites: `A034`.
 - [ ] **V98 — State-to-County Drill-Down** — Planned. Prerequisites: `V97`.
-- [x] **A036 — Tree of World Countries** — Merged; cleanup planned. Prerequisites: `A006`.
+- [x] **A036 — Tree of World Countries** — Cleanup PR merged. Prerequisites: `A006`.
 - [ ] **V910 — Dendrogram** — Planned. Prerequisites: `A036`.
-- [x] **A037 — Treemap** — Merged; cleanup planned. Prerequisites: `A036`.
+- [x] **A037 — Treemap** — Cleanup PR merged. Prerequisites: `A036`.
 - [ ] **V912 — Circle Packing** — Planned. Prerequisites: `A036`.
 - [ ] **V913 — Icicle** — Planned. Prerequisites: `A036`.
 - [ ] **V914 — Sunburst** — Planned. Prerequisites: `V913`.
@@ -355,8 +354,8 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 
 ### 12. Exploratory Applications
 
-- [x] **A038 — Scatterplot Matrix** — Merged; cleanup planned. Prerequisites: `A015`, `A021`.
-- [x] **A039 — Parallel Coordinates with Brushing** — Merged; cleanup planned. Prerequisites: `A023`, `A015`.
+- [x] **A038 — Scatterplot Matrix** — Cleanup PR merged. Prerequisites: `A015`, `A021`.
+- [x] **A039 — Parallel Coordinates with Brushing** — Cleanup PR merged. Prerequisites: `A023`, `A015`.
 - [ ] **V121 — Migrant Deaths Explorer** — Planned. Prerequisites: `V85`, `A024`.
 - [ ] **V122 — County Migration Explorer** — Planned. Prerequisites: `V95`, `A024`.
 - [ ] **V123 — Global Airport Explorer** — Planned. Prerequisites: `V96`, `A024`.
@@ -387,28 +386,29 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 
 ## Engineering execution DAG
 
-First wave Q1–Q13 is prioritized cleanup; independent tasks may start from main in parallel. Detailed scope and acceptance: [code audit](NEW_EXAMPLE_CODE_AUDIT.md). Dataset work and new examples follow relevant prerequisites, not a global barrier.
+All 13 cleanup PRs (#58–#70) merged. The [next PR wave](POST_CLEANUP_PR_WAVE.md) scopes one lesson and five independent dataset reviews. Solid arrows below show engineering dependencies. A dataset review unlocks a chart change only if the evidence supports it.
 
 ```mermaid
 flowchart TD
-  M["Latest main"] --> Q["Q1–Q13: independent cleanup PRs"]
-  M --> L["UN language data validation"]
-  Q --> R["Relevant cleanup complete"]
-  R --> V56["Ranked languages V56 (Q3)"]
+  M["Main after Q1–Q13"] --> T["V76 tooltip"]
+  M --> L["Language census review"]
+  M --> S["Star Wars review"]
+  M --> H["M49 population join review"]
+  M --> C["ACS and CDC review"]
+  M --> X["Parallel coordinates data review"]
   L --> V56
-  V56 --> V78["Grouped languages V78 (Q4)"]
-  V78 --> V79["Composition V79: exclusive categories gate"]
-  V56 --> V86["Language geography V86 (Q9): concordance and geometry gate"]
-  V78 --> V124["Language explorer V124 (Q1)"]
+  V56 --> V78
+  V78 --> V79
+  V56 --> V86
+  V78 --> V124
   V86 --> V124
-  R --> D["Validated dataset substitutions 035/037/038/039"]
-  R --> N["Other graph-ready roadmap nodes"]
-  P["Pew licensing BLOCKED"] -.-> F["Future Pew data review and 027–029 migration; not scheduled"]
+  S --> N["035 and V92/V93 network work"]
+  H --> A["037 population treemap"]
+  C --> B["038 county indicators"]
+  X --> D["039 dataset substitution"]
 ```
 
-Q1 022–024; Q2 025; Q3 026; Q4 027–029 (Penguins); Q5 030; Q6 031; Q7 032; Q8 033; Q9 034; Q10 035; Q11 036–037; Q12 038–039; Q13 040. Pew is explicitly excluded from initial and unblocked waves. Keep its dataset unchanged. New language nodes do not depend on Pew.
-
-Recompute readiness after merges. Existing data gates remain for migrant incidents, global flight coverage, geometry identifiers, embedding artifacts, server design and dataset licenses. Track CI, visual checks, VizHub revision, textbook section, recording and publication independently. Preserve the course goal of independently runnable React/D3 examples with local helpers and documented datasets.
+V79 also requires mutually exclusive categories and a validated denominator. V86 requires verified geometry and country concordance. Pew remains blocked on licensing. CI, browser verification, textbook coverage, recording and publication are tracked separately.
 
 ## Validation
 
