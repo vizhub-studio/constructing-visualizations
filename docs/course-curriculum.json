@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Foundations"
+    },
+    {
+      "id": 2,
+      "title": "Data Loading and Abstraction"
+    },
+    {
+      "id": 3,
+      "title": "Marks and Channels"
+    },
+    {
+      "id": 4,
+      "title": "Interaction"
+    },
+    {
+      "id": 5,
+      "title": "Aggregation and Coordinated Views"
+    },
+    {
+      "id": 6,
+      "title": "Histograms and Crossfiltering"
+    },
+    {
+      "id": 7,
+      "title": "Composition and Time"
+    },
+    {
+      "id": 8,
+      "title": "Geography"
+    },
+    {
+      "id": 9,
+      "title": "Networks, Flows and Hierarchy"
+    },
+    {
+      "id": 10,
+      "title": "Color and Perception"
+    },
+    {
+      "id": 11,
+      "title": "Scalable Computation"
+    },
+    {
+      "id": 12,
+      "title": "Exploratory Applications"
+    },
+    {
+      "id": 13,
+      "title": "Embeddings and Semantic Space"
+    },
+    {
+      "id": 14,
+      "title": "Focus and Context"
+    },
+    {
+      "id": 15,
+      "title": "Integration and Architecture"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A001",
+      "title": "Pseudo Scatter Plot",
+      "chapter": 1,
+      "teachingOrder": 10,
+      "exampleId": "001",
+      "prerequisites": []
+    },
+    {
+      "id": "A002",
+      "title": "Pseudo Bar Chart",
+      "chapter": 1,
+      "teachingOrder": 20,
+      "exampleId": "002",
+      "prerequisites": [
+        "A001"
+      ]
+    },
+    {
+      "id": "A003",
+      "title": "Pseudo Line Chart",
+      "chapter": 1,
+      "teachingOrder": 30,
+      "exampleId": "003",
+      "prerequisites": [
+        "A001"
+      ]
+    },
+    {
+      "id": "A004",
+      "title": "Responding to Resize",
+      "chapter": 1,
+      "teachingOrder": 40,
+      "exampleId": "004",
+      "prerequisites": [
+        "A001"
+      ]
+    },
+    {
+      "id": "A005",
+      "title": "Responsive Pseudo Scatter Plot",
+      "chapter": 1,
+      "teachingOrder": 50,
+      "exampleId": "005",
+      "prerequisites": [
+        "A004"
+      ]
+    },
+    {
+      "id": "A006",
+      "title": "Loading and Summarizing Data",
+      "chapter": 2,
+      "teachingOrder": 10,
+      "exampleId": "006",
+      "prerequisites": []
+    },
+    {
+      "id": "A007",
+      "title": "Basic Scatter Plot",
+      "chapter": 3,
+      "teachingOrder": 10,
+      "exampleId": "007",
+      "prerequisites": [
+        "A005",
+        "A006"
+      ]
+    },
+    {
+      "id": "A008",
+      "title": "Scatter Plot",
+      "chapter": 3,
+      "teachingOrder": 20,
+      "exampleId": "008",
+      "prerequisites": [
+        "A007"
+      ]
+    },
+    {
+      "id": "A025",
+      "title": "Labeled Marks and Channels",
+      "chapter": 3,
+      "teachingOrder": 30,
+      "exampleId": "025",
+      "prerequisites": [
+        "A008",
+        "A002",
+        "A003"
+      ]
+    },
+    {
+      "id": "A009",
+      "title": "Clickable Circles",
+      "chapter": 4,
+      "teachingOrder": 10,
+      "exampleId": "009",
+      "prerequisites": [
+        "A008"
+      ]
+    },
+    {
+      "id": "A010",
+      "title": "Hovering",
+      "chapter": 4,
+      "teachingOrder": 20,
+      "exampleId": "010",
+      "prerequisites": [
+        "A009"
+      ]
+    },
+    {
+      "id": "A011",
+      "title": "Tooltips",
+      "chapter": 4,
+      "teachingOrder": 30,
+      "exampleId": "011",
+      "prerequisites": [
+        "A010"
+      ]
+    },
+    {
+      "id": "A012",
+      "title": "Vanilla Tooltips",
+      "chapter": 4,
+      "teachingOrder": 40,
+      "exampleId": "012",
+      "prerequisites": [
+        "A011"
+      ]
+    },
+    {
+      "id": "A013",
+      "title": "Interactive Color Legend",
+      "chapter": 5,
+      "teachingOrder": 10,
+      "exampleId": "013",
+      "prerequisites": [
+        "A010",
+        "A008"
+      ]
+    },
+    {
+      "id": "A014",
+      "title": "Scatter Plot with Menus",
+      "chapter": 5,
+      "teachingOrder": 20,
+      "exampleId": "014",
+      "prerequisites": [
+        "A013"
+      ]
+    },
+    {
+      "id": "A015",
+      "title": "Scatter Plot Explorer",
+      "chapter": 5,
+      "teachingOrder": 30,
+      "exampleId": "015",
+      "prerequisites": [
+        "A014"
+      ]
+    },
+    {
+      "id": "A016",
+      "title": "Species Bar Chart",
+      "chapter": 5,
+      "teachingOrder": 40,
+      "exampleId": "016",
+      "prerequisites": [
+        "A006",
+        "A002"
+      ]
+    },
+    {
+      "id": "A026",
+      "title": "Ranked Population Bar Chart",
+      "chapter": 5,
+      "teachingOrder": 50,
+      "exampleId": "026",
+      "prerequisites": [
+        "A016"
+      ]
+    },
+    {
+      "id": "A017",
+      "title": "Scatter Plot and Bar Chart",
+      "chapter": 5,
+      "teachingOrder": 60,
+      "exampleId": "017",
+      "prerequisites": [
+        "A015",
+        "A016"
+      ]
+    },
+    {
+      "id": "A018",
+      "title": "Brush Scatter to Bars",
+      "chapter": 5,
+      "teachingOrder": 70,
+      "exampleId": "018",
+      "prerequisites": [
+        "A017"
+      ]
+    },
+    {
+      "id": "A020",
+      "title": "Basic Histogram",
+      "chapter": 6,
+      "teachingOrder": 10,
+      "exampleId": "020",
+      "prerequisites": [
+        "A016"
+      ]
+    },
+    {
+      "id": "A019",
+      "title": "Interactive Histogram",
+      "chapter": 6,
+      "teachingOrder": 20,
+      "exampleId": "019",
+      "prerequisites": [
+        "A020"
+      ]
+    },
+    {
+      "id": "A021",
+      "title": "Small Multiples of Histograms",
+      "chapter": 6,
+      "teachingOrder": 30,
+      "exampleId": "021",
+      "prerequisites": [
+        "A019"
+      ]
+    },
+    {
+      "id": "A022",
+      "title": "Histogram with Brushing",
+      "chapter": 6,
+      "teachingOrder": 40,
+      "exampleId": "022",
+      "prerequisites": [
+        "A019"
+      ]
+    },
+    {
+      "id": "A023",
+      "title": "Crossfiltered Histograms",
+      "chapter": 6,
+      "teachingOrder": 50,
+      "exampleId": "023",
+      "prerequisites": [
+        "A021",
+        "A022"
+      ]
+    },
+    {
+      "id": "A024",
+      "title": "Matching Records Table",
+      "chapter": 6,
+      "teachingOrder": 60,
+      "exampleId": "024",
+      "prerequisites": [
+        "A023"
+      ]
+    },
+    {
+      "id": "A027",
+      "title": "Grouped Bar Chart",
+      "chapter": 7,
+      "teachingOrder": 10,
+      "exampleId": "027",
+      "prerequisites": [
+        "A016"
+      ]
+    },
+    {
+      "id": "A028",
+      "title": "Stacked Bar Chart",
+      "chapter": 7,
+      "teachingOrder": 20,
+      "exampleId": "028",
+      "prerequisites": [
+        "A027"
+      ]
+    },
+    {
+      "id": "A029",
+      "title": "Normalized Stacked Bar Chart",
+      "chapter": 7,
+      "teachingOrder": 30,
+      "exampleId": "029",
+      "prerequisites": [
+        "A028"
+      ]
+    },
+    {
+      "id": "A030",
+      "title": "Simple Line Chart",
+      "chapter": 7,
+      "teachingOrder": 40,
+      "exampleId": "030",
+      "prerequisites": [
+        "A006",
+        "A003"
+      ]
+    },
+    {
+      "id": "A031",
+      "title": "Multiple-Line Chart",
+      "chapter": 7,
+      "teachingOrder": 50,
+      "exampleId": "031",
+      "prerequisites": [
+        "A030"
+      ]
+    },
+    {
+      "id": "V76",
+      "title": "Quantized Voronoi Tooltip",
+      "chapter": 7,
+      "teachingOrder": 60,
+      "prerequisites": [
+        "A031",
+        "A012"
+      ]
+    },
+    {
+      "id": "A032",
+      "title": "Stacked Area and Streamgraph",
+      "chapter": 7,
+      "teachingOrder": 70,
+      "exampleId": "032",
+      "prerequisites": [
+        "A028",
+        "A031"
+      ]
+    },
+    {
+      "id": "A033",
+      "title": "Simple County Map",
+      "chapter": 8,
+      "teachingOrder": 10,
+      "exampleId": "033",
+      "prerequisites": [
+        "A008"
+      ]
+    },
+    {
+      "id": "A034",
+      "title": "County Choropleth",
+      "chapter": 8,
+      "teachingOrder": 20,
+      "exampleId": "034",
+      "prerequisites": [
+        "A033",
+        "A026"
+      ]
+    },
+    {
+      "id": "A040",
+      "title": "Coordinated Map and Time Histogram",
+      "chapter": 8,
+      "teachingOrder": 30,
+      "exampleId": "040",
+      "prerequisites": [
+        "A020",
+        "A034"
+      ]
+    },
+    {
+      "id": "V83",
+      "title": "Migrant Deaths Point Map",
+      "chapter": 8,
+      "teachingOrder": 40,
+      "prerequisites": [
+        "A033",
+        "A011"
+      ]
+    },
+    {
+      "id": "V84",
+      "title": "Migrant Deaths Time Histogram",
+      "chapter": 8,
+      "teachingOrder": 50,
+      "prerequisites": [
+        "V83",
+        "A020"
+      ]
+    },
+    {
+      "id": "V85",
+      "title": "Brush Time to Filter Map",
+      "chapter": 8,
+      "teachingOrder": 60,
+      "prerequisites": [
+        "V84",
+        "A022"
+      ]
+    },
+    {
+      "id": "A035",
+      "title": "Force-Directed Network",
+      "chapter": 9,
+      "teachingOrder": 10,
+      "exampleId": "035",
+      "prerequisites": [
+        "A008"
+      ]
+    },
+    {
+      "id": "V92",
+      "title": "Interactive Star Wars Network",
+      "chapter": 9,
+      "teachingOrder": 20,
+      "prerequisites": [
+        "A035",
+        "A010"
+      ]
+    },
+    {
+      "id": "V93",
+      "title": "Reorderable Adjacency Matrix",
+      "chapter": 9,
+      "teachingOrder": 30,
+      "prerequisites": [
+        "A035"
+      ]
+    },
+    {
+      "id": "V94",
+      "title": "County Migration Flows",
+      "chapter": 9,
+      "teachingOrder": 40,
+      "prerequisites": [
+        "A034"
+      ]
+    },
+    {
+      "id": "V95",
+      "title": "Interactive Migration Arcs",
+      "chapter": 9,
+      "teachingOrder": 50,
+      "prerequisites": [
+        "V94"
+      ]
+    },
+    {
+      "id": "V96",
+      "title": "Global Airport Network",
+      "chapter": 9,
+      "teachingOrder": 60,
+      "prerequisites": [
+        "V95"
+      ]
+    },
+    {
+      "id": "V97",
+      "title": "US State Choropleth",
+      "chapter": 9,
+      "teachingOrder": 70,
+      "prerequisites": [
+        "A034"
+      ]
+    },
+    {
+      "id": "V98",
+      "title": "State-to-County Drill-Down",
+      "chapter": 9,
+      "teachingOrder": 80,
+      "prerequisites": [
+        "V97"
+      ]
+    },
+    {
+      "id": "A036",
+      "title": "Tree of World Countries",
+      "chapter": 9,
+      "teachingOrder": 90,
+      "exampleId": "036",
+      "prerequisites": [
+        "A006"
+      ]
+    },
+    {
+      "id": "V910",
+      "title": "Dendrogram",
+      "chapter": 9,
+      "teachingOrder": 100,
+      "prerequisites": [
+        "A036"
+      ]
+    },
+    {
+      "id": "A037",
+      "title": "Treemap",
+      "chapter": 9,
+      "teachingOrder": 110,
+      "exampleId": "037",
+      "prerequisites": [
+        "A036"
+      ]
+    },
+    {
+      "id": "V912",
+      "title": "Circle Packing",
+      "chapter": 9,
+      "teachingOrder": 120,
+      "prerequisites": [
+        "A036"
+      ]
+    },
+    {
+      "id": "V913",
+      "title": "Icicle",
+      "chapter": 9,
+      "teachingOrder": 130,
+      "prerequisites": [
+        "A036"
+      ]
+    },
+    {
+      "id": "V914",
+      "title": "Sunburst",
+      "chapter": 9,
+      "teachingOrder": 140,
+      "prerequisites": [
+        "V913"
+      ]
+    },
+    {
+      "id": "V101",
+      "title": "Color-Scale Laboratory",
+      "chapter": 10,
+      "teachingOrder": 10,
+      "prerequisites": [
+        "A013",
+        "A025"
+      ]
+    },
+    {
+      "id": "V102",
+      "title": "Choropleth Color Design",
+      "chapter": 10,
+      "teachingOrder": 20,
+      "prerequisites": [
+        "V101",
+        "A034"
+      ]
+    },
+    {
+      "id": "V103",
+      "title": "Visual Encoding Laboratory",
+      "chapter": 10,
+      "teachingOrder": 30,
+      "prerequisites": [
+        "A025",
+        "V101"
+      ]
+    },
+    {
+      "id": "V111",
+      "title": "Performance Benchmark",
+      "chapter": 11,
+      "teachingOrder": 10,
+      "prerequisites": [
+        "A023"
+      ]
+    },
+    {
+      "id": "V112",
+      "title": "Main-Thread Optimization",
+      "chapter": 11,
+      "teachingOrder": 20,
+      "prerequisites": [
+        "V111"
+      ]
+    },
+    {
+      "id": "V113",
+      "title": "Web Worker Crossfiltering",
+      "chapter": 11,
+      "teachingOrder": 30,
+      "prerequisites": [
+        "V112"
+      ]
+    },
+    {
+      "id": "V114",
+      "title": "Server-Side Aggregation",
+      "chapter": 11,
+      "teachingOrder": 40,
+      "prerequisites": [
+        "V113"
+      ]
+    },
+    {
+      "id": "A038",
+      "title": "Scatterplot Matrix",
+      "chapter": 12,
+      "teachingOrder": 10,
+      "exampleId": "038",
+      "prerequisites": [
+        "A015",
+        "A021"
+      ]
+    },
+    {
+      "id": "A039",
+      "title": "Parallel Coordinates with Brushing",
+      "chapter": 12,
+      "teachingOrder": 20,
+      "exampleId": "039",
+      "prerequisites": [
+        "A023",
+        "A015"
+      ]
+    },
+    {
+      "id": "V121",
+      "title": "Migrant Deaths Explorer",
+      "chapter": 12,
+      "teachingOrder": 30,
+      "prerequisites": [
+        "V85",
+        "A024"
+      ]
+    },
+    {
+      "id": "V122",
+      "title": "County Migration Explorer",
+      "chapter": 12,
+      "teachingOrder": 40,
+      "prerequisites": [
+        "V95",
+        "A024"
+      ]
+    },
+    {
+      "id": "V123",
+      "title": "Global Airport Explorer",
+      "chapter": 12,
+      "teachingOrder": 50,
+      "prerequisites": [
+        "V96",
+        "A024"
+      ]
+    },
+    {
+      "id": "V131",
+      "title": "Semantic Scatter Plot with UMAP",
+      "chapter": 13,
+      "teachingOrder": 10,
+      "prerequisites": [
+        "V83"
+      ]
+    },
+    {
+      "id": "V132",
+      "title": "Zoomable Embedding Visualization",
+      "chapter": 13,
+      "teachingOrder": 20,
+      "prerequisites": [
+        "V131"
+      ]
+    },
+    {
+      "id": "V133",
+      "title": "Embedding Tooltips",
+      "chapter": 13,
+      "teachingOrder": 30,
+      "prerequisites": [
+        "V132"
+      ]
+    },
+    {
+      "id": "V134",
+      "title": "Clustering",
+      "chapter": 13,
+      "teachingOrder": 40,
+      "prerequisites": [
+        "V131"
+      ]
+    },
+    {
+      "id": "V135",
+      "title": "NPM Semantic Landscape",
+      "chapter": 13,
+      "teachingOrder": 50,
+      "prerequisites": [
+        "V133",
+        "V134"
+      ]
+    },
+    {
+      "id": "V136",
+      "title": "Semantic Neighbors",
+      "chapter": 13,
+      "teachingOrder": 60,
+      "prerequisites": [
+        "V135"
+      ]
+    },
+    {
+      "id": "V137",
+      "title": "Semantic Crossfiltering",
+      "chapter": 13,
+      "teachingOrder": 70,
+      "prerequisites": [
+        "V135",
+        "A023"
+      ]
+    },
+    {
+      "id": "V141",
+      "title": "Overview and Detail Time Series",
+      "chapter": 14,
+      "teachingOrder": 10,
+      "prerequisites": [
+        "A031",
+        "A022"
+      ]
+    },
+    {
+      "id": "V142",
+      "title": "Zoomable Hierarchy",
+      "chapter": 14,
+      "teachingOrder": 20,
+      "prerequisites": [
+        "V914"
+      ]
+    },
+    {
+      "id": "V143",
+      "title": "Semantic Zoom",
+      "chapter": 14,
+      "teachingOrder": 30,
+      "prerequisites": [
+        "V137"
+      ]
+    },
+    {
+      "id": "V151",
+      "title": "From Dataset to Visualization System",
+      "chapter": 15,
+      "teachingOrder": 10,
+      "prerequisites": [
+        "V121"
+      ]
+    },
+    {
+      "id": "V152",
+      "title": "Refactoring a Substantial Application",
+      "chapter": 15,
+      "teachingOrder": 20,
+      "prerequisites": [
+        "V121"
+      ]
+    },
+    {
+      "id": "V153",
+      "title": "Visualization Architecture Ladder",
+      "chapter": 15,
+      "teachingOrder": 30,
+      "prerequisites": [
+        "V151",
+        "V152",
+        "V114"
+      ]
+    }
+  ]
+}
