@@ -7,7 +7,13 @@ import { line } from 'd3-shape';
 import { useMacroDataset, type MacroRow } from './useMacroDataset';
 import { useDimensions } from './useDimensions';
 
-const left = 62, right = 22, top = 12, bottom = 48;
+const margin = { top: 60, right: 20, bottom: 60, left: 85 };
+const { left, right, top, bottom } = margin;
+const title = 'US monthly unemployment rate (FRED)';
+const titleFontSize = 20;
+const axisLabelFontSize = 14;
+const xAxisLabelOffset = 40;
+const yAxisLabelOffset = 50;
 const date = (row: MacroRow) => new Date(row.date + 'T00:00:00Z');
 const unemployment = (row: MacroRow) => row.unemployment_rate;
 
@@ -48,16 +54,24 @@ export function SimpleLineChart() {
     select(xAxis.current).call(axisBottom(scales.x).ticks(5));
     select(yAxis.current).call(axisLeft(scales.y).ticks(5).tickFormat(value => value + '%'));
   }, [scales]);
+  const plotCenterX = left + (width - left - right) / 2;
+  const plotCenterY = top + (height - top - bottom) / 2;
   return <main className="w-full h-full flex flex-col">
-    <h1 className="text-center text-xl">US monthly unemployment rate (FRED)</h1>
+
     
     <div ref={ref} className="relative flex-1 min-h-0">
       {error ? <p role="alert">{error}</p> : !rows ? <p>Loading rates…</p> : !scales ? null :
-        <svg width={width} height={height} role="img" aria-label="Monthly US unemployment rate">
-          <text x={(left + width - right) / 2} y={height - 5} textAnchor="middle" fontSize={14}>Date</text>
-        <text transform={`translate(14,${(top + height - bottom) / 2}) rotate(-90)`} textAnchor="middle" fontSize={14}>Unemployment Rate (%)</text>
-          <g ref={marks} /><g ref={xAxis} transform={'translate(0,' + (height - bottom) + ')'} />
-          <g ref={yAxis} transform={'translate(' + left + ',0)'} />
+        <svg className="absolute inset-0 w-full h-full" role="img" aria-label="Monthly US unemployment rate">
+          <g ref={marks} className="marks" />
+          <g className="axes">
+            <g ref={xAxis} className="x-axis" transform={`translate(0,${height - bottom})`} />
+            <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
+          </g>
+          <g className="labels">
+            <text className="title" x={width / 2} y={top / 2} textAnchor="middle" fontSize={titleFontSize}>{title}</text>
+            <text className="x-axis-label" x={plotCenterX} y={height - bottom + xAxisLabelOffset} textAnchor="middle" fontSize={axisLabelFontSize}>Date</text>
+            <text className="y-axis-label" transform={`translate(${left - yAxisLabelOffset},${plotCenterY}) rotate(-90)`} textAnchor="middle" fontSize={axisLabelFontSize}>Unemployment Rate (%)</text>
+          </g>
         </svg>}
     </div>
   </main>;
