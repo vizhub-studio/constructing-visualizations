@@ -1,5 +1,4 @@
 [
-  "datasets/palmer-penguins/penguins.csv",
   "datasets/un-wpp-2024/un_wpp_2024.csv",
   "datasets/un-m49/un_m49_hierarchy.csv"
 ]
