@@ -1,56 +1,68 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { extent } from 'd3-array';
-import { scaleLinear, scaleOrdinal } from 'd3-scale';
+import { scaleLinear, type ScaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
 import { useDimensions } from './useDimensions';
-import { usePenguinsDataset, type PenguinRow } from './usePenguinsDataset';
+import { useCountyIndicatorsDataset } from './useCountyIndicatorsDataset';
+import { fieldDomain, fields, joinCounties, matrixCells, type Cell, type County } from './countyIndicators';
 
-const fields=[{label:'Bill length (mm)',value:(d:PenguinRow)=>d.bill_length_mm},{label:'Bill depth (mm)',value:(d:PenguinRow)=>d.bill_depth_mm},{label:'Flipper length (mm)',value:(d:PenguinRow)=>d.flipper_length_mm},{label:'Body mass (g)',value:(d:PenguinRow)=>d.body_mass_g}];
+const gap = 10;
+const pointColor = '#4c78a8';
+const pointRadius = 1.5;
+const pointOpacity = 0.35;
+const formatCount = (value: number) => value.toLocaleString('en-US');
 
-function fieldDomains(data: PenguinRow[]) {
-  return fields.map(field => {
-    const [low, high] = extent(data, row => Number.isFinite(field.value(row)) ? field.value(row) : undefined);
-    return low === undefined || high === undefined ? null : [low, high] as [number, number];
+function renderCells(layer: SVGGElement, cells: Cell[], size: number, scales: (ScaleLinear<number, number> | null)[]) {
+  const fontSize = Math.max(8, Math.min(12, size / 14));
+  const groups = select(layer).selectAll<SVGGElement, Cell>('g.cell').data(cells, d => d.i + ':' + d.j).join('g')
+    .attr('class', 'cell').attr('transform', d => 'translate(' + d.i * size + ',' + d.j * size + ')');
+  groups.each(function (cell) {
+    const g = select(this);
+    const x = scales[cell.i], y = scales[cell.j];
+    g.selectAll('rect').data([cell]).join('rect').attr('x', gap).attr('y', gap)
+      .attr('width', size - 2 * gap).attr('height', size - 2 * gap).attr('fill', 'none').attr('stroke', '#ddd');
+    g.selectAll<SVGTextElement, string>('text.label')
+      .data(cell.i === cell.j ? [cell.x.label, cell.x.unit, cell.x.source] : []).join('text')
+      .attr('class', 'label').attr('x', size / 2).attr('y', (_, k) => size / 2 + (k - 1) * fontSize * 1.4)
+      .attr('text-anchor', 'middle').attr('font-size', fontSize).text(d => d);
+    g.selectAll<SVGTextElement, Cell>('text.count').data(cell.i === cell.j ? [] : [cell]).join('text')
+      .attr('class', 'count').attr('x', size - gap - 3).attr('y', gap + fontSize)
+      .attr('text-anchor', 'end').attr('font-size', fontSize - 1).attr('fill', '#555')
+      .text(d => 'n = ' + formatCount(d.points.length));
+    g.selectAll<SVGCircleElement, County>('circle').data(x && y ? cell.points : [], d => d.fips).join('circle')
+      .attr('cx', d => x!(cell.x.value(d))).attr('cy', d => size - y!(cell.y.value(d)))
+      .attr('r', pointRadius).attr('fill', pointColor).attr('opacity', pointOpacity);
   });
 }
 
-const gap = 10;
-interface Cell { x: typeof fields[number]; y: typeof fields[number]; i: number; j: number; points: PenguinRow[] }
-
-function renderCells(layer: SVGGElement, cells: Cell[], size: number,
-  scales: (ReturnType<typeof scaleLinear<number>> | null)[], color: (key: string) => string) {
- const group=select(layer).selectAll<SVGGElement,Cell>('g.cell').data(cells,d=>d.i+':'+d.j).join('g').attr('class','cell').attr('transform',d=>'translate('+d.i*size+','+d.j*size+')');
- group.each(function(cell){
-  const g=select(this);
-  g.selectAll('rect').data([cell]).join('rect').attr('x',gap).attr('y',gap).attr('width',size-2*gap).attr('height',size-2*gap).attr('fill','none').attr('stroke','#ddd');
-  g.selectAll<SVGTextElement,typeof cell>('text').data(cell.i===cell.j?[cell]:[]).join('text').attr('x',size/2).attr('y',size/2).attr('text-anchor','middle').attr('font-size',Math.max(8,Math.min(12,size/12))).text(d=>d.x.label);
-  g.selectAll<SVGCircleElement,PenguinRow>('circle').data(cell.points).join('circle').attr('cx',d=>scales[cell.i]!(cell.x.value(d))).attr('cy',d=>size-scales[cell.j]!(cell.y.value(d))).attr('r',2).attr('fill',d=>color(d.species)).attr('opacity',.55);
- });
-}
-
 export function ScatterplotMatrix() {
-  const data = usePenguinsDataset();
+  const { data, error } = useCountyIndicatorsDataset();
   const { ref, dimensions: { width, height } } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const size = Math.min(width, height) / fields.length;
   const model = useMemo(() => {
     if (!data) return null;
-    const domains = fieldDomains(data);
-    const cells = fields.flatMap((y,j) => fields.map((x,i) => ({
-      x, y, i, j, points: i === j ? [] : data.filter(row => Number.isFinite(x.value(row)) && Number.isFinite(y.value(row))),
-    })));
-    const color = scaleOrdinal<string,string>().domain([...new Set(data.map(row => row.species))].sort())
-      .range(['#4c78a8','#f58518','#54a24b']);
-    return { domains, cells, color };
+    const join = joinCounties(data.acs, data.cdc);
+    return { join, cells: matrixCells(join.counties), domains: fields.map(field => fieldDomain(join.counties, field)) };
   }, [data]);
   const scales = useMemo(() => model?.domains.map(domain =>
-    domain ? scaleLinear().domain(domain).range([gap, size-gap]) : null) ?? null, [model, size]);
+    domain ? scaleLinear().domain(domain).nice().range([gap, size - gap]) : null) ?? null, [model, size]);
   useEffect(() => {
-    if (model && scales && layer.current && size > 2*gap) renderCells(layer.current, model.cells, size, scales, model.color);
+    if (model && scales && layer.current && size > 2 * gap) renderCells(layer.current, model.cells, size, scales);
   }, [model, scales, size]);
-  return <main className="flex flex-col w-full h-full"><header className="p-2">Penguins scatterplot matrix — columns are X, rows are Y</header>
+  const summary = model
+    ? `${formatCount(model.join.counties.length)} counties matched on five-digit FIPS (${model.join.acsOnly.length} ACS-only, ${model.join.cdcOnly.length} CDC-only). Each point is one county regardless of population; each panel uses every county with both values.`
+    : error ? '' : 'Loading county indicators…';
+  return <main className="flex flex-col w-full h-full">
+    <header className="p-2">
+      <h1 className="font-semibold">US county indicators — columns are X, rows are Y</h1>
+      <p className="summary text-xs">{summary}</p>
+    </header>
+    {error && <p role="alert">{error}</p>}
     <div ref={ref} className="relative flex-1 min-h-0">
-      <svg width={width} height={height} role="img" aria-label="Four-by-four scatterplot matrix of penguin measurements"><g ref={layer} /></svg>
+      <svg width={width} height={height} role="img" aria-label="Three-by-three scatterplot matrix of county poverty, adult obesity and adult diabetes"><g ref={layer} /></svg>
     </div>
+    <footer className="px-2 pb-1 text-xs">
+      Sources: U.S. Census Bureau ACS 2019–2023 5-year estimates; CDC PLACES 2024 release (model-based estimates). Periods, populations and uncertainty differ; associations are descriptive and county-level.
+    </footer>
   </main>;
 }
