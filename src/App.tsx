@@ -67,7 +67,7 @@ function App() {
     <div className="w-screen h-screen flex bg-white">
       {/* Left Sidebar - Navigation */}
       {!hideSidebar && (
-        <div className="w-[250px] border-r border-gray-300 p-4 overflow-y-auto">
+        <div className="w-[250px] shrink-0 border-r border-gray-300 p-4 overflow-y-scroll">
           <h2 className="text-lg font-semibold mb-4">Examples</h2>
           <nav className="space-y-2" aria-label="Examples" onKeyDown={navigate}>
             {chapters.map(({ id, title }) => {
@@ -84,8 +84,8 @@ function App() {
                 ref={selectedExampleId === example.id ? selectedButton : undefined}
                 aria-current={selectedExampleId === example.id ? "page" : undefined}
                 onClick={() => handleSelectExample(example.id)}
-                className={`w-full text-left px-3 py-2 rounded transition-colors ${
-                  selectedExampleId === example.id ? 'font-bold bg-gray-100' : 'hover:bg-gray-50'
+                className={`w-full text-left px-3 py-2 rounded transition-colors font-normal focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-800 ${
+                  selectedExampleId === example.id ? 'bg-gray-100 text-black' : 'hover:bg-gray-50'
                 }`}
               >
                 {example.name}
@@ -93,7 +93,7 @@ function App() {
                 );
               })}</section>;
             })}
-            {vizhubUrl && <a className="block text-sm underline mt-4" href={vizhubUrl} target="_blank" rel="noreferrer">Open in VizHub</a>}
+            <div className="h-9 pt-4">{vizhubUrl && <a className="block text-sm underline" href={vizhubUrl} target="_blank" rel="noreferrer">Open in VizHub</a>}</div>
           </nav>
         </div>
       )}
