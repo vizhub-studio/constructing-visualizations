@@ -44,7 +44,7 @@ function renderBars(layer: SVGGElement, model: Model, scales: ReturnType<typeof 
   select(layer).selectAll<SVGRectElement, Model['bars'][number]>('rect')
     .data(model.bars, bar => bar.group + ':' + bar.key).join('rect')
     .attr('x', bar => x(bar.group)!)
-    .attr('width'.bandwidth())
+    .attr('width', x.bandwidth())
     .attr('y', bar => y(bar.high)).attr('height', bar => y(bar.low) - y(bar.high))
     .attr('fill', bar => color(bar.key));
 }

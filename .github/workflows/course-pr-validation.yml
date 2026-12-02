@@ -3,27 +3,48 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: course-validation-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   validate:
+    name: ${{ matrix.check.name }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        check:
+          - name: Example validation
+            command: npm run validate:examples
+          - name: VizHub registry
+            command: npm run vizhub:validate
+          - name: Curriculum tests
+            command: node --test scripts/course-curriculum.test.mjs
+          - name: Lint
+            command: npm run lint
+          - name: Build
+            command: npm run build
+          - name: Example packaging
+            command: npm run vizhub:package -- 020 && npm run vizhub:package -- 024 && npm run vizhub:package -- 033 && npm run vizhub:package -- 036 && npm run vizhub:package -- 040
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run validate:examples
-      - run: npm run vizhub:validate
-      - run: node --test scripts/course-curriculum.test.mjs
-      - run: npm run lint
-      - run: npm run build
-      - name: Package representative examples
-        run: |
-          npm run vizhub:package -- 020
-          npm run vizhub:package -- 024
-          npm run vizhub:package -- 033
-          npm run vizhub:package -- 036
-          npm run vizhub:package -- 040
+      - run: ${{ matrix.check.command }}
+  required:
+    name: Course CI required
+    runs-on: ubuntu-latest
+    needs: validate
+    if: ${{ always() }}
+    steps:
+      - name: Require every validation job to succeed
+        env:
+          RESULT: ${{ needs.validate.result }}
+        run: test "$RESULT" = success
