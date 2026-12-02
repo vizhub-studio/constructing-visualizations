@@ -4,7 +4,7 @@ Planning snapshot: **2026-12-02**. Source coverage, not a publication ledger.
 
 | Registered on main | Covered by merged cleanup PRs | New planned | Total |
 | ---: | ---: | ---: | ---: |
-| 41 | 19 | 42 | 83 |
+| 42 | 19 | 41 | 83 |
 
 [PR #55](https://github.com/vizhub-studio/constructing-visualizations/pull/55) established the curriculum; [#52](https://github.com/vizhub-studio/constructing-visualizations/pull/52) merged examples 022–040. [#53](https://github.com/vizhub-studio/constructing-visualizations/pull/53) supplied the language dataset. Earlier [roadmap](UPDATED_COURSE_ROADMAP.md) and [progress DAG](PROGRESS_AND_VIDEO_PR_DAG.md) remain context. [course-curriculum.json](course-curriculum.json) is authoritative for stable identities, chapter order and pedagogical prerequisites. V nodes do not reserve directory IDs. No renumbering. See [dataset matrix](DATASET_EXAMPLE_MATRIX.md) and [code audit](NEW_EXAMPLE_CODE_AUDIT.md) for execution.
 
@@ -43,7 +43,7 @@ flowchart TD
     A026["026 Ranked Population Bar Chart"]
     A017["017 Scatter Plot and Bar Chart"]
     A018["018 Brush Scatter to Bars"]
-    V56["Ranked Languages by Census Population"]
+    V56["042 Ranked Languages by Census Population"]
   end
   subgraph G6["6. Histograms and Crossfiltering"]
     A020["020 Basic Histogram"]
@@ -247,8 +247,8 @@ flowchart TD
   classDef merged fill:#dcfce7,stroke:#16a34a,color:#14532d
   classDef planned fill:#f3f4f6,stroke:#9ca3af,color:#374151
   class A001,A002,A003,A004,A005,A006,A007,A008,A009,A010,A011,A012,A013,A014,A015,A016,A017,A018,A020,A019,A021 merged
-  class V76,A025,A026,A022,A023,A024,A027,A028,A029,A030,A031,A032,A033,A034,A040,A035,A036,A037,A038,A039 merged
-  class V56,V78,V79,V83,V84,V85,V86,V92,V93,V94,V95,V96,V97,V98,V910,V912,V913,V914,V101,V102,V103,V111,V112,V113,V114,V121,V122,V123,V124,V131,V132,V133,V134,V135,V136,V137,V141,V142,V143,V151,V152,V153 planned
+  class V76,V56,A025,A026,A022,A023,A024,A027,A028,A029,A030,A031,A032,A033,A034,A040,A035,A036,A037,A038,A039 merged
+  class V78,V79,V83,V84,V85,V86,V92,V93,V94,V95,V96,V97,V98,V910,V912,V913,V914,V101,V102,V103,V111,V112,V113,V114,V121,V122,V123,V124,V131,V132,V133,V134,V135,V136,V137,V141,V142,V143,V151,V152,V153 planned
 ```
 
 ## Master checklist and adjacency list
@@ -289,7 +289,7 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [x] **A026 — Ranked Population Bar Chart** — Cleanup PR merged. Prerequisites: `A016`.
 - [x] **A017 — Scatter Plot and Bar Chart** — Merged. Prerequisites: `A015`, `A016`.
 - [x] **A018 — Brush Scatter to Bars** — Merged. Prerequisites: `A017`.
-- [ ] **V56 — Ranked Languages by Census Population** — Planned. Prerequisites: `A026`.
+- [x] **V56 — Ranked Languages by Census Population** — Registered as 042 (#94). Prerequisites: `A026`.
 
 ### 6. Histograms and Crossfiltering
 
@@ -297,7 +297,7 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [x] **A019 — Interactive Histogram** — Merged. Prerequisites: `A020`.
 - [x] **A021 — Small Multiples of Histograms** — Merged. Prerequisites: `A019`.
 - [x] **A022 — Histogram with Brushing** — Cleanup PR merged. Prerequisites: `A019`.
-- [x] **A023 — Crossfiltered Histograms** — Cleanup PR merged. Prerequisites: `A021`, `A022`.
+- [x] **A023 — Crossfiltered Histograms** — Cleanup PR merged; animated in #97. Prerequisites: `A021`, `A022`.
 - [x] **A024 — Matching Records Table** — Cleanup PR merged. Prerequisites: `A023`.
 
 ### 7. Composition and Time
@@ -309,8 +309,8 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [x] **A031 — Multiple-Line Chart** — Cleanup PR merged. Prerequisites: `A030`, `A013`.
 - [x] **V76 — Quantized Voronoi Tooltip** — Registered as 041 (#72). Prerequisites: `A031`, `A012`.
 - [x] **A032 — Stacked Area and Streamgraph** — Cleanup PR merged. Prerequisites: `A028`, `A031`.
-- [ ] **V78 — Language Population Grouped Bars** — Planned. Prerequisites: `V56`, `A027`.
-- [ ] **V79 — Linguistic Composition** — Planned. Prerequisites: `V78`, `A029`.
+- [ ] **V78 — Language Population Grouped Bars** — Planned (N8, data gate passed in #92). Prerequisites: `V56`, `A027`.
+- [ ] **V79 — Linguistic Composition** — Planned; held by #92. Prerequisites: `V78`, `A029`.
 
 ### 8. Geography
 
@@ -320,11 +320,11 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [ ] **V83 — Migrant Deaths Point Map** — Planned. Prerequisites: `A033`, `A011`.
 - [ ] **V84 — Migrant Deaths Time Histogram** — Planned. Prerequisites: `V83`, `A020`.
 - [ ] **V85 — Brush Time to Filter Map** — Planned. Prerequisites: `V84`, `A022`.
-- [ ] **V86 — Geographic Distribution of Languages** — Planned. Prerequisites: `V56`, `A034`.
+- [ ] **V86 — Geographic Distribution of Languages** — Planned; gate N13. Prerequisites: `V56`, `A034`.
 
 ### 9. Networks, Flows and Hierarchy
 
-- [x] **A035 — Force-Directed Network** — Cleanup PR merged. Prerequisites: `A008`.
+- [x] **A035 — Force-Directed Network** — Cleanup PR merged; Episode IV substitution N9. Prerequisites: `A008`.
 - [ ] **V92 — Interactive Star Wars Network** — Planned. Prerequisites: `A035`, `A010`.
 - [ ] **V93 — Reorderable Adjacency Matrix** — Planned. Prerequisites: `A035`.
 - [ ] **V94 — County Migration Flows** — Planned. Prerequisites: `A034`.
@@ -333,8 +333,8 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [ ] **V97 — US State Choropleth** — Planned. Prerequisites: `A034`.
 - [ ] **V98 — State-to-County Drill-Down** — Planned. Prerequisites: `V97`.
 - [x] **A036 — Tree of World Countries** — Cleanup PR merged. Prerequisites: `A006`.
-- [ ] **V910 — Dendrogram** — Planned. Prerequisites: `A036`.
-- [x] **A037 — Treemap** — Cleanup PR merged. Prerequisites: `A036`.
+- [ ] **V910 — Dendrogram** — Planned (N11). Prerequisites: `A036`.
+- [x] **A037 — Treemap** — Cleanup PR merged; reconciled to 2023 in #93. Prerequisites: `A036`.
 - [ ] **V912 — Circle Packing** — Planned. Prerequisites: `A036`.
 - [ ] **V913 — Icicle** — Planned. Prerequisites: `A036`.
 - [ ] **V914 — Sunburst** — Planned. Prerequisites: `V913`.
@@ -354,8 +354,8 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 
 ### 12. Exploratory Applications
 
-- [x] **A038 — Scatterplot Matrix** — Cleanup PR merged. Prerequisites: `A015`, `A021`.
-- [x] **A039 — Parallel Coordinates with Brushing** — Cleanup PR merged. Prerequisites: `A023`, `A015`.
+- [x] **A038 — Scatterplot Matrix** — Cleanup PR merged; county indicators in #95. Prerequisites: `A015`, `A021`.
+- [x] **A039 — Parallel Coordinates with Brushing** — Cleanup PR merged; OpenRouter in #96. Prerequisites: `A023`, `A015`.
 - [ ] **V121 — Migrant Deaths Explorer** — Planned. Prerequisites: `V85`, `A024`.
 - [ ] **V122 — County Migration Explorer** — Planned. Prerequisites: `V95`, `A024`.
 - [ ] **V123 — Global Airport Explorer** — Planned. Prerequisites: `V96`, `A024`.
@@ -386,32 +386,27 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 
 ## Engineering execution DAG
 
-PRs #58–#88 merged; 041 is registered and the six prior scopes are accounted for. See [next PR wave](POST_CLEANUP_PR_WAVE.md) for independent scopes and acceptance criteria. Data gates are not pedagogical edges.
+N0–N5 and N7 merged (#91–#97); 042 is registered. See [next PR wave](POST_CLEANUP_PR_WAVE.md) for N8–N13 scopes, acceptance criteria and merge order. Data gates are not pedagogical edges.
 
 ```mermaid
 flowchart TD
-  M["Main after #90"] --> N0["N0: green CI baseline"]
-  N0 --> N1["N1: Animate 023 histograms"]
-  N0 --> N2["N2: V56 ranked languages"]
-  N0 --> N3["N3: 038 county indicators"]
-  N0 --> N4["N4: 039 OpenRouter"]
-  N0 --> N5["N5: 037 population year reconciliation"]
-  N0 --> N7["N7: Language comparison and composition review"]
-  N2 --> V78
-  N7 --> V78
-  N7 --> V79
-  V78 --> V79
-  N2 --> V86
-  G["Geographic concordance gate"] --> V86
-  V78 --> V124
+  M["Main after #97"] --> N8["N8: V78 grouped bars (043)"]
+  M --> N9["N9: 035 Episode IV"]
+  M --> N12["N12: browser + unit test CI"]
+  M --> N13["N13: V86 geography gate"]
+  N8 --> N11["N11: V910 dendrogram (044)"]
+  N12 --> N10["N10: animate 022/024"]
+  N9 --> V92
+  N9 --> V93
+  N13 --> V86
+  N8 --> V124
   V86 --> V124
-  L["Star Wars license and structure cleared"] --> S["035 Episode IV substitution"]
-  S --> V92
-  S --> V93
+  N11 --> V912["V912/V913/V914 hierarchy lessons"]
+  C["Single-response definition cited"] --> V79
 ```
 
-N1 ports the reference animation from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) into 023 without changing data or brush semantics. N5 reconciles #81's 2023 review with #88's implementation. V76 is implemented, not a future task. N6 is completed outside the upcoming wave; CC BY 3.0 evidence and attribution are recorded in the dataset notice. Six scopes remain, retaining N7 as a stable ID. N0 is the required engineering prerequisite; it does not change pedagogical edges. Pew 027–029 use the existing snapshot; refreshing the dataset remains blocked on licensing. V79 requires mutually exclusive categories and a validated denominator; V86 requires verified geometry and country concordance. CI, browser verification, recording and publication are tracked separately.
+N8 and N11 are the only registry-owning PRs and merge in ID order. N10 waits for N12's recorded visual check of 023 so a transition defect is not copied into 022 and 024. N12 needs workflow permission, which the GitHub App lacks. V79 stays held by N7 (#92). V86 requires N13's geometry and concordance decision. Pew 027–029 keep the existing snapshot; refreshing remains blocked on licensing. CI, browser verification, recording and publication are tracked separately.
 
 ## Validation
 
-Previous graph audit: 83 unique nodes and 117 pedagogical edges. Registration count changes to 41 with V76 mapped to 041 in course-curriculum.json. No runtime or Mermaid render checks performed in this reconciliation.
+Previous graph audit: 83 unique nodes and 117 pedagogical edges. Registration count changes to 42 with V56 mapped to 042 in course-curriculum.json. No runtime or Mermaid render checks performed in this reconciliation.
