@@ -14,7 +14,7 @@ film episode plus the full series network.
 
 | File | Size | Rows |
 |---|---|---|
-| `starwars_edges.csv` | 20 KB | 1,012 edges |
+| `starwars_edges.csv` | 20 KB | 1,013 edges |
 | `starwars_nodes.csv` | 6 KB | 298 node records |
 
 ## Schema — `starwars_edges.csv`
@@ -91,5 +91,4 @@ node fetch-starwars.mjs
 
 ## License
 
-Data from the open-source `StarWars-social-network` repository by Evelina
-Gabasova (MIT-licensed, free for research and education).
+Data by Evelina Gabasova, *Star Wars social network* (2016), DOI 10.5281/zenodo.1411479. The upstream data README requests attribution. See the [episode and redistribution review](../../../docs/data-reviews/star-wars.md) before packaging the data with a lesson.
