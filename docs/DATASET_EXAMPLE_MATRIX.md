@@ -4,11 +4,11 @@ Planning snapshot 2026-12-02. Candidate uses from the repository dataset invento
 
 | Dataset family | Intended examples / teaching use |
 | --- | --- |
-| Palmer Penguins | Foundational scatter, histograms, brushing, crossfiltering; 027–029 remain Penguins until Pew cleared |
+| Palmer Penguins | Foundational scatter, histograms, brushing, crossfiltering |
 | World Bank population (un-wpp-2024 directory) | 026 ranked bars, population time series; verify source/units and exclude aggregates |
 | UN M49 | 036 tree, 037 population treemap, V910/V912–V914 hierarchy comparisons |
 | UN Population by Language | V56, V78, V79, V86, V124; census observations, not annual panel |
-| Pew Religion | Future 027–029 and geographic composition; **blocked on licensing** |
+| Pew Religion | 027–029 existing checked-in snapshot; newer data refresh **blocked on licensing** |
 | ATUS | 032 stacked area/streamgraph; validate shares and missing categories |
 | FRED Macro | 030–031, V76 temporal tooltips |
 | BLS LAUS | V141 focus/context unemployment time series |
@@ -45,8 +45,16 @@ PR #53 added the UN Population by Language CSV (reported 43,861 observations, 92
 
 Pedagogical edges are in course-curriculum.json; data gates are separate and do not reserve example IDs. V56 follows Q3; V78 follows V56 and Q4; V79 follows V78 and Q4 plus composition gate; V86 follows V56 and Q9 plus geography gate; V124 follows V78/V86 and Q1. No language node depends on Pew licensing.
 
+## Merged dataset reviews
+
+- [Language census](data-reviews/language-census.md) (#75): Åland 2020 ranked slice ready for V56; composition and geography still gated.
+- [Star Wars](data-reviews/star-wars.md) (#78): Episode IV graph passes; redistribution permission unresolved.
+- [M49 population](data-reviews/m49-population.md) (#81): 2023 join validated; #88 treemap merged, year and coverage reconciliation scoped.
+- [County indicators](data-reviews/county-indicators.md) (#84): 3,144 joined counties, poverty/obesity/diabetes selected for 038.
+- [Parallel coordinates](data-reviews/parallel-coordinates.md) (#87): OpenRouter snapshot selected for 039, 335 eligible models.
+
 ## Pew decision
 
-The checked-in public/datasets/pew-religion directory contains a CSV, generator and README. Intended reference: [Religions of Largest 20 Countries](https://vizhub.com/viz/ef717a89e37a4d9285cebfa904790665). Future grouped, absolute stacked and normalized horizontal bars use the same country order, religious categories and color mapping. **Blocked on licensing; no repair or migration now.** Do not modify or regenerate data, or publish it anew. After clearance, separately verify suppressed values, religion-specific counts rather than country totals, denominators, category coverage and reproducible top-20 selection. Q4 merged in #61 with Penguins retained.
+PRs #79, #80 and #82 migrated 027–029 to the existing checked-in 2020 CSV, using ten largest countries by recorded population and consistent religion categories/colors. Estimated counts use percentages times recorded population; zero may include suppressed observations. Normalized shares describe represented estimates, not necessarily complete national composition. Existing snapshot use is authorized; **refresh to newer data remains blocked on licensing**. No new redistribution clearance is inferred. Keep generator and dataset unchanged.
 
-See the [next PR wave](POST_CLEANUP_PR_WAVE.md) for the five data reviews and their acceptance criteria.
+See the [next PR wave](POST_CLEANUP_PR_WAVE.md) for follow-ups and acceptance criteria.
