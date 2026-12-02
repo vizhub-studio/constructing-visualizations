@@ -1,0 +1,5 @@
+# Quantized Voronoi Tooltip
+
+Chapter 7 connects the FRED multi-line chart to the nearest-point interaction from lesson 012. Move along the two lines, then change the cell width from 4 to 40 pixels. Each pointer position in a cell selects the observation nearest its center. Larger cells reduce the number of lookups but can select a different point than an exact nearest-neighbor query. The highlight anchors to the original observation.
+
+Distances are in plot pixels. Only finite dated rates participate. A tie takes the first series in legend order and then the earliest observation in that series. An empty dataset or pointer outside the plot yields no hit. Resizing and changing cell size rebuild the lookup. Missing rates form gaps in their series.
