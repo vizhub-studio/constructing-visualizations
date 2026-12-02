@@ -1,4 +1,82 @@
-# Next PR wave after the N8–N13 merge (December 2)
+# Next PR wave after N15–N24 (December 2)
+
+## Reconciled baseline
+
+Main after #114: `04a0e3c397830a4af30f2a6febe67fa9ec7de4a6`. All nine independent scopes merged; the curriculum registry has **45 registered / 38 planned / 83 total** (54.2%). V912 is 045. N17 and maintainer-only N14 remain open work, not open implementation PRs.
+
+| PR | Scope | Merged outcome | PR CI run (success) |
+| --- | --- | --- | --- |
+| #106 | N24 | 035 black nodes; no on-canvas labels or summary; retain attribution | 46985292599 |
+| #107 | N22 | 022–024 black filtered / gray background histograms | 46985312658 |
+| #108 | N21 | Stable sidebar selection/focus geometry | 46985329741 |
+| #109 | N20 | Larger 025 marks and HCL hues | 46985507584 |
+| #110 | N23 | 041 V-key exact Voronoi and quantized grid | 46986536100 |
+| #111 | N16 | V912 registered as 045 Circle Packing | 46985664805 |
+| #112 | N15 | Five census aliases, pinned Natural Earth v5.1.2 GeoJSON, zero-unmatched gate | 46986515681 |
+| #113 | N18 | Restricted ACS migration pass | 46986183669 |
+| #114 | N19 | Annual LAUS pass; monthly hold | 46986327262 |
+
+GitHub reported success for each listed PR workflow. Combined main deployment [46987088263](https://github.com/vizhub-studio/constructing-visualizations/actions/runs/46987088263) was pending at reconciliation. Do not infer visual/browser verification, recording or publication from merge or CI. N14 still needs a maintainer to install Playwright, commit lockfile/workflow changes, run accumulated specs (including the new wave), record 022–024 visual behavior and measure 042/043 load time. No further changes to 022–024 transition logic until that check. The review SQL in N18/N19 was not executed.
+
+## Next wave: N17, N25–N33, and N14 maintainer track
+
+All PRs target current main; no stacked branches. The six lesson implementations have satisfied pedagogical/data prerequisites within the boundaries below, but **only one may own registration at a time** because each edits the shared registry/index. Keep N17 as 046; after each registration merges, branch the next from fresh main and allocate the next free ID. Suggested IDs after 046 are illustrative, not reservations. Four review-only scopes can branch independently now; their decisions must be evidence-based and may be holds. N14 remains a separate maintainer track.
+
+| Scope | Deliverable | Execution |
+| --- | --- | --- |
+| N17 | V92 Interactive Star Wars Network (046) | Ready now |
+| N25 | V86 Geographic Distribution of Languages | Ready after N17 registration |
+| N26 | V94 County Migration Flows | Ready after N25 registration |
+| N27 | V141 Overview and Detail Time Series | Ready after N26 registration |
+| N28 | V913 Icicle | Ready after N27 registration |
+| N29 | V101 Color-Scale Laboratory | Ready after N28 registration |
+| N30 | Migrant deaths source and redistribution gate | Independent review |
+| N31 | State choropleth geometry and aggregation gate | Independent review |
+| N32 | Performance benchmark dataset and protocol | Independent review |
+| N33 | Linguistic composition source-definition gate | Independent review |
+| N14 | Finish test CI and visual verification | Maintainer only |
+
+### N17 — Interactive Star Wars Network (V92, 046)
+Use 035 as merged in #106, with the Episode IV 22-node/60-edge snapshot and CC BY 3.0 credit. Keep black nodes, gray edges, no persistent labels. Hover/focus highlights the selected character and neighbors, dims unrelated marks, exposes character and shared-scene tooltips; drag reheats/releases simulation; Escape resets. Test all adjacency sets, degree, weighted degree, drag/highlight reset and keyboard interaction. Register 046. Unlocks V93.
+
+### N25 — Geographic Distribution of Languages (V86)
+Use N15's pinned 1:110m GeoJSON, M49 numeric codes with leading zeros and reviewed aliases. Map selected named language share of the single Total-language row in each country's latest census, Total area and Both Sexes. Exclude residual categories from named-language choices; show year and caveats about differing census definitions. Distinguish reported zero, language not reported, no census, invalid denominator, and missing geometry; no imputation or cross-country ranking. Seven areas lack a single denominator, and geometry exceptions/omissions must be disclosed. Test 92-name concordance, denominator/slice selection, missing states, known shares and geometry join; browser-test selector and tooltip. Unlocks V124 alongside V78/A024.
+
+### N26 — County Migration Flows (V94)
+Implement the restricted N18 subset: ACS 2016–2020 directed county-to-county flows into NY (destination prefix 36), estimate >=500 and greater than MOE, matched geometry and no self-flows. Expect 207 edges, 72 origins, 39 destinations, 380,215 estimated movers. Draw direction explicitly, encode estimated movers by width, use tooltips with origin, destination, estimate and 90% MOE. Disclose filtering, snapshot and missing/suppressed-edge limitations; no inference of zero, net migration or statistical significance. Test join, direction, threshold, count/sum and largest edge; browser-test tooltip and resize. Unlocks V95.
+
+### N27 — Overview and Detail Time Series (V141)
+Use N19 annual means, 62 NY counties x 26 years (2000–2025), 1,612 rows. Default Albany County 36001. County selector, full-range overview and brushed year range controlling detail with clear/reset and resize; no fabricated months, no 2026, no interpolation over missing observations. Label unemployment rate (%) and generator aggregation (mean of available monthly values, not necessarily official annual average), not seasonally adjusted. Test coverage, Albany 2000/2020/2025 values (3.3/6.9/3.4%), brush domain and reset; browser-test selection and keyboard accessibility. Monthly variant remains held.
+
+### N28 — Icicle (V913)
+Use the same reviewed 2023 M49 matched population hierarchy as 037/045; missing leaves listed and excluded, never zero. Use d3.partition with rectangular depth bands and proportional width; label sufficiently large marks, accessible ancestry/population tooltip, responsive layout, source credit and explicit matched-root label. Tests reproduce root/region totals, partition containment and sibling non-overlap, deterministic ordering; browser-test narrow/wide layouts. Unlocks V914.
+
+### N29 — Color-Scale Laboratory (V101)
+Build an interactive comparison of categorical, sequential and diverging scales, with a small deterministic teaching dataset and legend. Show numeric domain, range and midpoint for diverging scales, demonstrate ordered lightness and categorical hue, handle missing values distinctly and provide non-color labels/accessible controls. Reuse no source imports from other examples; follow A025 HCL lessons without changing A025. Test mapping, monotonic sequential lightness for chosen ramp, diverging midpoint, categorical stability and unknown handling; browser-test switching and legend. Unlocks V102/V103.
+
+### N30 — Migrant deaths data gate (review only)
+Identify authoritative source and license/redistribution terms, precise geographic and temporal coverage, unit of observation, location precision, missing dates/coordinates, duplication and ethical framing; document schema and reproducible profiling queries in docs/data-reviews/migrant-deaths.md. No download/redistribution without verified rights; no lesson or registration. Explicit pass/hold for V83 (and downstream V84/V85/V121/V131).
+
+### N31 — State choropleth data gate (review only)
+Evaluate authoritative state geometry, FIPS compatibility and ACS state-level estimates versus inappropriate county-rate averaging, vintage alignment, missing areas, Alaska/Hawaii and Puerto Rico handling. Define one supported measure, numerator/denominator and aggregation policy; record provenance and reproducible join checks in docs/data-reviews/state-choropleth.md. Pass/hold V97; V98 remains dependent.
+
+### N32 — Performance benchmark design (review only)
+Evaluate checked-in or reproducibly generated Online Retail II / alternate data for rights, row counts, size, schema, deterministic sampling and comparable computations. Specify baseline crossfilter task, fixed inputs, result-equivalence checks, cold/warm trials, browser/environment metadata, median and p95 timing, memory and responsiveness, and repeatable protocol in docs/data-reviews/performance-benchmark.md. Pass/hold V111; no runtime claims or optimizations yet.
+
+### N33 — Linguistic composition definition gate (review only)
+Follow #92: seek authoritative census metadata establishing mutually exclusive single-response categories, coverage, denominator and residence/sex consistency for a concrete census slice. Profile residual and missing categories; cite source and reproduce totals with tolerances. Update docs/data-reviews/language-composition.md with explicit pass or retain hold for V79. No composition implementation if definition/rights cannot be established.
+
+## Dependencies and subsequent wave
+
+V93 follows N17; V124 follows N25; V95 follows N26 and V122 follows V95; V914 follows N28 and V142 follows V914; V102/V103 follow N29. These remain subsequent-wave candidates, not part of this implementation wave. V83/V97/V111/V79 need positive decisions from N30/N31/N32/N33 respectively. V96/V123 require their own global airport coverage review; domestic data is not a global network. Pew refresh remains blocked on licensing. Maintain the canonical pedagogical graph separately from execution-only gates and registration serialization.
+
+For every lesson read AGENTS.md, the coding style guide and example-creation skill. Keep examples self-contained; retain whole datasets with explicit filteredData, typed accessors, null loading state, provenance, datasets.json, index and curriculum registration. Run validation, lint, build, formatting, unit tests and visual/browser checks where available; report unavailable checks; do not merge with failing or missing required CI.
+
+## Historical scope (superseded)
+
+The prior N14–N24 plan below is retained for acceptance-criteria traceability; its baseline counts, status, holds and merge order are historical, not active instructions.
+
+### Archived N8–N13 baseline and N14–N24 scopes
 
 ## Merged baseline
 
