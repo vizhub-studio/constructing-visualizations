@@ -1,0 +1,1 @@
+Natural Earth data is in the public domain. See https://www.naturalearthdata.com/about/terms-of-use/ . No attribution is required; credit Natural Earth in the lesson. No world-atlas package code is included.
