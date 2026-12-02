@@ -326,7 +326,7 @@ This is a highly reusable dashboard pattern:
 
 ## Part A — Grouped and stacked bars with Pew religion data
 
-Use the **Pew religion dataset already available in the course**.
+**Current execution decision (2026-12-02):** Pew is the intended future dataset, but licensing blocks all Pew preparation and chart migration. Keep the existing Penguins implementations in 027–029 and improve code/axis labels first. The following Pew design is deferred until clearance.
 
 The important structure is roughly:
 
@@ -1980,3 +1980,7 @@ naive browser filtering
 → server-side queries
 
 So by the end of _Constructing Visualizations_, students have moved well beyond implementing a set of canonical D3 charts. They've encountered most of the major **data abstractions, spatial representations, interaction patterns, and application architectures** involved in constructing modern interactive visualization systems.
+
+## Current execution priorities (2026-12-02)
+
+The [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md) and [code audit](NEW_EXAMPLE_CODE_AUDIT.md) prioritize Q1–Q13 cleanup of 022–040 before relevant new work. Add V5.6 ranked languages, V7.8 grouped languages, V7.9 linguistic composition, V8.6 language geography and V12.4 language explorer; see [dataset matrix](DATASET_EXAMPLE_MATRIX.md) for prerequisites and safeguards. Pew remains blocked on licensing.

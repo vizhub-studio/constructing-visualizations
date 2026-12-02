@@ -239,3 +239,7 @@ The architecture should escalate through a **"Crossfiltering Stepladder"**:
 ## Conclusion
 
 The curation of datasets is not an administrative prerequisite; it is the determinant of analytical depth. By deploying **UN WPP and M49** for temporal and hierarchical structure, the **Pew global religion file** for compositional mapping, **ACS county data with BLS LAUS and QCEW** for spatial and multivariate analysis, the **ATUS diaries** for stream graphs, the **OpenRouter API** for logarithmic multidimensional variance, and **BTS flight networks** for relational topology, the framework transcends basic chart construction. It compels rigorous engagement with data normalization, non-linear scaling, cognitive perception limits, and the optimized architectures required to translate multidimensional reality into coherent, interactive, performant visual narratives—while ensuring every source is official, durable, and reproducible.
+
+## Current dataset execution decisions (2026-12-02)
+
+See [dataset-to-example matrix](DATASET_EXAMPLE_MATRIX.md). Pew is blocked on licensing; leave the checked-in dataset and generator unchanged and retain Penguins in 027–029. Do not repair or regenerate Pew in the first wave. The UN language dataset is a separate planned sequence with census, composition and geographic data gates.
