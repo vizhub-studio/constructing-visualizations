@@ -4,7 +4,7 @@ A collection of public datasets curated for the Constructing Visualizations cour
 Each dataset is stored as a clean CSV file alongside a script that documents how
 it was generated.
 
-Total: **24 datasets**, **33 CSV files** (~49 MB combined).
+Total: **25 datasets**, **34 CSV files** (~66 MB combined).
 
 ## Dataset Index
 
@@ -37,6 +37,7 @@ Total: **24 datasets**, **33 CSV files** (~49 MB combined).
 | `online-retail-ii` | `online_retail_ii.csv` | 8.1M | 127,531 | UCI ML Repository |
 | `bts-od-survey` | `bts_airline_routes.csv` + `bts_airports.csv` | 8.5M + 516K | 244,966 + 6,054 | BTS TranStats + DuckDB |
 | `acs-migration-flows` | `county_to_county_flows.csv` + `county_geoids.csv` | 4.3M + 76K | 254,348 + 3,221 | Census ACS 5-yr flows |
+| `un-population-by-language` | `un_population_by_language.csv` | 14M | 43,861 | UNdata POP table 27 (legacy export) |
 
 ## Notes
 
@@ -44,6 +45,8 @@ Total: **24 datasets**, **33 CSV files** (~49 MB combined).
   for most sources. Exceptions noted in each dataset's README.
 - **ga4-ecommerce** uses realistic synthetic data (BigQuery access unavailable).
 - **un-wpp-2024** uses the UN World Population Prospects 2024 estimates.
+- **un-population-by-language** holds UNdata table 27 census observations (92
+  countries/areas, 1995–2024) with source footnote text preserved per row.
 - **atus** aggregates the official BLS 2024 ATUS microdata into weighted,
   minute-by-minute activity shares for stream graphs (the "rhythm of daily life").
 - **acs-migration-flows** contains the ACS 2016-2020 county-to-county migration
