@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { csvParse } from 'd3-dsv';
+const read = p => readFileSync(new URL('../../public/datasets/' + p, import.meta.url), 'utf8');
+test('reviewed migration flow coverage and New York teaching subset', () => {
+  const rows = csvParse(read('acs-migration-flows/county_to_county_flows.csv'));
+  const lookup = new Set(csvParse(read('acs-migration-flows/county_geoids.csv')).map(r => r.geoid));
+  const geo = new Set(JSON.parse(read('us-county-geometry/geojson-counties-fips.json')).features.map(f => String(f.id)));
+  assert.equal(rows.length, 254348);
+  assert.equal(new Set(rows.map(r => r.origin_geoid + '|' + r.dest_geoid)).size, rows.length);
+  assert.equal(lookup.size, 3221); assert.equal(geo.size, 3221);
+  assert.ok(rows.every(r => /^\d{5}$/.test(r.origin_geoid) && /^\d{5}$/.test(r.dest_geoid) && r.origin_geoid !== r.dest_geoid && lookup.has(r.origin_geoid) && lookup.has(r.dest_geoid) && r.flow.trim() && Number.isFinite(+r.flow) && +r.flow > 0 && r.moe.trim() && Number.isFinite(+r.moe) && +r.moe >= 0));
+  assert.equal(rows.reduce((s,r) => s + +r.flow, 0), 18061885);
+  const missing = rows.filter(r => !geo.has(r.origin_geoid) || !geo.has(r.dest_geoid));
+  assert.equal(missing.length, 155);
+  assert.deepEqual([...new Set(missing.flatMap(r => [r.origin_geoid,r.dest_geoid]).filter(c => !geo.has(c)))].sort(), ['02063','02066','02158','46102']);
+  const subset = rows.filter(r => r.dest_geoid.startsWith('36') && +r.flow >= 500 && +r.flow > +r.moe && geo.has(r.origin_geoid) && geo.has(r.dest_geoid));
+  assert.equal(subset.length, 207); assert.equal(new Set(subset.map(r => r.origin_geoid)).size, 72); assert.equal(new Set(subset.map(r => r.dest_geoid)).size, 39);
+  assert.equal(subset.reduce((s,r) => s + +r.flow, 0), 380215);
+});
