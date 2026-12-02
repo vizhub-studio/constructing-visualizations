@@ -12,8 +12,8 @@ import type { PenguinRow } from './usePenguinsDataset';
 
 export type Interval = [number, number];
 const margin = { top: 28, right: 12, bottom: 44, left: 54 };
-const baselineColor = '#d4dbe2';
-const selectedColor = '#467d9e';
+const baselineColor = '#d0d0d0';
+const selectedColor = '#000';
 
 interface Props {
   data: PenguinRow[];
