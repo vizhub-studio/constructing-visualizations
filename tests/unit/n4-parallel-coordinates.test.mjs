@@ -11,7 +11,9 @@ const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8')
 const rows = csvParse(await read('public/datasets/openrouter-models/openrouter_models.csv'), parseModelRow);
 const set = prepareModels(rows);
 const [context, input, output] = axes;
-const close = (actual, expected, message) => assert.ok(Math.abs(actual - expected) < 1e-9, `${message}: ${actual} ≠ ${expected}`);
+// Relative tolerance: values span 0 to 10,000,000.
+const close = (actual, expected, message) =>
+  assert.ok(Math.abs(actual - expected) <= 1e-9 * Math.max(1, Math.abs(expected)), `${message}: ${actual} ≠ ${expected}`);
 
 test('snapshot: 339 unique models complete on all three axes, one date', () => {
   assert.equal(rows.length, 339);
