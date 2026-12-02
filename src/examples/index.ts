@@ -21,6 +21,28 @@ import { SingleHistogram } from './019-single-histogram/SingleHistogram';
 import { BasicHistogram } from './020-basic-histogram/BasicHistogram';
 import { SmallMultiplesHistograms } from './021-small-multiples-histograms/SmallMultiplesHistograms';
 
+import { HistogramWithBrushing } from './022-histogram-with-brushing/HistogramWithBrushing';
+import { CrossfilteredHistograms } from './023-crossfiltered-histograms/CrossfilteredHistograms';
+import { CrossfilteringRecordsTable } from './024-crossfiltering-records-table/CrossfilteringRecordsTable';
+
+import { LabeledMarksAndChannels } from './025-labeled-marks-and-channels/LabeledMarksAndChannels';
+import { RankedPopulationBarChart } from './026-ranked-population-bar-chart/RankedPopulationBarChart';
+import { GroupedBarChart } from './027-grouped-bar-chart/GroupedBarChart';
+import { StackedBarChart } from './028-stacked-bar-chart/StackedBarChart';
+import { NormalizedStackedBarChart } from './029-normalized-stacked-bar-chart/NormalizedStackedBarChart';
+import { SimpleLineChart } from './030-simple-line-chart/SimpleLineChart';
+import { MultiLineChart } from './031-multi-line-chart/MultiLineChart';
+import { StackedAreaAndStreamgraph } from './032-stacked-area-and-streamgraph/StackedAreaAndStreamgraph';
+
+import { SimpleCountyMap } from './033-simple-county-map/SimpleCountyMap';
+import { CountyChoropleth } from './034-county-choropleth/CountyChoropleth';
+import { ForceDirectedNetwork } from './035-force-directed-network/ForceDirectedNetwork';
+import { TreeOfWorldCountries } from './036-tree-of-world-countries/TreeOfWorldCountries';
+import { Treemap } from './037-treemap/Treemap';
+import { ScatterplotMatrix } from './038-scatterplot-matrix/ScatterplotMatrix';
+import { ParallelCoordinatesWithBrushing } from './039-parallel-coordinates-with-brushing/ParallelCoordinatesWithBrushing';
+import { CoordinatedMapTimeHistogram } from './040-coordinated-map-time-histogram/CoordinatedMapTimeHistogram';
+
 export interface Example {
   id: string;
   name: string;
@@ -60,7 +82,7 @@ export const examples: Example[] = [
   },
   {
     id: '7',
-    name: 'Scatterplot Basic',
+    name: 'Basic Scatter Plot',
     component: ScatterplotBasic,
   },
   {
@@ -120,7 +142,7 @@ export const examples: Example[] = [
   },
   {
     id: '19',
-    name: 'Single Histogram',
+    name: 'Interactive Histogram',
     component: SingleHistogram,
   },
   {
@@ -130,9 +152,28 @@ export const examples: Example[] = [
   },
   {
     id: '21',
-    name: 'Small Multiples Histograms',
+    name: 'Small Multiples of Histograms',
     component: SmallMultiplesHistograms,
   },
+  { id: '22', name: 'Histogram with Brushing', component: HistogramWithBrushing },
+  { id: '23', name: 'Crossfiltered Histograms', component: CrossfilteredHistograms },
+  { id: '24', name: 'Matching Records Table', component: CrossfilteringRecordsTable },
+  { id: '25', name: 'Labeled Marks and Channels', component: LabeledMarksAndChannels },
+  { id: '26', name: 'Ranked Population Bar Chart', component: RankedPopulationBarChart },
+  { id: '27', name: 'Grouped Bar Chart', component: GroupedBarChart },
+  { id: '28', name: 'Stacked Bar Chart', component: StackedBarChart },
+  { id: '29', name: 'Normalized Stacked Bar Chart', component: NormalizedStackedBarChart },
+  { id: '30', name: 'Simple Line Chart', component: SimpleLineChart },
+  { id: '31', name: 'Multiple-Line Chart', component: MultiLineChart },
+  { id: '32', name: 'Stacked Area and Streamgraph', component: StackedAreaAndStreamgraph },
+  { id: '33', name: 'Simple County Map', component: SimpleCountyMap },
+  { id: '34', name: 'County Choropleth', component: CountyChoropleth },
+  { id: '35', name: 'Force-Directed Network', component: ForceDirectedNetwork },
+  { id: '36', name: 'Tree of World Countries', component: TreeOfWorldCountries },
+  { id: '37', name: 'Treemap', component: Treemap },
+  { id: '38', name: 'Scatterplot Matrix', component: ScatterplotMatrix },
+  { id: '39', name: 'Parallel Coordinates with Brushing', component: ParallelCoordinatesWithBrushing },
+  { id: '40', name: 'Coordinated Map and Time Histogram', component: CoordinatedMapTimeHistogram },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

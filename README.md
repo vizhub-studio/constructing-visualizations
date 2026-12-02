@@ -46,3 +46,7 @@ Watch:
 - CV26 Episode 5: Adopting Tailwind
 - CV26 Episode 6: Adopting Tailwind
 - CV26 Episode 7: React Router Examples Navigation
+
+## Book and VizHub synchronization
+
+See [example registry](docs/example-registry.json), [synchronization workflow](docs/VIZHUB_SYNC.md), and [expanded course plan](docs/BOOK_COURSE_RECONCILIATION.md). AI tools are optional.

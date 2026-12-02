@@ -1,0 +1,8 @@
+{
+  "budgetMinutes": 1200,
+  "existingCoverage": {
+    "through": "020",
+    "evidence": "Instructor-confirmed in PR #51; individual URLs and durations require audit"
+  },
+  "episodes": []
+}

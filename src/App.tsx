@@ -1,12 +1,18 @@
 import { useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
-import { examples, examplesMap, defaultExample } from './examples';
+import { examplesMap, defaultExample } from './examples';
+import registry from '../docs/example-registry.json';
+import curriculum from '../docs/course-curriculum.json';
+
+const chapters = [...curriculum.chapters].sort((a, b) => a.id - b.id);
+const ordered = [...registry].sort((a,b) => a.chapter-b.chapter || a.teachingOrder-b.teachingOrder);
 
 function App() {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedExampleId = searchParams.get('example') || defaultExample;
   const selectedExample = examplesMap.get(selectedExampleId);
   const SelectedComponent = selectedExample?.component;
+  const vizhubUrl = registry.find(entry => Number(entry.id) === Number(selectedExampleId))?.vizhub?.url;
   const hideSidebar = searchParams.has('hideSidebar');
 
   const handleSelectExample = useCallback(
@@ -44,7 +50,14 @@ function App() {
         <div className="w-[250px] border-r border-gray-300 p-4 overflow-y-auto">
           <h2 className="text-lg font-semibold mb-4">Examples</h2>
           <nav className="space-y-2">
-            {examples.map((example) => (
+            {chapters.map(({ id, title }) => {
+              const entries = ordered.filter((entry) => entry.chapter === id);
+              if (!entries.length) return null;
+              return <section key={id}><h3 className="mt-4 mb-1 text-xs font-semibold text-gray-600">{id}. {title}</h3>
+              {entries.map((entry) => {
+                const example = examplesMap.get(String(Number(entry.id)));
+                if (!example) return null;
+                return (
               <button
                 key={example.id}
                 onClick={() => handleSelectExample(example.id)}
@@ -54,7 +67,10 @@ function App() {
               >
                 {example.name}
               </button>
-            ))}
+                );
+              })}</section>;
+            })}
+            {vizhubUrl && <a className="block text-sm underline mt-4" href={vizhubUrl} target="_blank" rel="noreferrer">Open in VizHub</a>}
           </nav>
         </div>
       )}

@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "prettier": "prettier --write \"src/**/*.{ts,tsx,js,jsx,css}\" \"docs/**/*.{md,html}\" *.js index.html README.md *.json *.config.ts",
     "preview": "vite preview",
-    "validate:examples": "node scripts/validate-examples.mjs"
+    "validate:examples": "node scripts/validate-examples.mjs",
+    "vizhub:package": "node scripts/package-vizhub-example.mjs",
+    "vizhub:compare": "node scripts/compare-vizhub-example.mjs",
+    "vizhub:validate": "node scripts/validate-vizhub-registry.mjs"
   },
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.9",
@@ -27,7 +30,12 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router": "^7.13.2",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.2.2",
+    "d3-shape": "^3.2.1",
+    "d3-force": "^3.0.1",
+    "d3-geo": "^3.1.2",
+    "d3-hierarchy": "^3.1.3",
+    "d3-color": "^3.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
@@ -52,6 +60,11 @@
     "prettier": "^3.9.6",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^8.0.0"
+    "vite": "^8.0.0",
+    "@types/d3-shape": "^3.2.0",
+    "@types/d3-force": "^3.0.10",
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-hierarchy": "^3.1.7",
+    "@types/d3-color": "^3.1.3"
   }
 }

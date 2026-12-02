@@ -1,0 +1,691 @@
+[
+  {
+    "id": "001",
+    "title": "Pseudo Scatter Plot",
+    "directory": "src/examples/001-pseudo-scatter-plot",
+    "component": "PseudoScatterPlot",
+    "chapter": 1,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": "cv-001-pseudo-scatter-plot",
+      "url": "https://vizhub.com/viz/cv-001-pseudo-scatter-plot",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A001",
+    "prerequisites": []
+  },
+  {
+    "id": "002",
+    "title": "Pseudo Bar Chart",
+    "directory": "src/examples/002-pseudo-bar-chart",
+    "component": "PseudoBarChart",
+    "chapter": 1,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": "cv-002-pseudo-bar-chart",
+      "url": "https://vizhub.com/viz/cv-002-pseudo-bar-chart",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A002",
+    "prerequisites": [
+      "A001"
+    ]
+  },
+  {
+    "id": "003",
+    "title": "Pseudo Line Chart",
+    "directory": "src/examples/003-pseudo-line-chart",
+    "component": "PseudoLineChart",
+    "chapter": 1,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": "cv-003-pseudo-line-chart",
+      "url": "https://vizhub.com/viz/cv-003-pseudo-line-chart",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A003",
+    "prerequisites": [
+      "A001"
+    ]
+  },
+  {
+    "id": "004",
+    "title": "Responding to Resize",
+    "directory": "src/examples/004-responding-to-resize",
+    "component": "RespondingToResize",
+    "chapter": 1,
+    "teachingOrder": 40,
+    "vizhub": {
+      "id": "cv-004-responding-to-resize",
+      "url": "https://vizhub.com/viz/cv-004-responding-to-resize",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A004",
+    "prerequisites": [
+      "A001"
+    ]
+  },
+  {
+    "id": "005",
+    "title": "Responsive Pseudo Scatter Plot",
+    "directory": "src/examples/005-responsive-pseudo-scatter-plot",
+    "component": "ResponsivePseudoScatterPlot",
+    "chapter": 1,
+    "teachingOrder": 50,
+    "vizhub": {
+      "id": "cv-005-responsive-pseudo-scatter-plot",
+      "url": "https://vizhub.com/viz/cv-005-responsive-pseudo-scatter-plot",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A005",
+    "prerequisites": [
+      "A004"
+    ]
+  },
+  {
+    "id": "006",
+    "title": "Loading and Summarizing Data",
+    "directory": "src/examples/006-loading-and-summarizing-data",
+    "component": "LoadingAndSummarizingData",
+    "chapter": 2,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": "cv-006-loading-and-summarizing-data",
+      "url": "https://vizhub.com/viz/cv-006-loading-and-summarizing-data",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A006",
+    "prerequisites": []
+  },
+  {
+    "id": "007",
+    "title": "Basic Scatter Plot",
+    "directory": "src/examples/007-scatterplot-basic",
+    "component": "ScatterplotBasic",
+    "chapter": 3,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": "cv-007-scatterplot-basic",
+      "url": "https://vizhub.com/viz/cv-007-scatterplot-basic",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A007",
+    "prerequisites": [
+      "A005",
+      "A006"
+    ]
+  },
+  {
+    "id": "008",
+    "title": "Scatter Plot",
+    "directory": "src/examples/008-scatter-plot",
+    "component": "ScatterPlot",
+    "chapter": 3,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": "cv-008-scatter-plot",
+      "url": "https://vizhub.com/viz/cv-008-scatter-plot",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A008",
+    "prerequisites": [
+      "A007"
+    ]
+  },
+  {
+    "id": "009",
+    "title": "Clickable Circles",
+    "directory": "src/examples/009-clickable-circles",
+    "component": "ClickableCircles",
+    "chapter": 4,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": "cv-009-clickable-circles",
+      "url": "https://vizhub.com/viz/cv-009-clickable-circles",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A009",
+    "prerequisites": [
+      "A008"
+    ]
+  },
+  {
+    "id": "010",
+    "title": "Hovering",
+    "directory": "src/examples/010-hovering",
+    "component": "Hovering",
+    "chapter": 4,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": "cv-010-hovering",
+      "url": "https://vizhub.com/viz/cv-010-hovering",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A010",
+    "prerequisites": [
+      "A009"
+    ]
+  },
+  {
+    "id": "011",
+    "title": "Tooltips",
+    "directory": "src/examples/011-tooltips",
+    "component": "Tooltips",
+    "chapter": 4,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": "cv-011-tooltips",
+      "url": "https://vizhub.com/viz/cv-011-tooltips",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A011",
+    "prerequisites": [
+      "A010"
+    ]
+  },
+  {
+    "id": "012",
+    "title": "Vanilla Tooltips",
+    "directory": "src/examples/012-vanilla-tooltips",
+    "component": "VanillaTooltips",
+    "chapter": 4,
+    "teachingOrder": 40,
+    "vizhub": {
+      "id": "cv-012-vanilla-tooltips",
+      "url": "https://vizhub.com/viz/cv-012-vanilla-tooltips",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A012",
+    "prerequisites": [
+      "A011"
+    ]
+  },
+  {
+    "id": "013",
+    "title": "Interactive Color Legend",
+    "directory": "src/examples/013-interactive-color-legend",
+    "component": "InteractiveColorLegend",
+    "chapter": 5,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": "cv-013-interactive-color-legend",
+      "url": "https://vizhub.com/viz/cv-013-interactive-color-legend",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A013",
+    "prerequisites": [
+      "A010",
+      "A008"
+    ]
+  },
+  {
+    "id": "014",
+    "title": "Scatter Plot with Menus",
+    "directory": "src/examples/014-scatter-plot-with-menus",
+    "component": "ScatterPlotWithMenus",
+    "chapter": 5,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": "cv-014-scatter-plot-with-menus",
+      "url": "https://vizhub.com/viz/cv-014-scatter-plot-with-menus",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A014",
+    "prerequisites": [
+      "A013"
+    ]
+  },
+  {
+    "id": "015",
+    "title": "Scatter Plot Explorer",
+    "directory": "src/examples/015-scatter-plot-explorer",
+    "component": "ScatterPlotExplorer",
+    "chapter": 5,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": "cv-015-scatter-plot-explorer",
+      "url": "https://vizhub.com/viz/cv-015-scatter-plot-explorer",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A015",
+    "prerequisites": [
+      "A014"
+    ]
+  },
+  {
+    "id": "016",
+    "title": "Species Bar Chart",
+    "directory": "src/examples/016-species-bar-chart",
+    "component": "SpeciesBarChart",
+    "chapter": 5,
+    "teachingOrder": 40,
+    "vizhub": {
+      "id": "cv-016-species-bar-chart",
+      "url": "https://vizhub.com/viz/cv-016-species-bar-chart",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A016",
+    "prerequisites": [
+      "A006",
+      "A002"
+    ]
+  },
+  {
+    "id": "017",
+    "title": "Scatter Plot and Bar Chart",
+    "directory": "src/examples/017-scatter-plot-and-bar-chart",
+    "component": "ScatterPlotAndBarChart",
+    "chapter": 5,
+    "teachingOrder": 60,
+    "vizhub": {
+      "id": "cv-017-scatter-plot-and-bar-chart",
+      "url": "https://vizhub.com/viz/cv-017-scatter-plot-and-bar-chart",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A017",
+    "prerequisites": [
+      "A015",
+      "A016"
+    ]
+  },
+  {
+    "id": "018",
+    "title": "Brush Scatter to Bars",
+    "directory": "src/examples/018-brush-scatter-to-bars",
+    "component": "BrushScatterToBars",
+    "chapter": 5,
+    "teachingOrder": 70,
+    "vizhub": {
+      "id": "cv-018-brush-scatter-to-bars",
+      "url": "https://vizhub.com/viz/cv-018-brush-scatter-to-bars",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A018",
+    "prerequisites": [
+      "A017"
+    ]
+  },
+  {
+    "id": "019",
+    "title": "Interactive Histogram",
+    "directory": "src/examples/019-single-histogram",
+    "component": "SingleHistogram",
+    "chapter": 6,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": "cv-019-single-histogram",
+      "url": "https://vizhub.com/viz/cv-019-single-histogram",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A019",
+    "prerequisites": [
+      "A020"
+    ]
+  },
+  {
+    "id": "020",
+    "title": "Basic Histogram",
+    "directory": "src/examples/020-basic-histogram",
+    "component": "BasicHistogram",
+    "chapter": 6,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": "cv-020-basic-histogram",
+      "url": "https://vizhub.com/viz/cv-020-basic-histogram",
+      "status": "located-not-runtime-verified"
+    },
+    "dagNodeId": "A020",
+    "prerequisites": [
+      "A016"
+    ]
+  },
+  {
+    "id": "021",
+    "title": "Small Multiples of Histograms",
+    "directory": "src/examples/021-small-multiples-histograms",
+    "component": "SmallMultiplesHistograms",
+    "chapter": 6,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A021",
+    "prerequisites": [
+      "A019"
+    ]
+  },
+  {
+    "id": "022",
+    "title": "Histogram with Brushing",
+    "directory": "src/examples/022-histogram-with-brushing",
+    "component": "HistogramWithBrushing",
+    "chapter": 6,
+    "teachingOrder": 40,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A022",
+    "prerequisites": [
+      "A019"
+    ]
+  },
+  {
+    "id": "023",
+    "title": "Crossfiltered Histograms",
+    "directory": "src/examples/023-crossfiltered-histograms",
+    "component": "CrossfilteredHistograms",
+    "chapter": 6,
+    "teachingOrder": 50,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A023",
+    "prerequisites": [
+      "A021",
+      "A022"
+    ]
+  },
+  {
+    "id": "024",
+    "title": "Matching Records Table",
+    "directory": "src/examples/024-crossfiltering-records-table",
+    "component": "CrossfilteringRecordsTable",
+    "chapter": 6,
+    "teachingOrder": 60,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A024",
+    "prerequisites": [
+      "A023"
+    ]
+  },
+  {
+    "id": "025",
+    "title": "Labeled Marks and Channels",
+    "directory": "src/examples/025-labeled-marks-and-channels",
+    "component": "LabeledMarksAndChannels",
+    "chapter": 3,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A025",
+    "prerequisites": [
+      "A008",
+      "A002",
+      "A003"
+    ]
+  },
+  {
+    "id": "026",
+    "title": "Ranked Population Bar Chart",
+    "directory": "src/examples/026-ranked-population-bar-chart",
+    "component": "RankedPopulationBarChart",
+    "chapter": 5,
+    "teachingOrder": 50,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A026",
+    "prerequisites": [
+      "A016"
+    ]
+  },
+  {
+    "id": "027",
+    "title": "Grouped Bar Chart",
+    "directory": "src/examples/027-grouped-bar-chart",
+    "component": "GroupedBarChart",
+    "chapter": 7,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A027",
+    "prerequisites": [
+      "A016"
+    ]
+  },
+  {
+    "id": "028",
+    "title": "Stacked Bar Chart",
+    "directory": "src/examples/028-stacked-bar-chart",
+    "component": "StackedBarChart",
+    "chapter": 7,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A028",
+    "prerequisites": [
+      "A027"
+    ]
+  },
+  {
+    "id": "029",
+    "title": "Normalized Stacked Bar Chart",
+    "directory": "src/examples/029-normalized-stacked-bar-chart",
+    "component": "NormalizedStackedBarChart",
+    "chapter": 7,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A029",
+    "prerequisites": [
+      "A028"
+    ]
+  },
+  {
+    "id": "030",
+    "title": "Simple Line Chart",
+    "directory": "src/examples/030-simple-line-chart",
+    "component": "SimpleLineChart",
+    "chapter": 7,
+    "teachingOrder": 40,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A030",
+    "prerequisites": [
+      "A006",
+      "A003"
+    ]
+  },
+  {
+    "id": "031",
+    "title": "Multiple-Line Chart",
+    "directory": "src/examples/031-multi-line-chart",
+    "component": "MultiLineChart",
+    "chapter": 7,
+    "teachingOrder": 50,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A031",
+    "prerequisites": [
+      "A030"
+    ]
+  },
+  {
+    "id": "032",
+    "title": "Stacked Area and Streamgraph",
+    "directory": "src/examples/032-stacked-area-and-streamgraph",
+    "component": "StackedAreaAndStreamgraph",
+    "chapter": 7,
+    "teachingOrder": 70,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A032",
+    "prerequisites": [
+      "A028",
+      "A031"
+    ]
+  },
+  {
+    "id": "033",
+    "title": "Simple County Map",
+    "directory": "src/examples/033-simple-county-map",
+    "component": "SimpleCountyMap",
+    "chapter": 8,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A033",
+    "prerequisites": [
+      "A008"
+    ]
+  },
+  {
+    "id": "034",
+    "title": "County Choropleth",
+    "directory": "src/examples/034-county-choropleth",
+    "component": "CountyChoropleth",
+    "chapter": 8,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A034",
+    "prerequisites": [
+      "A033",
+      "A026"
+    ]
+  },
+  {
+    "id": "035",
+    "title": "Force-Directed Network",
+    "directory": "src/examples/035-force-directed-network",
+    "component": "ForceDirectedNetwork",
+    "chapter": 9,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A035",
+    "prerequisites": [
+      "A008"
+    ]
+  },
+  {
+    "id": "036",
+    "title": "Tree of World Countries",
+    "directory": "src/examples/036-tree-of-world-countries",
+    "component": "TreeOfWorldCountries",
+    "chapter": 9,
+    "teachingOrder": 90,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A036",
+    "prerequisites": [
+      "A006"
+    ]
+  },
+  {
+    "id": "037",
+    "title": "Treemap",
+    "directory": "src/examples/037-treemap",
+    "component": "Treemap",
+    "chapter": 9,
+    "teachingOrder": 110,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A037",
+    "prerequisites": [
+      "A036"
+    ]
+  },
+  {
+    "id": "038",
+    "title": "Scatterplot Matrix",
+    "directory": "src/examples/038-scatterplot-matrix",
+    "component": "ScatterplotMatrix",
+    "chapter": 12,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A038",
+    "prerequisites": [
+      "A015",
+      "A021"
+    ]
+  },
+  {
+    "id": "039",
+    "title": "Parallel Coordinates with Brushing",
+    "directory": "src/examples/039-parallel-coordinates-with-brushing",
+    "component": "ParallelCoordinatesWithBrushing",
+    "chapter": 12,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A039",
+    "prerequisites": [
+      "A023",
+      "A015"
+    ]
+  },
+  {
+    "id": "040",
+    "title": "Coordinated Map and Time Histogram",
+    "directory": "src/examples/040-coordinated-map-time-histogram",
+    "component": "CoordinatedMapTimeHistogram",
+    "chapter": 8,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A040",
+    "prerequisites": [
+      "A020",
+      "A034"
+    ]
+  }
+]
