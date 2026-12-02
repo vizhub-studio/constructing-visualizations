@@ -45,6 +45,7 @@ import { CoordinatedMapTimeHistogram } from './040-coordinated-map-time-histogra
 import { QuantizedVoronoiTooltip } from './041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip';
 import { RankedLanguagesByCensusPopulation } from './042-ranked-languages-by-census-population/RankedLanguagesByCensusPopulation';
 import { LanguagePopulationGroupedBars } from './043-language-population-grouped-bars/LanguagePopulationGroupedBars';
+import { Dendrogram } from './044-dendrogram/Dendrogram';
 
 export interface Example {
   id: string;
@@ -180,6 +181,7 @@ export const examples: Example[] = [
   { id: '41', name: 'Quantized Voronoi Tooltip', component: QuantizedVoronoiTooltip },
   { id: '42', name: 'Ranked Languages by Census Population', component: RankedLanguagesByCensusPopulation },
   { id: '43', name: 'Language Population Grouped Bars', component: LanguagePopulationGroupedBars },
+  { id: '44', name: 'Dendrogram', component: Dendrogram },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

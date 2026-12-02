@@ -593,6 +593,7 @@
       "title": "Dendrogram",
       "chapter": 9,
       "teachingOrder": 100,
+      "exampleId": "044",
       "prerequisites": [
         "A036"
       ]

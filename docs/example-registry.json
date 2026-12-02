@@ -742,5 +742,22 @@
       "V56",
       "A027"
     ]
+  },
+  {
+    "id": "044",
+    "title": "Dendrogram",
+    "directory": "src/examples/044-dendrogram",
+    "component": "Dendrogram",
+    "chapter": 9,
+    "teachingOrder": 100,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V910",
+    "prerequisites": [
+      "A036"
+    ]
   }
 ]
