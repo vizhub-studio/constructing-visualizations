@@ -44,6 +44,7 @@ import { ParallelCoordinatesWithBrushing } from './039-parallel-coordinates-with
 import { CoordinatedMapTimeHistogram } from './040-coordinated-map-time-histogram/CoordinatedMapTimeHistogram';
 import { QuantizedVoronoiTooltip } from './041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip';
 import { RankedLanguagesByCensusPopulation } from './042-ranked-languages-by-census-population/RankedLanguagesByCensusPopulation';
+import { LanguagePopulationGroupedBars } from './043-language-population-grouped-bars/LanguagePopulationGroupedBars';
 
 export interface Example {
   id: string;
@@ -178,6 +179,7 @@ export const examples: Example[] = [
   { id: '40', name: 'Coordinated Map and Time Histogram', component: CoordinatedMapTimeHistogram },
   { id: '41', name: 'Quantized Voronoi Tooltip', component: QuantizedVoronoiTooltip },
   { id: '42', name: 'Ranked Languages by Census Population', component: RankedLanguagesByCensusPopulation },
+  { id: '43', name: 'Language Population Grouped Bars', component: LanguagePopulationGroupedBars },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

@@ -416,6 +416,7 @@
       "title": "Language Population Grouped Bars",
       "chapter": 7,
       "teachingOrder": 80,
+      "exampleId": "043",
       "prerequisites": [
         "V56",
         "A027"

@@ -724,5 +724,23 @@
     "prerequisites": [
       "A026"
     ]
+  },
+  {
+    "id": "043",
+    "title": "Language Population Grouped Bars",
+    "directory": "src/examples/043-language-population-grouped-bars",
+    "component": "LanguagePopulationGroupedBars",
+    "chapter": 7,
+    "teachingOrder": 80,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V78",
+    "prerequisites": [
+      "V56",
+      "A027"
+    ]
   }
 ]
