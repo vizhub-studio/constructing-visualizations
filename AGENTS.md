@@ -41,3 +41,5 @@ organization and update the stale guidance rather than silently diverging.
 For new or changed examples, run `npm run validate:examples`,
 `npm run lint`, `npm run build`, formatting, and a visual check when
 the environment supports them. Report any checks that were not run.
+
+GitHub Actions runs required checks on every pull request targeting `main` and on `main` before Pages deployment. Do not merge with failing or missing required checks. See [CI runbook](docs/COURSE_CI.md). Browser/visual verification is tracked separately.

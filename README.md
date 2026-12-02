@@ -21,6 +21,8 @@ npm run build
 - [`AGENTS.md`](AGENTS.md) contains repository development guidance.
 - See [VizHub](https://vizhub.com/) for the visualization platform; this source repository is a separate educational project.
 
+CI runs on every PR targeting `main` and before deploying `main`. See the [CI runbook](docs/COURSE_CI.md) for required checks and deployment recovery.
+
 ## Week 1
 
 Read:

@@ -21,9 +21,13 @@ All PRs #58–#88 are accounted for: #58–#70 are the first 13 cleanup PRs, #71
 
 Pew: using the existing checked-in snapshot for 027–029 is authorized; the newer dataset refresh remains blocked on licensing. This is not blanket redistribution clearance. Suppression, represented totals and denominators remain explicit caveats.
 
+## N0: Restore CI and main baseline
+
+N0 must merge with green CI before branching N1–N5 and N7. Fix the 028–029 width attributes and the 027–029/037 dataset manifests, without changing datasets or N5's observation-year and aggregation review. Require all PR checks; no validation deferral. See [CI runbook](COURSE_CI.md).
+
 ## Next wave: independently scoped PRs
 
-All target main. Do not stack branches. The six remaining scopes are disjoint (the V56 lesson owns the registry/curriculum changes); subsequent new lessons allocate IDs against the current main after that registry change. No new numbered examples for engineering fixes or data reviews.
+All target main after N0 passes and merges. Do not stack branches. The six remaining scopes are disjoint (the V56 lesson owns the registry/curriculum changes); subsequent new lessons allocate IDs against the current main after that registry change. No new numbered examples for engineering fixes or data reviews.
 
 | PR | Scope | Acceptance criteria |
 | --- | --- | --- |
@@ -41,7 +45,7 @@ Reference source: histogram.js in the public Iris example. Port the transition p
 - Key rects by stable bin boundaries. Enter at baseline with zero height and grow to target using the reference's 750 ms duration and 40 ms stagger. Update y/height over 70 ms with easeLinear; exit to zero then remove. Update x/width immediately on resize.
 - Interrupt superseded transitions and animate from currently rendered geometry; rapid brush events must not queue stale animations. Keep brush overlay and filter state immediate; avoid reanimating unchanged background bins, axes or rebuilding the brush.
 - Preserve zero and empty-selection semantics, reset/intersection behavior and stable domains. Respect reduced motion, interrupt transitions on unmount, and ensure resize does not leave stale geometry.
-- Acceptance: visual check initial stagger, linked brush transitions, rapid movement and clear/reset; browser checks for final bin heights, multiple brushes, resizing and reduced motion. CI/browser validation deferred until the validation pass.
+- Acceptance: visual check initial stagger, linked brush transitions, rapid movement and clear/reset; browser checks for final bin heights, multiple brushes, resizing and reduced motion. CI is required before merge; browser behavior is verified separately.
 - Scope 023 first; 022 and 024 are possible separate follow-ups after this pattern is established, not silently included.
 
 ## Following lesson candidates
