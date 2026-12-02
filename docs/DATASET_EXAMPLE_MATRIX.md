@@ -7,7 +7,7 @@ Planning snapshot 2026-12-02. Candidate uses from the repository dataset invento
 | Palmer Penguins | Foundational scatter, histograms, brushing, crossfiltering |
 | World Bank population (un-wpp-2024 directory) | 026 ranked bars, population time series; verify source/units and exclude aggregates |
 | UN M49 | 036 tree, 037 population treemap, V910/V912–V914 hierarchy comparisons |
-| UN Population by Language | V56, V78, V79, V86, V124; census observations, not annual panel |
+| UN Population by Language | V56 (042), V78, V79, V86, V124; census observations, not annual panel |
 | Pew Religion | 027–029 existing checked-in snapshot; newer data refresh **blocked on licensing** |
 | ATUS | 032 stacked area/streamgraph; validate shares and missing categories |
 | FRED Macro | 030–031, V76 temporal tooltips |
@@ -21,10 +21,10 @@ Planning snapshot 2026-12-02. Candidate uses from the repository dataset invento
 | BTS Airline Routes | V96/V123, domestic first; global coverage separate gate |
 | NYC Taxi Trips | OD matrix/flows and performance candidates |
 | NOAA Storm Events | 040 monthly reports linked to state geography |
-| Star Wars Network | 035 Episode IV subset approved for integration, V92/V93 interactive network/matrix; CC BY 3.0 attribution required |
+| Star Wars Network | 035 Episode IV subset approved for integration (N9), V92/V93 interactive network/matrix; CC BY 3.0 attribution required |
 | Programming Languages Influence | Directed graph extension |
-| NASA Exoplanets | 039 candidate, log scales and multivariate analysis |
-| OpenRouter Models | 039 candidate, pricing and model comparisons |
+| NASA Exoplanets | Later multivariate lesson; needs a planet-level solution-selection rule (see parallel-coordinates review) |
+| OpenRouter Models | 039 parallel coordinates (#96), pricing and model comparisons |
 | NPM Packages | V135–V137, partial CSV and embeddings gate |
 | Online Retail II | V111–V114 performance and aggregation, confirm availability |
 | GA4 Ecommerce | Synthetic dashboard exercises |
@@ -37,21 +37,22 @@ PR #53 added the UN Population by Language CSV (reported 43,861 observations, 92
 
 | Node | Design / additional data gate |
 | --- | --- |
-| V56 | Rank languages within a selected country/census; choose one residence/sex slice; preserve footnotes. |
-| V78 | Grouped bars comparing male/female or urban/rural counts within comparable census categories. |
-| V79 | Composition only for documented mutually exclusive and sufficiently complete categories with validated denominator; suppress unavailable composition. |
-| V86 | Map comparable language measures only with verified country concordance and world geometry; disclose missing countries/census years. |
+| V56 | Registered as 042 (#94): Åland 2020, Total/Both Sexes, total shown separately. |
+| V78 | Grouped bars comparing male/female or urban/rural counts within the Åland 2020 census; gate passed in #92 (N8). |
+| V79 | Composition only for documented mutually exclusive and sufficiently complete categories with validated denominator; held by #92 until a single-response definition is cited. |
+| V86 | Map comparable language measures only with verified country concordance and world geometry; disclose missing countries/census years. Gate N13; no world geometry is checked in yet. |
 | V124 | Coordinated country/year/language/residence selectors, bars, map and underlying observation table with footnotes; composition optional only when V79 gate satisfied. |
 
 Pedagogical edges are in course-curriculum.json; data gates are separate and do not reserve example IDs. V56 follows Q3; V78 follows V56 and Q4; V79 follows V78 and Q4 plus composition gate; V86 follows V56 and Q9 plus geography gate; V124 follows V78/V86 and Q1. No language node depends on Pew licensing.
 
 ## Merged dataset reviews
 
-- [Language census](data-reviews/language-census.md) (#75): Åland 2020 ranked slice ready for V56; composition and geography still gated.
+- [Language census](data-reviews/language-census.md) (#75): Åland 2020 ranked slice, implemented as 042 (#94).
+- [Language composition](data-reviews/language-composition.md) (#92): within-census sex and residence comparisons pass for V78; V79 held.
 - [Star Wars](data-reviews/star-wars.md) (#78): Episode IV graph passes; subsequent review verifies CC BY 3.0 release provenance, including exact CSV reproduction. Include dataset credit in lessons and exports.
-- [M49 population](data-reviews/m49-population.md) (#81): 2023 join validated; #88 treemap merged, year and coverage reconciliation scoped.
-- [County indicators](data-reviews/county-indicators.md) (#84): 3,144 joined counties, poverty/obesity/diabetes selected for 038.
-- [Parallel coordinates](data-reviews/parallel-coordinates.md) (#87): OpenRouter snapshot selected for 039, 335 eligible models.
+- [M49 population](data-reviews/m49-population.md) (#81): 2023 join validated; 037 reconciled to it in #93.
+- [County indicators](data-reviews/county-indicators.md) (#84): 3,144 joined counties, poverty/obesity/diabetes implemented in 038 (#95).
+- [Parallel coordinates](data-reviews/parallel-coordinates.md) (#87): OpenRouter snapshot, 335 eligible models, implemented in 039 (#96).
 
 ## Pew decision
 
