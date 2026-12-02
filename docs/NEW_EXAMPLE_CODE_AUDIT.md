@@ -54,7 +54,13 @@ These are engineering tasks, not extra curriculum nodes. Each targets main, pres
 
 After the relevant cleanup, dataset substitutions can be separate PRs: Star Wars for 035 (after provenance/subset validation), M49 population for 037 (after join validation), ACS/CDC county data for 038 (after FIPS and vintage validation), NASA Exoplanets or OpenRouter for 039 (choose after schema and missing-value review). Do not require unrelated cleanup tasks to merge first.
 
-Pew licensing is a hard blocker. **No Pew preparation, repair, regeneration, or chart migration in the initial wave.** Leave the checked-in dataset and script unchanged; no new redistribution/publication. Retain Pew as the intended future canonical composition dataset; only revisit after license clearance and a separately authorized data-quality review.
+The initial wave retained Penguins; subsequent #79, #80 and #82 migrated 027–029 to the existing Pew snapshot with explicit authorization. Newer data refresh remains blocked on licensing; this does not establish broader redistribution rights.
+
+## Follow-up reconciliation
+
+PRs #72–#88 are merged. V76 is 041; #73 adds sidebar arrows, #74 refines marks/channels, #76–#77 and #83/#85/#86 standardize chart layout, #79/#80/#82 switch composition examples to the existing Pew snapshot, and #88 switches 037 to world population. Dataset reviews #75/#78/#81/#84/#87 establish their respective gates, not blanket runtime acceptance. The findings above are historical observations, not a current defect list.
+
+Next PR N1 ports animation from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) into 023: staggered 750 ms enter, 40 ms per bin, 70 ms linear updates/exits, interruption and cleanup, stable scales, existing React/D3 architecture. See [next-wave scope](POST_CLEANUP_PR_WAVE.md).
 
 ## Acceptance
 
