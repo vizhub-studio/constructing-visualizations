@@ -234,6 +234,8 @@ This establishes the fundamental abstraction:
 
 ## Example 6.4 — Cross-filtered histogram small multiples
 
+Upcoming refinement: port the staggered entrance and rapid brushing transitions from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) into 023, retaining the existing Penguins and React/D3 architecture. See [N1 scope](POST_CLEANUP_PR_WAVE.md).
+
 Make every histogram brushable.
 
 A body-mass filter alters the visible distributions of:
@@ -326,7 +328,7 @@ This is a highly reusable dashboard pattern:
 
 ## Part A — Grouped and stacked bars with Pew religion data
 
-**Current execution decision (2026-12-02):** Pew is the intended future dataset, but licensing blocks all Pew preparation and chart migration. Keep the existing Penguins implementations in 027–029 and improve code/axis labels first. The following Pew design is deferred until clearance.
+**Current execution decision (2026-12-02):** #79, #80 and #82 migrated 027–029 to the existing checked-in Pew snapshot. Updating to a newer dataset remains blocked on licensing. Existing zeros may include suppressed values; normalized bars represent shares of the included estimates.
 
 The important structure is roughly:
 
@@ -458,6 +460,8 @@ Introduce:
 ---
 
 ## Example 7.6 — Quantized Voronoi tooltip for multiple lines
+
+Implemented as registered example 041 in #72. Runtime verification remains deferred.
 
 Add richer interaction to the multi-line visualization.
 
@@ -1984,3 +1988,8 @@ So by the end of _Constructing Visualizations_, students have moved well beyond 
 ## Current execution priorities (2026-12-02)
 
 Q1–Q13 merged in #58–#70. The [next PR wave](POST_CLEANUP_PR_WAVE.md) prioritizes V76 and five independent data reviews. The [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md) tracks what each review unlocks. Pew remains blocked on licensing.
+
+
+## December 2 execution reconciliation
+
+PRs #58–#88 are merged. Source registration is 41 examples (42 planned of 83). V76 is 041; sidebar navigation, layout follow-ups, existing-snapshot Pew migration and world population treemap are merged. See [execution DAG](UNIFIED_COURSE_EXAMPLE_DAG.md), [dataset matrix](DATASET_EXAMPLE_MATRIX.md) and [next PR wave](POST_CLEANUP_PR_WAVE.md) for current gates. No runtime or publication acceptance is inferred. Star Wars redistribution and newer Pew refresh remain held.
