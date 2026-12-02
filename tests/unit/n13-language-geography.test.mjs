@@ -10,7 +10,14 @@ const rows = csvParse(await read('public/datasets/un-population-by-language/un_p
 const hierarchy = csvParse(await read('public/datasets/un-m49/un_m49_hierarchy.csv'));
 const leaves = hierarchy.filter(row => row.iso_alpha3);
 const leafByName = new Map(leaves.map(row => [row.name, row]));
+const leafByCode = new Map(leaves.map(row => [row.m49_code, row]));
 const countries = [...new Set(rows.map(row => row.country))].sort();
+
+// Census name -> M49 code, for names that differ between UNSD and ISO style.
+// Reviewed entries only; no fuzzy matching. Empty until the hold is lifted.
+const aliases = new Map([]);
+
+const resolve = name => leafByName.get(name) ?? leafByCode.get(aliases.get(name));
 
 const report = (title, value) => {
   const text = JSON.stringify(value);
@@ -24,14 +31,24 @@ test('the table covers 92 countries or areas', () => {
 
 test('M49 leaf names and codes are unique, so exact matching is unambiguous', () => {
   assert.equal(leafByName.size, leaves.length);
-  assert.equal(new Set(leaves.map(row => row.m49_code)).size, leaves.length);
+  assert.equal(leafByCode.size, leaves.length);
   assert.ok(leaves.every(row => /^\d{3}$/.test(row.m49_code)), 'three-digit M49 codes with leading zeros');
 });
 
-test('exact name concordance to M49 leaves (no fuzzy matching)', () => {
-  const matched = countries.filter(name => leafByName.has(name));
-  const unmatched = countries.filter(name => !leafByName.has(name));
-  report('concordance', { countries: countries.length, matched: matched.length, unmatched });
+test('aliases point at real M49 leaves and only cover unmatched names', () => {
+  for (const [name, code] of aliases) {
+    assert.ok(leafByCode.has(code), `${name} -> ${code}`);
+    assert.ok(!leafByName.has(name), `${name} already matches exactly`);
+  }
+});
+
+test('concordance to M49 leaves (exact names plus reviewed aliases)', () => {
+  const matched = countries.filter(name => resolve(name));
+  const unmatched = countries.filter(name => !resolve(name));
+  report('concordance', { countries: countries.length, matched: matched.length, aliases: aliases.size, unmatched });
+  const codes = matched.map(name => resolve(name).m49_code);
+  assert.equal(new Set(codes).size, codes.length, 'no two census names map to one M49 leaf');
+  // Hold: V86 stays blocked until this list is empty (see the review).
   assert.equal(matched.length + unmatched.length, 92);
 });
 
@@ -53,6 +70,7 @@ test('census coverage per country', () => {
   report('footnoted-latest', coverage.filter(item => item.footnoted).length);
   report('category-counts', { min: Math.min(...coverage.map(i => i.categories)), max: Math.max(...coverage.map(i => i.categories)) });
   assert.equal(coverage.length, 92);
+  assert.ok(latestYears.every(year => year >= 1995 && year <= 2024), 'census years within the documented 1995–2024 range');
 });
 
 test('candidate languages reported across countries', () => {
