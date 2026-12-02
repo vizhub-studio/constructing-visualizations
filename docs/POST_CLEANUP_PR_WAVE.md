@@ -18,13 +18,17 @@ Main after #114: `04a0e3c397830a4af30f2a6febe67fa9ec7de4a6`. All nine independen
 
 GitHub reported success for each listed PR workflow. Combined main deployment [46987088263](https://github.com/vizhub-studio/constructing-visualizations/actions/runs/46987088263) was pending at reconciliation. Do not infer visual/browser verification, recording or publication from merge or CI. N14 still needs a maintainer to install Playwright, commit lockfile/workflow changes, run accumulated specs (including the new wave), record 022–024 visual behavior and measure 042/043 load time. No further changes to 022–024 transition logic until that check. The review SQL in N18/N19 was not executed.
 
+## December 2 interactive review: N34–N42
+
+The [main review refinement scopes](DEC02_MAIN_REVIEW_REFINEMENTS.md) add nine proposed implementation PRs. N34 (Tableau 10), N39 (network), N40 (hierarchy), N41 (scatterplot matrix), and N42 (parallel coordinates) can branch independently from fresh main. N39 must merge before N17; N17 inherits pan/zoom/drag and isolate filtering. N38 replaces 040 after source-rights/coverage review, retaining its ID. N35–N37 add horizontal grouped, stacked and normalized stacked examples after N34. Preserve N17's 046 reservation and N25–N29 registration order; then serialize N38 (if ready) and N35–N37, with no directory IDs reserved. If N38 is held, allow the horizontal variants to proceed and assign N38 a later free slot. See the [engineering DAG](UNIFIED_COURSE_EXAMPLE_DAG.md#engineering-execution-dag). No implementation or registration is claimed by this planning addition.
+
 ## Next wave: N17, N25–N33, and N14 maintainer track
 
 All PRs target current main; no stacked branches. The six lesson implementations have satisfied pedagogical/data prerequisites within the boundaries below, but **only one may own registration at a time** because each edits the shared registry/index. Keep N17 as 046; after each registration merges, branch the next from fresh main and allocate the next free ID. Suggested IDs after 046 are illustrative, not reservations. Four review-only scopes can branch independently now; their decisions must be evidence-based and may be holds. N14 remains a separate maintainer track.
 
 | Scope | Deliverable | Execution |
 | --- | --- | --- |
-| N17 | V92 Interactive Star Wars Network (046) | Ready now |
+| N17 | V92 Interactive Star Wars Network (046) | After N39 |
 | N25 | V86 Geographic Distribution of Languages | Ready after N17 registration |
 | N26 | V94 County Migration Flows | Ready after N25 registration |
 | N27 | V141 Overview and Detail Time Series | Ready after N26 registration |
@@ -37,7 +41,7 @@ All PRs target current main; no stacked branches. The six lesson implementations
 | N14 | Finish test CI and visual verification | Maintainer only |
 
 ### N17 — Interactive Star Wars Network (V92, 046)
-Use 035 as merged in #106, with the Episode IV 22-node/60-edge snapshot and CC BY 3.0 credit. Keep black nodes, gray edges, no persistent labels. Hover/focus highlights the selected character and neighbors, dims unrelated marks, exposes character and shared-scene tooltips; drag reheats/releases simulation; Escape resets. Test all adjacency sets, degree, weighted degree, drag/highlight reset and keyboard interaction. Register 046. Unlocks V93.
+Use 035 as refined by N39, preserving the Episode IV source snapshot and CC BY 3.0 credit. Inherit isolate filtering, pan/zoom, reset and node dragging; keep black nodes, gray edges, no persistent labels. Hover/focus highlights the selected character and neighbors, dims unrelated marks, exposes character and shared-scene tooltips; Escape resets highlight. Test adjacency sets and degree/weighted degree for retained nodes, inherited viewport and drag behavior, highlight reset and keyboard interaction. Register 046 after N39. Unlocks V93.
 
 ### N25 — Geographic Distribution of Languages (V86)
 Use N15's pinned 1:110m GeoJSON, M49 numeric codes with leading zeros and reviewed aliases. Map selected named language share of the single Total-language row in each country's latest census, Total area and Both Sexes. Exclude residual categories from named-language choices; show year and caveats about differing census definitions. Distinguish reported zero, language not reported, no census, invalid denominator, and missing geometry; no imputation or cross-country ranking. Seven areas lack a single denominator, and geometry exceptions/omissions must be disclosed. Test 92-name concordance, denominator/slice selection, missing states, known shares and geometry join; browser-test selector and tooltip. Unlocks V124 alongside V78/A024.
