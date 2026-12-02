@@ -1,26 +1,75 @@
-import {useEffect,useMemo,useRef} from 'react';
-import {rollup} from 'd3-array';
-import {axisBottom,axisLeft} from 'd3-axis';
-import {scaleBand,scaleLinear,scaleOrdinal} from 'd3-scale';
-import {select} from 'd3-selection';
-import {useDimensions} from './useDimensions';
-import {usePenguinsDataset} from './usePenguinsDataset';
-interface Bar {group:string;key:string;y0:number;y1:number}
-const island=(r:{island:string})=>r.island,species=(r:{species:string})=>r.species;
-export function StackedBarChart(){
- const data=usePenguinsDataset();const {ref,dimensions:{width,height}}=useDimensions();
- const marks=useRef<SVGGElement>(null),xAxis=useRef<SVGGElement>(null),yAxis=useRef<SVGGElement>(null),legend=useRef<SVGGElement>(null);
- const chart=useMemo(()=>{if(!data)return null;const groups=[...new Set(data.map(island))].sort(),keys=[...new Set(data.map(species))].sort();const counts=rollup(data,rows=>rows.length,island,species);const bars:Bar[]=[];
- for(const group of groups){let running=0;for(const key of keys){const n=counts.get(group)?.get(key)??0;const v=n;bars.push({group,key,y0:running,y1:running+v});running+=v;}}
- return {groups,keys,bars};},[data]);
- useEffect(()=>{if(!chart||!marks.current||!xAxis.current||!yAxis.current||!legend.current||width<150||height<180)return;
- const {groups,keys,bars}=chart;const x=scaleBand<string>().domain(groups).range([55,width-16]).padding(.2);
- 
- const y=scaleLinear().domain([0,Math.max(1,...bars.map(b=>b.y1))]).nice().range([height-42,65]);
- const color=scaleOrdinal<string,string>().domain(keys).range(['#4c78a8','#f58518','#54a24b']);
- select(marks.current).selectAll<SVGRectElement,Bar>('rect').data(bars,b=>b.group+':'+b.key).join('rect').attr('x',b=>(x(b.group)??0)).attr('width',x.bandwidth()).attr('y',b=>y(b.y1)).attr('height',b=>y(b.y0)-y(b.y1)).attr('fill',b=>color(b.key));
- select(xAxis.current).call(axisBottom(x));select(yAxis.current).call(axisLeft(y).ticks(5));
- select(legend.current).selectAll<SVGTextElement,string>('text').data(keys).join('text').attr('x',(_,i)=>55+i*Math.max(65,(width-70)/keys.length)).attr('y',47).attr('font-size',11).attr('fill',color).text(d=>d);
- },[chart,width,height]);
- return <div ref={ref} className="relative w-full h-full"><svg className="absolute inset-0 w-full h-full" role="img" aria-label="Stacked Bar Chart of penguin counts by island and species"><text x={width/2} y={22} textAnchor="middle">Stacked Bar Chart: penguins by island and species</text><g ref={legend}/><g ref={marks}/><g ref={xAxis} transform={'translate(0,'+(height-42)+')'}/><g ref={yAxis} transform="translate(55,0)"/></svg></div>;
+import { useEffect, useMemo, useRef } from 'react';
+import { rollup } from 'd3-array';
+import { axisBottom, axisLeft } from 'd3-axis';
+import { scaleBand, scaleLinear, scaleOrdinal } from 'd3-scale';
+import { stack } from 'd3-shape';
+import { select } from 'd3-selection';
+import { useDimensions } from './useDimensions';
+import { usePenguinsDataset, type PenguinRow } from './usePenguinsDataset';
+
+const left = 60, right = 18, top = 66, bottom = 46;
+const island = (row: PenguinRow) => row.island;
+const species = (row: PenguinRow) => row.species;
+const palette = ['#4c78a8', '#f58518', '#54a24b'];
+
+function countPenguins(data: PenguinRow[]) {
+  const counts = rollup(data, rows => rows.length, island, species);
+  const islands = Array.from(counts.keys()).sort();
+  const speciesKeys = Array.from(new Set(data.map(species))).sort();
+  // Each island comes from an observed row and has a positive total.
+  const layers = stack<string>().keys(speciesKeys)
+    .value((group, key) => counts.get(group)?.get(key) ?? 0)(islands);
+  const bars = layers.flatMap(layer => layer.map(point => ({
+    group: point.data, key: layer.key, low: point[0], high: point[1],
+  })));
+  return { islands, speciesKeys, bars };
+}
+
+type Model = ReturnType<typeof countPenguins>;
+
+function makeScales(model: Model, width: number, height: number) {
+  const x = scaleBand<string>().domain(model.islands).range([left, width - right]).padding(0.2);
+  const y = scaleLinear().domain([0, Math.max(...model.bars.map(bar => bar.high))]).nice().range([height - bottom, top]);
+  const color = scaleOrdinal<string, string>().domain(model.speciesKeys).range(palette);
+  return { x, y, color };
+}
+
+function renderBars(layer: SVGGElement, model: Model, scales: ReturnType<typeof makeScales>) {
+  const { x, y, color } = scales;
+  select(layer).selectAll<SVGRectElement, Model['bars'][number]>('rect')
+    .data(model.bars, bar => bar.group + ':' + bar.key).join('rect')
+    .attr('x', bar => x(bar.group)!)
+    .attr('width', x.bandwidth())
+    .attr('y', bar => y(bar.high)).attr('height', bar => y(bar.low) - y(bar.high))
+    .attr('fill', bar => color(bar.key));
+}
+
+export function StackedBarChart() {
+  const data = usePenguinsDataset();
+  const { ref, dimensions: { width, height } } = useDimensions();
+  const marks = useRef<SVGGElement>(null);
+  const xAxis = useRef<SVGGElement>(null);
+  const yAxis = useRef<SVGGElement>(null);
+  const model = useMemo(() => data ? countPenguins(data) : null, [data]);
+  const scales = useMemo(() => model?.bars.length && width > left + right && height > top + bottom
+    ? makeScales(model, width, height) : null, [model, width, height]);
+  useEffect(() => {
+    if (!scales || !model || !marks.current || !xAxis.current || !yAxis.current) return;
+    renderBars(marks.current, model, scales);
+    select(xAxis.current).call(axisBottom(scales.x));
+    select(yAxis.current).call(axisLeft(scales.y).ticks(5));
+  }, [model, scales]);
+
+  return <div ref={ref} className="relative w-full h-full">
+    {data === null ? <p>Loading penguins…</p> : !data.length ? <p>No penguin records</p> :
+      <svg width={width} height={height} role="img" aria-label="Stacked Bar Chart of penguins by island and species">
+        <text x={width / 2} y={22} textAnchor="middle" fontSize={20}>Penguins by island and species</text>
+        {model?.speciesKeys.map((key, i) => <text key={key} x={left + i * (width - left - right) / model.speciesKeys.length}
+          y={46} fontSize={12} fill={scales?.color(key)}>{key}</text>)}
+        <text x={(left + width - right) / 2} y={height - 5} textAnchor="middle" fontSize={14}>Island</text>
+        <text transform={`translate(14,${(top + height - bottom) / 2}) rotate(-90)`} textAnchor="middle" fontSize={14}>Count</text>
+        <g ref={marks} /><g ref={xAxis} transform={`translate(0,${height - bottom})`} />
+        <g ref={yAxis} transform={`translate(${left},0)`} />
+      </svg>}
+  </div>;
 }
