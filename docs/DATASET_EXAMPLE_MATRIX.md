@@ -47,6 +47,6 @@ Pedagogical edges are in course-curriculum.json; data gates are separate and do 
 
 ## Pew decision
 
-The checked-in public/datasets/pew-religion directory contains a CSV, generator and README. Intended reference: [Religions of Largest 20 Countries](https://vizhub.com/viz/ef717a89e37a4d9285cebfa904790665). Future grouped, absolute stacked and normalized horizontal bars use the same country order, religious categories and color mapping. **Blocked on licensing; no repair or migration now.** Do not modify or regenerate data, or publish it anew. After clearance, separately verify suppressed values, religion-specific counts rather than country totals, denominators, category coverage and reproducible top-20 selection. Until then, retain Penguins and add X/Y axis labels in Q4.
+The checked-in public/datasets/pew-religion directory contains a CSV, generator and README. Intended reference: [Religions of Largest 20 Countries](https://vizhub.com/viz/ef717a89e37a4d9285cebfa904790665). Future grouped, absolute stacked and normalized horizontal bars use the same country order, religious categories and color mapping. **Blocked on licensing; no repair or migration now.** Do not modify or regenerate data, or publish it anew. After clearance, separately verify suppressed values, religion-specific counts rather than country totals, denominators, category coverage and reproducible top-20 selection. Q4 merged in #61 with Penguins retained.
 
-See [code audit and first wave](NEW_EXAMPLE_CODE_AUDIT.md).
+See the [next PR wave](POST_CLEANUP_PR_WAVE.md) for the five data reviews and their acceptance criteria.

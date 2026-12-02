@@ -1983,4 +1983,4 @@ So by the end of _Constructing Visualizations_, students have moved well beyond 
 
 ## Current execution priorities (2026-12-02)
 
-The [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md) and [code audit](NEW_EXAMPLE_CODE_AUDIT.md) prioritize Q1–Q13 cleanup of 022–040 before relevant new work. Add V5.6 ranked languages, V7.8 grouped languages, V7.9 linguistic composition, V8.6 language geography and V12.4 language explorer; see [dataset matrix](DATASET_EXAMPLE_MATRIX.md) for prerequisites and safeguards. Pew remains blocked on licensing.
+Q1–Q13 merged in #58–#70. The [next PR wave](POST_CLEANUP_PR_WAVE.md) prioritizes V76 and five independent data reviews. The [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md) tracks what each review unlocks. Pew remains blocked on licensing.

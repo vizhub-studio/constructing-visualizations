@@ -30,7 +30,9 @@ Static review, 2026-12-02, of all 19 entry components 022–040, the local Histo
 | 039 | Parent brush state and memoized scales are good; selected rows default to [] when unloaded, fake extents, brush rebuilt on every filter change. Separate brush install/cleanup and sync as in 022; memoized complete-case data and typed render helpers; test reset/resize. |
 | 040 | Inline three-source loading, raw casts, derived state lookup in loader, mixed map/bar/axis effects; zero count shown before loading. Keep raw inputs intact, derive joins and counts in memo, separate map and histogram layers, stable color domain; preserve keyboard selection and state-level (not county) semantics. |
 
-## First wave: independent cleanup PRs
+## First wave (merged)
+
+Q1 merged in #59, Q2 in #58, and Q3–Q13 in #60–#70 respectively. Browser and CI acceptance remains unverified here. See the [next PR wave](POST_CLEANUP_PR_WAVE.md) for follow-up.
 
 These are engineering tasks, not extra curriculum nodes. Each targets main, preserves permanent IDs, datasets and existing behavior except requested improvements, and includes relevant tests. No cross-example imports. Parallel where file scopes are disjoint.
 
