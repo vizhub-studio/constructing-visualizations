@@ -1,3 +1,5 @@
+import { Delaunay } from 'd3-delaunay';
+
 export interface Sample {
   x: number;
   y: number;
@@ -11,6 +13,7 @@ export interface Sample {
 export function makeLookup(points: Sample[], width: number, height: number, size: number) {
   const cells = new Map<number, Sample | null>();
   const columns = Math.ceil(width / size);
+  const delaunay = Delaunay.from(points, point => point.x, point => point.y);
   return (x: number, y: number) => {
     if (!(x >= 0 && y >= 0 && x < width && y < height)) return null;
     const col = Math.floor(x / size);
@@ -19,15 +22,8 @@ export function makeLookup(points: Sample[], width: number, height: number, size
     if (cells.has(key)) return cells.get(key) ?? null;
     const cx = (col * size + Math.min(width, (col + 1) * size)) / 2;
     const cy = (row * size + Math.min(height, (row + 1) * size)) / 2;
-    let best: Sample | null = null;
-    let distance = Infinity;
-    for (const point of points) {
-      const squared = (cx - point.x) ** 2 + (cy - point.y) ** 2;
-      if (squared < distance) {
-        best = point;
-        distance = squared;
-      }
-    }
+    // Same deterministic search seed as the overlay, including exact ties.
+    const best = points.length ? points[delaunay.find(cx, cy, 0)] : null;
     cells.set(key, best);
     return best;
   };
