@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { makeLookup } from './grid';
+import { renderOverlay } from './renderOverlay';
 import { pointer } from 'd3-selection';
 import { extent } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
@@ -42,6 +43,8 @@ export function QuantizedVoronoiTooltip() {
   const { data, error } = useMacroDataset();
   const { ref, dimensions: { width, height } } = useDimensions();
   const [cellSize, setCellSize] = useState(12);
+  const [showOverlay, setShowOverlay] = useState(false);
+  const overlay = useRef<SVGGElement>(null);
   const [cursor, setCursor] = useState<[number, number] | null>(null);
   const marks = useRef<SVGGElement>(null);
   const xAxis = useRef<SVGGElement>(null);
@@ -52,15 +55,26 @@ export function QuantizedVoronoiTooltip() {
   const rows = useMemo(() => data?.filter(row => Number.isFinite(+date(row)))
     .sort((a, b) => +date(a) - +date(b)) ?? null, [data]);
   const scales = useMemo(() => rows ? makeScales(rows, width, height) : null, [rows, width, height]);
-  const lookup = useMemo(() => {
+  const points = useMemo(() => {
     if (!rows || !scales) return null;
-    const points = series.filter(item => !active || active === item.label).flatMap(item =>
+    return series.filter(item => !active || active === item.label).flatMap(item =>
       rows.filter(row => Number.isFinite(item.value(row))).map(row => ({
         x: scales.x(date(row)) - left, y: scales.y(item.value(row)) - top,
         date: row.date, value: item.value(row), series: item.label, color: item.color,
       })));
-    return makeLookup(points, width - left - right, height - top - bottom, cellSize);
-  }, [rows, scales, width, height, cellSize, active]);
+  }, [rows, scales, active]);
+  const lookup = useMemo(() => points ? makeLookup(points, width - left - right, height - top - bottom, cellSize) : null, [points, width, height, cellSize]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'v' || event.repeat || (event.target instanceof HTMLElement && (event.target.matches('input, select, textarea, button') || event.target.isContentEditable))) return;
+      setShowOverlay(value => !value);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  useEffect(() => {
+    if (showOverlay && points && overlay.current) renderOverlay(overlay.current, points, width - left - right, height - top - bottom, cellSize);
+  }, [showOverlay, points, width, height, cellSize]);
   const sample = cursor && lookup ? lookup(cursor[0], cursor[1]) : null;
   useEffect(() => {
     if (scales && rows && marks.current) renderLines(marks.current, rows, scales, active);
@@ -87,6 +101,7 @@ export function QuantizedVoronoiTooltip() {
           <g ref={marks} /><g ref={xAxis} transform={'translate(0,' + (height - bottom) + ')'} />
           <g ref={yAxis} transform={'translate(' + left + ',0)'} />
           <g transform={'translate(' + left + ',' + top + ')'}>
+            {showOverlay && <g ref={overlay} data-testid="voronoi-overlay" pointerEvents="none" />}
             {sample && <circle cx={sample.x} cy={sample.y} r={5} fill={sample.color} stroke="white" />}
             <rect data-testid="lookup-area" width={width - left - right} height={height - top - bottom}
               fill="transparent" onPointerMove={event => setCursor(pointer(event.nativeEvent, event.currentTarget))}
