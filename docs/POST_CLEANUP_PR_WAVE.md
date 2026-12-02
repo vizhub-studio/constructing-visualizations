@@ -11,7 +11,7 @@ All PRs #58–#88 are accounted for: #58–#70 are the first 13 cleanup PRs, #71
 | #74 | Labeled marks and channels refinement |
 | #75 | Language census review: Åland 2020 ranked slice |
 | #76–#77 | Ranked population and basic histogram layout |
-| #78 | Star Wars structure passes; redistribution remains on hold |
+| #78 | Star Wars structure passes; subsequent license review confirms CC BY 3.0 |
 | #79–#80, #82 | Grouped, stacked and normalized bars migrated to existing Pew snapshot |
 | #81 | M49/WDI 2023 population join review |
 | #83, #85–#86 | Simple line, multiple lines, stacked area and streamgraph layout |
@@ -23,7 +23,7 @@ Pew: using the existing checked-in snapshot for 027–029 is authorized; the new
 
 ## Next wave: independently scoped PRs
 
-All target main. Do not stack branches. The first seven scopes are disjoint (the V56 lesson owns the registry/curriculum changes); subsequent new lessons allocate IDs against the current main after that registry change. No new numbered examples for engineering fixes or data reviews.
+All target main. Do not stack branches. The six remaining scopes are disjoint (the V56 lesson owns the registry/curriculum changes); subsequent new lessons allocate IDs against the current main after that registry change. No new numbered examples for engineering fixes or data reviews.
 
 | PR | Scope | Acceptance criteria |
 | --- | --- | --- |
@@ -32,7 +32,6 @@ All target main. Do not stack branches. The first seven scopes are disjoint (the
 | N3 | 038 county indicators | Replace Penguins with ACS poverty and CDC adult obesity/diabetes, 3,144 matched counties; preserve five-character FIPS, units, vintages and pairwise missing-value handling. Optional income only with 3,142 complete cases. |
 | N4 | 039 OpenRouter parallel coordinates | Use June 26 2026 snapshot, 335 eligible models; context tokens log, input/output USD per million tokens linear with shared zero-based price domain; retain 26 free models, exclude four negative-price records; preserve brushing. |
 | N5 | 037 treemap reconciliation | Compare merged implementation's actual observation year, labels, manifest and aggregation against #81's 2023 gate. Use 2023 or separately reproduce counts for the chosen year; missing leaves are not zero, exclude aggregates, reconcile region and root totals. |
-| N6 | Star Wars license evidence review | Inspect dataset-specific DOI release and permissions; record attribution and redistribution terms or explicit hold. No chart migration until cleared. |
 | N7 | Language comparison and composition gate | Review within-census sex/residence comparability, overlapping categories and denominators for V78/V79. Record pass or hold separately; no implementation of those lessons here. |
 
 ### N1: animated crossfiltering
@@ -47,4 +46,4 @@ Reference source: histogram.js in the public Iris example. Port the transition p
 
 ## Following lesson candidates
 
-Once N2 merges, V78 and V86 require their own data gates; V79 additionally requires V78 and validated composition. V124 needs V78/V86. V910 dendrogram, V912 circle packing, V913 icicle and V101 color-scale laboratory are pedagogically ready using existing hierarchy/encoding lessons. Allocate registry IDs sequentially in separate PRs; V914 follows V913. V83 migrant map, V94 county migration, V97 state choropleth, V111 performance benchmark and V141 overview/detail are candidates after source/coverage or benchmark design checks. V92/V93 remain blocked on Star Wars redistribution, not graph structure. Do not refresh Pew as part of this wave.
+Once N2 merges, V78 and V86 require their own data gates; V79 additionally requires V78 and validated composition. V124 needs V78/V86. V910 dendrogram, V912 circle packing, V913 icicle and V101 color-scale laboratory are pedagogically ready using existing hierarchy/encoding lessons. Allocate registry IDs sequentially in separate PRs; V914 follows V913. V83 migrant map, V94 county migration, V97 state choropleth, V111 performance benchmark and V141 overview/detail are candidates after source/coverage or benchmark design checks. N6 is complete via the standalone license-compliance PR; IDs N1–N5 and N7 are preserved. 035 Star Wars dataset substitution is now eligible for a separate implementation PR, with V92/V93 following the network baseline and retaining attribution. Do not refresh Pew as part of this wave.
