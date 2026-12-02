@@ -7,7 +7,11 @@ import { usePenguinsDataset, type PenguinRow } from './usePenguinsDataset';
 import { renderMarks, type HistogramBin } from './renderMarks';
 import { useDimensions } from './useDimensions';
 
-const margin = { top: 60, right: 30, bottom: 70, left: 80 };
+const margin = { top: 60, right: 20, bottom: 60, left: 80 };
+const titleFontSize = 20;
+const axisLabelFontSize = 14;
+const xAxisLabelOffset = 40;
+const yAxisLabelOffset = 40;
 const targetBinCount = 20;
 const binGap = 1;
 const xAxisTicks = 8;
@@ -63,32 +67,41 @@ export function BasicHistogram() {
     select(yAxisRef.current).call(axisLeft(yScale).ticks(yAxisTicks));
   }, [scales]);
 
+  const plotCenterX = margin.left + (size.width - margin.left - margin.right) / 2;
+  const plotCenterY = margin.top + (size.height - margin.top - margin.bottom) / 2;
+
   return (
     <div ref={containerRef} className="relative w-full h-full">
       <svg className="absolute inset-0 w-full h-full" role="img" aria-label="Histogram of Palmer Penguins body mass">
         {bins && scales && (
           <>
             <g ref={marksRef} className="marks" />
-            <g ref={xAxisRef} transform={'translate(0, ' + (size.height - margin.bottom) + ')'} />
-            <g ref={yAxisRef} transform={'translate(' + margin.left + ', 0)'} />
-            <text x={size.width / 2} y={margin.top / 2} textAnchor="middle" fontSize={20}>
+            <g className="axes">
+            <g className="x-axis" ref={xAxisRef} transform={'translate(0, ' + (size.height - margin.bottom) + ')'} />
+            <g className="y-axis" ref={yAxisRef} transform={'translate(' + margin.left + ', 0)'} />
+            </g>
+            <g className="labels">
+            <text className="title" x={size.width / 2} y={margin.top / 2} textAnchor="middle" fontSize={titleFontSize}>
               Palmer Penguins
             </text>
             <text
-              x={margin.left + (size.width - margin.left - margin.right) / 2}
-              y={size.height - margin.bottom + 44}
+              className="x-axis-label"
+              x={plotCenterX}
+              y={size.height - margin.bottom + xAxisLabelOffset}
               textAnchor="middle"
-              fontSize={14}
+              fontSize={axisLabelFontSize}
             >
               Body Mass (g)
             </text>
             <text
-              transform={'translate(' + (margin.left - 40) + ', ' + (margin.top + (size.height - margin.top - margin.bottom) / 2) + ') rotate(-90)'}
+              className="y-axis-label"
+              transform={`translate(${margin.left - yAxisLabelOffset}, ${plotCenterY}) rotate(-90)`}
               textAnchor="middle"
-              fontSize={14}
+              fontSize={axisLabelFontSize}
             >
               Count
             </text>
+            </g>
           </>
         )}
       </svg>
