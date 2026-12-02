@@ -1,25 +1,59 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
-import {geoAlbersUsa,geoPath} from 'd3-geo';
-import {scaleSequential} from 'd3-scale';
-import {csv,json} from 'd3-fetch';
-import {select} from 'd3-selection';
-import {useDimensions} from './useDimensions';
-import {orientCounties,countyId,type Counties,type CountyFeature} from './geo';
-interface CountyRow {GEOID:string;median_household_income:number}
-const income=(r:CountyRow)=>r.median_household_income;
-export function CountyChoropleth(){
- const [geo,setGeo]=useState<Counties|null>(null),[error,setError]=useState('');
- const [rows,setRows]=useState<CountyRow[]|null>(null);
- useEffect(()=>{let active=true;json<Counties>(import.meta.env.BASE_URL+'datasets/us-county-geometry/geojson-counties-fips.json').then(d=>{if(active&&d)setGeo(orientCounties(d));}).catch(e=>{if(active)setError(String(e));});
- csv<CountyRow>(import.meta.env.BASE_URL+'datasets/acs-5yr-county/acs_5yr_county.csv',r=>({...r,GEOID:r.GEOID,median_household_income:r.median_household_income?.trim()?Number(r.median_household_income):NaN})).then(d=>{if(active)setRows(d);}).catch(e=>{if(active)setError(String(e));});return()=>{active=false;};},[]);
- const {ref,dimensions:{width,height}}=useDimensions(),marks=useRef<SVGGElement>(null);
- const lookup=useMemo(()=>rows?new Map(rows.filter(r=>Number.isFinite(income(r))&&income(r)>0).map(r=>[r.GEOID.padStart(5,'0'),income(r)])):null,[rows]);
- const matched=geo&&lookup?geo.features.filter(f=>lookup.has(countyId(f))).length:0;
- useEffect(()=>{if(!geo||!marks.current||width<140||height<100||!lookup)return;
- const projection=geoAlbersUsa().fitExtent([[8,8],[width-8,height-8]],geo),path=geoPath(projection);
- const color=scaleSequential((t:number)=>'hsl(212,60%,'+(94-65*t)+'%)').domain([25000,125000]).clamp(true);
- const paths=select(marks.current).selectAll<SVGPathElement,CountyFeature>('path').data(geo.features,countyId).join('path').attr('d',f=>path(f)).attr('stroke','#fff').attr('stroke-width',.25).attr('fill',f=>{const v=lookup.get(countyId(f));return v===undefined?'#ccc':color(v);});
- paths.selectAll('title').data(f=>[countyId(f)+': '+(lookup.has(countyId(f))?'$'+lookup.get(countyId(f))?.toLocaleString():'No matching income')]).join('title').text(d=>d);
- },[geo,width,height,lookup]);
- return <main className="flex flex-col w-full h-full"><header className="p-2 font-semibold">County median household income — ACS 2019–2023</header><div ref={ref} className="relative flex-1 min-h-0"><svg className="absolute inset-0 w-full h-full" role="img" aria-label="County Choropleth"><g ref={marks}/></svg>{error&&<p>{error}</p>}</div><p className="text-xs p-2">Light $25k → dark $125k (clamped); gray = unmatched. {matched} / {geo?.features.length??0} features matched by FIPS. Boundary vintage unverified; not exact 2023 geography.</p></main>;
+import { useEffect, useMemo, useRef } from 'react';
+import { geoAlbersUsa, geoPath } from 'd3-geo';
+import { scaleSequential } from 'd3-scale';
+import { select } from 'd3-selection';
+import { useCountyIncome } from './useCountyIncome';
+import { useCountyGeometry } from './useCountyGeometry';
+import { countyId, type CountyFeature } from './geo';
+import { useDimensions } from './useDimensions';
+
+const ticks = [25000, 50000, 75000, 100000, 125000];
+const color = scaleSequential((t: number) => `hsl(212,60%,${94 - 65*t}%)`).domain([25000,125000]).clamp(true);
+const missing = '#ccc';
+const padding = 8;
+
+function renderCounties(layer: SVGGElement, features: CountyFeature[], lookup: Map<string, number>, path: (f: CountyFeature) => string | null) {
+  const paths = select(layer).selectAll<SVGPathElement, CountyFeature>('path')
+    .data(features, countyId).join('path').attr('d', path)
+    .attr('stroke', 'white').attr('stroke-width', 0.25)
+    .attr('fill', feature => {
+      const value = lookup.get(countyId(feature));
+      return value === undefined ? missing : color(value);
+    });
+  paths.selectAll('title').data(feature => {
+    const id = countyId(feature), value = lookup.get(id);
+    return [id + ': ' + (value === undefined ? 'No income data' : '$' + value.toLocaleString('en-US'))];
+  }).join('title').text(label => label);
+}
+
+export function CountyChoropleth() {
+  const { data: geometry, error: geometryError } = useCountyGeometry();
+  const { data: rows, error: incomeError } = useCountyIncome();
+  const { ref, dimensions: { width, height } } = useDimensions();
+  const layer = useRef<SVGGElement>(null);
+  const lookup = useMemo(() => rows && new Map(rows
+    .filter(row => Number.isFinite(row.median_household_income) && row.median_household_income > 0)
+    .map(row => [row.GEOID.padStart(5,'0'), row.median_household_income])), [rows]);
+  const matched = useMemo(() => geometry && lookup && geometry.features.filter(f => lookup.has(countyId(f))).length, [geometry, lookup]);
+  const path = useMemo(() => {
+    if (!geometry?.features.length || width <= 2*padding || height <= 2*padding) return null;
+    return geoPath(geoAlbersUsa().fitExtent([[padding,padding], [width-padding,height-padding]], geometry));
+  }, [geometry, width, height]);
+  useEffect(() => {
+    if (geometry && path && lookup && layer.current) renderCounties(layer.current, geometry.features, lookup, path);
+  }, [geometry, lookup, path]);
+  const error = geometryError || incomeError;
+  return <main className="flex flex-col w-full h-full">
+    <h1 className="p-2 font-semibold">County median household income, ACS 2019–2023</h1>
+    <div ref={ref} className="relative flex-1 min-h-0">
+      {error ? <p role="alert">{error}</p> : !lookup || !geometry ? <p>Loading counties…</p> :
+      <svg width={width} height={height} role="img" aria-label="Median household income by county"><g ref={layer} /></svg>}
+    </div>
+    <ul aria-label="Median household income legend" className="flex flex-wrap gap-x-3 px-2 text-sm">
+      {ticks.map((value,i) => <li key={value}><span aria-hidden="true" style={{background:color(value)}} className="inline-block w-4 h-3 border" />
+        {' '}{i === 0 ? '≤' : i === ticks.length-1 ? '≥' : ''}${value/1000}k</li>)}
+      <li><span aria-hidden="true" style={{background:missing}} className="inline-block w-4 h-3" /> No income data</li>
+    </ul>
+    <p className="text-xs p-2">{matched !== null && geometry && `${matched} / ${geometry.features.length} features matched by FIPS. `}Historical boundary vintage unverified.</p>
+  </main>;
 }
