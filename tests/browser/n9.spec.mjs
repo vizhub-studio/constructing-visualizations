@@ -8,7 +8,11 @@ test('Episode IV network with weighted links and visible credit', async ({ page 
   await page.goto(example);
   await expect(page.locator('svg circle')).toHaveCount(22);
   await expect(page.locator('svg line')).toHaveCount(60);
-  await expect(page.locator('.summary')).toContainText('22 characters, 60 links');
+  await expect(page.locator('.summary')).toHaveCount(0);
+  await expect(page.locator('svg text')).toHaveCount(0);
+  await expect(page.locator('svg circle[fill="#000"]')).toHaveCount(22);
+  await expect(page.locator('svg circle title')).toHaveCount(22);
+  await expect(page.locator('.credit')).toContainText('Evelina Gabasova');
   await expect(page.locator('.credit a', { hasText: 'CC BY 3.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/3.0/');
   const widths = await page.locator('svg line').evaluateAll(lines => lines.map(line => Number(line.getAttribute('stroke-width'))));
   expect(Math.max(...widths)).toBeGreaterThan(Math.min(...widths));

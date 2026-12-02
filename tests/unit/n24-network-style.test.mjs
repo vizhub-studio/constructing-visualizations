@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const source = readFileSync(new URL('../../src/examples/035-force-directed-network/ForceDirectedNetwork.tsx', import.meta.url), 'utf8');
+test('network uses black nodes, tooltips and no labels or summary', () => {
+  assert.match(source, /const nodeColor = '#000'/);
+  assert.doesNotMatch(source, /SVGTextElement|className="summary|<text/);
+  assert.match(source, /circles\.selectAll\('title'\)/);
+  for (const credit of ['Evelina Gabasova', '10.5281/zenodo.1411479', 'CC BY 3.0']) assert.ok(source.includes(credit));
+});
