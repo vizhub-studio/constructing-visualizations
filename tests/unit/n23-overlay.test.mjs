@@ -11,3 +11,9 @@ test('overlay covers clipped cells and agrees with lookup at centers', () => {
     for (const c of cells) assert.equal(c.sample, lookup(c.x + c.width / 2, c.y + c.height / 2));
   }
 });
+
+test('exact ties resolve to the same point as the lookup', () => {
+  const points = [{ x: 0, y: 2, color: 'red' }, { x: 4, y: 2, color: 'blue' }];
+  const [cell] = overlayCells(points, 4, 4, 4);
+  assert.equal(cell.sample, makeLookup(points, 4, 4, 4)(2, 2));
+});

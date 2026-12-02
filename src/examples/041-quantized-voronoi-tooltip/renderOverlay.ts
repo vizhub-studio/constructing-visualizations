@@ -6,11 +6,10 @@ export function overlayCells(points: Sample[], width: number, height: number, si
   if (!points.length || width <= 0 || height <= 0) return [];
   const delaunay = Delaunay.from(points, p => p.x, p => p.y);
   const cells = [];
-  let nearest = 0;
   for (let y = 0; y < height; y += size) {
     for (let x = 0; x < width; x += size) {
       const w = Math.min(size, width - x), h = Math.min(size, height - y);
-      nearest = delaunay.find(x + w / 2, y + h / 2, nearest);
+      const nearest = delaunay.find(x + w / 2, y + h / 2, 0);
       cells.push({ x, y, width: w, height: h, sample: points[nearest] });
     }
   }
