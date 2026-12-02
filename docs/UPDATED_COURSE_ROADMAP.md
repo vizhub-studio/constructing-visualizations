@@ -703,7 +703,7 @@ This chapter can unify several forms of **relationships and structural navigatio
 
 ## Example 9.1 — Force-directed Star Wars network
 
-Use the existing **Star Wars social network dataset**.
+Use the existing **Star Wars social network dataset** (Episode IV, CC BY 3.0). Include the author, DOI, license link and adaptation notice; see [dataset license](../public/datasets/starwars-social-network/LICENSE.md).
 
 Represent:
 
@@ -1992,4 +1992,4 @@ Q1–Q13 merged in #58–#70. The [next PR wave](POST_CLEANUP_PR_WAVE.md) priori
 
 ## December 2 execution reconciliation
 
-PRs #58–#88 are merged. Source registration is 41 examples (42 planned of 83). V76 is 041; sidebar navigation, layout follow-ups, existing-snapshot Pew migration and world population treemap are merged. See [execution DAG](UNIFIED_COURSE_EXAMPLE_DAG.md), [dataset matrix](DATASET_EXAMPLE_MATRIX.md) and [next PR wave](POST_CLEANUP_PR_WAVE.md) for current gates. No runtime or publication acceptance is inferred. Star Wars redistribution and newer Pew refresh remain held.
+PRs #58–#88 are merged. Source registration is 41 examples (42 planned of 83). V76 is 041; sidebar navigation, layout follow-ups, existing-snapshot Pew migration and world population treemap are merged. See [execution DAG](UNIFIED_COURSE_EXAMPLE_DAG.md), [dataset matrix](DATASET_EXAMPLE_MATRIX.md) and [next PR wave](POST_CLEANUP_PR_WAVE.md) for current gates. No runtime or publication acceptance is inferred. Star Wars licensing is resolved for the verified CC BY 3.0 dataset; retain attribution in every downstream lesson. Newer Pew refresh remains held. N6 is complete, leaving six upcoming scopes.
