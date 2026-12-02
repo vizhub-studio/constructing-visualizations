@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { bin, extent } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
-import { brushX, brushSelection, type D3BrushEvent } from 'd3-brush';
+import { brushX, brushSelection, type BrushBehavior, type D3BrushEvent } from 'd3-brush';
 import { scaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
 import { useDimensions } from './useDimensions';
@@ -29,6 +29,7 @@ export function Histogram({ data, filteredData, value, label, interval, onInterv
   const brushLayer = useRef<SVGGElement>(null);
   const onIntervalRef = useRef(onInterval);
   useEffect(() => { onIntervalRef.current = onInterval; }, [onInterval]);
+  const behaviorRef = useRef<BrushBehavior<unknown> | null>(null);
   const plot = useMemo(() => {
     const validData = data.filter(d => Number.isFinite(value(d)));
     const [min, max] = extent(validData, value);
@@ -49,25 +50,25 @@ export function Histogram({ data, filteredData, value, label, interval, onInterv
     select(yAxis.current).call(axisLeft(plot.y).ticks(4));
   }, [plot, selected]);
 
-  // Keep the brush behavior stable while selected records change. Move the
-  // overlay only when a resize or external state update actually changes it.
-  const behavior = useMemo(() => {
-    if (!plot) return null;
-    return brushX<unknown>()
+  // Install the brush once per plot size, reading the latest callback from a
+  // ref so re-renders with new selected records do not rebuild the behavior.
+  useEffect(() => {
+    if (!plot || !brushLayer.current) return;
+    const layer=select(brushLayer.current);
+    const behavior=brushX<unknown>()
       .extent([[margin.left, margin.top], [width-margin.right, height-margin.bottom]])
       .on('brush end', (event: D3BrushEvent<unknown>) => {
         if (!event.sourceEvent) return;
         const pixels=event.selection as Interval|null;
         onIntervalRef.current(pixels?[plot.x.invert(pixels[0]),plot.x.invert(pixels[1])]:null);
       });
-  }, [plot, width, height]);
-  useEffect(() => {
-    if (!behavior || !brushLayer.current) return;
-    const layer=select(brushLayer.current);
+    behaviorRef.current=behavior;
     layer.call(behavior);
-    return () => { layer.on('.brush', null); };
-  }, [behavior]);
+    return () => { layer.on('.brush', null); behaviorRef.current=null; };
+  }, [plot, width, height]);
+  // Move the overlay only when a resize or external state update changes it.
   useEffect(() => {
+    const behavior=behaviorRef.current;
     if (!behavior || !plot || !brushLayer.current) return;
     const layer=select(brushLayer.current);
     const current=brushSelection(brushLayer.current) as Interval|null;
@@ -75,7 +76,7 @@ export function Histogram({ data, filteredData, value, label, interval, onInterv
     if (current===null&&next===null) return;
     if (current&&next&&current.every((v,i)=>Math.abs(v-next[i])<0.001)) return;
     layer.call(behavior.move,next);
-  }, [behavior, plot, interval]);
+  }, [plot, interval]);
 
   return <div ref={ref} className="relative w-full h-full min-h-[180px]">
     <svg className="absolute inset-0 w-full h-full" role="img" aria-label={label + ' histogram'}>

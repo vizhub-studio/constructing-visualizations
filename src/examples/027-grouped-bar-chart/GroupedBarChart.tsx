@@ -11,7 +11,7 @@ export function GroupedBarChart(){
  const data=usePenguinsDataset();const {ref,dimensions:{width,height}}=useDimensions();
  const marks=useRef<SVGGElement>(null),xAxis=useRef<SVGGElement>(null),yAxis=useRef<SVGGElement>(null),legend=useRef<SVGGElement>(null);
  const chart=useMemo(()=>{if(!data)return null;const groups=[...new Set(data.map(island))].sort(),keys=[...new Set(data.map(species))].sort();const counts=rollup(data,rows=>rows.length,island,species);const bars:Bar[]=[];
- for(const group of groups){let running=0;for(const key of keys){const n=counts.get(group)?.get(key)??0;const v=n;bars.push({group,key,y0:0,y1:v});running+=v;}}
+ for(const group of groups){for(const key of keys){const n=counts.get(group)?.get(key)??0;bars.push({group,key,y0:0,y1:n});}}
  return {groups,keys,bars};},[data]);
  useEffect(()=>{if(!chart||!marks.current||!xAxis.current||!yAxis.current||!legend.current||width<150||height<180)return;
  const {groups,keys,bars}=chart;const x=scaleBand<string>().domain(groups).range([55,width-16]).padding(.2);

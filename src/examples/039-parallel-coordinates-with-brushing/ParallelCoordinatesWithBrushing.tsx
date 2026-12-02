@@ -19,7 +19,7 @@ export function ParallelCoordinatesWithBrushing(){
  groups.each(function(f,i){const g=select(this),y=ys[i];g.selectAll<SVGGElement,unknown>('g.ticks').data([null]).join('g').attr('class','ticks').call(axisLeft(y).ticks(5));
  g.selectAll('text.label').data([f]).join('text').attr('class','label').attr('y',20).attr('text-anchor','middle').attr('font-size',10).text(d=>d.label);
  const b=brushY().extent([[-12,40],[12,height-30]]).on('end',(event:D3BrushEvent<unknown>)=>{if(!event.sourceEvent)return;const v=event.selection as [number,number]|null;setFilters(old=>{const next={...old};if(v)next[f.label]=[y.invert(v[1]),y.invert(v[0])];else delete next[f.label];return next;});});
- const overlay=g.selectAll<SVGGElement,unknown>('g.brush').data([null]).join('g').attr('class','brush').call(b);
+ const overlay=g.selectAll<SVGGElement,unknown>('g.brush').data<unknown>([null]).join('g').attr('class','brush').call(b);
  const range=filters[f.label];overlay.call(b.move,range?[y(range[1]),y(range[0])]:null);
  });
  },[scales,height,filters]);
