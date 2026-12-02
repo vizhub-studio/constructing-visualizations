@@ -1,28 +1,64 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
-import {extent} from 'd3-array';
-import {axisBottom,axisLeft} from 'd3-axis';
-import {scaleLinear,scaleUtc} from 'd3-scale';
-import {select} from 'd3-selection';
-import {line} from 'd3-shape';
-import {csv} from 'd3-fetch';
-import {useDimensions} from './useDimensions';
-interface MacroRow {date:string;fed_funds_rate:number;unemployment_rate:number;treasury_10y:number}
-const number=(s:string|undefined)=>s?.trim()?Number(s):NaN;
-const date=(r:MacroRow)=>new Date(r.date+'T00:00:00Z');
-const series=[{label:'Unemployment rate',value:(r:MacroRow)=>r.unemployment_rate,color:'#4c78a8'}];
-export function SimpleLineChart(){
- const [data,setData]=useState<MacroRow[]|null>(null),[error,setError]=useState('');
- useEffect(()=>{let active=true;csv<MacroRow>(import.meta.env.BASE_URL+'datasets/fred-macro/fred_macro.csv',r=>({...r,date:r.date,fed_funds_rate:number(r.fed_funds_rate),unemployment_rate:number(r.unemployment_rate),treasury_10y:number(r.treasury_10y)})).then(rows=>{if(active)setData(rows);}).catch(e=>{if(active)setError(String(e));});return()=>{active=false;};},[]);
- const {ref,dimensions:{width,height}}=useDimensions();
- const marks=useRef<SVGGElement>(null),xAxis=useRef<SVGGElement>(null),yAxis=useRef<SVGGElement>(null),legend=useRef<SVGGElement>(null);
- const rows=useMemo(()=>data?.filter(r=>Number.isFinite(+date(r))).slice().sort((a,b)=>+date(a)-+date(b))??null,[data]);
- useEffect(()=>{if(!rows?.length||!marks.current||!xAxis.current||!yAxis.current||!legend.current||width<160||height<160)return;
- const [a,b]=extent(rows,date);if(!a||!b)return;
- const values=series.flatMap(s=>rows.map(s.value)).filter(Number.isFinite);if(!values.length)return;
- const x=scaleUtc().domain([a,b]).range([55,width-18]),y=scaleLinear().domain([Math.min(0,...values),Math.max(...values)]).nice().range([height-42,62]);
- select(marks.current).selectAll<SVGPathElement,typeof series[number]>('path').data(series).join('path').attr('fill','none').attr('stroke',s=>s.color).attr('stroke-width',2).attr('d',s=>line<MacroRow>().defined(r=>Number.isFinite(s.value(r))).x(r=>x(date(r))).y(r=>y(s.value(r)))(rows));
- select(xAxis.current).call(axisBottom(x).ticks(5));select(yAxis.current).call(axisLeft(y).ticks(5).tickFormat(v=>String(v)+'%'));
- select(legend.current).selectAll<SVGTextElement,typeof series[number]>('text').data(series).join('text').attr('x',(_,i)=>55+i*(width-70)/series.length).attr('y',44).attr('font-size',12).attr('fill',s=>s.color).text(s=>s.label);
- },[rows,width,height]);
- return <div ref={ref} className="relative w-full h-full"><svg className="absolute inset-0 w-full h-full" role="img" aria-label="Simple Line Chart of monthly US rates from FRED"><text x={width/2} y={22} textAnchor="middle">US monthly rates (FRED)</text><g ref={legend}/><g ref={marks}/><g ref={xAxis} transform={'translate(0,'+(height-42)+')'}/><g ref={yAxis} transform="translate(55,0)"/></svg>{error&&<p>{error}</p>}</div>;
+import { useEffect, useMemo, useRef } from 'react';
+import { extent } from 'd3-array';
+import { axisBottom, axisLeft } from 'd3-axis';
+import { scaleUtc, scaleLinear } from 'd3-scale';
+import { select } from 'd3-selection';
+import { line } from 'd3-shape';
+import { useMacroDataset, type MacroRow } from './useMacroDataset';
+import { useDimensions } from './useDimensions';
+
+const left = 62, right = 22, top = 12, bottom = 48;
+const date = (row: MacroRow) => new Date(row.date + 'T00:00:00Z');
+const unemployment = (row: MacroRow) => row.unemployment_rate;
+
+function makeScales(rows: MacroRow[], width: number, height: number) {
+  const [first, last] = extent(rows, date);
+  const [minimum, maximum] = extent(rows.map(unemployment).filter(Number.isFinite));
+  if (!first || !last || minimum === undefined || maximum === undefined || width <= left + right || height <= top + bottom) return null;
+  return {
+    x: scaleUtc().domain([first, last]).range([left, width - right]),
+    y: scaleLinear().domain([Math.min(0, minimum), maximum]).nice().range([height - bottom, top]),
+  };
+}
+
+type Scales = NonNullable<ReturnType<typeof makeScales>>;
+
+function renderLine(layer: SVGGElement, rows: MacroRow[], { x, y }: Scales) {
+  const path = line<MacroRow>().defined(row => Number.isFinite(unemployment(row)))
+    .x(row => x(date(row))).y(row => y(unemployment(row)));
+  select(layer).selectAll<SVGPathElement, MacroRow[]>('path').data([rows]).join('path')
+    .attr('stroke', 'black').attr('stroke-width', 2).attr('fill', 'none').attr('d', path);
+}
+
+export function SimpleLineChart() {
+  const { data, error } = useMacroDataset();
+  const { ref, dimensions: { width, height } } = useDimensions();
+  const marks = useRef<SVGGElement>(null);
+  const xAxis = useRef<SVGGElement>(null);
+  const yAxis = useRef<SVGGElement>(null);
+  
+  const rows = useMemo(() => data?.filter(row => Number.isFinite(+date(row)))
+    .sort((a, b) => +date(a) - +date(b)) ?? null, [data]);
+  const scales = useMemo(() => rows ? makeScales(rows, width, height) : null, [rows, width, height]);
+  useEffect(() => {
+    if (scales && rows && marks.current) renderLine(marks.current, rows, scales);
+  }, [rows, scales]);
+  useEffect(() => {
+    if (!scales || !xAxis.current || !yAxis.current) return;
+    select(xAxis.current).call(axisBottom(scales.x).ticks(5));
+    select(yAxis.current).call(axisLeft(scales.y).ticks(5).tickFormat(value => value + '%'));
+  }, [scales]);
+  return <main className="w-full h-full flex flex-col">
+    <h1 className="text-center text-xl">US monthly unemployment rate (FRED)</h1>
+    
+    <div ref={ref} className="relative flex-1 min-h-0">
+      {error ? <p role="alert">{error}</p> : !rows ? <p>Loading rates…</p> : !scales ? null :
+        <svg width={width} height={height} role="img" aria-label="Monthly US unemployment rate">
+          <text x={(left + width - right) / 2} y={height - 5} textAnchor="middle" fontSize={14}>Date</text>
+        <text transform={`translate(14,${(top + height - bottom) / 2}) rotate(-90)`} textAnchor="middle" fontSize={14}>Unemployment Rate (%)</text>
+          <g ref={marks} /><g ref={xAxis} transform={'translate(0,' + (height - bottom) + ')'} />
+          <g ref={yAxis} transform={'translate(' + left + ',0)'} />
+        </svg>}
+    </div>
+  </main>;
 }
