@@ -759,5 +759,22 @@
     "prerequisites": [
       "A036"
     ]
+  },
+  {
+    "id": "045",
+    "title": "Circle Packing",
+    "directory": "src/examples/045-circle-packing",
+    "component": "CirclePacking",
+    "chapter": 9,
+    "teachingOrder": 120,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V912",
+    "prerequisites": [
+      "A036"
+    ]
   }
 ]
