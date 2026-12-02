@@ -19,6 +19,7 @@ import { ScatterPlotAndBarChart } from './017-scatter-plot-and-bar-chart/Scatter
 import { BrushScatterToBars } from './018-brush-scatter-to-bars/BrushScatterToBars';
 import { SingleHistogram } from './019-single-histogram/SingleHistogram';
 import { BasicHistogram } from './020-basic-histogram/BasicHistogram';
+import { SmallMultiplesHistograms } from './021-small-multiples-histograms/SmallMultiplesHistograms';
 
 import { HistogramWithBrushing } from './022-histogram-with-brushing/HistogramWithBrushing';
 import { CrossfilteredHistograms } from './023-crossfiltered-histograms/CrossfilteredHistograms';
@@ -148,6 +149,11 @@ export const examples: Example[] = [
     id: '20',
     name: 'Basic Histogram',
     component: BasicHistogram,
+  },
+  {
+    id: '21',
+    name: 'Small Multiples Histograms',
+    component: SmallMultiplesHistograms,
   },
   { id: '22', name: 'Histogram with Brushing', component: HistogramWithBrushing },
   { id: '23', name: 'Crossfiltered Histograms', component: CrossfilteredHistograms },

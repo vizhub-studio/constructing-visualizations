@@ -260,6 +260,19 @@
     }
   },
   {
+    "id": "021",
+    "title": "Small Multiples Histograms",
+    "directory": "src/examples/021-small-multiples-histograms",
+    "component": "SmallMultiplesHistograms",
+    "chapter": 6,
+    "teachingOrder": 21,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    }
+  },
+  {
     "id": "022",
     "title": "Histogram with Brushing",
     "directory": "src/examples/022-histogram-with-brushing",
