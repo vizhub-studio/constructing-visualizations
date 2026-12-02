@@ -46,24 +46,21 @@ per episode: 1→(38/135), 2→(33/101), 3→(25/65), 4→(22/60), 5→(21/55),
 ### Source
 
 ```
-https://github.com/evelinag/StarWars-social-network
-  networks/starwars-episode-{1-7}-interactions-allCharacters.json
-  networks/starwars-full-interactions-allCharacters.json
+https://github.com/evelinag/star-wars-network-data/tree/1.0.1
+  starwars-episode-{1-7}-interactions-allCharacters.json
+  starwars-full-interactions-allCharacters.json
 ```
 
 Evelina Gabasova extracted the networks from the film scripts using the
 Stanford Named Entity Recognizer: an interaction occurs when two characters
-appear in the same scene. The `-allCharacters` variants include characters with
-zero interactions within an episode, making skeleton comparisons across
-episodes possible (e.g., Luke, Leia, and Han appear even in prequel-only
-analysis windows).
+appear in the same scene. The `-allCharacters` variants supplement speaking interactions with R2-D2 and Chewbacca mentions.
 
 ### Processing Steps
 
 1. **Download** the 8 JSON network files from GitHub (raw.githubusercontent).
 2. **Flatten** `nodes`, `links` (which reference nodes by index) into named
    edge records with `episode` tags.
-3. **Write** edge and node CSVs, one file per episode plus `all`.
+3. **Write** two combined CSVs, with episode identifiers including `all`.
 
 ### Prerequisites
 
@@ -91,4 +88,4 @@ node fetch-starwars.mjs
 
 ## License
 
-Data by Evelina Gabasova, *Star Wars social network* (2016), DOI 10.5281/zenodo.1411479. The upstream data README requests attribution. See the [episode and redistribution review](../../../docs/data-reviews/star-wars.md) before packaging the data with a lesson.
+Data: Evelina Gabasova, *Star Wars social network* (2016), version 1.0.1, [DOI 10.5281/zenodo.1411479](https://doi.org/10.5281/zenodo.1411479), [CC BY 3.0 Unported](https://creativecommons.org/licenses/by/3.0/). Adapted from JSON to CSV; episode tags added and numeric link indices resolved to names. Both CSVs match regenerated content from the licensed release byte-for-byte. See [LICENSE.md](LICENSE.md) for redistribution and lesson-credit requirements and the [episode review](../../../docs/data-reviews/star-wars.md) for provenance.

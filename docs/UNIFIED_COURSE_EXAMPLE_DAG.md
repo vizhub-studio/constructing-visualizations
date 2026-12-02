@@ -395,7 +395,6 @@ flowchart TD
   M --> N3["N3: 038 county indicators"]
   M --> N4["N4: 039 OpenRouter"]
   M --> N5["N5: 037 population year reconciliation"]
-  M --> N6["N6: Star Wars license evidence"]
   M --> N7["N7: Language comparison and composition review"]
   N2 --> V78
   N7 --> V78
@@ -405,10 +404,12 @@ flowchart TD
   G["Geographic concordance gate"] --> V86
   V78 --> V124
   V86 --> V124
-  N6 --> S["035 and V92/V93 if cleared"]
+  L["Star Wars license and structure cleared"] --> S["035 Episode IV substitution"]
+  S --> V92
+  S --> V93
 ```
 
-N1 ports the reference animation from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) into 023 without changing data or brush semantics. N5 reconciles #81's 2023 review with #88's implementation. V76 is implemented, not a future task. Pew 027–029 use the existing snapshot; refreshing the dataset remains blocked on licensing. V79 requires mutually exclusive categories and a validated denominator; V86 requires verified geometry and country concordance. CI, browser verification, recording and publication are tracked separately.
+N1 ports the reference animation from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) into 023 without changing data or brush semantics. N5 reconciles #81's 2023 review with #88's implementation. V76 is implemented, not a future task. N6 is completed outside the upcoming wave; CC BY 3.0 evidence and attribution are recorded in the dataset notice. Six scopes remain, retaining N7 as a stable ID. Pew 027–029 use the existing snapshot; refreshing the dataset remains blocked on licensing. V79 requires mutually exclusive categories and a validated denominator; V86 requires verified geometry and country concordance. CI, browser verification, recording and publication are tracked separately.
 
 ## Validation
 

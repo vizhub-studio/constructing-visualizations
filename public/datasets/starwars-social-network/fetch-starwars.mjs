@@ -4,14 +4,17 @@
  * fetch-starwars.mjs
  *
  * Downloads the Star Wars character interaction networks from Evelina
- * Gabasova's open-source "StarWars-social-network" repository (GitHub) and
+ * Gabasova's licensed star-wars-network-data release 1.0.1 and
  * converts them into tidy CSV edge/node files.
  *
  * The network is built from the movie scripts: two characters are connected
  * when they interact on screen; edge weights count shared scenes.
  *
  * Source:
- *   https://github.com/evelinag/StarWars-social-network/tree/master/networks
+ *   https://doi.org/10.5281/zenodo.1411479
+ *   CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+ *   https://github.com/evelinag/star-wars-network-data/tree/1.0.1
+ * Retain LICENSE.md alongside the converted CSVs.
  *
  * Output:
  *   starwars_edges.csv  (episode 1-7 + "all", source_char, target_char, value)
@@ -25,7 +28,7 @@ import { join } from "node:path";
 
 const WORK_DIR = new URL(".", import.meta.url).pathname;
 const BASE =
-  "https://raw.githubusercontent.com/evelinag/StarWars-social-network/master/networks";
+  "https://raw.githubusercontent.com/evelinag/star-wars-network-data/1.0.1";
 
 const EPISODES = [1, 2, 3, 4, 5, 6, 7];
 const USER_AGENT = "Mozilla/5.0";

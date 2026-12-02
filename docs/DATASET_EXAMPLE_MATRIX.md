@@ -21,7 +21,7 @@ Planning snapshot 2026-12-02. Candidate uses from the repository dataset invento
 | BTS Airline Routes | V96/V123, domestic first; global coverage separate gate |
 | NYC Taxi Trips | OD matrix/flows and performance candidates |
 | NOAA Storm Events | 040 monthly reports linked to state geography |
-| Star Wars Network | 035 subset after validation, V92/V93 interactive network/matrix |
+| Star Wars Network | 035 Episode IV subset approved for integration, V92/V93 interactive network/matrix; CC BY 3.0 attribution required |
 | Programming Languages Influence | Directed graph extension |
 | NASA Exoplanets | 039 candidate, log scales and multivariate analysis |
 | OpenRouter Models | 039 candidate, pricing and model comparisons |
@@ -48,7 +48,7 @@ Pedagogical edges are in course-curriculum.json; data gates are separate and do 
 ## Merged dataset reviews
 
 - [Language census](data-reviews/language-census.md) (#75): Åland 2020 ranked slice ready for V56; composition and geography still gated.
-- [Star Wars](data-reviews/star-wars.md) (#78): Episode IV graph passes; redistribution permission unresolved.
+- [Star Wars](data-reviews/star-wars.md) (#78): Episode IV graph passes; subsequent review verifies CC BY 3.0 release provenance, including exact CSV reproduction. Include dataset credit in lessons and exports.
 - [M49 population](data-reviews/m49-population.md) (#81): 2023 join validated; #88 treemap merged, year and coverage reconciliation scoped.
 - [County indicators](data-reviews/county-indicators.md) (#84): 3,144 joined counties, poverty/obesity/diabetes selected for 038.
 - [Parallel coordinates](data-reviews/parallel-coordinates.md) (#87): OpenRouter snapshot selected for 039, 335 eligible models.
