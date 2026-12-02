@@ -4,69 +4,83 @@ import { axisBottom, axisLeft } from 'd3-axis';
 import { scaleBand, scaleLinear, scaleOrdinal } from 'd3-scale';
 import { select } from 'd3-selection';
 import { useDimensions } from './useDimensions';
-import { usePenguinsDataset, type PenguinRow } from './usePenguinsDataset';
+import { useReligionDataset, type ReligionRow } from './useReligionDataset';
 
-const left = 60, right = 18, top = 66, bottom = 46;
-const island = (row: PenguinRow) => row.island;
-const species = (row: PenguinRow) => row.species;
-const palette = ['#4c78a8', '#f58518', '#54a24b'];
+const margin = { left: 85, right: 20, top: 100, bottom: 60 };
+const { left, right, top, bottom } = margin;
+const titleFontSize = 20;
+const axisLabelFontSize = 14;
+const xAxisLabelOffset = 40;
+const yAxisLabelOffset = 50;
+const country = (row: ReligionRow) => row.iso3;
+const religion = (row: ReligionRow) => row.religion;
+const palette = ['#4c78a8', '#f58518', '#54a24b', '#e45756', '#72b7b2', '#b279a2', '#eeca3b'];
 
-function countPenguins(data: PenguinRow[]) {
-  const counts = rollup(data, rows => rows.length, island, species);
-  const islands = Array.from(counts.keys()).sort();
-  const speciesKeys = Array.from(new Set(data.map(species))).sort();
-  const bars = islands.flatMap(group => speciesKeys.map(key => ({
+function religionPopulations(data: ReligionRow[]) {
+  const totals = rollup(data, rows => rows[0].population, country);
+  const countries = [...totals.keys()].sort((a, b) => totals.get(b)! - totals.get(a)! || a.localeCompare(b)).slice(0, 10);
+  const religionKeys = [...new Set(data.map(religion))].sort();
+  const counts = rollup(data, rows => rows[0].population * rows[0].share / 100, country, religion);
+  const bars = countries.flatMap(group => religionKeys.map(key => ({
     group, key, low: 0, high: counts.get(group)?.get(key) ?? 0,
   })));
-  return { islands, speciesKeys, bars };
+  return { countries, religionKeys, bars };
 }
 
-type Model = ReturnType<typeof countPenguins>;
+type Model = ReturnType<typeof religionPopulations>;
 
 function makeScales(model: Model, width: number, height: number) {
-  const x = scaleBand<string>().domain(model.islands).range([left, width - right]).padding(0.2);
-  const withinIsland = scaleBand<string>().domain(model.speciesKeys).range([0, x.bandwidth()]).padding(0.08);
+  const x = scaleBand<string>().domain(model.countries).range([left, width - right]).padding(0.2);
+  const withinCountry = scaleBand<string>().domain(model.religionKeys).range([0, x.bandwidth()]).padding(0.08);
   const y = scaleLinear().domain([0, Math.max(...model.bars.map(bar => bar.high))]).nice().range([height - bottom, top]);
-  const color = scaleOrdinal<string, string>().domain(model.speciesKeys).range(palette);
-  return { x, y, color, withinIsland };
+  const color = scaleOrdinal<string, string>().domain(model.religionKeys).range(palette);
+  return { x, y, color, withinCountry };
 }
 
 function renderBars(layer: SVGGElement, model: Model, scales: ReturnType<typeof makeScales>) {
-  const { x, y, color, withinIsland } = scales;
+  const { x, y, color, withinCountry } = scales;
   select(layer).selectAll<SVGRectElement, Model['bars'][number]>('rect')
     .data(model.bars, bar => bar.group + ':' + bar.key).join('rect')
-    .attr('x', bar => x(bar.group)! + withinIsland(bar.key)!)
-    .attr('width', withinIsland.bandwidth())
+    .attr('x', bar => x(bar.group)! + withinCountry(bar.key)!)
+    .attr('width', withinCountry.bandwidth())
     .attr('y', bar => y(bar.high)).attr('height', bar => y(bar.low) - y(bar.high))
     .attr('fill', bar => color(bar.key));
 }
 
 export function GroupedBarChart() {
-  const data = usePenguinsDataset();
+  const { data, error } = useReligionDataset();
   const { ref, dimensions: { width, height } } = useDimensions();
   const marks = useRef<SVGGElement>(null);
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
-  const model = useMemo(() => data ? countPenguins(data) : null, [data]);
+  const model = useMemo(() => data ? religionPopulations(data) : null, [data]);
   const scales = useMemo(() => model?.bars.length && width > left + right && height > top + bottom
     ? makeScales(model, width, height) : null, [model, width, height]);
   useEffect(() => {
     if (!scales || !model || !marks.current || !xAxis.current || !yAxis.current) return;
     renderBars(marks.current, model, scales);
     select(xAxis.current).call(axisBottom(scales.x));
-    select(yAxis.current).call(axisLeft(scales.y).ticks(5));
+    select(yAxis.current).call(axisLeft(scales.y).ticks(5, '~s'));
   }, [model, scales]);
 
+  const plotCenterX = left + (width - left - right) / 2;
+  const plotCenterY = top + (height - top - bottom) / 2;
   return <div ref={ref} className="relative w-full h-full">
-    {data === null ? <p>Loading penguins…</p> : !data.length ? <p>No penguin records</p> :
-      <svg width={width} height={height} role="img" aria-label="Grouped Bar Chart of penguins by island and species">
-        <text x={width / 2} y={22} textAnchor="middle" fontSize={20}>Penguins by island and species</text>
-        {model?.speciesKeys.map((key, i) => <text key={key} x={left + i * (width - left - right) / model.speciesKeys.length}
-          y={46} fontSize={12} fill={scales?.color(key)}>{key}</text>)}
-        <text x={(left + width - right) / 2} y={height - 5} textAnchor="middle" fontSize={14}>Island</text>
-        <text transform={`translate(14,${(top + height - bottom) / 2}) rotate(-90)`} textAnchor="middle" fontSize={14}>Count</text>
-        <g ref={marks} /><g ref={xAxis} transform={`translate(0,${height - bottom})`} />
-        <g ref={yAxis} transform={`translate(${left},0)`} />
+    {error ? <p role="alert">{error}</p> : data === null ? <p>Loading religion data…</p> : !data.length ? <p>No religion records</p> :
+      <svg className="absolute inset-0 w-full h-full" role="img" aria-label="Grouped bar chart of estimated religious populations in 2020">
+        <g ref={marks} className="marks" />
+        <g className="axes">
+          <g ref={xAxis} className="x-axis" transform={`translate(0,${height - bottom})`} />
+          <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
+        </g>
+        <g className="labels">
+          <text className="title" x={width / 2} y={30} textAnchor="middle" fontSize={titleFontSize}>Religious populations, 2020 (Pew)</text>
+          {model?.religionKeys.map((key, i) => <g key={key} transform={`translate(${left + (i % 4) * (width - left - right) / 4},${48 + Math.floor(i / 4) * 18})`}>
+            <rect width={10} height={10} fill={scales?.color(key)} /><text x={14} y={10} fontSize={10}>{key}</text>
+          </g>)}
+          <text className="x-axis-label" x={plotCenterX} y={height - bottom + xAxisLabelOffset} textAnchor="middle" fontSize={axisLabelFontSize}>Country (ISO3)</text>
+          <text className="y-axis-label" transform={`translate(${left - yAxisLabelOffset},${plotCenterY}) rotate(-90)`} textAnchor="middle" fontSize={axisLabelFontSize}>Estimated population</text>
+        </g>
       </svg>}
   </div>;
 }
