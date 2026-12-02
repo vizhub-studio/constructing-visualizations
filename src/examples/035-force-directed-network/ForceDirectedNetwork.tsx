@@ -1,25 +1,46 @@
-import {useEffect,useRef} from 'react';
-import {forceSimulation,forceLink,forceManyBody,forceCenter,forceCollide,type SimulationNodeDatum,type SimulationLinkDatum} from 'd3-force';
-import {select} from 'd3-selection';
-import {useDimensions} from './useDimensions';
-interface Node extends SimulationNodeDatum {id:string}
-interface Link extends SimulationLinkDatum<Node>{source:string|Node;target:string|Node}
-const nodes=Array.from({length:10},(_,i)=>({id:String.fromCharCode(65+i)}));
-const links=[['A','B'],['A','C'],['B','D'],['C','D'],['C','E'],['D','F'],['E','G'],['F','H'],['G','I'],['H','I'],['I','J']];
-export function ForceDirectedNetwork(){
- const {ref,dimensions:{width,height}}=useDimensions(),layer=useRef<SVGGElement>(null);
- useEffect(()=>{if(!layer.current||width<100||height<100)return;
- const localNodes:Node[]=nodes.map(d=>({...d})),localLinks:Link[]=links.map(([source,target])=>({source,target}));
- const group=select(layer.current);
- const lines=group.selectAll<SVGLineElement,Link>('line').data(localLinks).join('line').attr('stroke','#999').attr('stroke-width',1.5);
- const circles=group.selectAll<SVGCircleElement,Node>('circle').data(localNodes,d=>d.id).join('circle').attr('r',15).attr('fill','#4c78a8');
- const labels=group.selectAll<SVGTextElement,Node>('text').data(localNodes,d=>d.id).join('text').attr('text-anchor','middle').attr('dy','.35em').attr('fill','white').text(d=>d.id);
- const simulation=forceSimulation(localNodes).force('link',forceLink<Node,Link>(localLinks).id(d=>d.id).distance(Math.min(width,height)/5)).force('charge',forceManyBody().strength(-150)).force('center',forceCenter(width/2,height/2)).force('collision',forceCollide(20)).on('tick',()=>{
- for(const n of localNodes){n.x=Math.max(20,Math.min(width-20,n.x??0));n.y=Math.max(20,Math.min(height-20,n.y??0));}
- lines.attr('x1',d=>(d.source as Node).x??0).attr('y1',d=>(d.source as Node).y??0).attr('x2',d=>(d.target as Node).x??0).attr('y2',d=>(d.target as Node).y??0);
- circles.attr('cx',d=>d.x??0).attr('cy',d=>d.y??0);labels.attr('x',d=>d.x??0).attr('y',d=>d.y??0);
- });
- return()=>{simulation.stop();};
- },[width,height]);
- return <div ref={ref} className="relative w-full h-full"><svg className="absolute inset-0 w-full h-full" role="img" aria-label="Synthetic ten-node force-directed network"><g ref={layer}/></svg></div>;
+import { useEffect, useRef } from 'react';
+import { select } from 'd3-selection';
+import { constrainPosition, createNetwork, radius, type NetworkNode, type NetworkLink } from './network';
+import { useDimensions } from './useDimensions';
+
+function renderNetwork(layer: SVGGElement, nodes: NetworkNode[], links: NetworkLink[]) {
+  const group = select(layer);
+  const lines = group.selectAll<SVGLineElement, NetworkLink>('line')
+    .data(links, link => link.source.id + link.target.id).join('line')
+    .attr('stroke','#999').attr('stroke-width',1.5);
+  const circles = group.selectAll<SVGCircleElement, NetworkNode>('circle')
+    .data(nodes, node => node.id).join('circle').attr('r',radius).attr('fill','#4c78a8');
+  const labels = group.selectAll<SVGTextElement, NetworkNode>('text')
+    .data(nodes, node => node.id).join('text').attr('text-anchor','middle')
+    .attr('dy','.35em').attr('fill','white').text(node => node.id);
+
+  return () => {
+    lines.attr('x1', link => link.source.x).attr('y1', link => link.source.y)
+      .attr('x2', link => link.target.x).attr('y2', link => link.target.y);
+    circles.attr('cx', node => node.x).attr('cy', node => node.y);
+    labels.attr('x', node => node.x).attr('y', node => node.y);
+  };
+}
+
+export function ForceDirectedNetwork() {
+  const { ref, dimensions: { width, height } } = useDimensions();
+  const layer = useRef<SVGGElement>(null);
+  useEffect(() => {
+    if (!layer.current || width < 100 || height < 100) return;
+    const { nodes, links, simulation } = createNetwork(width, height);
+    const draw = renderNetwork(layer.current, nodes, links);
+    const tick = () => {
+      for (const node of nodes) {
+        node.x = constrainPosition(node.x, width);
+        node.y = constrainPosition(node.y, height);
+      }
+      draw();
+    };
+    tick();
+    simulation.on('tick.render', tick);
+    return () => { simulation.on('tick.render', null).stop(); };
+  }, [width, height]);
+  return <div ref={ref} className="relative w-full h-full">
+    <svg width={width} height={height} role="img" aria-label="Synthetic ten-node force-directed network"><g ref={layer} /></svg>
+  </div>;
 }
