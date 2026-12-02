@@ -270,6 +270,7 @@
       "title": "Ranked Languages by Census Population",
       "chapter": 5,
       "teachingOrder": 80,
+      "exampleId": "042",
       "prerequisites": [
         "A026"
       ]

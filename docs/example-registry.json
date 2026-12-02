@@ -707,5 +707,22 @@
       "A031",
       "A012"
     ]
+  },
+  {
+    "id": "042",
+    "title": "Ranked Languages by Census Population",
+    "directory": "src/examples/042-ranked-languages-by-census-population",
+    "component": "RankedLanguagesByCensusPopulation",
+    "chapter": 5,
+    "teachingOrder": 80,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V56",
+    "prerequisites": [
+      "A026"
+    ]
   }
 ]
