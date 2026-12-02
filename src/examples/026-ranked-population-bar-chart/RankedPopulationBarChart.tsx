@@ -6,7 +6,12 @@ import { usePopulationDataset, type Population } from './usePopulationDataset';
 import { useDimensions } from './useDimensions';
 
 const year = 2024;
-const top = 40, bottom = 50, right = 20;
+const title = 'Population, 2024 (World Bank WDI)';
+const titleFontSize = 20;
+const axisLabelFontSize = 14;
+const xAxisLabelOffset = 40;
+const yAxisLabelOffset = 150;
+const top = 64, bottom = 65, right = 20;
 const population = (row: Population) => row.total_population;
 const country = (row: Population) => row.iso_code;
 
@@ -24,7 +29,10 @@ export function RankedPopulationBarChart() {
   const marks = useRef<SVGGElement>(null);
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
-  const left = Math.min(170, width * 0.42);
+  const left = Math.min(264, width * 0.48);
+  const margin = { top, bottom, right, left };
+  const plotCenterX = margin.left + (width - margin.left - margin.right) / 2;
+  const plotCenterY = margin.top + (height - margin.top - margin.bottom) / 2;
   const rows = useMemo(() => {
     if (!data) return null;
     const countries = new Set(data.hierarchy.filter(row => row.level === '4').map(row => row.iso_alpha3));
@@ -47,12 +55,17 @@ export function RankedPopulationBarChart() {
   }, [rows, scales]);
   return <div ref={ref} className="relative w-full h-full">
     {error ? <p role="alert">{error}</p> : !rows ? <p>Loading population…</p> : !rows.length ? <p>No matching country records</p> :
-      <svg width={width} height={height} role="img" aria-label="Top ten countries by population in 2024">
-        <text x={width / 2} y={22} fontSize={20} textAnchor="middle">Population, 2024 (World Bank WDI)</text>
-        <text x={(left + width - right) / 2} y={height - 5} textAnchor="middle" fontSize={14}>Population</text>
-        <text transform={`translate(14,${(top + height - bottom) / 2}) rotate(-90)`} textAnchor="middle" fontSize={14}>Country</text>
-        <g ref={marks} /><g ref={xAxis} transform={`translate(0,${height - bottom})`} />
-        <g ref={yAxis} transform={`translate(${left},0)`} />
+      <svg className="absolute inset-0 w-full h-full" role="img" aria-label="Top ten countries by population in 2024">
+        <g ref={marks} className="marks" />
+        <g className="axes">
+          <g ref={xAxis} className="x-axis" transform={`translate(0,${height - margin.bottom})`} />
+          <g ref={yAxis} className="y-axis" transform={`translate(${margin.left},0)`} />
+        </g>
+        <g className="labels">
+          <text className="title" x={width / 2} y={margin.top / 2} textAnchor="middle" fontSize={titleFontSize}>{title}</text>
+          <text className="x-axis-label" x={plotCenterX} y={height - margin.bottom + xAxisLabelOffset} textAnchor="middle" fontSize={axisLabelFontSize}>Population</text>
+          <text className="y-axis-label" transform={`translate(${Math.max(14, margin.left - yAxisLabelOffset)},${plotCenterY}) rotate(-90)`} textAnchor="middle" fontSize={axisLabelFontSize}>Country</text>
+        </g>
       </svg>}
   </div>;
 }
