@@ -11,14 +11,14 @@ const shapes = [symbolCircle, symbolSquare, symbolTriangle, symbolDiamond, symbo
 function renderMarks(layer: SVGGElement, channel: Channel) {
   const shape = symbol<number>()
     .type(i => channel === 'Shape' ? shapes[i] : symbolCircle)
-    .size(i => channel === 'Size (area)' ? 100 + 155 * i : 360);
+    .size(i => channel === 'Size (area)' ? 100 + 155 * i : channel === 'X position' || channel === 'Y position' ? 100 : channel === 'Shape' ? 780 : 480);
 
   select(layer).selectAll<SVGPathElement, number>('path')
     .data(steps).join('path')
     .attr('d', i => channel === 'Length' ? `M0,-7h${10 + 9*i}v14H0Z` : shape(i))
     .attr('transform', i => {
-      const x = channel === 'X position' ? 22 + 8*i + 13*i*i : 24 + 66*i;
-      const y = channel === 'Y position' ? 48 - 9*i : 30;
+      const x = channel === 'X position' ? 22 + 8*i + 13*i*i : channel === 'Y position' ? 170 : 24 + 66*i;
+      const y = channel === 'Y position' ? 112 - 24*i : 30;
       return `translate(${x},${y})`;
     })
     .attr('fill', i => {
@@ -36,7 +36,7 @@ function ChannelPanel({ channel }: { channel: Channel }) {
   }, [channel]);
   return <figure className="border border-gray-400 rounded p-3">
     <figcaption>{channel}</figcaption>
-    <svg viewBox="0 0 340 64" className="w-full" role="img" aria-label={channel}>
+    <svg viewBox={channel === 'Y position' ? '0 0 340 128' : '0 0 340 64'} className="w-full" role="img" aria-label={channel}>
       <g ref={layer} />
     </svg>
   </figure>;
