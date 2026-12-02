@@ -4,7 +4,7 @@ import { attributes, matches, type Filters, type Key } from './config';
 import { usePenguinsDataset } from './usePenguinsDataset';
 
 export function CrossfilteredHistograms() {
- const data = usePenguinsDataset();
+ const { data, error } = usePenguinsDataset();
  const [filters, setFilters] = useState<Filters>({});
  const filteredData = useMemo(() => data?.filter(row => matches(row, filters)) ?? null, [data, filters]);
  function change(key: Key, range: Interval | null) {
@@ -14,6 +14,8 @@ export function CrossfilteredHistograms() {
      return next;
    });
  }
+ if (error) return <p role="alert">{error}</p>;
+ if (data?.length === 0) return <p>No penguin records.</p>;
  if (!data || !filteredData) return <p>Loading penguins…</p>;
  return <main className="w-full h-full flex flex-col p-3 gap-2 overflow-auto">
   <header className="flex justify-between items-center"><h1 className="font-semibold">Crossfiltered Histograms</h1><button onClick={() => setFilters({})}>Clear filters</button></header>
