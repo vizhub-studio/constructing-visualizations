@@ -266,6 +266,15 @@
       ]
     },
     {
+      "id": "V56",
+      "title": "Ranked Languages by Census Population",
+      "chapter": 5,
+      "teachingOrder": 80,
+      "prerequisites": [
+        "A026"
+      ]
+    },
+    {
       "id": "A020",
       "title": "Basic Histogram",
       "chapter": 6,
@@ -333,7 +342,8 @@
       "teachingOrder": 10,
       "exampleId": "027",
       "prerequisites": [
-        "A016"
+        "A016",
+        "A026"
       ]
     },
     {
@@ -374,7 +384,8 @@
       "teachingOrder": 50,
       "exampleId": "031",
       "prerequisites": [
-        "A030"
+        "A030",
+        "A013"
       ]
     },
     {
@@ -396,6 +407,26 @@
       "prerequisites": [
         "A028",
         "A031"
+      ]
+    },
+    {
+      "id": "V78",
+      "title": "Language Population Grouped Bars",
+      "chapter": 7,
+      "teachingOrder": 80,
+      "prerequisites": [
+        "V56",
+        "A027"
+      ]
+    },
+    {
+      "id": "V79",
+      "title": "Linguistic Composition",
+      "chapter": 7,
+      "teachingOrder": 90,
+      "prerequisites": [
+        "V78",
+        "A029"
       ]
     },
     {
@@ -458,6 +489,16 @@
       "prerequisites": [
         "V84",
         "A022"
+      ]
+    },
+    {
+      "id": "V86",
+      "title": "Geographic Distribution of Languages",
+      "chapter": 8,
+      "teachingOrder": 70,
+      "prerequisites": [
+        "V56",
+        "A034"
       ]
     },
     {
@@ -705,6 +746,17 @@
       "teachingOrder": 50,
       "prerequisites": [
         "V96",
+        "A024"
+      ]
+    },
+    {
+      "id": "V124",
+      "title": "Language Population Explorer",
+      "chapter": 12,
+      "teachingOrder": 60,
+      "prerequisites": [
+        "V78",
+        "V86",
         "A024"
       ]
     },

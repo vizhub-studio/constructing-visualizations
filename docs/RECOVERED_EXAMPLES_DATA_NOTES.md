@@ -9,3 +9,7 @@ All examples use existing public course datasets, not copied private assets. Dep
 ## Curriculum alignment with PR #55
 
 Penguins is the canonical introductory composition dataset (027–029); Pew remains an optional adaptation after its data semantics and redistribution rights are verified. FRED is the canonical introductory time-series dataset (030–031), still subject to provenance/coverage review. Example 025 is a static visual-channel illustration, not the separate V10.3 controlled perception exercise. Example 035 remains synthetic, with the actual Star Wars data in V9.2/V9.3. Example 036 compares Cartesian and radial tidy layouts over the same M49 hierarchy; 037 intentionally uses Penguins island/species counts, and later hierarchy comparisons should prefer a common dataset. Example 040 moves to chapter 8: discrete month selection of state-level NOAA report counts, not interval brushing or a Migrant Deaths point map. V8.3–V8.5 remain separate planned lessons. None of these editorial decisions substitutes for validation or publication.
+
+## Follow-up decisions (2026-12-02)
+
+All 19 examples are merged. See [code audit](NEW_EXAMPLE_CODE_AUDIT.md) and [dataset matrix](DATASET_EXAMPLE_MATRIX.md). Pew is the future intended composition dataset but licensing blocks any repair or migration; retain Penguins and add labels. Proposed other substitutions remain gated on data validation. No source changes in this planning PR.

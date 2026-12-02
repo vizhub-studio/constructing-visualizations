@@ -54,3 +54,7 @@ Not from any course:
 - [CV: Unlocking Reorder.js](https://vizhub.com/curran/cv-unlocking-reorderjs)
 - [D3 Git History Streamgraph](https://vizhub.com/curran/01568b13c29f437f9a2684bb190c3737)
 - [DBPedia Ontology Viz](https://vizhub.com/curran/dbpedia-ontology-viz)
+
+## Composition reference (deferred pending licensing)
+
+- [Religions of Largest 20 Countries](https://vizhub.com/viz/ef717a89e37a4d9285cebfa904790665) — intended future reference for 027–029; Pew licensing blocks migration. Keep Penguins for current cleanup.
