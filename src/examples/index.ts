@@ -42,6 +42,7 @@ import { Treemap } from './037-treemap/Treemap';
 import { ScatterplotMatrix } from './038-scatterplot-matrix/ScatterplotMatrix';
 import { ParallelCoordinatesWithBrushing } from './039-parallel-coordinates-with-brushing/ParallelCoordinatesWithBrushing';
 import { CoordinatedMapTimeHistogram } from './040-coordinated-map-time-histogram/CoordinatedMapTimeHistogram';
+import { QuantizedVoronoiTooltip } from './041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip';
 
 export interface Example {
   id: string;
@@ -174,6 +175,7 @@ export const examples: Example[] = [
   { id: '38', name: 'Scatterplot Matrix', component: ScatterplotMatrix },
   { id: '39', name: 'Parallel Coordinates with Brushing', component: ParallelCoordinatesWithBrushing },
   { id: '40', name: 'Coordinated Map and Time Histogram', component: CoordinatedMapTimeHistogram },
+  { id: '41', name: 'Quantized Voronoi Tooltip', component: QuantizedVoronoiTooltip },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

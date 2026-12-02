@@ -689,5 +689,23 @@
       "A020",
       "A034"
     ]
+  },
+  {
+    "id": "041",
+    "title": "Quantized Voronoi Tooltip",
+    "directory": "src/examples/041-quantized-voronoi-tooltip",
+    "component": "QuantizedVoronoiTooltip",
+    "chapter": 7,
+    "teachingOrder": 60,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V76",
+    "prerequisites": [
+      "A031",
+      "A012"
+    ]
   }
 ]
