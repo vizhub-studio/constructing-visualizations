@@ -22,6 +22,77 @@ already contains unformatted files; a blocking formatting job requires a
 formatting baseline cleanup and is not enabled in this first commit.
 Visual/browser checks remain separate from the automated build.
 
+## Unit and browser tests (N12)
+
+Unit tests (`tests/unit/*.test.mjs`, `node:test`) import each example's pure
+modules and read the checked-in datasets. Until their own job exists they run
+inside `npm run validate:examples`. Browser specs (`tests/browser/*.spec.mjs`)
+run with Playwright in Chromium against `vite preview` at the course base path,
+configured in `playwright.config.mjs`.
+
+The GitHub App that opens most course PRs cannot edit `.github/workflows`, and
+no lockfile update was generated with N12, so a maintainer completes it:
+
+1. Install the runner and commit the lockfile:
+   `npm install --save-dev @playwright/test` and add
+   `"test:browser": "playwright test"` to `package.json` scripts.
+2. Remove `&& npm run test:unit` from `validate:examples`.
+3. Add to the `validate` matrix in `course-pr-validation.yml`:
+
+   ```yaml
+          - name: Unit tests
+            command: npm run test:unit
+   ```
+
+4. Add a separate job and list it in the `required` job's `needs`:
+
+   ```yaml
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+   ```
+
+   and change the required step to check both results:
+
+   ```yaml
+    needs: [validate, browser]
+    ...
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: test "$RESULTS" = "success success"
+   ```
+
+5. Run the suite, fix spec or code defects in the same PR or file each as a
+   follow-up, and confirm the `Course CI required` check now depends on both.
+
+Locally: `npx playwright install chromium` once, then `npm run test:browser`
+(reuses a running preview server outside CI).
+
+### Visual check of 023 (N1), recorded in N12
+
+With motion enabled, record a short screen capture or GIF of example 23 and
+attach it to the N12 PR showing: the staggered entrance (bins grow left to
+right over about 1.5 s); a brush on one histogram updating the others within
+a fraction of a second; rapid back-and-forth brushing ending in still bars;
+Clear filters restoring full heights; and a window resize keeping the brush.
+Repeat once with the OS reduced-motion setting on (no animation). N10 (022 and
+024) merges only after this check passes.
+
 ## Deployment
 
 Only main may deploy. The workflow calls the same CI checks and uploads an
