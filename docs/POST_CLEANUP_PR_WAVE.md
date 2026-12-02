@@ -1,60 +1,58 @@
-# Next PR wave after the N1–N7 merge (December 2)
+# Next PR wave after the N8–N13 merge (December 2)
 
 ## Merged baseline
 
-N0 (#91) restored green CI. The N wave merged on 2026-12-02; each PR passed all required checks on its own head before merge. There are now 42 registered examples and 41 planned lessons (83 nodes). Implementation is not runtime, recording or publication verification.
+N8–N13 merged on 2026-12-02 (#99–#104); each PR passed all required checks on its own head before merge, and #103 was tested on top of #99. There are now 44 registered examples and 39 planned lessons (83 nodes). Implementation is not runtime, recording or publication verification.
 
 | PR | Scope | Outcome |
 | --- | --- | --- |
-| #92 | N7 language comparison gate | V78 **pass** (additivity tests green in CI); V79 **hold** pending a single-response language definition and denominator citation |
-| #93 | N5 037 treemap | 2023, matched coverage label, missing leaves omitted (not zero), totals reproduce #81 |
-| #94 | N2 V56 | Registered as **042**; Åland 2020 ranked bars, total shown separately |
-| #95 | N3 038 | ACS/CDC county matrix, 3,144 counties, pairwise missing values; income not plotted |
-| #96 | N4 039 | OpenRouter, 335 models, shared $0–600 price domain with compression note |
-| #97 | N1 023 | Reference transitions (750/40/70 ms), stable bin keys, reduced motion |
+| #99 | N8 V78 | Registered as **043**: Åland 2020 grouped bars by sex or residence, counts or same-group shares, totals never drawn |
+| #100 | N9 035 | Star Wars Episode IV: 22 characters, 60 links, area = scenes, width = shared scenes, CC BY 3.0 credit; unlocks V92/V93 |
+| #101 | N13 V86 gate | Geometry chosen (Natural Earth 1:110m via `world-atlas`, joined by ISO numeric = M49 code); census→M49 concordance **on hold** (UNSD vs ISO-style names need a reviewed alias table) |
+| #102 | N10 022/024 | N1 transitions ported; shared modules byte-identical to 023 |
+| #103 | N11 V910 | Registered as **044**: `d3.cluster` dendrogram of M49, countries aligned at the right, scrollable labels |
+| #104 | N12 (partial) | `playwright.config.mjs`, ignores and the CI runbook; the dependency, lockfile and workflow jobs still need a maintainer |
 
-Unit tests live in `tests/unit/` and run under `npm run validate:examples` (the GitHub App cannot edit workflows). Browser specs in `tests/browser/` are not run in CI.
+### Verification debt
 
-### Verification debt from N1–N7
+- No browser spec has run (`q01`–`q13`, `v76`, `n1`–`n5`, `n8`–`n11`).
+- The 023 visual check is outstanding, and **N10 merged before it**, so any transition defect now applies to 022, 023 and 024.
+- Main CI after the combined N8–N13 merge has not been read back in this reconciliation; this PR's own CI run covers it.
+- The N13 concordance figures are printed by its test (CI annotations and the Example validation log) but not yet copied into the review.
+- 042 and 043 each load the full 14 MB language CSV; measure load time before publication.
 
-- No browser spec (`q01`–`q13`, `v76`, `n1`–`n5`) has run against the merged code.
-- N1's required visual check (initial stagger, linked transitions, rapid movement, clear/reset) is outstanding.
-- 042 loads the full 14 MB language CSV; measure load time before publication.
-- 039's shared price axis compresses half of models below $0.375 / $1.25; a later lesson may add a labeled log or symlog price scale.
+## Next wave: N14–N19
 
-N12 retires the first two items.
-
-## Next wave: N8–N13
-
-All target main; no stacked branches. **N8 and N11 both register lessons, so they merge in ID order: N8 (043) first, then N11 updates its branch and takes 044.** The other four scopes are disjoint from each other and from the registry. Only N12 edits `package.json`, the lockfile or workflows.
+All target main; no stacked branches. **N16 and N17 both register lessons and merge in ID order: N16 (045), then N17 (046).** The other four are disjoint from each other and from the registry. Only N14 edits `package.json`, the lockfile or workflows.
 
 | PR | Scope | Acceptance criteria |
 | --- | --- | --- |
-| N8 | V78 Language Population Grouped Bars → **043** | Åland Islands 2020 only. Grouped bars of Swedish, Finnish and Other (residual) with a toggle between Male/Female (Total area) and Urban/Rural (Both Sexes). Never plot Both Sexes, the Total area or the Total language as bars. Counts by default; optional shares whose denominator is the same area/sex Total row, labeled. Provenance from the rows. Unit tests reuse the N7 invariants; registers 043 (registry, V78 `exampleId`, index). |
-| N9 | 035 Star Wars Episode IV substitution | Replace the synthetic network with episode `4`: 22 characters, 60 undirected links, edge weight = shared scenes (1–26), node value = scenes. Episode-scoped IDs; never mix with the aggregate partition. Manifest lists both CSVs. Visible CC BY 3.0 credit (Gabasova 2016, DOI 10.5281/zenodo.1411479, license link, “adapted”) and no Star Wars artwork. No registry change. Unlocks V92/V93. |
-| N10 | Animate 022 and 024 histograms | Port N1 into both examples as self-contained copies (`bins.ts`, `transitions.ts`, `renderMarks.ts`, reduced-motion hook). 022: single histogram with brushing; 024: same pattern, table unchanged. Same timings, keys and resize rules as 023. Unit tests per example. **Merge only after N12 records 023's visual check**, so a defect is not copied twice. |
-| N11 | V910 Dendrogram → **044** | UN M49 hierarchy from 036's loader; `d3.cluster` horizontal layout so countries align at the right edge whatever their depth (some sit under intermediate regions, Antarctica directly under World). Region labels, leaf labels that drop out at small sizes, ISO3 in tooltips. Unique codes, no unresolved parents, leading zeros kept. Tests: 279 nodes and 249 ISO3 leaves per the M49 review, every ISO3 row a leaf, all leaves sharing one x position. Registers 044 after N8 merges. |
-| N12 | Browser verification and test CI | Add `@playwright/test`, a config that serves `vite preview` at the course base path, and CI jobs **Unit tests** (`npm run test:unit`, removing the chain from `validate:examples`) and **Browser tests** (Chromium). Run every spec in `tests/browser/`; fix spec or code defects in this PR, or list each as a separate follow-up. Record N1's visual check (screen recording or GIF attached to the PR). Requires a maintainer with workflow permission. |
-| N13 | V86 geography and concordance gate | Review only, no implementation. Choose a redistributable world geometry (e.g. Natural Earth admin-0, public domain) and record its version. Map the language census's 92 country/area names to ISO3 via M49 without fuzzy matching; list unmatched names. Report per country the census years, definitions (where documented) and whether one comparable measure exists. Choose the mapped measure (e.g. share of a selected language within each country's most recent census, Total/Both Sexes) or record a hold. Reproducible DuckDB SQL in `docs/data-reviews/language-geography.md`. |
+| N14 | Finish test CI and visual checks (maintainer, local) | Complete the `COURSE_CI.md` steps: add `@playwright/test` with its lockfile, `test:browser`, a **Unit tests** matrix job (and drop the chain from `validate:examples`), and a **Browser tests** job required by `Course CI required`. Run every spec and fix spec or code defects. Attach recordings of 022, 023 and 024 (entrance stagger, linked brushing, rapid brushing, clear, resize, reduced motion) and note 042/043 load time. |
+| N15 | Lift the V86 hold | Copy the `concordance` and coverage results from the N13 test into `language-geography.md`; add a reviewed census-name → M49-code alias table and change the test to require zero unmatched names. Add the world geometry dataset under `public/datasets/` with README, license, generator, the Natural Earth and `world-atlas` versions, GeoJSON output and a test that every country feature joins an M49 leaf by code or is listed. Record the V86 decision. No lesson implementation. |
+| N16 | V912 Circle Packing → **045** | M49 hierarchy sized by 2023 population, reusing 037's reviewed model (matched leaves only, missing leaves listed, never zero; WDI + M49 credit; root label “Population of matched countries and areas, 2023”). `d3.pack`; region circles labeled; country labels when the circle is large enough; tooltips with ancestry and population. Tests reproduce the #81 region and root totals and check every child circle lies inside its parent. Registers 045. |
+| N17 | V92 Interactive Star Wars Network → **046** | Builds on 035's Episode IV network: hover highlights a character and its neighbors and dims the rest; links show shared scenes on hover; nodes are draggable with the simulation reheated and released on drag end; keyboard focus and Escape clear the highlight. Same credit and data checks as 035. Tests cover neighbor sets for every character, degree and weighted degree, and drag/highlight state logic. Registers 046 **after N16 merges**. |
+| N18 | County migration flows data review (V94/V95) | Review only. `acs-migration-flows`: survey years and ACS table, flow direction (origin/destination), units and margins of error, self-flows, suppressed or missing flows, foreign and Puerto Rico rows, and joins to `county_geoids.csv` and county geometry by five-character FIPS. Choose a teachable subset (e.g. flows above a threshold for one state) and record pass or hold with reproducible DuckDB SQL in `docs/data-reviews/county-migration.md`. |
+| N19 | LAUS time-series data review (V141) | Review only. `bls-laus`: series coverage, monthly vs annual, seasonal adjustment, preliminary vs revised values, missing months and county FIPS validity. Choose a series set for an overview-and-detail chart (e.g. one state's counties or a national series) and record pass or hold in `docs/data-reviews/laus-time-series.md`. |
 
 ### Merge order
 
-1. N8, N9, N12 and N13 in any order.
-2. N11 after N8 (registry IDs).
-3. N10 after N12 (023 visual check).
+1. N14, N15, N16, N18 and N19 in any order.
+2. N17 after N16 (registry IDs).
+3. Merge nothing that animates or changes 022–024 until N14 records their visual check.
 
 ## Not in this wave
 
 | Candidate | Reason |
 | --- | --- |
-| V79 Linguistic Composition | Held by N7 until the single-response definition is cited. |
-| V912 Circle Packing, V913 Icicle, V914 Sunburst | Ready after V910 establishes the shared hierarchy pattern; allocate 045+ sequentially. V914 follows V913. |
-| V92/V93 Star Wars network and matrix | After N9 lands Episode IV in 035. |
-| V101 Color-Scale Laboratory | Pedagogically ready; deferred to keep at most two registry-owning PRs per wave. |
-| V83–V85, V121 Migrant deaths | No migrant-deaths dataset is checked in; needs a source and licensing review first. |
-| V94/V95 County migration | `acs-migration-flows` needs a flow-direction, coverage and suppression review. |
-| V97/V98 State choropleth | Needs state geometry (only county GeoJSON is checked in) and an ACS state aggregation check. |
-| V111–V114 Performance | Needs a benchmark design (dataset size, metrics, hardware) before implementation. |
-| V141 Overview and detail | BLS LAUS source and series selection check. |
-| V124 Language explorer | Needs V78 and V86. |
+| V86 Geographic Distribution of Languages | After N15 lifts the hold; then registers the next free ID. |
+| V79 Linguistic Composition | Held by N7 until a single-response language definition is cited. |
+| V913 Icicle → V914 Sunburst | After V912 lands; allocate sequentially. |
+| V93 Reorderable Adjacency Matrix | After V92 establishes the interactive Episode IV pattern. |
+| V101 Color-Scale Laboratory | Pedagogically ready; deferred to keep two registry-owning PRs per wave. |
+| V94/V95 implementation | After N18 passes. |
+| V141 implementation | After N19 passes. |
+| V83–V85, V121 Migrant deaths | No migrant-deaths dataset is checked in; source and licensing review first. |
+| V97/V98 State choropleth | Needs state geometry and an ACS state aggregation check. |
+| V111–V114 Performance | Needs a benchmark design first. |
+| V124 Language explorer | Needs V86. |
 | Pew refresh | Still blocked on licensing; 027–029 keep the existing snapshot. |
