@@ -1,3 +1,4 @@
 [
-  "datasets/palmer-penguins/penguins.csv"
+  "datasets/acs-5yr-county/acs_5yr_county.csv",
+  "datasets/cdc-places/cdc_places.csv"
 ]
