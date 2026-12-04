@@ -325,7 +325,7 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 ### 9. Networks, Flows and Hierarchy
 
 - [x] **A035 — Force-Directed Network** — Cleanup PR merged; Star Wars Episode IV in #100; black nodes and no persistent labels in #106. Prerequisites: `A008`.
-- [ ] **V92 — Interactive Star Wars Network** — Planned; N17 ready after #111/#106. Prerequisites: `A035`, `A010`.
+- [ ] **V92 — Interactive Star Wars Network** — Planned; N17 after N39 (network refinements). Prerequisites: `A035`, `A010`.
 - [ ] **V93 — Reorderable Adjacency Matrix** — Planned. Prerequisites: `A035`.
 - [ ] **V94 — County Migration Flows** — Planned; N18 (#113) restricted NY subset pass; next N26. Prerequisites: `A034`.
 - [ ] **V95 — Interactive Migration Arcs** — Planned. Prerequisites: `V94`.
@@ -401,7 +401,19 @@ flowchart TD
   M --> N23["N23 #110: Voronoi overlay"]
   M --> N24["N24 #106: black network"]
   N16 --> N17["N17: V92 interactive network / 046"]
-  N24 --> N17
+  N24 --> N39["N39: network pan/zoom/drag; remove isolates"]
+  N39 --> N17
+  M --> N34["N34: Tableau 10"]
+  M --> N40["N40: tree and dendrogram"]
+  M --> N41["N41: scatterplot matrix brushing"]
+  M --> N42["N42: parallel coordinates"]
+  M --> N38G["N38: source rights/coverage review"]
+  N38G -->|pass| N38["N38: replace 040"]
+  N29 -->|metadata slot if ready| N38
+  N29 -->|next free registration slot| N35["N35: horizontal grouped"]
+  N34 --> N35
+  N35 --> N36["N36: horizontal stacked"]
+  N36 --> N37["N37: horizontal normalized stacked"]
   N17 --> N25["N25: V86 language map"]
   N15 --> N25
   N25 --> N26["N26: V94 migration flows"]
@@ -430,7 +442,22 @@ flowchart TD
   class N15,N16,N18,N19,N20,N21,N22,N23,N24 done
 ```
 
-Only N17 owns the registry immediately; N25–N29 follow one at a time from fresh main, using the next available ID after 046. N30–N33 are independent review-only PRs; passing gates is not guaranteed. N14 remains maintainer-only and gates further 022–024 transition edits, not grayscale changes or separate lesson code. V79 remains held pending N33; Pew refresh remains licensing-blocked. N15 uses direct upstream GeoJSON instead of world-atlas; V86 is ready with explicit incomplete coverage. N18 permits only its reviewed migration subset; N19 permits annual data only. No runtime verification, recording or publication inferred.
+N17 owns the first registry slot after N39; N25–N29 follow one at a time from fresh main, using the next available ID after 046. N38 (if its data gate passes) then N35–N37 use serialized metadata/registration slots; if N38 is held, N35–N37 proceed and N38 takes a later free slot. The graph's two branches after N29 express eligibility, not permission to edit the registry concurrently. N34, N39–N42 and N38 source review may begin independently. N30–N33 are independent review-only PRs; passing gates is not guaranteed. N14 remains maintainer-only and gates further 022–024 transition edits, not grayscale changes or separate lesson code. V79 remains held pending N33; Pew refresh remains licensing-blocked. N15 uses direct upstream GeoJSON instead of world-atlas; V86 is ready with explicit incomplete coverage. N18 permits only its reviewed migration subset; N19 permits annual data only. No runtime verification, recording or publication inferred.
+
+## Proposed pedagogical additions (December 2 review)
+
+See [N34–N42 scope and acceptance criteria](DEC02_MAIN_REVIEW_REFINEMENTS.md). The existing canonical curriculum remains the source-of-truth snapshot until implementation. On registration, add three chapter 7 lessons immediately after their respective vertical counterparts, with stable unused DAG identities and next free example IDs. Replace A040's title and prerequisites only when the approved replacement lands.
+
+```mermaid
+flowchart LR
+  A027 --> HGrouped["Horizontal Grouped Bar Chart"]
+  A028 --> HStacked["Horizontal Stacked Bar Chart"]
+  A029 --> HNormalized["Horizontal Normalized Stacked Bar Chart"]
+  A034 --> A040New["A040: Choropleth with Multidimensional Filtering"]
+  A023 --> A040New
+```
+
+These are proposed pedagogical edges, not the engineering registration order. The existing 83-node graph remains unchanged; the new lessons would bring it to 86 nodes. The A040 replacement retains its stable identity. No new directory numbers or canonical IDs are reserved.
 
 ## Validation
 
