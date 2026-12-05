@@ -15,7 +15,7 @@ const xAxisLabelOffset = 40;
 const yAxisLabelOffset = 50;
 const country = (row: ReligionRow) => row.iso3;
 const religion = (row: ReligionRow) => row.religion;
-const palette = ['#4c78a8', '#f58518', '#54a24b', '#e45756', '#72b7b2', '#b279a2', '#eeca3b'];
+const palette = ['#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f', '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'];
 
 function religionPopulations(data: ReligionRow[]) {
   const totals = rollup(data, rows => rows[0].population, country);

@@ -17,8 +17,8 @@ const xAxisLabelOffset = 40;
 const yAxisLabelOffset = 50;
 const date = (row: MacroRow) => new Date(row.date + 'T00:00:00Z');
 const series = [
-  { label: 'Federal funds rate', color: '#4c78a8', value: (row: MacroRow) => row.fed_funds_rate },
-  { label: '10-year Treasury rate', color: '#e17c24', value: (row: MacroRow) => row.treasury_10y },
+  { label: 'Federal funds rate', color: '#4e79a7', value: (row: MacroRow) => row.fed_funds_rate },
+  { label: '10-year Treasury rate', color: '#f28e2c', value: (row: MacroRow) => row.treasury_10y },
 ];
 
 function makeScales(rows: MacroRow[], width: number, height: number) {

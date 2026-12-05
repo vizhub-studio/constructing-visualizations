@@ -7,6 +7,8 @@ import { area, stack, stackOffsetNone, stackOffsetSilhouette, type Series } from
 import { useActivityDataset } from './useActivityDataset';
 import { useDimensions } from './useDimensions';
 
+const tableau10 = ['#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f', '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'];
+
 interface Minute { minute: number; shares: Map<string, number> }
 const margin = { top: 60, right: 20, bottom: 60, left: 85 };
 const { left, right, top, bottom } = margin;
@@ -33,7 +35,7 @@ export function StackedAreaAndStreamgraph() {
     if (!data) return null;
     const labels = new Map(data.map(row => [row.tier_code, row.tier_label]));
     const keys = [...labels.keys()].sort();
-    const color = scaleOrdinal<string, string>().domain(keys).range(keys.map((_, i) => `hsl(${i * 360 / keys.length},48%,48%)`));
+    const color = scaleOrdinal<string, string>().domain(keys).range(keys.map((_, i) => tableau10[i] ?? `hsl(${(i * 137.508) % 360},48%,48%)`));
     const minutes = [...group(data, row => row.minute_of_day)].sort(([a], [b]) => a - b)
       .map(([minute, rows]) => ({ minute, shares: new Map(rows.map(row => [row.tier_code, row.share])) }));
     return { keys, labels, minutes, color };
