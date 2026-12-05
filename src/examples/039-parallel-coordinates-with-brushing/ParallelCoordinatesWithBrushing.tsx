@@ -1,3 +1,4 @@
+import 'd3-transition';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { scalePoint } from 'd3-scale';
 import { axisLeft } from 'd3-axis';
@@ -11,8 +12,8 @@ import {
   type AxisKey, type AxisScale, type Filters, type Interval, type ModelRow,
 } from './openRouterModels';
 
-const top = 48, bottom = 30, side = 70;
-const selectedColor = '#4c78a8';
+const top = 24, bottom = 48, side = 70;
+const selectedColor = '#80cfff';
 const formatUsd = (value: number) => '$' + value.toLocaleString('en-US', { maximumFractionDigits: 3 });
 
 interface AxisBrush {
@@ -23,11 +24,14 @@ interface AxisBrush {
 }
 
 function renderLines(layer: SVGGElement, rows: ModelRow[], selected: Set<ModelRow>, path: (row: ModelRow) => string | null) {
-  select(layer).selectAll<SVGPathElement, ModelRow>('path').data(rows, row => row.model_id).join('path')
-    .attr('d', path).attr('fill', 'none')
-    .attr('stroke', row => selected.has(row) ? selectedColor : '#ddd')
-    .attr('stroke-opacity', row => selected.has(row) ? 0.6 : 0.25)
-    .filter(row => selected.has(row)).raise();
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160;
+  const paths = select(layer).selectAll<SVGPathElement, ModelRow>('path')
+    .data(rows.filter(row => selected.has(row)), row => row.model_id);
+  paths.exit().interrupt().transition().duration(duration).attr('opacity', 0).remove();
+  paths.enter().append('path').attr('opacity', 0).merge(paths)
+    .interrupt().attr('d', path).attr('fill', 'none').attr('stroke', selectedColor)
+    .style('mix-blend-mode', 'screen').style('pointer-events', 'none')
+    .transition().duration(duration).attr('opacity', 0.48);
 }
 
 export function ParallelCoordinatesWithBrushing() {
@@ -51,13 +55,15 @@ export function ParallelCoordinatesWithBrushing() {
     const installed: AxisBrush[] = [];
     groups.each(function (axis, i) {
       const g = select(this), y = scales.ys[i];
-      g.selectAll('text.label').data([axis]).join('text').attr('class', 'label').attr('y', top - 24)
-        .attr('text-anchor', 'middle').attr('font-size', 11).text(d => d.label);
+      g.selectAll('text.label').data([axis]).join('text').attr('class', 'label').attr('y', height - 12)
+        .attr('text-anchor', 'middle').attr('fill','white').attr('font-size', width < 420 ? 9 : 11).text(d => d.label);
       if (!y) return;
       g.selectAll<SVGGElement, unknown>('g.ticks').data([null]).join('g').attr('class', 'ticks')
         .call(axisLeft(y).ticks(5, axis.scale === 'log' ? '~s' : '$~f'));
-      const behavior = brushY<unknown>().extent([[-12, top], [12, height - bottom]])
-        .on('end', (event: D3BrushEvent<unknown>) => {
+      g.selectAll('.ticks text').attr('fill','white').attr('stroke','#090f10').attr('stroke-width',3).style('paint-order','stroke');
+      const half = Math.min(35, scales.x.step() / 3);
+      const behavior = brushY<unknown>().extent([[-half, top], [half, height - bottom]])
+        .on('brush end', (event: D3BrushEvent<unknown>) => {
           if (!event.sourceEvent) return;
           const pixels = event.selection as Interval | null;
           setFilters(previous => {
@@ -75,7 +81,7 @@ export function ParallelCoordinatesWithBrushing() {
       for (const brush of installed) select(brush.layer).on('.brush', null);
       brushes.current = [];
     };
-  }, [scales, height]);
+  }, [scales, height, width]);
   useEffect(() => {
     for (const { key, layer, behavior, y } of brushes.current) {
       const range = filters[key];
@@ -104,7 +110,7 @@ export function ParallelCoordinatesWithBrushing() {
       </span>}
     </header>
     <div ref={ref} className="relative flex-1 min-h-0">
-      <svg width={width} height={height} role="img" aria-label="Parallel coordinates of OpenRouter models: context length, input price and output price, with axis brushes">
+      <svg style={{ background: '#090f10', color: '#aab7ba' }} width={width} height={height} role="img" aria-label="Parallel coordinates of OpenRouter models: context length, input price and output price, with axis brushes">
         {scales && <><g ref={marks} className="marks" /><g ref={axesLayer} /></>}
       </svg>
     </div>
