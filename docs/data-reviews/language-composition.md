@@ -61,3 +61,9 @@ npm run test:unit
 
 The tests read the checked-in CSV directly; they do not depend on any example
 code. CI runs them as part of `npm run validate:examples`.
+
+## N33 release decision for V79
+
+**Retain hold.** The checked-in UNSD table 27 slice supports nine exact integer closure checks (three residence groups × three sex groups). Each comparison uses Swedish, Finnish and Other as components and the same slice’s Total as denominator. Use zero tolerance for integer residuals. Treat a missing cell as missing; zero is valid only when reported. The 36 observations and additive margins do not identify the census question or whether an unknown language was placed in Other.
+
+Reproduce the arithmetic with `node --test tests/unit/n7-language-composition.test.mjs`. Inspect the source definition at the [UN Statistics Division demographic statistics portal](https://unstats.un.org/unsd/demographic-social/) and the corresponding [Statistics Åland population tables](https://www.asub.ax/en/statistics/population). A release decision requires a table identifier and dated metadata linking the 2020 Åland extract to one registered language per usual resident, the census reference date, treatment of unknown language, sex and urban/rural coverage, and reuse terms. Preserve the wording and source location alongside the export. If unknowns are separate, retain them in the denominator and display their share explicitly. Until those definitions are matched, V78's within-group comparisons remain the supported use.
