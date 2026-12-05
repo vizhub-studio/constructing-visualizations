@@ -1,3 +1,4 @@
+import { schemeTableau10 } from 'd3-scale-chromatic';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { group, max, min } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
@@ -6,6 +7,7 @@ import { select } from 'd3-selection';
 import { area, stack, stackOffsetNone, stackOffsetSilhouette, type Series } from 'd3-shape';
 import { useActivityDataset } from './useActivityDataset';
 import { useDimensions } from './useDimensions';
+
 
 interface Minute { minute: number; shares: Map<string, number> }
 const margin = { top: 60, right: 20, bottom: 60, left: 85 };
@@ -33,7 +35,7 @@ export function StackedAreaAndStreamgraph() {
     if (!data) return null;
     const labels = new Map(data.map(row => [row.tier_code, row.tier_label]));
     const keys = [...labels.keys()].sort();
-    const color = scaleOrdinal<string, string>().domain(keys).range(keys.map((_, i) => `hsl(${i * 360 / keys.length},48%,48%)`));
+    const color = scaleOrdinal<string, string>().domain(keys).range(keys.map((_, i) => schemeTableau10[i] ?? `hsl(${(i * 137.508) % 360},48%,48%)`));
     const minutes = [...group(data, row => row.minute_of_day)].sort(([a], [b]) => a - b)
       .map(([minute, rows]) => ({ minute, shares: new Map(rows.map(row => [row.tier_code, row.share])) }));
     return { keys, labels, minutes, color };
