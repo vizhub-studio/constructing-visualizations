@@ -1,3 +1,4 @@
+import { schemeTableau10 } from 'd3-scale-chromatic';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { makeLookup } from './grid';
 import { renderOverlay } from './renderOverlay';
@@ -14,8 +15,8 @@ import { ColorLegend } from './ColorLegend';
 const left = 62, right = 22, top = 12, bottom = 48;
 const date = (row: MacroRow) => new Date(row.date + 'T00:00:00Z');
 const series = [
-  { label: 'Federal funds rate', color: '#4e79a7', value: (row: MacroRow) => row.fed_funds_rate },
-  { label: '10-year Treasury rate', color: '#f28e2c', value: (row: MacroRow) => row.treasury_10y },
+  { label: 'Federal funds rate', color: schemeTableau10[0], value: (row: MacroRow) => row.fed_funds_rate },
+  { label: '10-year Treasury rate', color: schemeTableau10[1], value: (row: MacroRow) => row.treasury_10y },
 ];
 
 function makeScales(rows: MacroRow[], width: number, height: number) {

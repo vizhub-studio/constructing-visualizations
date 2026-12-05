@@ -1,3 +1,4 @@
+import { schemeTableau10 } from 'd3-scale-chromatic';
 import { useEffect, useMemo, useRef } from 'react';
 import { rollup } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
@@ -15,7 +16,6 @@ const xAxisLabelOffset = 40;
 const yAxisLabelOffset = 50;
 const country = (row: ReligionRow) => row.iso3;
 const religion = (row: ReligionRow) => row.religion;
-const palette = ['#4e79a7', '#f28e2c', '#e15759', '#76b7b2', '#59a14f', '#edc949', '#af7aa1', '#ff9da7', '#9c755f', '#bab0ab'];
 
 function religionPopulations(data: ReligionRow[]) {
   const totals = rollup(data, rows => rows[0].population, country);
@@ -36,7 +36,7 @@ type Model = ReturnType<typeof religionPopulations>;
 function makeScales(model: Model, width: number, height: number) {
   const x = scaleBand<string>().domain(model.countries).range([left, width - right]).padding(0.2);
   const y = scaleLinear().domain([0, 1]).nice().range([height - bottom, top]);
-  const color = scaleOrdinal<string, string>().domain(model.religionKeys).range(palette);
+  const color = scaleOrdinal<string, string>().domain(model.religionKeys).range(schemeTableau10);
   return { x, y, color };
 }
 
