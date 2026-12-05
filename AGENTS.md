@@ -43,3 +43,11 @@ For new or changed examples, run `npm run validate:examples`,
 the environment supports them. Report any checks that were not run.
 
 GitHub Actions runs required checks on every pull request targeting `main` and on `main` before Pages deployment. Do not merge with failing or missing required checks. See [CI runbook](docs/COURSE_CI.md). Browser/visual verification is tracked separately.
+
+## Whole-file publication
+
+Target 20–40 physical lines, a 50-line ceiling and 80 columns. Include
+imports, comments and blank lines. Extract coherent responsibilities and
+keep examples self-contained. Run `npm run validate:source-readability`.
+Shrink existing path budgets as violations improve. Record the owner,
+rationale and whole-file multipage treatment for any exception.
