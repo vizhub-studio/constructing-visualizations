@@ -3,6 +3,7 @@ import { max } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
 import { scaleBand, scaleLinear, scaleOrdinal, type ScaleBand, type ScaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
+import { EncodingMenu } from './EncodingMenu';
 import { useDimensions } from './useDimensions';
 import { useLanguageCensusDataset } from './useLanguageCensusDataset';
 import {
@@ -60,20 +61,14 @@ export function LanguagePopulationGroupedBars() {
     ...model.missing.map(item => `Missing count: ${item} (not drawn as zero)`),
   ] : [];
   return <main className="flex flex-col w-full h-full">
-    <header className="p-2 flex flex-wrap gap-4 items-center text-sm">
-      <fieldset className="flex gap-2" aria-label="Group by">
-        <span>Group by</span>
-        {groupings.map(item => <button key={item.key} aria-pressed={item.key === groupingKey}
-          className={item.key === groupingKey ? 'font-semibold underline' : ''}
-          onClick={() => setGroupingKey(item.key)}>{item.label}</button>)}
-      </fieldset>
-      <fieldset className="flex gap-2" aria-label="Measure">
-        <span>Show</span>
-        {(['count', 'share'] as const).map(item => <button key={item} aria-pressed={item === measure}
-          className={item === measure ? 'font-semibold underline' : ''}
-          onClick={() => setMeasure(item)}>{item === 'count' ? 'Counts' : 'Shares of group total'}</button>)}
-      </fieldset>
-      <ul className="legend flex gap-3">
+    <header className="flex flex-wrap items-center gap-6 px-4 py-3 border-b border-gray-200">
+      <EncodingMenu label="Group by" value={groupingKey} options={groupings}
+        onChange={key => setGroupingKey(key as GroupingKey)} />
+      <EncodingMenu label="Measure" value={measure}
+        options={[{key: 'count', label: 'Counts'},
+          {key: 'share', label: 'Shares of group total'}]}
+        onChange={key => setMeasure(key as Measure)} />
+      <ul className="legend flex gap-3 ml-auto">
         {grouping.groups.map(group => <li key={group} className="flex items-center gap-1">
           <span className="inline-block w-3 h-3" style={{ background: color(group) }} />{group}
         </li>)}
@@ -82,7 +77,7 @@ export function LanguagePopulationGroupedBars() {
     <div ref={ref} className="relative flex-1 min-h-0">
       {!model ? <p>Loading language census…</p> :
         <svg className="absolute inset-0 w-full h-full" role="img" aria-label={title}>
-          <text className="title" x={width / 2} y={margin.top / 2} textAnchor="middle" fontSize={18}>{title}</text>
+          <text className="title" x={width / 2} y={margin.top / 2} textAnchor="middle" fontSize={20}>{title}</text>
           <g ref={marks} className="marks" />
           <g ref={xAxis} className="x-axis" transform={`translate(0,${height - margin.bottom})`} />
           <g ref={yAxis} className="y-axis" transform={`translate(${margin.left},0)`} />
@@ -90,14 +85,16 @@ export function LanguagePopulationGroupedBars() {
             textAnchor="middle" fontSize={axisLabelFontSize}>
             {measure === 'count' ? 'Population (persons)' : 'Share of the group’s census total'}
           </text>
-          {provenance && <text className="source" x={8} y={height - 10} fontSize={11}>
-            Source: UNSD Demographic Statistics Database, table 27 · {provenance.recordType} · {provenance.reliability} · published {provenance.sourceYear}
-          </text>}
+          <text className="x-axis-label"
+            x={(margin.left + width - margin.right) / 2}
+            y={height - margin.bottom + 40} textAnchor="middle"
+            fontSize={axisLabelFontSize}>Language</text>
+          <desc>Totals are never drawn as bars. Shares use the same-group census total.
+            {provenance && ` Source: UNSD Demographic Statistics Database, table 27 · ` +
+              `${provenance.recordType} · ${provenance.reliability} · published ${provenance.sourceYear}`}
+          </desc>
         </svg>}
       {problems.length > 0 && <p role="alert" className="absolute top-0 left-2 text-xs">{problems.join('; ')}</p>}
     </div>
-    <p className="note px-2 pb-1 text-xs">
-      Totals are never drawn as bars. Shares divide each count by the census total for the same sex and residence, so each color sums to 100%.
-    </p>
   </main>;
 }
