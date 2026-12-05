@@ -4,12 +4,13 @@ import { group, max, min } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
 import { scaleLinear, scaleOrdinal } from 'd3-scale';
 import { select } from 'd3-selection';
-import { area, stack, stackOffsetNone, stackOffsetSilhouette, type Series } from 'd3-shape';
+import { stack, stackOffsetNone, stackOffsetSilhouette } from 'd3-shape';
+import { ColorLegend } from './ColorLegend';
+import { renderAreas, highlightAreas, type Minute } from './renderAreas';
 import { useActivityDataset } from './useActivityDataset';
 import { useDimensions } from './useDimensions';
 
 
-interface Minute { minute: number; shares: Map<string, number> }
 const margin = { top: 60, right: 20, bottom: 60, left: 85 };
 const { left, right, top, bottom } = margin;
 const titleFontSize = 20;
@@ -17,18 +18,10 @@ const axisLabelFontSize = 14;
 const xAxisLabelOffset = 40;
 const yAxisLabelOffset = 50;
 
-function renderAreas(layer: SVGGElement, layers: Series<Minute, string>[], x: (v: number) => number,
-  y: (v: number) => number, color: (key: string) => string, labels: Map<string, string>) {
-  const band = area<Series<Minute, string>[number]>()
-    .x(point => x(point.data.minute)).y0(point => y(point[0])).y1(point => y(point[1]));
-  const paths = select(layer).selectAll<SVGPathElement, Series<Minute, string>>('path')
-    .data(layers, series => series.key).join('path').attr('d', band).attr('fill', series => color(series.key));
-  paths.selectAll('title').data(series => [labels.get(series.key) ?? series.key]).join('title').text(label => label);
-}
-
 export function StackedAreaAndStreamgraph() {
   const { data, error } = useActivityDataset();
   const [stream, setStream] = useState(false);
+  const [hoveredActivity, setHoveredActivity] = useState<string | null>(null);
   const { ref, dimensions: { width, height } } = useDimensions();
   const marks = useRef<SVGGElement>(null), xAxis = useRef<SVGGElement>(null), yAxis = useRef<SVGGElement>(null);
   const model = useMemo(() => {
@@ -60,13 +53,17 @@ export function StackedAreaAndStreamgraph() {
     if (stream) select(yAxis.current).selectAll('*').remove();
     else select(yAxis.current).call(axisLeft(scales.y).ticks(4, '.0%'));
   }, [model, layers, scales, stream]);
+  useEffect(() => {
+    if (marks.current) highlightAreas(marks.current, hoveredActivity);
+  }, [model, layers, scales, hoveredActivity]);
   const plotCenterX = left + (width - left - right) / 2;
   const plotCenterY = top + (height - top - bottom) / 2;
   return <main className="w-full h-full flex flex-col">
     <header className="p-2 flex flex-wrap gap-3">
       <label><input type="checkbox" checked={stream} onChange={event => setStream(event.target.checked)} /> Streamgraph</label>
     </header>
-    <div ref={ref} className="relative flex-1 min-h-0">
+    <div className="flex flex-1 min-h-0 min-w-0 flex-col lg:flex-row">
+    <div ref={ref} className="relative flex-1 min-h-0 min-w-0">
       {error ? <p role="alert">{error}</p> : !model ? <p>Loading activity shares…</p> :
       <svg className="absolute inset-0 w-full h-full" role="img" aria-label="Weighted activity shares over a day">
         <g ref={marks} className="marks" />
@@ -81,8 +78,8 @@ export function StackedAreaAndStreamgraph() {
         </g>
       </svg>}
     </div>
-    <details className="p-2 max-h-32 overflow-auto"><summary>Activity legend</summary>
-      <ul className="flex flex-wrap gap-x-3">{model?.keys.map(key => <li key={key}><span aria-hidden="true" style={{color:model.color(key)}}>■ </span>{model.labels.get(key)}</li>)}</ul>
-    </details>
+    {model && <ColorLegend colorScale={model.color} labels={model.labels}
+      hoveredActivity={hoveredActivity} setHoveredActivity={setHoveredActivity} />}
+    </div>
   </main>;
 }
