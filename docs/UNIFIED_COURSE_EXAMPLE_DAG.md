@@ -1,6 +1,6 @@
 # Unified course example dependency DAG
 
-Planning snapshot: **2026-12-02**. Source coverage, not a publication ledger.
+Planning snapshot: **2026-12-03** (after #116). Source coverage, not a publication ledger.
 
 | Registered on main | Covered by merged cleanup PRs | New planned | Total |
 | ---: | ---: | ---: | ---: |
@@ -386,11 +386,11 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 
 ## Engineering execution DAG
 
-N0–N13 merged (#91–#104); N15, N16, N18–N24 merged (#106–#114). Main after #114 is `04a0e3c`, with 042–045 registered. See [active PR wave](POST_CLEANUP_PR_WAVE.md) for scope, acceptance and historical records. Registration serialization is an engineering constraint, not a pedagogical prerequisite.
+N0–N13 merged (#91–#104); N15, N16, N18–N24 merged (#106–#114). Main after #114 was `04a0e3c`, with 042–045 registered. Latest planning baseline is `90668530` after #116 (N34–N42); N43–N52 are the additive [publication refactor track](PUBLICATION_SOURCE_REFACTOR.md). See [active PR wave](POST_CLEANUP_PR_WAVE.md) for scope, acceptance and historical records. Registration serialization is an engineering constraint, not a pedagogical prerequisite.
 
 ```mermaid
 flowchart TD
-  M["Main after #114: 45/83"] --> N14["N14: maintainer test CI / visual verification"]
+  M["Main after #116: 45/83"] --> N14["N14: maintainer test CI / visual verification"]
   M --> N15["N15 #112: language geography gate passed"]
   M --> N16["N16 #111: 045 Circle Packing"]
   M --> N18["N18 #113: restricted migration gate passed"]
@@ -438,11 +438,35 @@ flowchart TD
   N31 -->|pass only| V97
   N32 -->|pass only| V111
   N33 -->|pass only| V79
+  M --> N43["N43: publication readability standards"]
+  N43 --> N44["N44: chart foundations"]
+  N44 --> N45["N45: hover and tooltips"]
+  N45 --> N46["N46: coordinated charts"]
+  N46 --> N47["N47: histograms and crossfilter"]
+  N14 -->|transition verification| N47
+  N44 --> N48["N48: bar families"]
+  N34 --> N48
+  N48 --> N35
+  N45 --> N49["N49: time series and quantized tooltip"]
+  N34 --> N49
+  N44 --> N50["N50: geography and 040"]
+  N43 --> N51["N51: network and hierarchy modules"]
+  N39 --> N51
+  N40 --> N51
+  N47 --> N52["N52: multidimensional modules"]
+  N41 --> N52
+  N42 --> N52
+  classDef refactor fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  class N43,N44,N45,N46,N47,N48,N49,N50,N51,N52 refactor
   classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
   class N15,N16,N18,N19,N20,N21,N22,N23,N24 done
 ```
 
 N17 owns the first registry slot after N39; N25–N29 follow one at a time from fresh main, using the next available ID after 046. N38 (if its data gate passes) then N35–N37 use serialized metadata/registration slots; if N38 is held, N35–N37 proceed and N38 takes a later free slot. The graph's two branches after N29 express eligibility, not permission to edit the registry concurrently. N34, N39–N42 and N38 source review may begin independently. N30–N33 are independent review-only PRs; passing gates is not guaranteed. N14 remains maintainer-only and gates further 022–024 transition edits, not grayscale changes or separate lesson code. V79 remains held pending N33; Pew refresh remains licensing-blocked. N15 uses direct upstream GeoJSON instead of world-atlas; V86 is ready with explicit incomplete coverage. N18 permits only its reviewed migration subset; N19 permits annual data only. No runtime verification, recording or publication inferred.
+
+### Publication source refactor (N43–N52)
+
+See the [milestone board and ten individual PR scopes](PUBLICATION_SOURCE_REFACTOR.md). These engineering nodes are planned, not lessons; no canonical count or registration change. N43 is the new standards gate; N44–N47 establish successive local patterns. N48/N49 follow N34 for palette parity, with N48 feeding N35–N37. N51 follows N39/N40 and N52 follows N41/N42 to avoid same-file conflicts; if an owner elects to reverse a feature/refactor pair, update this graph and require the later PR to inherit the earlier contract. N17's existing slot and N25–N29 serialization are unchanged. N50 owns all of 040, coordinating with N47's brush/histogram conventions; N38 and N50 must serialize their changes to 040, but source-rights holds on N38 must not block N50 from refactoring the current NOAA implementation. This conditional order is documented rather than encoded as a hard prerequisite. N14 still gates 022–024 transition changes. No changes to source/data or implied validation.
 
 ## Proposed pedagogical additions (December 2 review)
 
@@ -461,4 +485,4 @@ These are proposed pedagogical edges, not the engineering registration order. Th
 
 ## Validation
 
-Previous graph audit: 83 unique nodes and 117 pedagogical edges. Reconciled against course-curriculum.json on #114: 83 unique nodes, 117 pedagogical edges, 45 registered (including V912 mapped to 045), 38 planned. All nine PR workflows reported success; combined main deployment pending at review. No runtime or Mermaid render checks performed in this reconciliation.
+Previous graph audit: 83 unique nodes and 117 pedagogical edges. Reconciled against course-curriculum.json on #114: 83 unique nodes, 117 pedagogical edges, 45 registered (including V912 mapped to 045), 38 planned. All nine PR workflows reported success; combined main deployment pending at review. No runtime or Mermaid render checks performed in that reconciliation. December 3 planning addition retains the canonical pedagogical graph and all prior engineering nodes/edges, adding N43–N52 only; no implementation or runtime credit.
