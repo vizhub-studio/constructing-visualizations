@@ -18,13 +18,15 @@ export function createNetwork(characters: CharacterRow[], interactions: Interact
   const radius = scaleSqrt().domain([0, max(characters, row => row.scenes) ?? 1]).range([minRadius, maxRadius]);
   const strokeWidth = scaleLinear().domain([1, max(interactions, row => row.scenes) ?? 1]).range([minStroke, maxStroke]);
   // NaN lets D3 initialize positions on its deterministic phyllotaxis spiral.
-  const nodes: NetworkNode[] = characters.map(row => ({ id: row.name, scenes: row.scenes, x: NaN, y: NaN }));
-  const byId = new Map(nodes.map(node => [node.id, node]));
+  const candidates: NetworkNode[] = characters.map(row => ({ id: row.name, scenes: row.scenes, x: NaN, y: NaN }));
+  const byId = new Map(candidates.map(node => [node.id, node]));
   const links: NetworkLink[] = [];
   for (const row of interactions) {
     const source = byId.get(row.source), target = byId.get(row.target);
     if (source && target && source !== target) links.push({ source, target, scenes: row.scenes });
   }
+  const connected = new Set(links.flatMap(link => [link.source, link.target]));
+  const nodes = candidates.filter(node => connected.has(node));
   const simulation = forceSimulation(nodes)
     .force('link', forceLink<NetworkNode, NetworkLink>(links).distance(Math.min(width, height) / linkDistanceDivisor))
     .force('charge', forceManyBody().strength(charge))

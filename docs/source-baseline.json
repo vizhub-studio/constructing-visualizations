@@ -692,7 +692,7 @@
     114
   ],
   "src/examples/031-multi-line-chart/MultiLineChart.tsx": [
-    86,
+    87,
     186
   ],
   "src/examples/031-multi-line-chart/useMacroDataset.ts": [
@@ -700,7 +700,7 @@
     97
   ],
   "src/examples/032-stacked-area-and-streamgraph/StackedAreaAndStreamgraph.tsx": [
-    86,
+    88,
     234
   ],
   "src/examples/032-stacked-area-and-streamgraph/useActivityDataset.ts": [
@@ -736,7 +736,7 @@
     109
   ],
   "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
-    61,
+    84,
     163
   ],
   "src/examples/035-force-directed-network/network.ts": [
@@ -824,7 +824,7 @@
     114
   ],
   "src/examples/041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip.tsx": [
-    113,
+    114,
     202
   ],
   "src/examples/041-quantized-voronoi-tooltip/grid.ts": [
