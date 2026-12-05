@@ -18,3 +18,10 @@ test('one brush highlights matching counties across projections and resize', asy
   await overlays.nth(1).click({position:{x:4,y:4}});
   await expect(page.locator('circle[opacity="0.035"]')).toHaveCount(0);
 });
+
+test('matrix has a single simple title', async ({page}) => {
+  await page.goto(url+38);
+  await expect(page.locator('g.cell')).toHaveCount(9);
+  await expect(page.locator('text.title')).toHaveText('US county indicators');
+  await expect(page.locator('header, footer, .summary')).toHaveCount(0);
+});

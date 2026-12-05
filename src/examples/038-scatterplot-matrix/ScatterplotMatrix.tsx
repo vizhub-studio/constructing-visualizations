@@ -2,33 +2,26 @@ import { brush } from 'd3-brush';
 import { useEffect, useMemo, useRef } from 'react';
 import { scaleLinear, type ScaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
+import { selectedCountyIds, type Window } from './selection';
+import { createHighlight } from './createHighlight';
+import { scheduleHighlight } from './scheduleHighlight';
 import { useDimensions } from './useDimensions';
 import { useCountyIndicatorsDataset } from './useCountyIndicatorsDataset';
 import { fieldDomain, fields, joinCounties, matrixCells, type Cell, type County } from './countyIndicators';
-
 const gap = 10;
 const pointColor = '#4c78a8';
 const pointRadius = 1.5;
 const pointOpacity = 0.35;
 const formatCount = (value: number) => value.toLocaleString('en-US');
-
-type Window = { i: number; j: number; bounds: [[number, number], [number, number]] };
-
+const titleBand = 60;
 function renderCells(layer: SVGGElement, cells: Cell[], size: number, scales: (ScaleLinear<number, number> | null)[], active: { current: Window | null }) {
   const fontSize = Math.max(8, Math.min(12, size / 14));
   const groups = select(layer).selectAll<SVGGElement, Cell>('g.cell').data(cells, d => d.i + ':' + d.j).join('g')
     .attr('class', 'cell').attr('transform', d => 'translate(' + d.i * size + ',' + d.j * size + ')');
-  const highlight = () => {
-    const current = active.current;
-    const source = cells.find(cell => cell.i === current?.i && cell.j === current?.j);
-    const ids = current && source ? new Set(source.points.filter(row => {
-      const [[left, low], [right, high]] = current.bounds;
-      const a = source.x.value(row), b = source.y.value(row);
-      return a >= left && a <= right && b >= low && b <= high;
-    }).map(row => row.fips)) : null;
-    groups.selectAll<SVGCircleElement, County>('circle')
-      .attr('opacity', row => ids ? ids.has(row.fips) ? 0.85 : 0.035 : pointOpacity);
-  };
+  let highlight: ReturnType<typeof createHighlight> | null = null;
+  const scheduler = scheduleHighlight(() => {
+    highlight?.(selectedCountyIds(cells, active.current));
+  });
   groups.each(function (cell) {
     const g = select(this);
     const x = scales[cell.i], y = scales[cell.j];
@@ -58,7 +51,8 @@ function renderCells(layer: SVGGElement, cells: Cell[], size: number, scales: (S
           [x.invert(box[0][0]), y.invert(size-box[1][1])],
           [x.invert(box[1][0]), y.invert(size-box[0][1])],
         ] } : null;
-        highlight();
+        if (event.type === 'end') scheduler.flush();
+        else scheduler.queue();
       });
     const overlay = g.selectAll<SVGGElement,unknown>('g.brush').data<unknown>([null])
       .join('g').attr('class','brush').call(behavior);
@@ -68,15 +62,17 @@ function renderCells(layer: SVGGElement, cells: Cell[], size: number, scales: (S
       overlay.call(behavior.move, [[x(left),size-y(high)],[x(right),size-y(low)]]);
     }
   });
-  highlight();
+  highlight = createHighlight(layer, pointOpacity);
+  scheduler.flush();
+  return scheduler.cancel;
 }
-
 export function ScatterplotMatrix() {
   const { data, error } = useCountyIndicatorsDataset();
   const { ref, dimensions: { width, height } } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const active = useRef<Window | null>(null);
-  const size = Math.min(width, height) / fields.length;
+  const size = Math.min(width, Math.max(0, height - titleBand)) / fields.length;
+  const matrixSize = size * fields.length;
   const model = useMemo(() => {
     if (!data) return null;
     const join = joinCounties(data.acs, data.cdc);
@@ -85,22 +81,25 @@ export function ScatterplotMatrix() {
   const scales = useMemo(() => model?.domains.map(domain =>
     domain ? scaleLinear().domain(domain).nice().range([gap, size - gap]) : null) ?? null, [model, size]);
   useEffect(() => {
-    if (model && scales && layer.current && size > 2 * gap) renderCells(layer.current, model.cells, size, scales, active);
+    if (model && scales && layer.current && size > 2 * gap) {
+      return renderCells(layer.current, model.cells, size, scales, active);
+    }
   }, [model, scales, size]);
   const summary = model
     ? `${formatCount(model.join.counties.length)} counties matched on five-digit FIPS (${model.join.acsOnly.length} ACS-only, ${model.join.cdcOnly.length} CDC-only). Each point is one county regardless of population; each panel uses every county with both values.`
     : error ? '' : 'Loading county indicators…';
   return <main className="flex flex-col w-full h-full">
-    <header className="p-2">
-      <h1 className="font-semibold">US county indicators — columns are X, rows are Y</h1>
-      <p className="summary text-xs">{summary}</p>
-    </header>
     {error && <p role="alert">{error}</p>}
     <div ref={ref} className="relative flex-1 min-h-0">
-      <svg width={width} height={height} role="img" aria-label="Three-by-three scatterplot matrix of county poverty, adult obesity and adult diabetes"><g ref={layer} /></svg>
+      <svg width={width} height={height} role="img" aria-label="Three-by-three scatterplot matrix of county poverty, adult obesity and adult diabetes">
+        <desc>{summary} Sources: U.S. Census Bureau ACS 2019–2023 5-year estimates;
+          CDC PLACES 2024 (model-based estimates). Periods, populations and uncertainty differ;
+          associations are descriptive and county-level.</desc>
+        <text className="title" x={width / 2} y={titleBand / 2}
+          textAnchor="middle" fontSize={20}>US county indicators</text>
+        <g ref={layer} transform={`translate(${(width - matrixSize) / 2},${titleBand + (height - titleBand - matrixSize) / 2})`} />
+      </svg>
+      {!model && !error && <p className="absolute top-12 left-2">Loading county indicators…</p>}
     </div>
-    <footer className="px-2 pb-1 text-xs">
-      Sources: U.S. Census Bureau ACS 2019–2023 5-year estimates; CDC PLACES 2024 release (model-based estimates). Periods, populations and uncertainty differ; associations are descriptive and county-level.
-    </footer>
   </main>;
 }
