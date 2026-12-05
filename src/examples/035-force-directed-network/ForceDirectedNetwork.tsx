@@ -1,3 +1,5 @@
+import { drag } from 'd3-drag';
+import { zoom, zoomIdentity } from 'd3-zoom';
 import { useEffect, useMemo, useRef } from 'react';
 import { select } from 'd3-selection';
 import { constrainPosition, createNetwork, type NetworkNode, type NetworkLink } from './network';
@@ -30,6 +32,7 @@ export function ForceDirectedNetwork() {
   const { data, error } = useStarWarsDataset();
   const { ref, dimensions: { width, height } } = useDimensions();
   const layer = useRef<SVGGElement>(null);
+  const reset = useRef<() => void>(() => {});
   const graph = useMemo(() => (data ? episodeGraph(data.characters, data.interactions) : null), [data]);
   useEffect(() => {
     if (!graph || !layer.current || width < 100 || height < 100) return;
@@ -42,12 +45,32 @@ export function ForceDirectedNetwork() {
       }
       draw();
     };
+    const viewport = layer.current;
+    const svg = select(viewport.ownerSVGElement!);
+    const navigation = zoom<SVGSVGElement, unknown>().scaleExtent([0.25, 12])
+      .on('zoom', event => select(viewport).attr('transform', event.transform.toString()));
+    svg.call(navigation);
+    reset.current = () => svg.call(navigation.transform, zoomIdentity);
+    const circles = select(viewport).selectAll<SVGCircleElement, NetworkNode>('circle');
+    circles.call(drag<SVGCircleElement, NetworkNode>().container(viewport)
+      .on('start', (event, node) => {
+        if (!event.active) network.simulation.alphaTarget(0.3).restart();
+        node.fx = node.x;
+        node.fy = node.y;
+      })
+      .on('drag', (event, node) => { node.fx = event.x; node.fy = event.y; })
+      .on('end', (event, node) => {
+        if (!event.active) network.simulation.alphaTarget(0);
+        node.fx = null;
+        node.fy = null;
+      }));
     tick();
     network.simulation.on('tick.render', tick);
-    return () => { network.simulation.on('tick.render', null).stop(); };
+    return () => { svg.on('.zoom', null); circles.on('.drag', null); network.simulation.on('tick.render', null).stop(); };
   }, [graph, width, height]);
   if (error) return <p role="alert">{error}</p>;
   return <main className="flex flex-col w-full h-full">
+    <button onClick={() => reset.current()}>Reset view</button>
     {graph && graph.problems.length > 0 && <p role="alert" className="px-2 text-xs">{graph.problems.join('; ')}</p>}
     <div ref={ref} className="relative flex-1 min-h-0">
       <svg width={width} height={height} role="img" aria-label={`Force-directed network of ${episodeLabel} character interactions`}><g ref={layer} /></svg>
