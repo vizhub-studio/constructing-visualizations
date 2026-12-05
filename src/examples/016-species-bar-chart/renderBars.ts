@@ -1,5 +1,5 @@
 import type { Selection } from 'd3-selection';
-import type { ScaleBand, ScaleLinear, ScaleOrdinal } from 'd3-scale';
+import type { ScaleBand, ScaleLinear } from 'd3-scale';
 // Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import { barDuration, barStaggerMaxDelay, type SpeciesDatum } from './config';
@@ -8,17 +8,15 @@ export interface RenderBarsOptions {
   data: SpeciesDatum[];
   xScale: ScaleBand<string>;
   yScale: ScaleLinear<number, number>;
-  colorScale: ScaleOrdinal<string, string>;
   xValue: (datum: SpeciesDatum) => string;
   yValue: (datum: SpeciesDatum) => number;
-  colorValue: (datum: SpeciesDatum) => string;
 }
 
 export function renderBars(
   bars: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderBarsOptions,
 ) {
-  const { data, xScale, yScale, colorScale, xValue, yValue, colorValue } = options;
+  const { data, xScale, yScale, xValue, yValue } = options;
 
   // Spread a small fixed delay across the bars so they grow in a gentle
   // cascade rather than all at once when the measure changes.
@@ -39,7 +37,7 @@ export function renderBars(
         .attr('y', baseline)
         .attr('height', 0)
         .attr('width', xScale.bandwidth())
-        .attr('fill', (d) => colorScale(colorValue(d))),
+        .attr('fill', 'black'),
     );
 
   rects
@@ -50,5 +48,5 @@ export function renderBars(
     .attr('y', (d) => yScale(yValue(d)))
     .attr('width', xScale.bandwidth())
     .attr('height', (d) => baseline - yScale(yValue(d)))
-    .attr('fill', (d) => colorScale(colorValue(d)));
+    .attr('fill', 'black');
 }
