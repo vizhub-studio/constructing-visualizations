@@ -3,10 +3,6 @@
     50,
     99
   ],
-  "src/examples/005-responsive-pseudo-scatter-plot/ResponsivePseudoScatterPlot.tsx": [
-    55,
-    92
-  ],
   "src/examples/006-loading-and-summarizing-data/LoadingAndSummarizingData.tsx": [
     50,
     86
@@ -19,17 +15,9 @@
     50,
     85
   ],
-  "src/examples/007-scatterplot-basic/ScatterplotBasic.tsx": [
-    50,
-    94
-  ],
   "src/examples/007-scatterplot-basic/usePenguinsDataset.ts": [
     50,
     84
-  ],
-  "src/examples/008-scatter-plot/ScatterPlot.tsx": [
-    110,
-    99
   ],
   "src/examples/008-scatter-plot/margin.ts": [
     50,
@@ -42,10 +30,6 @@
   "src/examples/008-scatter-plot/useScales.ts": [
     53,
     80
-  ],
-  "src/examples/009-clickable-circles/ClickableCircles.tsx": [
-    58,
-    87
   ],
   "src/examples/009-clickable-circles/renderCircles.ts": [
     50,
@@ -630,10 +614,6 @@
   "src/examples/024-crossfiltering-records-table/usePrefersReducedMotion.ts": [
     50,
     81
-  ],
-  "src/examples/025-labeled-marks-and-channels/LabeledMarksAndChannels.tsx": [
-    50,
-    126
   ],
   "src/examples/026-ranked-population-bar-chart/RankedPopulationBarChart.tsx": [
     71,

@@ -4,11 +4,7 @@ import { useDimensions } from './useDimensions';
 import { usePenguinsDataset } from './usePenguinsDataset';
 import { useScales } from './useScales';
 import { renderCircles } from './renderCircles';
-import type { PenguinRow } from './usePenguinsDataset';
-
-// Accessors extract the x and y values from each row of the dataset.
-const xValue = (row: PenguinRow) => row.bill_length_mm;
-const yValue = (row: PenguinRow) => row.bill_depth_mm;
+import { xValue, yValue } from './config';
 
 export function ScatterplotBasic() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -18,7 +14,8 @@ export function ScatterplotBasic() {
 
   useEffect(() => {
     const svg = svgRef.current;
-    if (!svg || dimensions.width === 0 || dimensions.height === 0 || !data || !scales) return;
+    if (!svg || !dimensions.width || !dimensions.height || !data || !scales)
+      return;
 
     renderCircles(select(svg), {
       data,
