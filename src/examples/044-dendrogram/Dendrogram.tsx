@@ -9,8 +9,8 @@ import {
 
 const margin = { top: 16, right: labelWidth, bottom: 16, left: 16 };
 const linkColor = '#aab4bd';
-const nodeColor = '#355d7a';
-const leafColor = '#789eb4';
+const nodeColor = '#000';
+const leafColor = '#000';
 
 // Horizontal layout: the cluster's depth coordinate (node.y) maps to screen x.
 const elbow = (link: HierarchyPointLink<Row>) =>
