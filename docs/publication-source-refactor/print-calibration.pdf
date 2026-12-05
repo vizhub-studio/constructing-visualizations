@@ -1,0 +1,153 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2169 >>
+stream
+BT /F1 9 Tf 13 TL 54 740 Td (useScales.ts | 9 pt) Tj T* 
+() Tj T* 
+(import { useMemo } from 'react';) Tj T* 
+(import { max } from 'd3-array';) Tj T* 
+(import { scaleBand, scaleLinear } from 'd3-scale';) Tj T* 
+(import type { ScaleBand, ScaleLinear } from 'd3-scale';) Tj T* 
+(import { barPadding, type SpeciesDatum } from './config';) Tj T* 
+(import type { Margin } from './margin';) Tj T* 
+() Tj T* 
+(export interface UseScalesOptions {) Tj T* 
+(  data: SpeciesDatum[] | null;) Tj T* 
+(  width: number;) Tj T* 
+(  height: number;) Tj T* 
+(  margin: Margin;) Tj T* 
+(  xValue: \(datum: SpeciesDatum\) => string;) Tj T* 
+(  yValue: \(datum: SpeciesDatum\) => number;) Tj T* 
+(}) Tj T* 
+() Tj T* 
+(export interface Scales {) Tj T* 
+(  xScale: ScaleBand<string>;) Tj T* 
+(  yScale: ScaleLinear<number, number>;) Tj T* 
+(}) Tj T* 
+() Tj T* 
+(export function useScales\({) Tj T* 
+(  data,) Tj T* 
+(  width,) Tj T* 
+(  height,) Tj T* 
+(  margin,) Tj T* 
+(  xValue,) Tj T* 
+(  yValue,) Tj T* 
+(}: UseScalesOptions\): Scales | null {) Tj T* 
+(  return useMemo\(\(\) => {) Tj T* 
+(    // No data yet, so no scales can be constructed.) Tj T* 
+(    if \(!data\) return null;) Tj T* 
+() Tj T* 
+(    // A band scale places one equally wide slot per species, with padding) Tj T* 
+(    // between the slots. `bandwidth\(\)` later gives the width of each bar.) Tj T* 
+(    const xScale = scaleBand<string>\(\)) Tj T* 
+(      .domain\(data.map\(xValue\)\)) Tj T* 
+(      .range\([margin.left, width - margin.right]\)) Tj T* 
+(      .padding\(barPadding\);) Tj T* 
+() Tj T* 
+(    // Bars encode magnitude by length, so the quantitative axis must start at) Tj T* 
+(    // zero. `.nice\(\)` rounds the top of the domain to a pleasant tick value.) Tj T* 
+(    const yScale = scaleLinear\(\)) Tj T* 
+(      .domain\([0, max\(data, yValue\) ?? 0]\)) Tj T* 
+(      .nice\(\)) Tj T* 
+(      .range\([height - margin.bottom, margin.top]\);) Tj T* 
+() Tj T* 
+(    return { xScale, yScale };) Tj T* 
+(  }, [data, width, height, margin, xValue, yValue]\);) Tj T* 
+(}) Tj T* 
+() Tj T* 
+(80 columns:) Tj T* 
+(12345678901234567890123456789012345678901234567890123456789012345678901234567890) Tj T* 
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2171 >>
+stream
+BT /F1 10 Tf 13 TL 54 740 Td (useScales.ts | 10 pt) Tj T* 
+() Tj T* 
+(import { useMemo } from 'react';) Tj T* 
+(import { max } from 'd3-array';) Tj T* 
+(import { scaleBand, scaleLinear } from 'd3-scale';) Tj T* 
+(import type { ScaleBand, ScaleLinear } from 'd3-scale';) Tj T* 
+(import { barPadding, type SpeciesDatum } from './config';) Tj T* 
+(import type { Margin } from './margin';) Tj T* 
+() Tj T* 
+(export interface UseScalesOptions {) Tj T* 
+(  data: SpeciesDatum[] | null;) Tj T* 
+(  width: number;) Tj T* 
+(  height: number;) Tj T* 
+(  margin: Margin;) Tj T* 
+(  xValue: \(datum: SpeciesDatum\) => string;) Tj T* 
+(  yValue: \(datum: SpeciesDatum\) => number;) Tj T* 
+(}) Tj T* 
+() Tj T* 
+(export interface Scales {) Tj T* 
+(  xScale: ScaleBand<string>;) Tj T* 
+(  yScale: ScaleLinear<number, number>;) Tj T* 
+(}) Tj T* 
+() Tj T* 
+(export function useScales\({) Tj T* 
+(  data,) Tj T* 
+(  width,) Tj T* 
+(  height,) Tj T* 
+(  margin,) Tj T* 
+(  xValue,) Tj T* 
+(  yValue,) Tj T* 
+(}: UseScalesOptions\): Scales | null {) Tj T* 
+(  return useMemo\(\(\) => {) Tj T* 
+(    // No data yet, so no scales can be constructed.) Tj T* 
+(    if \(!data\) return null;) Tj T* 
+() Tj T* 
+(    // A band scale places one equally wide slot per species, with padding) Tj T* 
+(    // between the slots. `bandwidth\(\)` later gives the width of each bar.) Tj T* 
+(    const xScale = scaleBand<string>\(\)) Tj T* 
+(      .domain\(data.map\(xValue\)\)) Tj T* 
+(      .range\([margin.left, width - margin.right]\)) Tj T* 
+(      .padding\(barPadding\);) Tj T* 
+() Tj T* 
+(    // Bars encode magnitude by length, so the quantitative axis must start at) Tj T* 
+(    // zero. `.nice\(\)` rounds the top of the domain to a pleasant tick value.) Tj T* 
+(    const yScale = scaleLinear\(\)) Tj T* 
+(      .domain\([0, max\(data, yValue\) ?? 0]\)) Tj T* 
+(      .nice\(\)) Tj T* 
+(      .range\([height - margin.bottom, margin.top]\);) Tj T* 
+() Tj T* 
+(    return { xScale, yScale };) Tj T* 
+(  }, [data, width, height, margin, xValue, yValue]\);) Tj T* 
+(}) Tj T* 
+() Tj T* 
+(80 columns:) Tj T* 
+(12345678901234567890123456789012345678901234567890123456789012345678901234567890) Tj T* 
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000000315 00000 n 
+0000002536 00000 n 
+0000002662 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4885
+%%EOF

@@ -9,11 +9,12 @@
     "lint": "eslint .",
     "prettier": "prettier --write \"src/**/*.{ts,tsx,js,jsx,css}\" \"docs/**/*.{md,html}\" *.js index.html README.md *.json *.config.ts",
     "preview": "vite preview",
-    "validate:examples": "node scripts/validate-examples.mjs && npm run test:unit",
+    "validate:examples": "node scripts/validate-examples.mjs && npm run test:unit && npm run validate:source-readability",
     "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
     "vizhub:package": "node scripts/package-vizhub-example.mjs",
     "vizhub:compare": "node scripts/compare-vizhub-example.mjs",
-    "vizhub:validate": "node scripts/validate-vizhub-registry.mjs"
+    "vizhub:validate": "node scripts/validate-vizhub-registry.mjs",
+    "validate:source-readability": "node scripts/validate-source-readability.mjs"
   },
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.9",
