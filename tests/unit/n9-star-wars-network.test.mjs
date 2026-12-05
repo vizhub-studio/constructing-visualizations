@@ -56,7 +56,9 @@ test('the force layout builds every link and settles inside the frame', () => {
   const width = 800, height = 600;
   const network = createNetwork(graph.characters, graph.interactions, width, height);
   network.simulation.stop();
-  assert.equal(network.nodes.length, 22);
+  assert.equal(graph.characters.length, 22);
+  assert.equal(network.nodes.length, 21);
+  assert.deepEqual(new Set(network.nodes), new Set(network.links.flatMap(link => [link.source, link.target])));
   assert.equal(network.links.length, 60);
   network.simulation.tick(300);
   for (const node of network.nodes) {

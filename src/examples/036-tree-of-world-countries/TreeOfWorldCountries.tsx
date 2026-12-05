@@ -6,7 +6,7 @@ import {
   type HierarchyPointNode,
   type HierarchyPointLink,
 } from 'd3-hierarchy';
-import { linkRadial, linkVertical } from 'd3-shape';
+import 'd3-transition';
 import { select } from 'd3-selection';
 import { useDimensions } from './useDimensions';
 
@@ -17,31 +17,30 @@ const margin = 35;
 type Layout = 'cartesian' | 'radial';
 
 function renderTree(layer: SVGGElement, root: HierarchyPointNode<Row>, radial: boolean, width: number, height: number) {
-    const x = (node: HierarchyPointNode<Row>) =>
-      radial ? Math.sin(node.x) * node.y : node.x;
-    const y = (node: HierarchyPointNode<Row>) =>
-      radial ? -Math.cos(node.x) * node.y : node.y;
-
-    const group = select(layer).attr('transform', radial
-      ? 'translate(' + width / 2 + ',' + height / 2 + ')'
-      : 'translate(' + margin + ',' + margin + ')');
-
-    const links = radial
-      ? linkRadial<HierarchyPointLink<Row>, HierarchyPointNode<Row>>()
-          .angle(node => node.x).radius(node => node.y)
-      : linkVertical<HierarchyPointLink<Row>, HierarchyPointNode<Row>>()
-          .x(node => node.x).y(node => node.y);
-
+    const x = (node: HierarchyPointNode<Row>) => radial ? width / 2 + Math.sin(node.x) * node.y : margin + node.x;
+    const y = (node: HierarchyPointNode<Row>) => radial ? height / 2 - Math.cos(node.x) * node.y : margin + node.y;
+    const group = select(layer);
+    const duration = !layer.childElementCount || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+    const curve = (link: HierarchyPointLink<Row>) => {
+      const a = link.source, b = link.target;
+      if (radial) {
+        const r = (a.y + b.y) / 2;
+        return `M${x(a)},${y(a)}C${width/2+r*Math.sin(a.x)},${height/2-r*Math.cos(a.x)} ${width/2+r*Math.sin(b.x)},${height/2-r*Math.cos(b.x)} ${x(b)},${y(b)}`;
+      }
+      const mid = (y(a) + y(b)) / 2;
+      return `M${x(a)},${y(a)}C${x(a)},${mid} ${x(b)},${mid} ${x(b)},${y(b)}`;
+    };
     group.selectAll<SVGPathElement, HierarchyPointLink<Row>>('path')
       .data(root.links(), link => link.target.data.m49_code).join('path')
-      .attr('d', link => links(link))
+      .interrupt().transition().duration(duration).attr('d', curve)
       .attr('fill', 'none').attr('stroke', '#aab4bd');
 
     const nodes = group.selectAll<SVGCircleElement, HierarchyPointNode<Row>>('circle')
       .data(root.descendants(), node => node.data.m49_code).join('circle')
-      .attr('cx', x).attr('cy', y)
+      
       .attr('r', node => node.children ? 3.5 : 1.7)
-      .attr('fill', node => node.children ? '#355d7a' : '#789eb4');
+      .attr('fill', '#000');
+    nodes.interrupt().transition().duration(duration).attr('cx', x).attr('cy', y);
 
     nodes.selectAll('title')
       .data(node => [node.ancestors().reverse().map(ancestor => ancestor.data.name).join(' / ')])
@@ -49,7 +48,7 @@ function renderTree(layer: SVGGElement, root: HierarchyPointNode<Row>, radial: b
 
     group.selectAll<SVGTextElement, HierarchyPointNode<Row>>('text')
       .data(root.descendants().filter(node => node.depth <= 1), node => node.data.m49_code)
-      .join('text').attr('x', x).attr('y', node => y(node) - 6)
+      .join('text').interrupt().transition().duration(duration).attr('x', x).attr('y', node => y(node) - 6)
       .attr('font-size', 10).attr('text-anchor', 'middle').text(node => node.data.name);
 }
 

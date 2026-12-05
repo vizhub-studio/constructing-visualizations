@@ -176,3 +176,11 @@ before implementing a new one.
 6. Run `npm run validate:examples`.
 7. Run lint, build, and Prettier.
 8. Verify the example visually.
+
+## Whole-file publication
+
+Target 20–40 physical lines, a 50-line ceiling and 80 columns. Include
+imports, comments and blank lines. Extract coherent responsibilities and
+keep examples self-contained. Run `npm run validate:source-readability`.
+Shrink existing path budgets as violations improve. Record the owner,
+rationale and whole-file multipage treatment for any exception.
