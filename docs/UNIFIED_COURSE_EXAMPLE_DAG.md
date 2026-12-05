@@ -390,7 +390,7 @@ N0–N13 merged (#91–#104); N15, N16, N18–N24 merged (#106–#114). Main aft
 
 ```mermaid
 flowchart TD
-  M["Main after #128: 45/83"] --> N14["N14: maintainer test CI / visual verification"]
+  M["Main after #129: 45/83"] --> N14["N14: maintainer test CI / visual verification"]
   M --> N15["N15 #112: language geography gate passed"]
   M --> N16["N16 #111: 045 Circle Packing"]
   M --> N18["N18 #113: restricted migration gate passed"]
@@ -456,12 +456,38 @@ flowchart TD
   N47 --> N52["N52: multidimensional modules"]
   N41 --> N52
   N42 --> N52
+  M --> N53["N53: species bars black"]
+  M --> N54["N54: grayscale scatter brush"]
+  M --> N55["N55: ranked language title and axes"]
+  M --> N56["N56: histogram hover grayscale"]
+  M --> N57["N57: stable records table layout"]
+  M --> N58["N58: streamgraph legend"]
+  M --> N59["N59: grouped language explorer menus"]
+  M --> N60["N60: county hover"]
+  M --> N61["N61: choropleth title and legend"]
+  N51 --> N62["N62: tree layout menus"]
+  N51 --> N63["N63: tighter treemap"]
+  N51 --> N64["N64: circle label halo"]
+  N41 --> N65["N65: matrix brushing and layout"]
+  N42 --> N66["N66: parallel light mode and brush"]
+  N53 --> N46
+  N54 --> N46
+  N56 --> N47
+  N57 --> N47
+  N55 --> N48
+  N59 --> N48
+  N58 --> N49
+  N60 --> N50
+  N61 --> N50
+  N65 --> N52
+  N66 --> N52
   classDef refactor fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
   class N45,N46,N47,N48,N49,N50,N52 refactor
   classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
   class N15,N16,N18,N19,N20,N21,N22,N23,N24,N30,N31,N32,N33,N34,N38G,N39,N40,N41,N42,N43 done
   classDef ready fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-  class N44,N51,N17 ready
+  class N44,N51,N17,N53,N54,N55,N56,N57,N58,N59,N60,N61,N65,N66 ready
+  class N62,N63,N64 refactor
   classDef held fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
   class N38,V79,V83,V97,V111 held
   classDef maintainer fill:#fef3c7,stroke:#d97706,color:#78350f
@@ -473,6 +499,10 @@ N17 owns the first registry slot after N39; N25–N29 follow one at a time from 
 ### Publication source refactor (N43–N52)
 
 See the [milestone board and ten individual PR scopes](PUBLICATION_SOURCE_REFACTOR.md). N43 is merged and N44 and N51 are ready. Engineering progress preserves the canonical count. N43 establishes the standards gate; N44–N47 establish successive local patterns. N48/N49 follow N34 for palette parity, with N48 feeding N35–N37. N51 follows N39/N40 and N52 follows N41/N42 to avoid same-file conflicts; if an owner elects to reverse a feature/refactor pair, update this graph and require the later PR to inherit the earlier contract. N17's existing slot and N25–N29 serialization are unchanged. N50 owns all of 040, coordinating with N47's brush/histogram conventions; N38 and N50 must serialize their changes to 040, but source-rights holds on N38 must not block N50 from refactoring the current NOAA implementation. This conditional order is documented rather than encoded as a hard prerequisite. N14 still gates 022–024 transition changes. No changes to source/data or implied validation.
+
+### December 5 manual review (N53–N66)
+
+[Fourteen dedicated scopes and execution board](DEC05_MANUAL_COURSE_REVIEW.md) add engineering-only follow-ups. N53–N61 and N65–N66 are ready; N62–N64 await N51. Feature-first for N46–N50 and N52 as shown; preserve N44/N51/N17 eligibility and the original N14 transition gate. If an overlapping refactor lands first, reconcile the relevant ordering explicitly. No new pedagogical nodes, registry slots, or completion credit. The N40/N41/N42 milestones remain done. The 024 work is layout-only and does not bypass N14.
 
 ## Proposed pedagogical additions (December 2 review)
 

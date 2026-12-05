@@ -2,6 +2,29 @@
 
 Main `b8636965` contains 45 registered examples and 38 planned lessons across 83 canonical lessons. Combined [main validation and deployment](https://github.com/vizhub-studio/constructing-visualizations/actions/runs/47571212511) passed. N14 retains browser gesture verification and the 022–024 transition check. Physical inspection of the print proof remains outstanding.
 
+## December 5 manual testing follow-up (N53–N66)
+
+[Dedicated manual review board](DEC05_MANUAL_COURSE_REVIEW.md) supplements, rather than replaces, the existing three ready PRs below. Eleven additional example-local scopes are eligible now; N62–N64 wait for N51. The active queue therefore has 14 eligible scopes including the three below at the inspected baseline, subject to fresh-main recheck. Prioritize N57/N65/N66 functional defects; preserve N44/N51 publication priority and N17 registration slot. No feature branches in this planning change.
+
+| Scope | Example | Ordering |
+| --- | --- | --- |
+| [N53 · Species bars: remove redundant color](manual-review-2026-12-05/N53-species-bars-black.md) | 016 | N46 follows |
+| [N54 · Scatter-to-bars grayscale brush](manual-review-2026-12-05/N54-brush-overlay-grayscale.md) | 018 | N46 follows |
+| [N55 · Ranked languages: simple title and axis labels](manual-review-2026-12-05/N55-ranked-languages-title-axes.md) | 042 | N48 follows |
+| [N56 · Interactive histogram: gray to black hover](manual-review-2026-12-05/N56-interactive-histogram-hover.md) | 019 | N47 follows |
+| [N57 · Records table: fixed two-thirds / one-third layout](manual-review-2026-12-05/N57-records-table-stable-layout.md) | 024 | N47 follows; N14 gates transition changes only |
+| [N58 · Streamgraph: allocated interactive color legend](manual-review-2026-12-05/N58-streamgraph-interactive-legend.md) | 032 | N49 follows |
+| [N59 · Grouped languages: explorer menus and x label](manual-review-2026-12-05/N59-grouped-language-explorer-menus.md) | 043 | N48 follows |
+| [N60 · Simple county map: neutral hover](manual-review-2026-12-05/N60-county-hover.md) | 033 | N50 follows |
+| [N61 · County choropleth: centered top legend and title](manual-review-2026-12-05/N61-county-choropleth-legend-title.md) | 034 | N50 follows |
+| [N62 · World tree: explorer menus and four layout combinations](manual-review-2026-12-05/N62-world-tree-layout-menus.md) | 036 | After N51 |
+| [N63 · Treemap: reduce padding and remove footer](manual-review-2026-12-05/N63-treemap-tight-padding.md) | 037 | After N51 |
+| [N64 · Circle packing: translucent white text outline](manual-review-2026-12-05/N64-circle-packing-label-halo.md) | 045 | After N51 |
+| [N65 · Scatterplot matrix: fast brushing and centered full-size layout](manual-review-2026-12-05/N65-scatterplot-matrix-performance-layout.md) | 038 | N52 follows |
+| [N66 · Parallel coordinates: light mode and reliable crossfiltering](manual-review-2026-12-05/N66-parallel-coordinates-light-brush.md) | 039 | N52 follows |
+
+N46–N50 and N52 now also wait for their corresponding manual-review feature fixes (see DAG and publication board). N14 still gates transition changes; N57 must remain layout-only. Any already-started overlapping PR must serialize rather than stack; reconcile the order if needed. All prior data holds and canonical counts are unchanged.
+
 ## Three independent PRs from main
 
 | Priority | Scope | Ownership and acceptance |
@@ -10,7 +33,7 @@ Main `b8636965` contains 45 registered examples and 38 planned lessons across 83
 | 2 | [N51 · Networks and hierarchies](publication-source-refactor/N51-networks-hierarchies.md) | 035–037 and 044–045. Preserve transformed dragging, 21 connected nodes and 60 links, reversible tree transitions, reduced motion and population totals. |
 | 3 | [N17 · Interactive Star Wars network](#n17--interactive-star-wars-network-v92-046) | Own 046 and the shared registry. Build on merged 035. Test keyboard and hover neighbor highlighting, shared-scene tooltips and Escape reset. |
 
-After N44, schedule N45 and N48; N50 also becomes eligible, coordinating histogram conventions and ownership of 040. N17 releases the registration slot to N25. Continue N25–N29 serially.
+After N44, schedule N45; N48 additionally waits for N55/N59 and N50 for N60/N61, coordinating histogram conventions and ownership of 040. N17 releases the registration slot to N25. Continue N25–N29 serially.
 
 ## Merged implementation
 
