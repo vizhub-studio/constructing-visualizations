@@ -14,8 +14,8 @@ export const yAxisLabel = 'Count';
 // Histogram bars. Every bar encodes a count with length, so one flat color is
 // enough; the hovered bar fades slightly to show which interval the readout
 // describes.
-export const barFill = 'black';
-export const hoveredBarOpacity = 0.65;
+export const barFill = '#d0d0d0';
+export const hoveredBarFill = '#000';
 export const binGap = 1;
 
 // Bars and axes share one duration so an old generation shrinks away at the

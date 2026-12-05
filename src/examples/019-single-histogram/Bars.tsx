@@ -32,7 +32,7 @@ export function Bars({ bins, xScale, yScale, hoveredBin, onHoverBin }: BarsProps
     if (!group) return;
 
     renderBarHighlight(select(group), hoveredBin);
-  }, [bins, hoveredBin]);
+  }, [bins, xScale, yScale, hoveredBin]);
 
   return <g ref={groupRef} className="bars" />;
 }
