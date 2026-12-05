@@ -1,6 +1,39 @@
-# Next PR wave after N15–N24 (December 2)
+# Next implementation wave after #128
 
-## Reconciled baseline
+Main `b8636965` contains 45 registered examples and 38 planned lessons across 83 canonical lessons. Combined [main validation and deployment](https://github.com/vizhub-studio/constructing-visualizations/actions/runs/47571212511) passed. N14 retains browser gesture verification and the 022–024 transition check. Physical inspection of the print proof remains outstanding.
+
+## Three independent PRs from main
+
+| Priority | Scope | Ownership and acceptance |
+| --- | --- | --- |
+| 1 | [N44 · Chart foundations](publication-source-refactor/N44-chart-foundations.md) | 001–009 and 025. Preserve elementary examples, mark geometry, click persistence and eight channel panels. Report file-level budget reductions. |
+| 2 | [N51 · Networks and hierarchies](publication-source-refactor/N51-networks-hierarchies.md) | 035–037 and 044–045. Preserve transformed dragging, 21 connected nodes and 60 links, reversible tree transitions, reduced motion and population totals. |
+| 3 | [N17 · Interactive Star Wars network](#n17--interactive-star-wars-network-v92-046) | Own 046 and the shared registry. Build on merged 035. Test keyboard and hover neighbor highlighting, shared-scene tooltips and Escape reset. |
+
+After N44, schedule N45 and N48; N50 also becomes eligible, coordinating histogram conventions and ownership of 040. N17 releases the registration slot to N25. Continue N25–N29 serially.
+
+## Merged implementation
+
+- N43 [#118](https://github.com/vizhub-studio/constructing-visualizations/pull/118) — Whole-file audit, path budgets and print proof.
+- N34 [#119](https://github.com/vizhub-studio/constructing-visualizations/pull/119) — Tableau 10 across six categorical charts.
+- N39 [#120](https://github.com/vizhub-studio/constructing-visualizations/pull/120) — Isolate filtering and transformed network interaction.
+- N40 [#121](https://github.com/vizhub-studio/constructing-visualizations/pull/121) — Tree layout animation and dendrogram styling.
+- N41 [#122](https://github.com/vizhub-studio/constructing-visualizations/pull/122) — Linked scatterplot matrix brushing.
+- N42 [#123](https://github.com/vizhub-studio/constructing-visualizations/pull/123) — Live parallel-coordinates filtering.
+
+## Completed data reviews
+
+| Review | Held scope | Evidence needed to release |
+| --- | --- | --- |
+| N30 [#124](https://github.com/vizhub-studio/constructing-visualizations/pull/124) | V83 | [Release-specific redistribution terms and incident precision/missingness profile](data-reviews/migrant-deaths.md) |
+| N31 [#125](https://github.com/vizhub-studio/constructing-visualizations/pull/125) | V97 | [State geometry and ACS estimate join with measured coverage](data-reviews/state-choropleth.md) |
+| N32 [#126](https://github.com/vizhub-studio/constructing-visualizations/pull/126) | V111 | [Release-specific benchmark input license](data-reviews/performance-benchmark.md) |
+| N33 [#127](https://github.com/vizhub-studio/constructing-visualizations/pull/127) | V79 | [Census definition establishing one language per resident and matching denominator](data-reviews/language-composition.md) |
+| N38G [#128](https://github.com/vizhub-studio/constructing-visualizations/pull/128) | N38 | [Versioned county inputs, reuse rights and three-way FIPS coverage](data-reviews/multidimensional-choropleth.md) |
+
+## Earlier wave history and scope specifications
+
+### December 2 baseline
 
 Main after #114: `04a0e3c397830a4af30f2a6febe67fa9ec7de4a6`. All nine independent scopes merged; the curriculum registry has **45 registered / 38 planned / 83 total** (54.2%). V912 is 045. N17 and maintainer-only N14 remain open work, not open implementation PRs.
 
@@ -26,23 +59,7 @@ The [main review refinement scopes](DEC02_MAIN_REVIEW_REFINEMENTS.md) add nine p
 
 [Dedicated scope index and execution board](PUBLICATION_SOURCE_REFACTOR.md) adds ten engineering PRs, preserving the N34–N42 scopes merged as planning in #116. All 45 examples are audited; no new lesson IDs or source changes in this planning PR. N43 first; N44–N52 follow the [integrated engineering DAG](UNIFIED_COURSE_EXAMPLE_DAG.md#engineering-execution-dag). Preserve N14 transition verification, N34 palette changes, N39–N42 behavior, and N17/N25–N29 registration order. N48 informs horizontal variants; N50 owns 040 and must serialize with N38 without bypassing its rights gate or waiting indefinitely on that gate. No existing work is marked complete by this addition.
 
-## Next wave: N17, N25–N33, and N14 maintainer track
-
-All PRs target current main; no stacked branches. The six lesson implementations have satisfied pedagogical/data prerequisites within the boundaries below, but **only one may own registration at a time** because each edits the shared registry/index. Keep N17 as 046; after each registration merges, branch the next from fresh main and allocate the next free ID. Suggested IDs after 046 are illustrative, not reservations. Four review-only scopes can branch independently now; their decisions must be evidence-based and may be holds. N14 remains a separate maintainer track.
-
-| Scope | Deliverable | Execution |
-| --- | --- | --- |
-| N17 | V92 Interactive Star Wars Network (046) | After N39 |
-| N25 | V86 Geographic Distribution of Languages | Ready after N17 registration |
-| N26 | V94 County Migration Flows | Ready after N25 registration |
-| N27 | V141 Overview and Detail Time Series | Ready after N26 registration |
-| N28 | V913 Icicle | Ready after N27 registration |
-| N29 | V101 Color-Scale Laboratory | Ready after N28 registration |
-| N30 | Migrant deaths source and redistribution gate | Independent review |
-| N31 | State choropleth geometry and aggregation gate | Independent review |
-| N32 | Performance benchmark dataset and protocol | Independent review |
-| N33 | Linguistic composition source-definition gate | Independent review |
-| N14 | Finish test CI and visual verification | Maintainer only |
+## Lesson and review specifications
 
 ### N17 — Interactive Star Wars Network (V92, 046)
 Use 035 as refined by N39, preserving the Episode IV source snapshot and CC BY 3.0 credit. Inherit isolate filtering, pan/zoom, reset and node dragging; keep black nodes, gray edges, no persistent labels. Hover/focus highlights the selected character and neighbors, dims unrelated marks, exposes character and shared-scene tooltips; Escape resets highlight. Test adjacency sets and degree/weighted degree for retained nodes, inherited viewport and drag behavior, highlight reset and keyboard interaction. Register 046 after N39. Unlocks V93.

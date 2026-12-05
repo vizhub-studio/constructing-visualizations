@@ -1,6 +1,6 @@
 # Unified course example dependency DAG
 
-Planning snapshot: **2026-12-03** (after #116). Source coverage, not a publication ledger.
+Planning snapshot: **2026-12-05** (after #128). Source coverage, not a publication ledger.
 
 | Registered on main | Covered by merged cleanup PRs | New planned | Total |
 | ---: | ---: | ---: | ---: |
@@ -390,7 +390,7 @@ N0–N13 merged (#91–#104); N15, N16, N18–N24 merged (#106–#114). Main aft
 
 ```mermaid
 flowchart TD
-  M["Main after #116: 45/83"] --> N14["N14: maintainer test CI / visual verification"]
+  M["Main after #128: 45/83"] --> N14["N14: maintainer test CI / visual verification"]
   M --> N15["N15 #112: language geography gate passed"]
   M --> N16["N16 #111: 045 Circle Packing"]
   M --> N18["N18 #113: restricted migration gate passed"]
@@ -407,8 +407,8 @@ flowchart TD
   M --> N40["N40: tree and dendrogram"]
   M --> N41["N41: scatterplot matrix brushing"]
   M --> N42["N42: parallel coordinates"]
-  M --> N38G["N38: source rights/coverage review"]
-  N38G -->|pass| N38["N38: replace 040"]
+  M --> N38G["N38G: completed review, hold"]
+  N38G -->|rights and FIPS coverage| N38["N38: replace 040"]
   N29 -->|metadata slot if ready| N38
   N29 -->|next free registration slot| N35["N35: horizontal grouped"]
   N34 --> N35
@@ -434,10 +434,10 @@ flowchart TD
   N28 --> V914 --> V142
   N29 --> V102
   N29 --> V103
-  N30 -->|pass only| V83
-  N31 -->|pass only| V97
-  N32 -->|pass only| V111
-  N33 -->|pass only| V79
+  N30 -->|release rights and incident profile| V83
+  N31 -->|state joins and coverage| V97
+  N32 -->|release license| V111
+  N33 -->|census definition| V79
   M --> N43["N43: publication readability standards"]
   N43 --> N44["N44: chart foundations"]
   N44 --> N45["N45: hover and tooltips"]
@@ -457,16 +457,22 @@ flowchart TD
   N41 --> N52
   N42 --> N52
   classDef refactor fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-  class N43,N44,N45,N46,N47,N48,N49,N50,N51,N52 refactor
+  class N45,N46,N47,N48,N49,N50,N52 refactor
   classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
-  class N15,N16,N18,N19,N20,N21,N22,N23,N24 done
+  class N15,N16,N18,N19,N20,N21,N22,N23,N24,N30,N31,N32,N33,N34,N38G,N39,N40,N41,N42,N43 done
+  classDef ready fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  class N44,N51,N17 ready
+  classDef held fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+  class N38,V79,V83,V97,V111 held
+  classDef maintainer fill:#fef3c7,stroke:#d97706,color:#78350f
+  class N14 maintainer
 ```
 
-N17 owns the first registry slot after N39; N25–N29 follow one at a time from fresh main, using the next available ID after 046. N38 (if its data gate passes) then N35–N37 use serialized metadata/registration slots; if N38 is held, N35–N37 proceed and N38 takes a later free slot. The graph's two branches after N29 express eligibility, not permission to edit the registry concurrently. N34, N39–N42 and N38 source review may begin independently. N30–N33 are independent review-only PRs; passing gates is not guaranteed. N14 remains maintainer-only and gates further 022–024 transition edits, not grayscale changes or separate lesson code. V79 remains held pending N33; Pew refresh remains licensing-blocked. N15 uses direct upstream GeoJSON instead of world-atlas; V86 is ready with explicit incomplete coverage. N18 permits only its reviewed migration subset; N19 permits annual data only. No runtime verification, recording or publication inferred.
+N17 owns the first registry slot after N39; N25–N29 follow one at a time from fresh main, using the next available ID after 046. N38 (if its data gate passes) then N35–N37 use serialized metadata/registration slots; if N38 is held, N35–N37 proceed and N38 takes a later free slot. The graph's two branches after N29 express eligibility, not permission to edit the registry concurrently. The five completed [data reviews](POST_CLEANUP_PR_WAVE.md#completed-data-reviews) retain their downstream holds. N14 owns browser verification. N15 uses direct upstream GeoJSON instead of world-atlas; V86 is ready with explicit incomplete coverage. N18 permits only its reviewed migration subset; N19 permits annual data only. No runtime verification, recording or publication inferred.
 
 ### Publication source refactor (N43–N52)
 
-See the [milestone board and ten individual PR scopes](PUBLICATION_SOURCE_REFACTOR.md). These engineering nodes are planned, not lessons; no canonical count or registration change. N43 is the new standards gate; N44–N47 establish successive local patterns. N48/N49 follow N34 for palette parity, with N48 feeding N35–N37. N51 follows N39/N40 and N52 follows N41/N42 to avoid same-file conflicts; if an owner elects to reverse a feature/refactor pair, update this graph and require the later PR to inherit the earlier contract. N17's existing slot and N25–N29 serialization are unchanged. N50 owns all of 040, coordinating with N47's brush/histogram conventions; N38 and N50 must serialize their changes to 040, but source-rights holds on N38 must not block N50 from refactoring the current NOAA implementation. This conditional order is documented rather than encoded as a hard prerequisite. N14 still gates 022–024 transition changes. No changes to source/data or implied validation.
+See the [milestone board and ten individual PR scopes](PUBLICATION_SOURCE_REFACTOR.md). N43 is merged and N44 and N51 are ready. Engineering progress preserves the canonical count. N43 establishes the standards gate; N44–N47 establish successive local patterns. N48/N49 follow N34 for palette parity, with N48 feeding N35–N37. N51 follows N39/N40 and N52 follows N41/N42 to avoid same-file conflicts; if an owner elects to reverse a feature/refactor pair, update this graph and require the later PR to inherit the earlier contract. N17's existing slot and N25–N29 serialization are unchanged. N50 owns all of 040, coordinating with N47's brush/histogram conventions; N38 and N50 must serialize their changes to 040, but source-rights holds on N38 must not block N50 from refactoring the current NOAA implementation. This conditional order is documented rather than encoded as a hard prerequisite. N14 still gates 022–024 transition changes. No changes to source/data or implied validation.
 
 ## Proposed pedagogical additions (December 2 review)
 

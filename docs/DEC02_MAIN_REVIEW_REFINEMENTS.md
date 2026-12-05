@@ -1,20 +1,20 @@
 # December 2 main review: nine refinement PRs
 
-Status: proposed implementation scopes from the maintainer's interactive review. Planning baseline: main at `3bdc57fec6d5b8baacb7d73b6d88fb45174c4763`. This is an additive wave, not a claim that the work has landed. See [active wave](POST_CLEANUP_PR_WAVE.md) and [DAG](UNIFIED_COURSE_EXAMPLE_DAG.md).
+Reconciled through #128. The table records implementation and review status. See the [active wave](POST_CLEANUP_PR_WAVE.md) for scheduling.
 
 ## Execution board
 
 | Scope | Deliverable | Gate |
 | --- | --- | --- |
-| N34 | Tableau 10 across 027–029, 031, 032, 041 | Independent |
+| N34 | Tableau 10 across 027–029, 031, 032, 041 | Merged [#119](https://github.com/vizhub-studio/constructing-visualizations/pull/119) |
 | N35 | Horizontal Grouped Bar Chart | N34; registration slot |
 | N36 | Horizontal Stacked Bar Chart | N34, N35 registration |
 | N37 | Horizontal Normalized Stacked Bar Chart | N34, N36 registration |
-| N38 | Replace 040 with Choropleth with Multidimensional Filtering | Source rights/coverage; registration metadata slot |
-| N39 | 035 remove isolates; pan, zoom and node drag | Independent; before N17 |
-| N40 | 036 tree transitions and 044 dendrogram styling | Independent |
-| N41 | 038 linked scatterplot matrix brushing | Independent |
-| N42 | 039 parallel coordinates styling/live brushing | Independent |
+| N38 | Replace 040 with Choropleth with Multidimensional Filtering | Held by [N38G review](data-reviews/multidimensional-choropleth.md); coordinate metadata slot after release |
+| N39 | 035 remove isolates; pan, zoom and node drag | Merged [#120](https://github.com/vizhub-studio/constructing-visualizations/pull/120) |
+| N40 | 036 tree transitions and 044 dendrogram styling | Merged [#121](https://github.com/vizhub-studio/constructing-visualizations/pull/121) |
+| N41 | 038 linked scatterplot matrix brushing | Merged [#122](https://github.com/vizhub-studio/constructing-visualizations/pull/122) |
+| N42 | 039 parallel coordinates styling/live brushing | Merged [#123](https://github.com/vizhub-studio/constructing-visualizations/pull/123) |
 
 All implementation PRs target fresh main, never stack branches. Preserve N17's 046 registration and the existing N25–N29 registration order; N38 (existing ID, but changes registry metadata) and N35–N37 follow N29 one at a time, in that order. This serialization is not a pedagogical prerequisite. N38 may prepare data/source review independently but must not hold the registration slot while rights are unresolved: if held, N35–N37 may proceed and N38 takes a later free slot. No new numeric directory IDs reserved here. The three new lessons will increase the curriculum total from 83 to 86 upon canonical addition; no implementation, publication or CI credit is claimed in this planning PR.
 
