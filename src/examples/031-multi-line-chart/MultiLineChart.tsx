@@ -1,3 +1,4 @@
+import { schemeTableau10 } from 'd3-scale-chromatic';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { extent } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
@@ -17,8 +18,8 @@ const xAxisLabelOffset = 40;
 const yAxisLabelOffset = 50;
 const date = (row: MacroRow) => new Date(row.date + 'T00:00:00Z');
 const series = [
-  { label: 'Federal funds rate', color: '#4c78a8', value: (row: MacroRow) => row.fed_funds_rate },
-  { label: '10-year Treasury rate', color: '#e17c24', value: (row: MacroRow) => row.treasury_10y },
+  { label: 'Federal funds rate', color: schemeTableau10[0], value: (row: MacroRow) => row.fed_funds_rate },
+  { label: '10-year Treasury rate', color: schemeTableau10[1], value: (row: MacroRow) => row.treasury_10y },
 ];
 
 function makeScales(rows: MacroRow[], width: number, height: number) {
