@@ -184,3 +184,11 @@ Example `020-basic-histogram` illustrates a minimal static chart,
 - Check the dataset manifest, numbering, and `src/examples/index.ts`.
 - Run `npm run validate:examples`, lint, build, formatting, and a visual
   check. If a check was not run, say so in the PR description.
+
+## Whole-file publication
+
+Target 20–40 physical lines, a 50-line ceiling and 80 columns. Include
+imports, comments and blank lines. Extract coherent responsibilities and
+keep examples self-contained. Run `npm run validate:source-readability`.
+Shrink existing path budgets as violations improve. Record the owner,
+rationale and whole-file multipage treatment for any exception.

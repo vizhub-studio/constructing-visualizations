@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><title>Full listing proof</title><style>@page{size:letter;margin:.8in}pre{font:9.5pt/13pt monospace}</style><h2>useDimensions.ts</h2><pre>import { useEffect, useRef, useState } from 'react';
+
+export function useDimensions() {
+  const ref = useRef&lt;HTMLDivElement>(null);
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+
+  useEffect(() => {
+    const div = ref.current;
+    if (!div) return;
+
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const { width, height } = entry.contentRect;
+      setDimensions({ width, height });
+    });
+
+    observer.observe(div);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, dimensions };
+}
+</pre>
