@@ -736,7 +736,7 @@
     109
   ],
   "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
-    84,
+    50,
     163
   ],
   "src/examples/035-force-directed-network/network.ts": [
@@ -752,20 +752,16 @@
     119
   ],
   "src/examples/036-tree-of-world-countries/TreeOfWorldCountries.tsx": [
-    117,
-    160
+    61,
+    99
   ],
   "src/examples/036-tree-of-world-countries/useHierarchyDataset.ts": [
     50,
     90
   ],
   "src/examples/037-treemap/Treemap.tsx": [
-    76,
-    148
-  ],
-  "src/examples/037-treemap/treemapModel.ts": [
-    111,
-    126
+    50,
+    135
   ],
   "src/examples/037-treemap/usePopulationDataset.ts": [
     50,
@@ -868,7 +864,7 @@
     102
   ],
   "src/examples/044-dendrogram/Dendrogram.tsx": [
-    75,
+    50,
     142
   ],
   "src/examples/044-dendrogram/dendrogram.ts": [
@@ -880,11 +876,7 @@
     90
   ],
   "src/examples/045-circle-packing/CirclePacking.tsx": [
-    66,
-    195
-  ],
-  "src/examples/045-circle-packing/populationModel.ts": [
-    111,
+    50,
     132
   ],
   "src/examples/045-circle-packing/usePopulationDataset.ts": [
