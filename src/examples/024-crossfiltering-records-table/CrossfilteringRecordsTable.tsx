@@ -20,14 +20,18 @@ export function CrossfilteringRecordsTable() {
  if (error) return <p role="alert">{error}</p>;
  if (data?.length === 0) return <p>No penguin records.</p>;
  if (!data || !filteredData) return <p>Loading penguins…</p>;
- return <main className="w-full h-full flex flex-col p-3 gap-2 overflow-auto">
+ return <main className="w-full h-full flex flex-col p-3 gap-2 overflow-hidden">
   <header className="flex justify-between items-center"><h1 className="font-semibold">Crossfiltering with a Records Table</h1><button onClick={() => setFilters({})}>Clear filters</button></header>
   <p>{filteredData.length} of {data.length} matching records</p>
-  <div className="grid grid-cols-1 sm:grid-cols-2 flex-1 min-h-[440px] gap-2">
+  <div className="grid grid-cols-1 sm:grid-cols-2
+    flex-[2_1_0%] min-h-0 gap-2 overflow-auto">
     {attributes.map(attribute => <section key={attribute.key} className="flex flex-col min-h-[200px]"><button className="text-sm self-end" onClick={() => change(attribute.key, null)}>Clear {attribute.label}</button>
      <Histogram data={data} filteredData={filteredData} value={attribute.value} label={attribute.label} interval={filters[attribute.key] ?? null} onInterval={range => change(attribute.key, range)}/>
     </section>)}
   </div>
-  <section className="overflow-auto"><p>Showing {Math.min(20, filteredData.length)} of {filteredData.length} matching records</p><table className="w-full text-sm"><thead><tr>{columns.map(key=><th key={key} className="text-left p-1">{key}</th>)}</tr></thead><tbody>{filteredData.slice(0,20).map(row=><tr key={rowIds.get(row)} className="border-t">{columns.map(column=><td key={column} className="p-1">{Number.isNaN(row[column]) ? '—' : row[column]}</td>)}</tr>)}</tbody></table></section>
+  <section className="flex-[1_1_0%] min-h-0 overflow-auto">
+    <p>Showing {Math.min(20, filteredData.length)} of {filteredData.length} matching records</p>
+    <table className="w-full text-sm"><thead><tr>{columns.map(key=><th key={key} className="text-left p-1">{key}</th>)}</tr></thead><tbody>
+      {filteredData.slice(0,20).map(row=><tr key={rowIds.get(row)} className="border-t">{columns.map(column=><td key={column} className="p-1">{Number.isNaN(row[column]) ? '—' : row[column]}</td>)}</tr>)}</tbody></table></section>
  </main>;
 }
