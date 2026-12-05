@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { csvParse } from 'd3-dsv';
-import { parseCharacterRow, parseInteractionRow } from '../src/examples/046-interactive-star-wars-network/parseRows.ts';
-import { episodeGraph } from '../src/examples/046-interactive-star-wars-network/starWarsNetwork.ts';
-import { networkData } from '../src/examples/046-interactive-star-wars-network/networkData.ts';
-import { buildAdjacency, neighborStats } from '../src/examples/046-interactive-star-wars-network/adjacency.ts';
+import { parseCharacterRow, parseInteractionRow } from '../../src/examples/046-interactive-star-wars-network/parseRows.ts';
+import { episodeGraph } from '../../src/examples/046-interactive-star-wars-network/starWarsNetwork.ts';
+import { networkData } from '../../src/examples/046-interactive-star-wars-network/networkData.ts';
+import { buildAdjacency, neighborStats } from '../../src/examples/046-interactive-star-wars-network/adjacency.ts';
 
 test('Episode IV network excludes isolates and has symmetric weighted adjacency', () => {
   const base = 'public/datasets/starwars-social-network/';
