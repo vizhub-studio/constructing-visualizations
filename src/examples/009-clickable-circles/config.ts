@@ -1,0 +1,13 @@
+import type { CircleDataPoint } from './renderCircles';
+
+export const data: CircleDataPoint[] = [
+  { id: 0, x: 132, y: 391 },
+  { id: 1, x: 330, y: 349 },
+  { id: 2, x: 410, y: 192 },
+  { id: 3, x: 527, y: 257 },
+  { id: 4, x: 688, y: 119 },
+  { id: 5, x: 878, y: 55 },
+];
+
+export const ORIGINAL_WIDTH = 960;
+export const ORIGINAL_HEIGHT = 500;
