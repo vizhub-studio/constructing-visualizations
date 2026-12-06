@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { usePenguinsDataset } from './usePenguinsDataset';
 import { useAggregatedData } from './useAggregatedData';
-import { useColorScale } from './useColorScale';
 import { useDimensions } from './useDimensions';
 import { useScales } from './useScales';
 import { Bars } from './Bars';
@@ -9,7 +8,6 @@ import { Axes } from './Axes';
 import { Labels } from './Labels';
 import { MeasureMenu } from './MeasureMenu';
 import {
-  colorValue,
   defaultMeasureKey,
   getMeasure,
   margin,
@@ -28,7 +26,6 @@ export function SpeciesBarChart() {
   const measure = useMemo(() => getMeasure(measureKey), [measureKey]);
   const aggregated = useAggregatedData(data, measure);
   const { ref: divRef, dimensions } = useDimensions();
-  const colorScale = useColorScale(aggregated, colorValue);
 
   const scales = useScales({
     data: aggregated,
@@ -51,16 +48,14 @@ export function SpeciesBarChart() {
           role="img"
           aria-label={`Bar chart of ${title} by species showing ${measure.label}`}
         >
-          {aggregated && scales && colorScale && dimensions.width > 0 && dimensions.height > 0 && (
+          {aggregated && scales && dimensions.width > 0 && dimensions.height > 0 && (
             <>
               <Bars
                 data={aggregated}
                 xScale={scales.xScale}
                 yScale={scales.yScale}
-                colorScale={colorScale}
                 xValue={xValue}
                 yValue={yValue}
-                colorValue={colorValue}
               />
               <Axes
                 xScale={scales.xScale}

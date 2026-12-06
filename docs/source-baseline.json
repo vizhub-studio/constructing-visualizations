@@ -283,10 +283,6 @@
     50,
     84
   ],
-  "src/examples/016-species-bar-chart/Bars.tsx": [
-    50,
-    99
-  ],
   "src/examples/016-species-bar-chart/Labels.tsx": [
     54,
     94
@@ -296,16 +292,16 @@
     91
   ],
   "src/examples/016-species-bar-chart/SpeciesBarChart.tsx": [
-    82,
-    99
+    77,
+    95
   ],
   "src/examples/016-species-bar-chart/config.ts": [
     84,
     86
   ],
   "src/examples/016-species-bar-chart/renderBars.ts": [
-    54,
-    83
+    52,
+    80
   ],
   "src/examples/016-species-bar-chart/usePenguinsDataset.ts": [
     50,
