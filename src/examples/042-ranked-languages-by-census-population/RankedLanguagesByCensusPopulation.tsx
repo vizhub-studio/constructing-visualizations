@@ -13,7 +13,7 @@ const titleFontSize = 20;
 const axisLabelFontSize = 14;
 const noteFontSize = 12;
 const xAxisLabelOffset = 40;
-const top = 80, bottom = 80, right = 72, left = 190;
+const top = 60, bottom = 60, right = 72, left = 210;
 const formatCount = (value: number) => value.toLocaleString('en-US');
 
 function renderBars(layer: SVGGElement, rows: LanguageCensusRow[], x: ScaleLinear<number, number>, y: ScaleBand<string>) {
@@ -29,7 +29,6 @@ function renderBars(layer: SVGGElement, rows: LanguageCensusRow[], x: ScaleLinea
     .attr('y', row => y(language(row))! + y.bandwidth() / 2).attr('dy', '0.35em')
     .attr('font-size', noteFontSize).text(row => formatCount(population(row)));
 }
-
 export function RankedLanguagesByCensusPopulation() {
   const { data, error } = useLanguageCensusDataset();
   const { ref, dimensions: { width, height } } = useDimensions();
@@ -51,7 +50,6 @@ export function RankedLanguagesByCensusPopulation() {
     select(xAxis.current).call(axisBottom(scales.x).ticks(5, '~s'));
     select(yAxis.current).call(axisLeft(scales.y).tickFormat(languageLabel));
   }, [ranked, scales]);
-
   if (error) return <p role="alert">{error}</p>;
   const total = ranked?.total ?? null;
   const provenance = total ?? ranked?.languages[0] ?? null;
@@ -62,23 +60,24 @@ export function RankedLanguagesByCensusPopulation() {
   return <div ref={ref} className="relative w-full h-full">
     {!ranked ? <p>Loading language census…</p> : !ranked.languages.length ? <p>No matching census records</p> :
       <svg className="absolute inset-0 w-full h-full" role="img" aria-label={title + ', ranked bars'}>
+        <desc>{total && Number.isFinite(population(total))
+          ? `Census total: ${formatCount(population(total))} persons (not a bar).`
+          : 'Census total not reported.'}
+          {provenance && ` Source: UNSD Demographic Statistics Database, table 27 · ` +
+            `${census.area} area, ${census.sex} · ${provenance.recordType} · ` +
+            `${provenance.reliability} · published ${provenance.sourceYear}`}</desc>
         <g ref={marks} className="marks" />
         <g className="axes">
           <g ref={xAxis} className="x-axis" transform={`translate(0,${height - bottom})`} />
           <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
         </g>
         <g className="labels">
-          <text className="title" x={width / 2} y={top / 2 - 8} textAnchor="middle" fontSize={titleFontSize}>{title}</text>
-          <text className="total" x={width / 2} y={top / 2 + 16} textAnchor="middle" fontSize={noteFontSize}>
-            {total && Number.isFinite(population(total))
-              ? `Census total: ${formatCount(population(total))} persons (shown separately, not as a bar)`
-              : 'Census total not reported'}
-          </text>
+          <text className="title" x={width / 2} y={top / 2} textAnchor="middle" fontSize={titleFontSize}>{title}</text>
           <text className="x-axis-label" x={left + (width - left - right) / 2} y={height - bottom + xAxisLabelOffset}
             textAnchor="middle" fontSize={axisLabelFontSize}>Population (persons)</text>
-          {provenance && <text className="source" x={8} y={height - 10} fontSize={11}>
-            Source: UNSD Demographic Statistics Database, table 27 · {census.area} area, {census.sex} · {provenance.recordType} · {provenance.reliability} · published {provenance.sourceYear}
-          </text>}
+          <text className="y-axis-label"
+            transform={`translate(18,${top + (height - top - bottom) / 2}) rotate(-90)`}
+            textAnchor="middle" fontSize={axisLabelFontSize}>Language</text>
         </g>
       </svg>}
     {problems.length > 0 && <p role="alert" className="absolute top-0 left-2 text-xs">{problems.join('; ')}</p>}
