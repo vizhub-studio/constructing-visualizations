@@ -1,0 +1,5 @@
+[
+  "datasets/starwars-social-network/starwars_nodes.csv",
+  "datasets/starwars-social-network/starwars_edges.csv",
+  "datasets/starwars-social-network/LICENSE.md"
+]

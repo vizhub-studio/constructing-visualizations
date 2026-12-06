@@ -776,5 +776,23 @@
     "prerequisites": [
       "A036"
     ]
+  },
+  {
+    "id": "046",
+    "title": "Interactive Star Wars Network",
+    "directory": "src/examples/046-interactive-star-wars-network",
+    "component": "InteractiveStarWarsNetwork",
+    "chapter": 9,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V92",
+    "prerequisites": [
+      "A035",
+      "A010"
+    ]
   }
 ]

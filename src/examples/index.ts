@@ -48,6 +48,8 @@ import { LanguagePopulationGroupedBars } from './043-language-population-grouped
 import { Dendrogram } from './044-dendrogram/Dendrogram';
 import { CirclePacking } from './045-circle-packing/CirclePacking';
 
+import { InteractiveStarWarsNetwork } from './046-interactive-star-wars-network/InteractiveStarWarsNetwork';
+
 export interface Example {
   id: string;
   name: string;
@@ -184,6 +186,7 @@ export const examples: Example[] = [
   { id: '43', name: 'Language Population Grouped Bars', component: LanguagePopulationGroupedBars },
   { id: '44', name: 'Dendrogram', component: Dendrogram },
   { id: '45', name: 'Circle Packing', component: CirclePacking },
+  { id: '46', name: 'Interactive Star Wars Network', component: InteractiveStarWarsNetwork },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));
