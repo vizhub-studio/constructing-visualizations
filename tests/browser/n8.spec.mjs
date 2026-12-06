@@ -10,12 +10,14 @@ test('grouped bars by sex, then residence, as counts and shares', async ({ page 
   await expect(bars).toHaveCount(6, { timeout: 30000 });
   await expect(page.locator('g.x-axis .tick text')).toHaveText(['Swedish', 'Other (residual category)', 'Finnish']);
   await expect(page.locator('.legend li')).toHaveText(['Male', 'Female']);
-  await page.getByRole('button', { name: 'Residence, both sexes' }).click();
+  await page.getByRole('combobox', { name: 'Group by' }).selectOption('residence');
   await expect(page.locator('.legend li')).toHaveText(['Urban', 'Rural']);
   await expect(bars).toHaveCount(6);
-  await page.getByRole('button', { name: 'Shares of group total' }).click();
+  await page.getByRole('combobox', { name: 'Measure' }).selectOption('share');
   await expect(page.locator('g.y-axis .tick text').last()).toContainText('%');
-  await expect(page.locator('text.source')).toContainText('UNSD');
+  await expect(page.locator('text.source')).toHaveCount(0);
+  await expect(page.locator('svg desc')).toContainText('UNSD');
+  await expect(page.locator('text.x-axis-label')).toHaveText('Language');
 });
 
 test('a failed request reports the error', async ({ page }) => {

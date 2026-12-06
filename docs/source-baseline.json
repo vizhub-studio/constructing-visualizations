@@ -848,8 +848,8 @@
     102
   ],
   "src/examples/043-language-population-grouped-bars/LanguagePopulationGroupedBars.tsx": [
-    103,
-    155
+    100,
+    125
   ],
   "src/examples/043-language-population-grouped-bars/groupedBars.ts": [
     91,
