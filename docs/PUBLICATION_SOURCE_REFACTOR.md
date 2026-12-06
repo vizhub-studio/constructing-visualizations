@@ -21,6 +21,22 @@ The book reproduces complete instructional files, including imports, not line-ra
 | [N51](publication-source-refactor/N51-networks-hierarchies.md) | Networks and hierarchy layouts | 035–037, 044–045 | Ready after #118, #120 and #121 |
 | [N52](publication-source-refactor/N52-multidimensional-exploration.md) | Multidimensional models and interactive exploration | 038–039 | N43, N47; N41/N42 before overlapping edits (or explicitly serialize and preserve their scopes) |
 
+## Manual-review coordination (N53–N66)
+
+The [December 5 manual review](DEC05_MANUAL_COURSE_REVIEW.md) adds visual/interaction feature changes, separately from behavior-preserving publication refactoring. Use these additional execution gates (also encoded in the engineering DAG):
+
+| Refactor | Additional coordination |
+| --- | --- |
+| N46 | After N53 (016) and N54 (018) |
+| N47 | After N56 (019) and N57 (024 layout only); N14 still gates transition logic |
+| N48 | After N55 (042) and N59 (043) |
+| N49 | After N58 (032) |
+| N50 | After N60 (033) and N61 (034) |
+| N51 | Remains ready; N62 (036), N63 (037), N64 (045) follow it |
+| N52 | After N65 (038) and N66 (039), in addition to existing N41/N42/N47 |
+
+Feature PRs inherit N43 standards and must not increase existing path budgets. Later refactors preserve accepted feature behavior, including grayscale, title/menu/legend layout and live brush semantics. If a conflicting refactor starts first, serialize and reconcile the affected edge; do not make stacked branches or broaden a refactor into a visual redesign. N44/N51 and N17 remain eligible; no registration/data holds change.
+
 ## Scheduling with the existing wave
 
 - N43 establishes tooling/naming first. All PRs branch from fresh main; no stacked branches. N44–N47 form the foundations/interaction sequence. N48 and N49 wait for N34 palette changes, N49 also follows the tooltip conventions. N35–N37 inherit N48's bar architecture where possible; do not change N17's 046 reservation or the N25–N29 / N38 / N35–N37 registration sequencing. New examples must meet N43 conventions once merged.
