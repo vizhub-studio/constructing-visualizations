@@ -1,0 +1,19 @@
+import { test, expect } from '@playwright/test';
+test('activity legend has reserved space and highlights bands in both modes', async ({page}) => {
+  await page.goto('http://localhost:5173/constructing-visualizations/?hideSidebar=true&example=32');
+  const ticks = page.locator('.color-legend .tick');
+  const marks = page.locator('.marks path');
+  await expect(ticks.first()).toBeVisible();
+  await expect(marks).toHaveCount(await ticks.count());
+  for (const stream of [false, true]) {
+    await page.getByRole('checkbox', {name:'Streamgraph'}).setChecked(stream);
+    await ticks.first().dispatchEvent('mouseenter');
+    await expect(marks.first()).toHaveAttribute('opacity','1');
+    await expect(marks.nth(1)).toHaveAttribute('opacity','0.2');
+    await ticks.first().dispatchEvent('mouseleave');
+    await expect(marks.nth(1)).toHaveAttribute('opacity','1');
+  }
+  await page.setViewportSize({width:375,height:650});
+  await expect(ticks.first()).toBeVisible();
+  await expect(page.locator('details')).toHaveCount(0);
+});
