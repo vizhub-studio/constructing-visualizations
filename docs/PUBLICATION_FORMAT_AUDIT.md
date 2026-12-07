@@ -42,7 +42,35 @@ package parity and print checks are separate acceptance steps.
 
 ## Execution status
 
-Tooling implementation only until the formatter is actually executed against
-the branch. No generated measurements or formatted source bytes are claimed
-without that execution. Do not advance the downstream formatting-dependent
-wave solely because this script has been committed.
+The branch-scoped [formatting run](https://github.com/vizhub-studio/constructing-visualizations/actions/runs/47935934862)
+completed successfully; measured outputs are committed in
+[`5d436059`](https://github.com/vizhub-studio/constructing-visualizations/commit/5d436059d3fbbe8fbd7ff9770a8b823279305959).
+The one-off workflow is removed from the final PR diff.
+
+| Metric | Actual |
+| --- | ---: |
+| Numbered TypeScript/TSX files measured | 391 |
+| Files reformatted | 240 |
+| Over-budget files before formatting | 206 |
+| Over-budget files after formatting | 171 |
+| Existing baseline entries before formatting | 206 |
+| Ratcheted baseline entries after formatting | 131 |
+| Selected complete-file candidates | 68 |
+| Selected candidates still over budget | 30 |
+| Remaining excerpt replacement targets | 14 |
+| Unapproved path-level budget increases | 113 |
+
+All 113 budget increases remain unapproved. The audit preserves the exact
+proposed ceiling separately from the non-increasing baseline; it intentionally
+does not hide the larger line counts or new width violations. Resolve these
+by coherent refactoring or explicit path-level editorial approval before
+declaring the readability gate satisfied. N06–N09 cover some of the affected
+families, but the measured audit also identifies additional files outside
+those scopes (including 010–020, 025, 027, 034–037, 044–047); reconcile the
+next wave rather than treating them as complete. Do not publish selected
+modules until their actual source and saved revisions have passed the private
+publication checks.
+
+Formatter execution and idempotency checks completed; full course CI,
+type/build, package parity and browser/print validation have not been
+established. PR-triggered checks may require approval for the bot commit.
