@@ -16,7 +16,9 @@
     "vizhub:validate": "node scripts/validate-vizhub-registry.mjs",
     "validate:source-readability": "node scripts/validate-source-readability.mjs",
     "format:examples": "prettier --write \"src/examples/**/*.{ts,tsx}\"",
-    "format:examples:check": "prettier --check \"src/examples/**/*.{ts,tsx}\""
+    "format:examples:check": "prettier --check \"src/examples/**/*.{ts,tsx}\"",
+    "audit:publication-format": "node scripts/format-publication-sources.mjs",
+    "format:publication": "node scripts/format-publication-sources.mjs --apply"
   },
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.9",
