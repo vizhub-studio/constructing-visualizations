@@ -38,7 +38,7 @@ export function CountyChoropleth() {
         <svg width={width} height={height} role="img"
           aria-label="Median household income by county">
           <desc>{matched !== null &&
-            `${matched} / ${geometry.features.length} features matched by FIPS. `}
+            `${matched} / ${geometry.features.length} matched by FIPS. `}
             Historical boundary vintage unverified.</desc>
           <g ref={layer} />
         </svg>}
