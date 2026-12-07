@@ -50,6 +50,8 @@ import { CirclePacking } from './045-circle-packing/CirclePacking';
 
 import { InteractiveStarWarsNetwork } from './046-interactive-star-wars-network/InteractiveStarWarsNetwork';
 
+import { ColorScaleTypes } from './047-color-scale-types/ColorScaleTypes';
+
 export interface Example {
   id: string;
   name: string;
@@ -187,6 +189,7 @@ export const examples: Example[] = [
   { id: '44', name: 'Dendrogram', component: Dendrogram },
   { id: '45', name: 'Circle Packing', component: CirclePacking },
   { id: '46', name: 'Interactive Star Wars Network', component: InteractiveStarWarsNetwork },
+  { id: '47', name: 'D3 Color Scale Types', component: ColorScaleTypes },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

@@ -794,5 +794,22 @@
       "A035",
       "A010"
     ]
+  },
+  {
+    "id": "047",
+    "title": "D3 Color Scale Types",
+    "directory": "src/examples/047-color-scale-types",
+    "component": "ColorScaleTypes",
+    "chapter": 10,
+    "teachingOrder": 11,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A047",
+    "prerequisites": [
+      "V101"
+    ]
   }
 ]
