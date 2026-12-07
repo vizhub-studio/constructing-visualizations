@@ -54,6 +54,8 @@ import { ColorScaleTypes } from './047-color-scale-types/ColorScaleTypes';
 
 import { ColorSchemeGallery } from './048-color-scheme-gallery/ColorSchemeGallery';
 
+import { ColorVisionSimulation } from './049-color-vision-simulation/ColorVisionSimulation';
+
 export interface Example {
   id: string;
   name: string;
@@ -193,6 +195,7 @@ export const examples: Example[] = [
   { id: '46', name: 'Interactive Star Wars Network', component: InteractiveStarWarsNetwork },
   { id: '47', name: 'D3 Color Scale Types', component: ColorScaleTypes },
   { id: '48', name: 'D3 Color Scheme Gallery', component: ColorSchemeGallery },
+  { id: '49', name: 'Color Vision Deficiency Simulation', component: ColorVisionSimulation },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

@@ -828,5 +828,22 @@
     "prerequisites": [
       "A047"
     ]
+  },
+  {
+    "id": "049",
+    "title": "Color Vision Deficiency Simulation",
+    "directory": "src/examples/049-color-vision-simulation",
+    "component": "ColorVisionSimulation",
+    "chapter": 10,
+    "teachingOrder": 13,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A049",
+    "prerequisites": [
+      "A048"
+    ]
   }
 ]
