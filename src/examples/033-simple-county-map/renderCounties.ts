@@ -5,7 +5,8 @@ export function renderCounties(
   layer: SVGGElement, features: CountyFeature[],
   path: (feature: CountyFeature) => string | null,
 ) {
-  const counties = select(layer).selectAll<SVGPathElement, CountyFeature>('path')
+  const counties = select(layer)
+    .selectAll<SVGPathElement, CountyFeature>('path')
     .data(features, countyId).join('path').attr('d', path)
     .attr('fill', '#d0d0d0').attr('stroke', 'white')
     .attr('stroke-width', 0.25)
