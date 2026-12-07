@@ -1,0 +1,28 @@
+name: One-off N03 publication format
+on:
+  push:
+    branches: [review-wave/n03-format-audit]
+permissions:
+  contents: write
+jobs:
+  format:
+    if: github.ref == 'refs/heads/review-wave/n03-format-audit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run format:publication
+      - name: Commit measured output to the same review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- src/examples docs/source-baseline.json docs/publication-format-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "N03: Apply Prettier and record measured publication budgets"
+          git push origin HEAD:refs/heads/review-wave/n03-format-audit
