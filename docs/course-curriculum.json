@@ -907,6 +907,16 @@
       "prerequisites": [
         "A047"
       ]
+    },
+    {
+      "id": "A049",
+      "title": "Color Vision Deficiency Simulation",
+      "chapter": 10,
+      "teachingOrder": 13,
+      "exampleId": "049",
+      "prerequisites": [
+        "A048"
+      ]
     }
   ]
 }
