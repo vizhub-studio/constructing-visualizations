@@ -12,14 +12,20 @@ export function ScatterPlot() {
   const data = usePenguinsDataset();
   const filteredData = useMemo(() => filterRows(data), [data]);
   const scales = useScales({
-    data: filteredData, ...dimensions, margin, xValue, yValue,
+    data: filteredData,
+    ...dimensions,
+    margin,
+    xValue,
+    yValue,
   });
   const { width, height } = dimensions;
   const readyScales = width && height ? scales : null;
 
   return (
     <div ref={divRef} className="relative w-full h-full">
-      <svg className="absolute inset-0 w-full h-full" role="img"
+      <svg
+        className="absolute inset-0 w-full h-full"
+        role="img"
         aria-label="Scatter plot of Palmer Penguins bill length and bill depth"
       >
         <Marks data={filteredData} scales={readyScales} />

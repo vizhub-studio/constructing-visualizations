@@ -11,7 +11,12 @@ export interface BarChartAxesProps {
   yTickFormat: (value: number) => string;
 }
 
-export function BarChartAxes({ xScale, yScale, height, yTickFormat }: BarChartAxesProps) {
+export function BarChartAxes({
+  xScale,
+  yScale,
+  height,
+  yTickFormat,
+}: BarChartAxesProps) {
   const groupRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
@@ -23,7 +28,10 @@ export function BarChartAxes({ xScale, yScale, height, yTickFormat }: BarChartAx
 
   return (
     <g ref={groupRef} className="axes">
-      <g className="x-axis" transform={`translate(0, ${height - margin.bottom})`} />
+      <g
+        className="x-axis"
+        transform={`translate(0, ${height - margin.bottom})`}
+      />
       <g className="y-axis" transform={`translate(${margin.left}, 0)`} />
     </g>
   );

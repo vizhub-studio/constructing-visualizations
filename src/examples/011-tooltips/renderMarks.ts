@@ -31,5 +31,7 @@ export function renderMarks(
     // so the hovered point stands out.
     .attr('r', (_d, i) => (i === hoveredIndex ? HOVERED_RADIUS : RADIUS))
     .attr('fill', 'black')
-    .attr('opacity', (_d, i) => (hoveredIndex === null || i === hoveredIndex ? 1 : FADED_OPACITY));
+    .attr('opacity', (_d, i) =>
+      hoveredIndex === null || i === hoveredIndex ? 1 : FADED_OPACITY,
+    );
 }

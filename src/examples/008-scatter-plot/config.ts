@@ -14,6 +14,9 @@ export const xAxisLabelOffset = 40;
 export const yAxisLabelOffset = 40;
 
 export function filterRows(data: PenguinRow[] | null) {
-  return data?.filter(row =>
-    Number.isFinite(xValue(row)) && Number.isFinite(yValue(row))) ?? null;
+  return (
+    data?.filter(
+      (row) => Number.isFinite(xValue(row)) && Number.isFinite(yValue(row)),
+    ) ?? null
+  );
 }

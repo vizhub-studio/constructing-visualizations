@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { InteractionContext, type InteractionContextValue } from './InteractionContext';
+import {
+  InteractionContext,
+  type InteractionContextValue,
+} from './InteractionContext';
 import { defaultXKey, defaultYKey, getColumn } from './config';
 import type { TooltipState } from './renderVoronoiOverlay';
 
@@ -45,5 +48,9 @@ export function InteractionProvider({ children }: { children: ReactNode }) {
     [xKey, yKey, hoveredSpecies, tooltip, showVoronoi],
   );
 
-  return <InteractionContext.Provider value={value}>{children}</InteractionContext.Provider>;
+  return (
+    <InteractionContext.Provider value={value}>
+      {children}
+    </InteractionContext.Provider>
+  );
 }

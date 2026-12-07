@@ -7,9 +7,18 @@ export function useOpenRouterModels() {
   const [error, setError] = useState('');
   useEffect(() => {
     const controller = new AbortController();
-    csv(import.meta.env.BASE_URL + 'datasets/openrouter-models/openrouter_models.csv', { signal: controller.signal }, parseModelRow)
-      .then(rows => { if (!controller.signal.aborted) setData(rows); })
-      .catch(err => { if (!controller.signal.aborted) setError(String(err)); });
+    csv(
+      import.meta.env.BASE_URL +
+        'datasets/openrouter-models/openrouter_models.csv',
+      { signal: controller.signal },
+      parseModelRow,
+    )
+      .then((rows) => {
+        if (!controller.signal.aborted) setData(rows);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) setError(String(err));
+      });
     return () => controller.abort();
   }, []);
   return { data, error };

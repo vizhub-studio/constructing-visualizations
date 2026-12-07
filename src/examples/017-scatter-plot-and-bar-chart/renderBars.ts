@@ -80,6 +80,8 @@ export function renderBars(
     .transition('appearance')
     .duration(transitionDuration)
     .style('opacity', (d) =>
-      hoveredSpecies !== null && colorValue(d) !== hoveredSpecies ? fadedOpacity : 1,
+      hoveredSpecies !== null && colorValue(d) !== hoveredSpecies
+        ? fadedOpacity
+        : 1,
     );
 }

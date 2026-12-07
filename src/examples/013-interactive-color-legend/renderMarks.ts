@@ -20,7 +20,16 @@ export function renderMarks(
   marks: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderMarksOptions,
 ) {
-  const { data, xScale, yScale, colorScale, xValue, yValue, colorValue, hoveredSpecies } = options;
+  const {
+    data,
+    xScale,
+    yScale,
+    colorScale,
+    xValue,
+    yValue,
+    colorValue,
+    hoveredSpecies,
+  } = options;
 
   marks
     .selectAll('circle')
@@ -35,6 +44,8 @@ export function renderMarks(
     .transition()
     .duration(transitionDuration)
     .style('opacity', (d) =>
-      hoveredSpecies === null || colorValue(d) === hoveredSpecies ? 1 : fadedOpacity,
+      hoveredSpecies === null || colorValue(d) === hoveredSpecies
+        ? 1
+        : fadedOpacity,
     );
 }

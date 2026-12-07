@@ -12,10 +12,14 @@ export function buildHierarchy(data: Row[]) {
 }
 
 export function createTreeLayout(
-  root: HierarchyNode<Row>, layout: Layout, width: number, height: number,
+  root: HierarchyNode<Row>,
+  layout: Layout,
+  width: number,
+  height: number,
 ) {
-  const size: [number, number] = layout === 'radial'
-    ? [2 * Math.PI, Math.max(1, Math.min(width, height) / 2 - margin)]
-    : [width - 2 * margin, height - 2 * margin];
+  const size: [number, number] =
+    layout === 'radial'
+      ? [2 * Math.PI, Math.max(1, Math.min(width, height) / 2 - margin)]
+      : [width - 2 * margin, height - 2 * margin];
   return layoutTree<Row>().size(size)(root.copy());
 }

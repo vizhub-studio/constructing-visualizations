@@ -12,8 +12,12 @@ export interface Row {
 }
 
 export function parseRow(row: Record<string, string>): Row {
-  if (!row.name?.trim() || !row.m49_code?.trim() || !/^\d+$/.test(row.level) ||
-      (row.level !== '0' && !row.parent_m49?.trim())) {
+  if (
+    !row.name?.trim() ||
+    !row.m49_code?.trim() ||
+    !/^\d+$/.test(row.level) ||
+    (row.level !== '0' && !row.parent_m49?.trim())
+  ) {
     throw new Error('Invalid geographic hierarchy row: ' + row.name);
   }
   return {
@@ -28,16 +32,23 @@ export function parseRow(row: Record<string, string>): Row {
   };
 }
 
-
 export function useHierarchyDataset() {
   const [data, setData] = useState<Row[] | null>(null);
   const [error, setError] = useState('');
   useEffect(() => {
     const controller = new AbortController();
     const init = { signal: controller.signal };
-    csv(import.meta.env.BASE_URL + 'datasets/un-m49/un_m49_hierarchy.csv', init, parseRow)
-      .then(result => { if (!controller.signal.aborted) setData(result); })
-      .catch(err => { if (!controller.signal.aborted) setError(String(err)); });
+    csv(
+      import.meta.env.BASE_URL + 'datasets/un-m49/un_m49_hierarchy.csv',
+      init,
+      parseRow,
+    )
+      .then((result) => {
+        if (!controller.signal.aborted) setData(result);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) setError(String(err));
+      });
     return () => controller.abort();
   }, []);
   return { data, error };

@@ -21,7 +21,15 @@ export function renderVoronoiOverlay(
   group: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderVoronoiOverlayOptions,
 ) {
-  const { data, xScale, yScale, width, height, setHoveredCircleId, showVoronoi } = options;
+  const {
+    data,
+    xScale,
+    yScale,
+    width,
+    height,
+    setHoveredCircleId,
+    showVoronoi,
+  } = options;
 
   const delaunay = Delaunay.from(
     data,

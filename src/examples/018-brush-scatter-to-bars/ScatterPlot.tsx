@@ -6,7 +6,12 @@ import { Marks } from './Marks';
 import { ScatterAxes } from './ScatterAxes';
 import { ScatterLabels } from './ScatterLabels';
 import { BrushOverlay } from './BrushOverlay';
-import { createBrushPredicate, margin, type DomainRect, type NumericColumn } from './config';
+import {
+  createBrushPredicate,
+  margin,
+  type DomainRect,
+  type NumericColumn,
+} from './config';
 import type { PenguinRow } from './usePenguinsDataset';
 
 export interface ScatterPlotProps {
@@ -40,7 +45,9 @@ export function ScatterPlot({
   const rows = useMemo(
     () =>
       data?.filter(
-        (row) => Number.isFinite(xColumn.accessor(row)) && Number.isFinite(yColumn.accessor(row)),
+        (row) =>
+          Number.isFinite(xColumn.accessor(row)) &&
+          Number.isFinite(yColumn.accessor(row)),
       ) ?? null,
     [data, xColumn, yColumn],
   );
@@ -69,38 +76,46 @@ export function ScatterPlot({
         role="img"
         aria-label={`Scatter plot of Palmer Penguins showing ${xColumn.label} against ${yColumn.label}, colored by species, with a brush to select a region`}
       >
-        {rows && scales && colorScale && dimensions.width > 0 && dimensions.height > 0 && (
-          <>
-            <Marks
-              data={rows}
-              xScale={scales.xScale}
-              yScale={scales.yScale}
-              colorScale={colorScale}
-              xValue={xColumn.accessor}
-              yValue={yColumn.accessor}
-              hoveredSpecies={hoveredSpecies}
-              isSelected={isSelected}
-            />
-            <ScatterAxes xScale={scales.xScale} yScale={scales.yScale} height={dimensions.height} />
-            <ScatterLabels
-              width={dimensions.width}
-              height={dimensions.height}
-              xLabel={xColumn.label}
-              yLabel={yColumn.label}
-            />
-            {/* The brush sits on top so it can capture the pointer drag. It is
+        {rows &&
+          scales &&
+          colorScale &&
+          dimensions.width > 0 &&
+          dimensions.height > 0 && (
+            <>
+              <Marks
+                data={rows}
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+                colorScale={colorScale}
+                xValue={xColumn.accessor}
+                yValue={yColumn.accessor}
+                hoveredSpecies={hoveredSpecies}
+                isSelected={isSelected}
+              />
+              <ScatterAxes
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+                height={dimensions.height}
+              />
+              <ScatterLabels
+                width={dimensions.width}
+                height={dimensions.height}
+                xLabel={xColumn.label}
+                yLabel={yColumn.label}
+              />
+              {/* The brush sits on top so it can capture the pointer drag. It is
                 re-created when the scales change, and re-projects the stored
                 selection onto them. */}
-            <BrushOverlay
-              xScale={scales.xScale}
-              yScale={scales.yScale}
-              width={dimensions.width}
-              height={dimensions.height}
-              range={brushRange}
-              onBrush={onBrush}
-            />
-          </>
-        )}
+              <BrushOverlay
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+                width={dimensions.width}
+                height={dimensions.height}
+                range={brushRange}
+                onBrush={onBrush}
+              />
+            </>
+          )}
       </svg>
     </div>
   );

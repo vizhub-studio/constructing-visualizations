@@ -16,7 +16,7 @@ export function renderColorLegend(
   const ticks = group
     .selectAll<SVGGElement, string>('g.tick')
     .data(colorScale.domain())
-    .join(enter => {
+    .join((enter) => {
       const tick = enter.append('g').attr('class', 'tick');
       tick.append('circle');
       tick.append('text');
@@ -31,11 +31,20 @@ export function renderColorLegend(
     .on('focus', (_event, d) => setHoveredActivity(d))
     .on('blur', () => setHoveredActivity(null));
 
-  ticks.select('circle').attr('r', 7).attr('fill', d => colorScale(d));
-  ticks.select('text').attr('x', 15).attr('dy', '0.32em')
-    .attr('font-size', 14).attr('font-family', 'sans-serif')
-    .text(d => labels.get(d) ?? d);
-  ticks.attr('aria-label', d => labels.get(d) ?? d)
-    .style('opacity', d => hoveredActivity === null ||
-      d === hoveredActivity ? 1 : 0.2);
+  ticks
+    .select('circle')
+    .attr('r', 7)
+    .attr('fill', (d) => colorScale(d));
+  ticks
+    .select('text')
+    .attr('x', 15)
+    .attr('dy', '0.32em')
+    .attr('font-size', 14)
+    .attr('font-family', 'sans-serif')
+    .text((d) => labels.get(d) ?? d);
+  ticks
+    .attr('aria-label', (d) => labels.get(d) ?? d)
+    .style('opacity', (d) =>
+      hoveredActivity === null || d === hoveredActivity ? 1 : 0.2,
+    );
 }

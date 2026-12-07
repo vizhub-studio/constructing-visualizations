@@ -4,10 +4,16 @@ import { installNavigation } from './installNavigation';
 import type { EpisodeGraph } from './starWarsNetwork';
 
 export function runNetwork(
-  viewport: SVGGElement, graph: EpisodeGraph, width: number, height: number,
+  viewport: SVGGElement,
+  graph: EpisodeGraph,
+  width: number,
+  height: number,
 ) {
   const network = createNetwork(
-    graph.characters, graph.interactions, width, height,
+    graph.characters,
+    graph.interactions,
+    width,
+    height,
   );
   const draw = renderNetwork(viewport, network);
   const navigation = installNavigation(viewport, network);

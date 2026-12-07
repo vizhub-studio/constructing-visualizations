@@ -10,10 +10,19 @@ export interface Sample {
 }
 
 // Sample each visited cell at its center, including clipped boundary cells.
-export function makeLookup(points: Sample[], width: number, height: number, size: number) {
+export function makeLookup(
+  points: Sample[],
+  width: number,
+  height: number,
+  size: number,
+) {
   const cells = new Map<number, Sample | null>();
   const columns = Math.ceil(width / size);
-  const delaunay = Delaunay.from(points, point => point.x, point => point.y);
+  const delaunay = Delaunay.from(
+    points,
+    (point) => point.x,
+    (point) => point.y,
+  );
   return (x: number, y: number) => {
     if (!(x >= 0 && y >= 0 && x < width && y < height)) return null;
     const col = Math.floor(x / size);

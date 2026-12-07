@@ -31,8 +31,12 @@ export function Hovering() {
   const scales = useMemo(() => {
     if (dimensions.width === 0 || dimensions.height === 0) return null;
     return {
-      xScale: scaleLinear().domain([0, ORIGINAL_WIDTH]).range([0, dimensions.width]),
-      yScale: scaleLinear().domain([0, ORIGINAL_HEIGHT]).range([0, dimensions.height]),
+      xScale: scaleLinear()
+        .domain([0, ORIGINAL_WIDTH])
+        .range([0, dimensions.width]),
+      yScale: scaleLinear()
+        .domain([0, ORIGINAL_HEIGHT])
+        .range([0, dimensions.height]),
     };
   }, [dimensions.width, dimensions.height]);
 

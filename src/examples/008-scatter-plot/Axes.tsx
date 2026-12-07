@@ -17,8 +17,10 @@ export function Axes({ scales, height }: Props) {
 
   return (
     <g ref={ref} className="axes">
-      <g className="x-axis"
-        transform={`translate(0, ${height - margin.bottom})`} />
+      <g
+        className="x-axis"
+        transform={`translate(0, ${height - margin.bottom})`}
+      />
       <g className="y-axis" transform={`translate(${margin.left}, 0)`} />
     </g>
   );

@@ -20,7 +20,9 @@ export function renderAxes(
 
   // Counts are whole penguins, so drop any fractional ticks that a small
   // maximum count would otherwise produce.
-  const integerTicks = yScale.ticks(5).filter((value) => Number.isInteger(value));
+  const integerTicks = yScale
+    .ticks(5)
+    .filter((value) => Number.isInteger(value));
   const xTicks = xScale.ticks(8);
 
   const xAxis = axes.select<SVGGElement>('g.x-axis');

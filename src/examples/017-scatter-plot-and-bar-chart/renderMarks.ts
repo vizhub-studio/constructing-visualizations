@@ -27,7 +27,16 @@ export function renderMarks(
   marks: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderMarksOptions,
 ) {
-  const { data, xScale, yScale, colorScale, xValue, yValue, colorValue, hoveredSpecies } = options;
+  const {
+    data,
+    xScale,
+    yScale,
+    colorScale,
+    xValue,
+    yValue,
+    colorValue,
+    hoveredSpecies,
+  } = options;
 
   // Spread a fixed maximum delay across the marks so they cascade into their
   // new positions instead of all moving at once.
@@ -53,8 +62,12 @@ export function renderMarks(
   circles
     .transition('appearance')
     .duration(transitionDuration)
-    .attr('r', (d) => (colorValue(d) === hoveredSpecies ? hoveredMarkRadius : markRadius))
+    .attr('r', (d) =>
+      colorValue(d) === hoveredSpecies ? hoveredMarkRadius : markRadius,
+    )
     .style('opacity', (d) =>
-      hoveredSpecies !== null && colorValue(d) !== hoveredSpecies ? fadedOpacity : 1,
+      hoveredSpecies !== null && colorValue(d) !== hoveredSpecies
+        ? fadedOpacity
+        : 1,
     );
 }

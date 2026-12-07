@@ -33,8 +33,18 @@ export function renderVoronoiOverlay(
   group: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderVoronoiOverlayOptions,
 ) {
-  const { data, xScale, yScale, xValue, yValue, width, height, margin, setTooltip, showVoronoi } =
-    options;
+  const {
+    data,
+    xScale,
+    yScale,
+    xValue,
+    yValue,
+    width,
+    height,
+    margin,
+    setTooltip,
+    showVoronoi,
+  } = options;
 
   const delaunay = Delaunay.from(
     data,
@@ -68,7 +78,10 @@ export function renderVoronoiOverlay(
       const screenCTM = svg?.getScreenCTM();
       if (!screenCTM) return;
 
-      const anchor = new DOMPoint(xScale(xValue(d)), yScale(yValue(d))).matrixTransform(screenCTM);
+      const anchor = new DOMPoint(
+        xScale(xValue(d)),
+        yScale(yValue(d)),
+      ).matrixTransform(screenCTM);
 
       // d3 event listeners receive (event, datum) but not the index, so look
       // the hovered row up to recover its position in the dataset.

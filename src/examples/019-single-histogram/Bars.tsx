@@ -15,7 +15,13 @@ export interface BarsProps {
 // React owns this container group; D3 fills it with one rect per bin. The join
 // re-runs when the bins or scales change; hover is applied separately so it
 // cannot disturb an exit animation in progress.
-export function Bars({ bins, xScale, yScale, hoveredBin, onHoverBin }: BarsProps) {
+export function Bars({
+  bins,
+  xScale,
+  yScale,
+  hoveredBin,
+  onHoverBin,
+}: BarsProps) {
   const groupRef = useRef<SVGGElement>(null);
 
   useEffect(() => {

@@ -4,7 +4,9 @@ import type { ScaleOrdinal } from 'd3-scale';
 import type { PenguinRow } from './usePenguinsDataset';
 import { colorRange, colorValue } from './config';
 
-export function useColorScale(data: PenguinRow[] | null): ScaleOrdinal<string, string> | null {
+export function useColorScale(
+  data: PenguinRow[] | null,
+): ScaleOrdinal<string, string> | null {
   return useMemo(() => {
     if (!data) return null;
 

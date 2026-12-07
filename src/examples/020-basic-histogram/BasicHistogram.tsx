@@ -32,12 +32,14 @@ export function BasicHistogram() {
     if (!data) return null;
 
     // Keep the full dataset; filter only the measurements being binned.
-    const filteredData = data.filter((penguin) => Number.isFinite(binValue(penguin)));
+    const filteredData = data.filter((penguin) =>
+      Number.isFinite(binValue(penguin)),
+    );
     if (!filteredData.length) return null;
 
-    return bin<PenguinRow, number>()
-      .value(binValue)
-      .thresholds(targetBinCount)(filteredData) as HistogramBin[];
+    return bin<PenguinRow, number>().value(binValue).thresholds(targetBinCount)(
+      filteredData,
+    ) as HistogramBin[];
   }, [data]);
 
   const scales = useMemo(() => {
@@ -67,40 +69,62 @@ export function BasicHistogram() {
     select(yAxisRef.current).call(axisLeft(yScale).ticks(yAxisTicks));
   }, [scales]);
 
-  const plotCenterX = margin.left + (size.width - margin.left - margin.right) / 2;
-  const plotCenterY = margin.top + (size.height - margin.top - margin.bottom) / 2;
+  const plotCenterX =
+    margin.left + (size.width - margin.left - margin.right) / 2;
+  const plotCenterY =
+    margin.top + (size.height - margin.top - margin.bottom) / 2;
 
   return (
     <div ref={containerRef} className="relative w-full h-full">
-      <svg className="absolute inset-0 w-full h-full" role="img" aria-label="Histogram of Palmer Penguins body mass">
+      <svg
+        className="absolute inset-0 w-full h-full"
+        role="img"
+        aria-label="Histogram of Palmer Penguins body mass"
+      >
         {bins && scales && (
           <>
             <g ref={marksRef} className="marks" />
             <g className="axes">
-            <g className="x-axis" ref={xAxisRef} transform={'translate(0, ' + (size.height - margin.bottom) + ')'} />
-            <g className="y-axis" ref={yAxisRef} transform={'translate(' + margin.left + ', 0)'} />
+              <g
+                className="x-axis"
+                ref={xAxisRef}
+                transform={
+                  'translate(0, ' + (size.height - margin.bottom) + ')'
+                }
+              />
+              <g
+                className="y-axis"
+                ref={yAxisRef}
+                transform={'translate(' + margin.left + ', 0)'}
+              />
             </g>
             <g className="labels">
-            <text className="title" x={size.width / 2} y={margin.top / 2} textAnchor="middle" fontSize={titleFontSize}>
-              Palmer Penguins
-            </text>
-            <text
-              className="x-axis-label"
-              x={plotCenterX}
-              y={size.height - margin.bottom + xAxisLabelOffset}
-              textAnchor="middle"
-              fontSize={axisLabelFontSize}
-            >
-              Body Mass (g)
-            </text>
-            <text
-              className="y-axis-label"
-              transform={`translate(${margin.left - yAxisLabelOffset}, ${plotCenterY}) rotate(-90)`}
-              textAnchor="middle"
-              fontSize={axisLabelFontSize}
-            >
-              Count
-            </text>
+              <text
+                className="title"
+                x={size.width / 2}
+                y={margin.top / 2}
+                textAnchor="middle"
+                fontSize={titleFontSize}
+              >
+                Palmer Penguins
+              </text>
+              <text
+                className="x-axis-label"
+                x={plotCenterX}
+                y={size.height - margin.bottom + xAxisLabelOffset}
+                textAnchor="middle"
+                fontSize={axisLabelFontSize}
+              >
+                Body Mass (g)
+              </text>
+              <text
+                className="y-axis-label"
+                transform={`translate(${margin.left - yAxisLabelOffset}, ${plotCenterY}) rotate(-90)`}
+                textAnchor="middle"
+                fontSize={axisLabelFontSize}
+              >
+                Count
+              </text>
             </g>
           </>
         )}

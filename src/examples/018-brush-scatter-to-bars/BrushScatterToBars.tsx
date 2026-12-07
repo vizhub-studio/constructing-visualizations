@@ -58,22 +58,41 @@ export function BrushScatterToBars() {
   // setter keeps the selection responsive at the leading edge while capping the
   // recomputation at one update per interval; the trailing edge commits the
   // final rectangle when the gesture ends.
-  const handleBrush = useThrottledCallback(setBrushRange, brushThrottleInterval);
+  const handleBrush = useThrottledCallback(
+    setBrushRange,
+    brushThrottleInterval,
+  );
 
   // Turn the brushed interval into the rows that fall inside it. With no brush
   // every row passes, so the solid bars start out matching the faded ones and
   // return to them when the selection is cleared.
   const filteredData = useMemo(() => {
     if (!data || !brushRange) return data;
-    return data.filter(createBrushPredicate(brushRange, xColumn.accessor, yColumn.accessor));
+    return data.filter(
+      createBrushPredicate(brushRange, xColumn.accessor, yColumn.accessor),
+    );
   }, [data, brushRange, xColumn, yColumn]);
 
   return (
     <div className="flex flex-col w-full h-full">
       <header className="flex flex-wrap items-end gap-6 px-4 py-3 border-b border-gray-200">
-        <EncodingMenu label="X Axis" value={xKey} onChange={handleXChange} options={columns} />
-        <EncodingMenu label="Y Axis" value={yKey} onChange={handleYChange} options={columns} />
-        <MeasureMenu value={measureKey} onChange={setMeasureKey} options={measures} />
+        <EncodingMenu
+          label="X Axis"
+          value={xKey}
+          onChange={handleXChange}
+          options={columns}
+        />
+        <EncodingMenu
+          label="Y Axis"
+          value={yKey}
+          onChange={handleYChange}
+          options={columns}
+        />
+        <MeasureMenu
+          value={measureKey}
+          onChange={setMeasureKey}
+          options={measures}
+        />
       </header>
 
       <div className="flex flex-1 min-h-0 flex-col lg:flex-row">

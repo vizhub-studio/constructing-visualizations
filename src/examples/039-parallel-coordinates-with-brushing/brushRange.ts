@@ -10,6 +10,7 @@ export function domainInterval(y: AxisScale, pixels: Interval): Interval {
     if (Math.abs(pixel - end) < 0.001) return high;
     return y.invert(pixel);
   }
-  const a = invert(pixels[0]), b = invert(pixels[1]);
+  const a = invert(pixels[0]),
+    b = invert(pixels[1]);
   return [Math.min(a, b), Math.max(a, b)];
 }

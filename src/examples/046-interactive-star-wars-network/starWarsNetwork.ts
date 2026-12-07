@@ -13,11 +13,12 @@ export const pairKey = (a: string, b: string) =>
   a < b ? a + '|' + b : b + '|' + a;
 
 export function episodeGraph(
-  characters: CharacterRow[], interactions: InteractionRow[],
+  characters: CharacterRow[],
+  interactions: InteractionRow[],
   selected = episode,
 ): EpisodeGraph {
-  const nodes = characters.filter(row => row.episode === selected);
-  const edges = interactions.filter(row => row.episode === selected);
+  const nodes = characters.filter((row) => row.episode === selected);
+  const edges = interactions.filter((row) => row.episode === selected);
   const problems: string[] = [];
   const names = new Set<string>();
   for (const node of nodes) {
@@ -29,8 +30,7 @@ export function episodeGraph(
     const label = edge.source + '–' + edge.target;
     if (!names.has(edge.source) || !names.has(edge.target))
       problems.push('Missing endpoint ' + label);
-    if (edge.source === edge.target)
-      problems.push('Self-link ' + edge.source);
+    if (edge.source === edge.target) problems.push('Self-link ' + edge.source);
     const key = pairKey(edge.source, edge.target);
     if (pairs.has(key)) problems.push('Repeated pair ' + label);
     pairs.add(key);

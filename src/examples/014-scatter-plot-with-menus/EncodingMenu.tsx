@@ -9,9 +9,15 @@ export interface EncodingMenuProps {
 }
 
 // A labelled select that chooses which numeric column feeds one axis.
-export function EncodingMenu({ label, value, onChange, options }: EncodingMenuProps) {
+export function EncodingMenu({
+  label,
+  value,
+  onChange,
+  options,
+}: EncodingMenuProps) {
   const handleChange = useCallback(
-    (event: React.ChangeEvent<HTMLSelectElement>) => onChange(event.target.value),
+    (event: React.ChangeEvent<HTMLSelectElement>) =>
+      onChange(event.target.value),
     [onChange],
   );
 

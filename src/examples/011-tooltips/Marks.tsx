@@ -13,7 +13,14 @@ export interface MarksProps {
   hoveredIndex: number | null;
 }
 
-export function Marks({ data, xScale, yScale, xValue, yValue, hoveredIndex }: MarksProps) {
+export function Marks({
+  data,
+  xScale,
+  yScale,
+  xValue,
+  yValue,
+  hoveredIndex,
+}: MarksProps) {
   const groupRef = useRef<SVGGElement>(null);
 
   useEffect(() => {

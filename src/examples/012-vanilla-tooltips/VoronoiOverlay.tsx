@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
-import { renderVoronoiOverlay, type TooltipState } from './renderVoronoiOverlay';
+import {
+  renderVoronoiOverlay,
+  type TooltipState,
+} from './renderVoronoiOverlay';
 import type { PenguinRow } from './usePenguinsDataset';
 import type { Margin } from './margin';
 
@@ -48,7 +51,18 @@ export function VoronoiOverlay({
       setTooltip,
       showVoronoi,
     });
-  }, [data, xScale, yScale, xValue, yValue, width, height, margin, setTooltip, showVoronoi]);
+  }, [
+    data,
+    xScale,
+    yScale,
+    xValue,
+    yValue,
+    width,
+    height,
+    margin,
+    setTooltip,
+    showVoronoi,
+  ]);
 
   return <g ref={groupRef} className="voronoi-overlay" />;
 }

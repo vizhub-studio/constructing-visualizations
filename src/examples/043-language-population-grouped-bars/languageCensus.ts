@@ -14,10 +14,13 @@ export interface LanguageCensusRow {
   sourceMetadata: string;
 }
 
-const number = (text: string | undefined) => (text?.trim() ? Number(text) : NaN);
+const number = (text: string | undefined) =>
+  text?.trim() ? Number(text) : NaN;
 
 // Missing counts stay NaN; they are never treated as zero.
-export function parseLanguageCensusRow(row: Record<string, string>): LanguageCensusRow {
+export function parseLanguageCensusRow(
+  row: Record<string, string>,
+): LanguageCensusRow {
   return {
     country: row.country,
     year: number(row.year),

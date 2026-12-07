@@ -13,7 +13,8 @@ export function LoadingAndSummarizingData() {
 
   useEffect(() => {
     const svg = svgRef.current;
-    if (!svg || dimensions.width === 0 || dimensions.height === 0 || !summary) return;
+    if (!svg || dimensions.width === 0 || dimensions.height === 0 || !summary)
+      return;
 
     const centerX = dimensions.width / 2;
     const centerY = dimensions.height / 2;

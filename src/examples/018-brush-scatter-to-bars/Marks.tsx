@@ -46,7 +46,16 @@ export function Marks({
       hoveredSpecies,
       isSelected,
     });
-  }, [data, xScale, yScale, colorScale, xValue, yValue, hoveredSpecies, isSelected]);
+  }, [
+    data,
+    xScale,
+    yScale,
+    colorScale,
+    xValue,
+    yValue,
+    hoveredSpecies,
+    isSelected,
+  ]);
 
   return <g ref={groupRef} className="marks" />;
 }

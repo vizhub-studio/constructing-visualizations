@@ -22,7 +22,10 @@ export function ScatterAxes({ xScale, yScale, height }: ScatterAxesProps) {
 
   return (
     <g ref={groupRef} className="axes">
-      <g className="x-axis" transform={`translate(0, ${height - margin.bottom})`} />
+      <g
+        className="x-axis"
+        transform={`translate(0, ${height - margin.bottom})`}
+      />
       <g className="y-axis" transform={`translate(${margin.left}, 0)`} />
     </g>
   );

@@ -10,7 +10,8 @@ export interface BinCountSliderProps {
 // count can be explored by dragging and watching the distribution reshuffle.
 export function BinCountSlider({ value, onChange }: BinCountSliderProps) {
   const handleChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => onChange(Number(event.target.value)),
+    (event: React.ChangeEvent<HTMLInputElement>) =>
+      onChange(Number(event.target.value)),
     [onChange],
   );
 

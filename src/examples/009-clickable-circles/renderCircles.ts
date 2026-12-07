@@ -21,7 +21,8 @@ export function renderCircles(
   svg: Selection<SVGSVGElement, unknown, null, undefined>,
   options: RenderCirclesOptions,
 ) {
-  const { data, xScale, yScale, selectedCircleId, setSelectedCircleId } = options;
+  const { data, xScale, yScale, selectedCircleId, setSelectedCircleId } =
+    options;
 
   svg
     .selectAll('circle')

@@ -68,7 +68,8 @@ export function renderMarks(
     .duration(transitionDuration)
     .attr('r', (_d, i) => (i === hoveredIndex ? hoveredMarkRadius : markRadius))
     .style('opacity', (d, i) => {
-      if (hoveredSpecies !== null && colorValue(d) !== hoveredSpecies) return fadedOpacity;
+      if (hoveredSpecies !== null && colorValue(d) !== hoveredSpecies)
+        return fadedOpacity;
       if (hoveredIndex !== null && i !== hoveredIndex) return fadedOpacity;
       return 1;
     });

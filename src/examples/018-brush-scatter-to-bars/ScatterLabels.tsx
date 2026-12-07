@@ -16,7 +16,12 @@ export interface ScatterLabelsProps {
 
 // Static text, so rendered as JSX rather than through a D3 data join. The axis
 // labels follow whichever columns are currently encoded on the axes.
-export function ScatterLabels({ width, height, xLabel, yLabel }: ScatterLabelsProps) {
+export function ScatterLabels({
+  width,
+  height,
+  xLabel,
+  yLabel,
+}: ScatterLabelsProps) {
   // The centers of the plot area define where the axis labels are centered.
   const plotCenterX = margin.left + (width - margin.left - margin.right) / 2;
   const plotCenterY = margin.top + (height - margin.top - margin.bottom) / 2;

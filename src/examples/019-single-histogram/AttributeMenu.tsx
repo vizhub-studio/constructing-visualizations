@@ -8,9 +8,14 @@ export interface AttributeMenuProps {
 }
 
 // A labelled select that chooses which quantitative column is binned.
-export function AttributeMenu({ value, onChange, options }: AttributeMenuProps) {
+export function AttributeMenu({
+  value,
+  onChange,
+  options,
+}: AttributeMenuProps) {
   const handleChange = useCallback(
-    (event: React.ChangeEvent<HTMLSelectElement>) => onChange(event.target.value),
+    (event: React.ChangeEvent<HTMLSelectElement>) =>
+      onChange(event.target.value),
     [onChange],
   );
 

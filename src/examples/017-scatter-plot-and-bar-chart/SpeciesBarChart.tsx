@@ -5,7 +5,13 @@ import { useBarScales } from './useBarScales';
 import { Bars } from './Bars';
 import { BarChartAxes } from './BarChartAxes';
 import { BarChartLabels } from './BarChartLabels';
-import { barColorValue, barXValue, barYValue, margin, type Measure } from './config';
+import {
+  barColorValue,
+  barXValue,
+  barYValue,
+  margin,
+  type Measure,
+} from './config';
 import type { PenguinRow } from './usePenguinsDataset';
 
 export interface SpeciesBarChartProps {
@@ -46,32 +52,36 @@ export function SpeciesBarChart({
         role="img"
         aria-label={`Bar chart of Palmer Penguins showing ${measure.label} by species`}
       >
-        {aggregated && scales && colorScale && dimensions.width > 0 && dimensions.height > 0 && (
-          <>
-            <Bars
-              data={aggregated}
-              xScale={scales.xScale}
-              yScale={scales.yScale}
-              colorScale={colorScale}
-              xValue={barXValue}
-              yValue={barYValue}
-              colorValue={barColorValue}
-              hoveredSpecies={hoveredSpecies}
-              onHoverSpecies={onHoverSpecies}
-            />
-            <BarChartAxes
-              xScale={scales.xScale}
-              yScale={scales.yScale}
-              height={dimensions.height}
-              yTickFormat={measure.format}
-            />
-            <BarChartLabels
-              width={dimensions.width}
-              height={dimensions.height}
-              yLabel={measure.label}
-            />
-          </>
-        )}
+        {aggregated &&
+          scales &&
+          colorScale &&
+          dimensions.width > 0 &&
+          dimensions.height > 0 && (
+            <>
+              <Bars
+                data={aggregated}
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+                colorScale={colorScale}
+                xValue={barXValue}
+                yValue={barYValue}
+                colorValue={barColorValue}
+                hoveredSpecies={hoveredSpecies}
+                onHoverSpecies={onHoverSpecies}
+              />
+              <BarChartAxes
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+                height={dimensions.height}
+                yTickFormat={measure.format}
+              />
+              <BarChartLabels
+                width={dimensions.width}
+                height={dimensions.height}
+                yLabel={measure.label}
+              />
+            </>
+          )}
       </svg>
     </div>
   );

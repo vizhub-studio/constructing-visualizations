@@ -51,14 +51,26 @@ export interface NumericColumn {
 }
 
 export const columns: NumericColumn[] = [
-  { key: 'bill_length_mm', label: 'Bill Length (mm)', accessor: (row) => row.bill_length_mm },
-  { key: 'bill_depth_mm', label: 'Bill Depth (mm)', accessor: (row) => row.bill_depth_mm },
+  {
+    key: 'bill_length_mm',
+    label: 'Bill Length (mm)',
+    accessor: (row) => row.bill_length_mm,
+  },
+  {
+    key: 'bill_depth_mm',
+    label: 'Bill Depth (mm)',
+    accessor: (row) => row.bill_depth_mm,
+  },
   {
     key: 'flipper_length_mm',
     label: 'Flipper Length (mm)',
     accessor: (row) => row.flipper_length_mm,
   },
-  { key: 'body_mass_g', label: 'Body Mass (g)', accessor: (row) => row.body_mass_g },
+  {
+    key: 'body_mass_g',
+    label: 'Body Mass (g)',
+    accessor: (row) => row.body_mass_g,
+  },
 ];
 
 export const defaultXKey = 'bill_length_mm';
@@ -80,8 +92,12 @@ export const barXValue = (datum: SpeciesDatum) => datum.species;
 export const barYValue = (datum: SpeciesDatum) => datum.value;
 export const barColorValue = (datum: SpeciesDatum) => datum.species;
 
-const integerFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
-const oneDecimalFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const integerFormat = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: 0,
+});
+const oneDecimalFormat = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: 1,
+});
 
 // A measure is the aggregation applied to each species group in the bar chart.
 // Keeping the aggregate, label, and number format together makes the measure
