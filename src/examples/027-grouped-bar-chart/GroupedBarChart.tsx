@@ -31,7 +31,7 @@ export function GroupedBarChart() {
       data === null ? <p>Loading religion data…</p> :
       !data.length ? <p>No religion records</p> :
       <svg className="absolute inset-0 w-full h-full" role="img"
-        aria-label="Grouped bar chart of estimated religious populations in 2020">
+        aria-label="Estimated religious populations in 2020">
         <g ref={marks} className="marks" />
         <g className="axes">
           <g ref={xAxis} className="x-axis"
