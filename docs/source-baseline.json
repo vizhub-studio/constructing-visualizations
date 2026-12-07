@@ -615,10 +615,6 @@
     56,
     115
   ],
-  "src/examples/027-grouped-bar-chart/GroupedBarChart.tsx": [
-    86,
-    196
-  ],
   "src/examples/027-grouped-bar-chart/usePenguinsDataset.ts": [
     50,
     84
