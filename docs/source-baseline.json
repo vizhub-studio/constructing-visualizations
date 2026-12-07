@@ -675,34 +675,6 @@
     54,
     111
   ],
-  "src/examples/033-simple-county-map/SimpleCountyMap.tsx": [
-    50,
-    121
-  ],
-  "src/examples/033-simple-county-map/geo.ts": [
-    50,
-    217
-  ],
-  "src/examples/033-simple-county-map/useCountyGeometry.ts": [
-    50,
-    128
-  ],
-  "src/examples/034-county-choropleth/CountyChoropleth.tsx": [
-    58,
-    144
-  ],
-  "src/examples/034-county-choropleth/geo.ts": [
-    50,
-    217
-  ],
-  "src/examples/034-county-choropleth/useCountyGeometry.ts": [
-    50,
-    128
-  ],
-  "src/examples/034-county-choropleth/useCountyIncome.ts": [
-    56,
-    109
-  ],
   "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
     50,
     163
