@@ -811,5 +811,22 @@
     "prerequisites": [
       "V101"
     ]
+  },
+  {
+    "id": "048",
+    "title": "D3 Color Scheme Gallery",
+    "directory": "src/examples/048-color-scheme-gallery",
+    "component": "ColorSchemeGallery",
+    "chapter": 10,
+    "teachingOrder": 12,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A048",
+    "prerequisites": [
+      "A047"
+    ]
   }
 ]

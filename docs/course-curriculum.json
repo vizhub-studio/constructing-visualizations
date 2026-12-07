@@ -897,6 +897,16 @@
       "prerequisites": [
         "V101"
       ]
+    },
+    {
+      "id": "A048",
+      "title": "D3 Color Scheme Gallery",
+      "chapter": 10,
+      "teachingOrder": 12,
+      "exampleId": "048",
+      "prerequisites": [
+        "A047"
+      ]
     }
   ]
 }
