@@ -192,3 +192,7 @@ imports, comments and blank lines. Extract coherent responsibilities and
 keep examples self-contained. Run `npm run validate:source-readability`.
 Shrink existing path budgets as violations improve. Record the owner,
 rationale and whole-file multipage treatment for any exception.
+
+For repository-wide 80-column formatting and a measured print-budget handoff,
+follow [Publication formatting and print-budget audit](PUBLICATION_FORMAT_AUDIT.md).
+Do not increase the existing readability baseline without explicit path-level review.

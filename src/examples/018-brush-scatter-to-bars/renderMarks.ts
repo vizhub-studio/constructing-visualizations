@@ -3,7 +3,12 @@ import type { ScaleLinear, ScaleOrdinal } from 'd3-scale';
 // Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import type { PenguinRow } from './usePenguinsDataset';
-import { fadedOpacity, markRadius, scatterDuration, scatterStaggerMaxDelay } from './config';
+import {
+  fadedOpacity,
+  markRadius,
+  scatterDuration,
+  scatterStaggerMaxDelay,
+} from './config';
 
 export interface RenderMarksOptions {
   data: PenguinRow[];
@@ -63,7 +68,8 @@ export function renderMarks(
   // Everything else takes the same faded opacity the bars use, so the two views
   // tell the same story about what is currently in focus.
   circles.style('opacity', (d) =>
-    isSelected(d) && (hoveredSpecies === null || colorValue(d) === hoveredSpecies)
+    isSelected(d) &&
+    (hoveredSpecies === null || colorValue(d) === hoveredSpecies)
       ? 1
       : fadedOpacity,
   );

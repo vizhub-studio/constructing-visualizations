@@ -2,7 +2,13 @@ import { brush } from 'd3-brush';
 import type { BrushBehavior, D3BrushEvent } from 'd3-brush';
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
-import { brushFill, brushFillOpacity, brushStroke, margin, type DomainRect } from './config';
+import {
+  brushFill,
+  brushFillOpacity,
+  brushStroke,
+  margin,
+  type DomainRect,
+} from './config';
 
 // A pixel rectangle: [[left, top], [right, bottom]].
 type RectSelection = [[number, number], [number, number]];

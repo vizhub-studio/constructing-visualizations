@@ -6,7 +6,13 @@ import { BackgroundBars } from './BackgroundBars';
 import { Bars } from './Bars';
 import { BarChartAxes } from './BarChartAxes';
 import { BarChartLabels } from './BarChartLabels';
-import { barColorValue, barXValue, barYValue, margin, type Measure } from './config';
+import {
+  barColorValue,
+  barXValue,
+  barYValue,
+  margin,
+  type Measure,
+} from './config';
 import type { PenguinRow } from './usePenguinsDataset';
 
 export interface SpeciesBarChartProps {

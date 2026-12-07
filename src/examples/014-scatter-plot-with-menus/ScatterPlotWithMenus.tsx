@@ -26,7 +26,9 @@ export function ScatterPlotWithMenus() {
   const rows = useMemo(
     () =>
       data?.filter(
-        (row) => Number.isFinite(xColumn.accessor(row)) && Number.isFinite(yColumn.accessor(row)),
+        (row) =>
+          Number.isFinite(xColumn.accessor(row)) &&
+          Number.isFinite(yColumn.accessor(row)),
       ) ?? null,
     [data, xColumn, yColumn],
   );
@@ -42,8 +44,18 @@ export function ScatterPlotWithMenus() {
   return (
     <div className="flex flex-col w-full h-full">
       <header className="flex flex-wrap items-end gap-6 px-4 py-3 border-b border-gray-200">
-        <EncodingMenu label="X Axis" value={xKey} onChange={setXKey} options={columns} />
-        <EncodingMenu label="Y Axis" value={yKey} onChange={setYKey} options={columns} />
+        <EncodingMenu
+          label="X Axis"
+          value={xKey}
+          onChange={setXKey}
+          options={columns}
+        />
+        <EncodingMenu
+          label="Y Axis"
+          value={yKey}
+          onChange={setYKey}
+          options={columns}
+        />
       </header>
 
       <div ref={divRef} className="relative flex-1 min-h-0">

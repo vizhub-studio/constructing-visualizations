@@ -11,7 +11,12 @@ export interface CirclesProps {
   hoveredCircleId: number | null;
 }
 
-export function Circles({ data, xScale, yScale, hoveredCircleId }: CirclesProps) {
+export function Circles({
+  data,
+  xScale,
+  yScale,
+  hoveredCircleId,
+}: CirclesProps) {
   const groupRef = useRef<SVGGElement>(null);
 
   useEffect(() => {

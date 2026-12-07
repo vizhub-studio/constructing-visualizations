@@ -39,7 +39,11 @@ export function SpeciesBarChart() {
   return (
     <div className="flex flex-col w-full h-full">
       <header className="flex flex-wrap items-center gap-6 px-4 py-3 border-b border-gray-200">
-        <MeasureMenu value={measureKey} onChange={setMeasureKey} options={measures} />
+        <MeasureMenu
+          value={measureKey}
+          onChange={setMeasureKey}
+          options={measures}
+        />
       </header>
 
       <div ref={divRef} className="relative flex-1 min-h-0">
@@ -48,28 +52,31 @@ export function SpeciesBarChart() {
           role="img"
           aria-label={`Bar chart of ${title} by species showing ${measure.label}`}
         >
-          {aggregated && scales && dimensions.width > 0 && dimensions.height > 0 && (
-            <>
-              <Bars
-                data={aggregated}
-                xScale={scales.xScale}
-                yScale={scales.yScale}
-                xValue={xValue}
-                yValue={yValue}
-              />
-              <Axes
-                xScale={scales.xScale}
-                yScale={scales.yScale}
-                height={dimensions.height}
-                yTickFormat={measure.format}
-              />
-              <Labels
-                width={dimensions.width}
-                height={dimensions.height}
-                measureLabel={measure.label}
-              />
-            </>
-          )}
+          {aggregated &&
+            scales &&
+            dimensions.width > 0 &&
+            dimensions.height > 0 && (
+              <>
+                <Bars
+                  data={aggregated}
+                  xScale={scales.xScale}
+                  yScale={scales.yScale}
+                  xValue={xValue}
+                  yValue={yValue}
+                />
+                <Axes
+                  xScale={scales.xScale}
+                  yScale={scales.yScale}
+                  height={dimensions.height}
+                  yTickFormat={measure.format}
+                />
+                <Labels
+                  width={dimensions.width}
+                  height={dimensions.height}
+                  measureLabel={measure.label}
+                />
+              </>
+            )}
         </svg>
       </div>
     </div>

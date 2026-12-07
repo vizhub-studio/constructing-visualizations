@@ -14,10 +14,13 @@ export interface LanguageCensusRow {
   sourceMetadata: string;
 }
 
-const number = (text: string | undefined) => (text?.trim() ? Number(text) : NaN);
+const number = (text: string | undefined) =>
+  text?.trim() ? Number(text) : NaN;
 
 // Missing counts stay NaN; they are never treated as zero.
-export function parseLanguageCensusRow(row: Record<string, string>): LanguageCensusRow {
+export function parseLanguageCensusRow(
+  row: Record<string, string>,
+): LanguageCensusRow {
   return {
     country: row.country,
     year: number(row.year),
@@ -41,13 +44,19 @@ export interface CensusSlice {
   sex: string;
 }
 
-export const census: CensusSlice = { country: 'Åland Islands', year: 2020, area: 'Total', sex: 'Both Sexes' };
+export const census: CensusSlice = {
+  country: 'Åland Islands',
+  year: 2020,
+  area: 'Total',
+  sex: 'Both Sexes',
+};
 export const totalLanguage = 'Total';
 export const residualLanguage = 'Other';
 
 export const population = (row: LanguageCensusRow) => row.population;
 export const language = (row: LanguageCensusRow) => row.language;
-export const languageLabel = (name: string) => (name === residualLanguage ? 'Other (residual category)' : name);
+export const languageLabel = (name: string) =>
+  name === residualLanguage ? 'Other (residual category)' : name;
 
 export interface RankedLanguages {
   // Language categories with a count, largest first. Never includes the total.
@@ -60,16 +69,36 @@ export interface RankedLanguages {
   repeated: string[];
 }
 
-export function selectRankedLanguages(rows: LanguageCensusRow[], slice: CensusSlice = census): RankedLanguages {
-  const filteredData = rows.filter(row => row.country === slice.country && row.year === slice.year &&
-    row.area === slice.area && row.sex === slice.sex);
+export function selectRankedLanguages(
+  rows: LanguageCensusRow[],
+  slice: CensusSlice = census,
+): RankedLanguages {
+  const filteredData = rows.filter(
+    (row) =>
+      row.country === slice.country &&
+      row.year === slice.year &&
+      row.area === slice.area &&
+      row.sex === slice.sex,
+  );
   const counts = new Map<string, number>();
-  for (const row of filteredData) counts.set(row.language, (counts.get(row.language) ?? 0) + 1);
-  const repeated = [...counts].filter(([, count]) => count > 1).map(([name]) => name).sort();
-  const total = filteredData.find(row => row.language === totalLanguage) ?? null;
-  const parts = filteredData.filter(row => row.language !== totalLanguage);
-  const missing = parts.filter(row => !Number.isFinite(population(row))).map(language).sort();
-  const languages = parts.filter(row => Number.isFinite(population(row)))
-    .sort((a, b) => population(b) - population(a) || language(a).localeCompare(language(b)));
+  for (const row of filteredData)
+    counts.set(row.language, (counts.get(row.language) ?? 0) + 1);
+  const repeated = [...counts]
+    .filter(([, count]) => count > 1)
+    .map(([name]) => name)
+    .sort();
+  const total =
+    filteredData.find((row) => row.language === totalLanguage) ?? null;
+  const parts = filteredData.filter((row) => row.language !== totalLanguage);
+  const missing = parts
+    .filter((row) => !Number.isFinite(population(row)))
+    .map(language)
+    .sort();
+  const languages = parts
+    .filter((row) => Number.isFinite(population(row)))
+    .sort(
+      (a, b) =>
+        population(b) - population(a) || language(a).localeCompare(language(b)),
+    );
   return { languages, total, missing, repeated };
 }

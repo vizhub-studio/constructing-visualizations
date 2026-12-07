@@ -48,7 +48,18 @@ export function VoronoiOverlay({
       setHoveredIndex,
       showVoronoi,
     });
-  }, [data, xScale, yScale, xValue, yValue, width, height, margin, setHoveredIndex, showVoronoi]);
+  }, [
+    data,
+    xScale,
+    yScale,
+    xValue,
+    yValue,
+    width,
+    height,
+    margin,
+    setHoveredIndex,
+    showVoronoi,
+  ]);
 
   return <g ref={groupRef} className="voronoi-overlay" />;
 }

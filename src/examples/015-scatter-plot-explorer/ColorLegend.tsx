@@ -38,7 +38,8 @@ export function ColorLegend() {
 
   if (!colorScale) return null;
 
-  const width = colorLegendLabelWidth + colorScale.domain().length * colorLegendTickSpacing;
+  const width =
+    colorLegendLabelWidth + colorScale.domain().length * colorLegendTickSpacing;
 
   return (
     <svg

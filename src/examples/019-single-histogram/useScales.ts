@@ -17,7 +17,12 @@ export interface Scales {
   yScale: ScaleLinear<number, number>;
 }
 
-export function useScales({ bins, width, height, margin }: UseScalesOptions): Scales | null {
+export function useScales({
+  bins,
+  width,
+  height,
+  margin,
+}: UseScalesOptions): Scales | null {
   return useMemo(() => {
     // No bins yet, so there is nothing to scale.
     if (!bins || bins.length === 0) return null;

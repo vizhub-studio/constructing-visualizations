@@ -22,11 +22,19 @@ export function Tooltips() {
   // origin. Drop those rows so every remaining row maps to a valid circle.
   const rows = useMemo(
     () =>
-      data?.filter((row) => Number.isFinite(xValue(row)) && Number.isFinite(yValue(row))) ?? null,
+      data?.filter(
+        (row) => Number.isFinite(xValue(row)) && Number.isFinite(yValue(row)),
+      ) ?? null,
     [data],
   );
 
-  const scales = useScales({ data: rows, ...dimensions, margin, xValue, yValue });
+  const scales = useScales({
+    data: rows,
+    ...dimensions,
+    margin,
+    xValue,
+    yValue,
+  });
 
   // Easter egg: pressing "V" toggles the Voronoi cell borders on and off.
   useEffect(() => {
@@ -42,7 +50,10 @@ export function Tooltips() {
 
   // The Voronoi overlay reports which row is hovered; everything else is
   // derived from that single piece of state.
-  const hoveredRow = hoveredIndex === null || rows === null ? null : (rows[hoveredIndex] ?? null);
+  const hoveredRow =
+    hoveredIndex === null || rows === null
+      ? null
+      : (rows[hoveredIndex] ?? null);
 
   // The hovered row is the logical anchor. The scales turn its data values
   // into coordinates within the visualization container; the Tooltip takes it
@@ -85,7 +96,11 @@ export function Tooltips() {
               height={dimensions.height}
               margin={margin}
             />
-            <Labels width={dimensions.width} height={dimensions.height} margin={margin} />
+            <Labels
+              width={dimensions.width}
+              height={dimensions.height}
+              margin={margin}
+            />
           </>
         )}
       </svg>
@@ -95,7 +110,9 @@ export function Tooltips() {
           <div>Bill length: {hoveredRow.bill_length_mm} mm</div>
           <div>Bill depth: {hoveredRow.bill_depth_mm} mm</div>
           {Number.isFinite(hoveredRow.body_mass_g) && (
-            <div>Body mass: {numberFormat.format(hoveredRow.body_mass_g)} g</div>
+            <div>
+              Body mass: {numberFormat.format(hoveredRow.body_mass_g)} g
+            </div>
           )}
         </Tooltip>
       )}

@@ -16,7 +16,14 @@ export interface BrushOverlayProps {
 // React owns this container group; D3 attaches the brush behavior that draws
 // the draggable selection rectangle inside it. This overlay sits on top of the
 // marks and captures the pointer so dragging selects a region.
-export function BrushOverlay({ xScale, yScale, width, height, range, onBrush }: BrushOverlayProps) {
+export function BrushOverlay({
+  xScale,
+  yScale,
+  width,
+  height,
+  range,
+  onBrush,
+}: BrushOverlayProps) {
   const groupRef = useRef<SVGGElement>(null);
 
   // The selection is read through a ref so that changing it does not re-run the

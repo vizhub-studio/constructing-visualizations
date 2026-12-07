@@ -52,27 +52,37 @@ export function SmallMultiplesHistograms() {
   const prepared = useMemo(() => {
     if (data === null) return null;
 
-    const histograms = histogramDefinitions.map(({ id, title, xAxisLabel, binValue }) => {
-      // Keep the full source dataset. Filter only this measurement for binning.
-      const filteredData = data.filter((penguin) => Number.isFinite(binValue(penguin)));
-      const bins = filteredData.length
-        ? (bin<PenguinRow, number>()
-            .value(binValue)
-            .thresholds(targetBinCount)(filteredData) as HistogramBin[])
-        : [];
+    const histograms = histogramDefinitions.map(
+      ({ id, title, xAxisLabel, binValue }) => {
+        // Keep the full source dataset. Filter only this measurement for binning.
+        const filteredData = data.filter((penguin) =>
+          Number.isFinite(binValue(penguin)),
+        );
+        const bins = filteredData.length
+          ? (bin<PenguinRow, number>()
+              .value(binValue)
+              .thresholds(targetBinCount)(filteredData) as HistogramBin[])
+          : [];
 
-      return { id, title, xAxisLabel, bins };
-    });
+        return { id, title, xAxisLabel, bins };
+      },
+    );
 
     // A shared count domain makes bar heights comparable across the panels.
-    const yMax = Math.max(1, ...histograms.flatMap(({ bins }) => bins.map((bin) => bin.length)));
+    const yMax = Math.max(
+      1,
+      ...histograms.flatMap(({ bins }) => bins.map((bin) => bin.length)),
+    );
 
     return { histograms, yMax };
   }, [data]);
 
   if (prepared === null) {
     return (
-      <div className="flex h-full w-full items-center justify-center" role="status">
+      <div
+        className="flex h-full w-full items-center justify-center"
+        role="status"
+      >
         Loading Palmer Penguins…
       </div>
     );
@@ -80,7 +90,10 @@ export function SmallMultiplesHistograms() {
 
   if (data?.length === 0) {
     return (
-      <div className="flex h-full w-full items-center justify-center" role="status">
+      <div
+        className="flex h-full w-full items-center justify-center"
+        role="status"
+      >
         No penguin records available.
       </div>
     );
@@ -90,8 +103,16 @@ export function SmallMultiplesHistograms() {
     <div className="h-full w-full overflow-y-auto">
       <div className="grid min-h-full w-full auto-rows-[minmax(310px,1fr)] grid-cols-1 gap-4 p-4 lg:grid-cols-2">
         {prepared.histograms.map(({ id, title, xAxisLabel, bins }) => (
-          <div key={id} className="min-h-[310px] min-w-0 rounded border border-gray-200">
-            <Histogram title={title} xAxisLabel={xAxisLabel} bins={bins} yMax={prepared.yMax} />
+          <div
+            key={id}
+            className="min-h-[310px] min-w-0 rounded border border-gray-200"
+          >
+            <Histogram
+              title={title}
+              xAxisLabel={xAxisLabel}
+              bins={bins}
+              yMax={prepared.yMax}
+            />
           </div>
         ))}
       </div>

@@ -39,14 +39,26 @@ export interface NumericColumn {
 }
 
 export const columns: NumericColumn[] = [
-  { key: 'bill_length_mm', label: 'Bill Length (mm)', accessor: (row) => row.bill_length_mm },
-  { key: 'bill_depth_mm', label: 'Bill Depth (mm)', accessor: (row) => row.bill_depth_mm },
+  {
+    key: 'bill_length_mm',
+    label: 'Bill Length (mm)',
+    accessor: (row) => row.bill_length_mm,
+  },
+  {
+    key: 'bill_depth_mm',
+    label: 'Bill Depth (mm)',
+    accessor: (row) => row.bill_depth_mm,
+  },
   {
     key: 'flipper_length_mm',
     label: 'Flipper Length (mm)',
     accessor: (row) => row.flipper_length_mm,
   },
-  { key: 'body_mass_g', label: 'Body Mass (g)', accessor: (row) => row.body_mass_g },
+  {
+    key: 'body_mass_g',
+    label: 'Body Mass (g)',
+    accessor: (row) => row.body_mass_g,
+  },
 ];
 
 export const defaultXKey = 'bill_length_mm';

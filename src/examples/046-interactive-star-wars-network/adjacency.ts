@@ -19,6 +19,14 @@ export function neighborStats(neighbors: Map<string, number>) {
 
 export function nodeLabel(node: NetworkNode, neighbors: Map<string, number>) {
   const { degree, weightedDegree } = neighborStats(neighbors);
-  return node.id + ': ' + node.scenes + ' scenes; ' +
-    degree + ' neighbors; ' + weightedDegree + ' total shared scenes';
+  return (
+    node.id +
+    ': ' +
+    node.scenes +
+    ' scenes; ' +
+    degree +
+    ' neighbors; ' +
+    weightedDegree +
+    ' total shared scenes'
+  );
 }

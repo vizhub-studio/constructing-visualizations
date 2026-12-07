@@ -27,7 +27,9 @@ export function Explorer() {
   const rows = useMemo(
     () =>
       data?.filter(
-        (row) => Number.isFinite(xColumn.accessor(row)) && Number.isFinite(yColumn.accessor(row)),
+        (row) =>
+          Number.isFinite(xColumn.accessor(row)) &&
+          Number.isFinite(yColumn.accessor(row)),
       ) ?? null,
     [data, xColumn, yColumn],
   );
@@ -43,8 +45,18 @@ export function Explorer() {
   return (
     <div className="flex flex-col w-full h-full">
       <header className="flex flex-wrap items-center gap-6 px-4 py-3 border-b border-gray-200">
-        <EncodingMenu label="X Axis" value={xKey} onChange={setXKey} options={columns} />
-        <EncodingMenu label="Y Axis" value={yKey} onChange={setYKey} options={columns} />
+        <EncodingMenu
+          label="X Axis"
+          value={xKey}
+          onChange={setXKey}
+          options={columns}
+        />
+        <EncodingMenu
+          label="Y Axis"
+          value={yKey}
+          onChange={setYKey}
+          options={columns}
+        />
         <div className="ml-auto">
           <ColorLegend />
         </div>
@@ -58,7 +70,11 @@ export function Explorer() {
         >
           {rows && scales && dimensions.width > 0 && dimensions.height > 0 && (
             <>
-              <Marks data={rows} xScale={scales.xScale} yScale={scales.yScale} />
+              <Marks
+                data={rows}
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+              />
               <VoronoiOverlay
                 data={rows}
                 xScale={scales.xScale}
@@ -66,7 +82,11 @@ export function Explorer() {
                 width={dimensions.width}
                 height={dimensions.height}
               />
-              <Axes xScale={scales.xScale} yScale={scales.yScale} height={dimensions.height} />
+              <Axes
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+                height={dimensions.height}
+              />
               <Labels width={dimensions.width} height={dimensions.height} />
             </>
           )}

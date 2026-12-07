@@ -15,7 +15,8 @@ export interface ModelRow {
   created_timestamp: string;
 }
 
-const number = (text: string | undefined) => (text?.trim() ? Number(text) : NaN);
+const number = (text: string | undefined) =>
+  text?.trim() ? Number(text) : NaN;
 
 export function parseModelRow(row: Record<string, string>): ModelRow {
   return {
@@ -34,7 +35,8 @@ export function parseModelRow(row: Record<string, string>): ModelRow {
 
 // USD per token to USD per million tokens, rounded to a millionth of a dollar
 // so floating-point noise (150.00000000000003) cannot widen the domain.
-export const perMillion = (perToken: number) => Math.round(perToken * 1e12) / 1e6;
+export const perMillion = (perToken: number) =>
+  Math.round(perToken * 1e12) / 1e6;
 
 export type AxisKey = 'context' | 'input' | 'output';
 export type Interval = [number, number];
@@ -49,9 +51,24 @@ export interface Axis {
 }
 
 export const axes: Axis[] = [
-  { key: 'context', label: 'Context (tokens, log)', scale: 'log', value: row => row.context_length },
-  { key: 'input', label: 'Input $ / M tokens', scale: 'linear', value: row => perMillion(row.prompt_price_per_token) },
-  { key: 'output', label: 'Output $ / M tokens', scale: 'linear', value: row => perMillion(row.completion_price_per_token) },
+  {
+    key: 'context',
+    label: 'Context (tokens, log)',
+    scale: 'log',
+    value: (row) => row.context_length,
+  },
+  {
+    key: 'input',
+    label: 'Input $ / M tokens',
+    scale: 'linear',
+    value: (row) => perMillion(row.prompt_price_per_token),
+  },
+  {
+    key: 'output',
+    label: 'Output $ / M tokens',
+    scale: 'linear',
+    value: (row) => perMillion(row.completion_price_per_token),
+  },
 ];
 
 const inputPrice = axes[1].value;
@@ -60,9 +77,14 @@ const outputPrice = axes[2].value;
 // Prices must be known and non-negative (zero is a real, free price); context
 // must be positive for the log scale. Negative prices have no documented meaning.
 export function isEligible(row: ModelRow) {
-  return Number.isFinite(row.context_length) && row.context_length > 0 &&
-    Number.isFinite(row.prompt_price_per_token) && row.prompt_price_per_token >= 0 &&
-    Number.isFinite(row.completion_price_per_token) && row.completion_price_per_token >= 0;
+  return (
+    Number.isFinite(row.context_length) &&
+    row.context_length > 0 &&
+    Number.isFinite(row.prompt_price_per_token) &&
+    row.prompt_price_per_token >= 0 &&
+    Number.isFinite(row.completion_price_per_token) &&
+    row.completion_price_per_token >= 0
+  );
 }
 
 export interface ModelSet {
@@ -78,31 +100,46 @@ export interface ModelSet {
 
 export function prepareModels(rows: ModelRow[]): ModelSet {
   const eligible = rows.filter(isEligible);
-  const excluded = rows.filter(row => !isEligible(row));
-  const free = eligible.filter(row => row.prompt_price_per_token === 0 && row.completion_price_per_token === 0);
-  const [low, high] = extent(eligible, row => row.context_length);
-  const highestPrice = Math.max(max(eligible, inputPrice) ?? 0, max(eligible, outputPrice) ?? 0);
+  const excluded = rows.filter((row) => !isEligible(row));
+  const free = eligible.filter(
+    (row) =>
+      row.prompt_price_per_token === 0 && row.completion_price_per_token === 0,
+  );
+  const [low, high] = extent(eligible, (row) => row.context_length);
+  const highestPrice = Math.max(
+    max(eligible, inputPrice) ?? 0,
+    max(eligible, outputPrice) ?? 0,
+  );
   return {
     eligible,
     excluded,
     free,
-    snapshotDates: [...new Set(rows.map(row => row.snapshot_date))].sort(),
+    snapshotDates: [...new Set(rows.map((row) => row.snapshot_date))].sort(),
     contextDomain: low === undefined || high === undefined ? null : [low, high],
     priceDomain: [0, highestPrice > 0 ? highestPrice : 1],
-    medians: { input: median(eligible, inputPrice) ?? NaN, output: median(eligible, outputPrice) ?? NaN },
+    medians: {
+      input: median(eligible, inputPrice) ?? NaN,
+      output: median(eligible, outputPrice) ?? NaN,
+    },
   };
 }
 
 // range is [bottom, top] in pixels.
-export function axisScale(axis: Axis, set: ModelSet, range: Interval): AxisScale | null {
+export function axisScale(
+  axis: Axis,
+  set: ModelSet,
+  range: Interval,
+): AxisScale | null {
   if (axis.scale === 'log') {
-    return set.contextDomain ? scaleLog().domain(set.contextDomain).nice().range(range) : null;
+    return set.contextDomain
+      ? scaleLog().domain(set.contextDomain).nice().range(range)
+      : null;
   }
   return scaleLinear().domain(set.priceDomain).range(range);
 }
 
 export function matchesFilters(row: ModelRow, filters: Filters) {
-  return axes.every(axis => {
+  return axes.every((axis) => {
     const range = filters[axis.key];
     if (!range) return true;
     const value = axis.value(row);

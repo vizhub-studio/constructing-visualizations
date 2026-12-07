@@ -6,7 +6,9 @@ export interface Summary {
   columns: number;
 }
 
-export function useRowsAndColumnsSummary(data: PenguinRow[] | null): Summary | null {
+export function useRowsAndColumnsSummary(
+  data: PenguinRow[] | null,
+): Summary | null {
   return useMemo(() => {
     if (!data) return null;
     console.log(JSON.stringify(data, null, 2));

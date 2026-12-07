@@ -7,15 +7,14 @@ const linear = (value: number) => {
 };
 const encode = (value: number) => {
   const t = Math.max(0, Math.min(1, value));
-  return 255 * (t <= 0.0031308
-    ? 12.92 * t : 1.055 * t ** (1 / 2.4) - 0.055);
+  return 255 * (t <= 0.0031308 ? 12.92 * t : 1.055 * t ** (1 / 2.4) - 0.055);
 };
 
 export function simulate(color: string, vision: Vision) {
-  const {r,g,b} = rgb(color);
-  const channels = [r,g,b].map(linear);
-  const [red,green,blue] = matrices[vision].map(row =>
-    encode(row.reduce((sum,w,i)=>sum + w * channels[i],0)),
+  const { r, g, b } = rgb(color);
+  const channels = [r, g, b].map(linear);
+  const [red, green, blue] = matrices[vision].map((row) =>
+    encode(row.reduce((sum, w, i) => sum + w * channels[i], 0)),
   );
-  return rgb(red,green,blue).formatHex();
+  return rgb(red, green, blue).formatHex();
 }

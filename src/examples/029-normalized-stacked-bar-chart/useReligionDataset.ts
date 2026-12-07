@@ -15,15 +15,40 @@ export function useReligionDataset() {
   const [error, setError] = useState('');
   useEffect(() => {
     let active = true;
-    csv(import.meta.env.BASE_URL + 'datasets/pew-religion/pew_religion.csv', row => {
-      const population = Number(row.population_2020);
-      const share = Number(row.pct_2020);
-      return row.iso3 && row.country && row.religion && row.population_2020?.trim() && row.pct_2020?.trim()
-        && Number.isFinite(population) && population > 0 && Number.isFinite(share) && share >= 0 && share <= 100
-        ? { country: row.country, iso3: row.iso3, religion: row.religion, population, share } : null;
-    }).then(rows => { if (active) setData(rows); })
-      .catch(err => { if (active) setError(String(err)); });
-    return () => { active = false; };
+    csv(
+      import.meta.env.BASE_URL + 'datasets/pew-religion/pew_religion.csv',
+      (row) => {
+        const population = Number(row.population_2020);
+        const share = Number(row.pct_2020);
+        return row.iso3 &&
+          row.country &&
+          row.religion &&
+          row.population_2020?.trim() &&
+          row.pct_2020?.trim() &&
+          Number.isFinite(population) &&
+          population > 0 &&
+          Number.isFinite(share) &&
+          share >= 0 &&
+          share <= 100
+          ? {
+              country: row.country,
+              iso3: row.iso3,
+              religion: row.religion,
+              population,
+              share,
+            }
+          : null;
+      },
+    )
+      .then((rows) => {
+        if (active) setData(rows);
+      })
+      .catch((err) => {
+        if (active) setError(String(err));
+      });
+    return () => {
+      active = false;
+    };
   }, []);
   return { data, error };
 }

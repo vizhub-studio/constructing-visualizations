@@ -25,7 +25,10 @@ export function Histogram({ title, xAxisLabel, bins, yMax }: HistogramProps) {
 
   const scales = useMemo(() => {
     if (!bins.length || !size.width || !size.height) return null;
-    if (size.width <= margin.left + margin.right || size.height <= margin.top + margin.bottom) {
+    if (
+      size.width <= margin.left + margin.right ||
+      size.height <= margin.top + margin.bottom
+    ) {
       return null;
     }
 
@@ -64,12 +67,25 @@ export function Histogram({ title, xAxisLabel, bins, yMax }: HistogramProps) {
         {scales ? (
           <>
             <g ref={marksRef} className="marks" />
-            <g ref={xAxisRef} transform={'translate(0, ' + (size.height - margin.bottom) + ')'} />
+            <g
+              ref={xAxisRef}
+              transform={'translate(0, ' + (size.height - margin.bottom) + ')'}
+            />
             <g ref={yAxisRef} transform={'translate(' + margin.left + ', 0)'} />
-            <text x={size.width / 2} y={margin.top / 2} textAnchor="middle" fontSize={18}>
+            <text
+              x={size.width / 2}
+              y={margin.top / 2}
+              textAnchor="middle"
+              fontSize={18}
+            >
               {title}
             </text>
-            <text x={size.width / 2} y={size.height - 14} textAnchor="middle" fontSize={13}>
+            <text
+              x={size.width / 2}
+              y={size.height - 14}
+              textAnchor="middle"
+              fontSize={13}
+            >
               {xAxisLabel}
             </text>
             <text
@@ -87,7 +103,12 @@ export function Histogram({ title, xAxisLabel, bins, yMax }: HistogramProps) {
             </text>
           </>
         ) : bins.length === 0 ? (
-          <text x={size.width / 2} y={size.height / 2} textAnchor="middle" fontSize={14}>
+          <text
+            x={size.width / 2}
+            y={size.height / 2}
+            textAnchor="middle"
+            fontSize={14}
+          >
             No valid measurements
           </text>
         ) : null}

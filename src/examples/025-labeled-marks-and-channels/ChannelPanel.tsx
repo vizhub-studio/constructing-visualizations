@@ -7,11 +7,17 @@ export function ChannelPanel({ channel }: { channel: Channel }) {
   useEffect(() => {
     if (layer.current) renderMarks(layer.current, channel);
   }, [channel]);
-  return <figure className="border border-gray-400 rounded p-3 flex flex-col">
-    <figcaption>{channel}</figcaption>
-    <svg viewBox={channel === 'Y position' ? '0 0 400 164' : '0 0 400 76'}
-      className="w-full flex-1 min-h-0" role="img" aria-label={channel}>
-      <g ref={layer} />
-    </svg>
-  </figure>;
+  return (
+    <figure className="border border-gray-400 rounded p-3 flex flex-col">
+      <figcaption>{channel}</figcaption>
+      <svg
+        viewBox={channel === 'Y position' ? '0 0 400 164' : '0 0 400 76'}
+        className="w-full flex-1 min-h-0"
+        role="img"
+        aria-label={channel}
+      >
+        <g ref={layer} />
+      </svg>
+    </figure>
+  );
 }

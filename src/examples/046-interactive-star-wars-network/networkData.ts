@@ -15,19 +15,26 @@ export interface NetworkLink {
 }
 
 export function networkData(
-  characters: CharacterRow[], interactions: InteractionRow[],
+  characters: CharacterRow[],
+  interactions: InteractionRow[],
 ) {
-  const candidates: NetworkNode[] = characters.map(row => ({
-    id: row.name, scenes: row.scenes, x: NaN, y: NaN,
+  const candidates: NetworkNode[] = characters.map((row) => ({
+    id: row.name,
+    scenes: row.scenes,
+    x: NaN,
+    y: NaN,
   }));
-  const byId = new Map(candidates.map(node => [node.id, node]));
+  const byId = new Map(candidates.map((node) => [node.id, node]));
   const links: NetworkLink[] = [];
   for (const row of interactions) {
-    const source = byId.get(row.source), target = byId.get(row.target);
+    const source = byId.get(row.source),
+      target = byId.get(row.target);
     if (source && target && source !== target) {
       links.push({ source, target, scenes: row.scenes });
     }
   }
-  const connected = new Set(links.flatMap(link => [link.source, link.target]));
-  return { nodes: candidates.filter(node => connected.has(node)), links };
+  const connected = new Set(
+    links.flatMap((link) => [link.source, link.target]),
+  );
+  return { nodes: candidates.filter((node) => connected.has(node)), links };
 }

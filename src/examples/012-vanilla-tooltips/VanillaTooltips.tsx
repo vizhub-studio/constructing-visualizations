@@ -27,11 +27,19 @@ export function VanillaTooltips() {
   // origin. Drop those rows so every remaining row maps to a valid circle.
   const rows = useMemo(
     () =>
-      data?.filter((row) => Number.isFinite(xValue(row)) && Number.isFinite(yValue(row))) ?? null,
+      data?.filter(
+        (row) => Number.isFinite(xValue(row)) && Number.isFinite(yValue(row)),
+      ) ?? null,
     [data],
   );
 
-  const scales = useScales({ data: rows, ...dimensions, margin, xValue, yValue });
+  const scales = useScales({
+    data: rows,
+    ...dimensions,
+    margin,
+    xValue,
+    yValue,
+  });
 
   // Easter egg: pressing "V" toggles the Voronoi cell borders on and off.
   useEffect(() => {
@@ -48,7 +56,10 @@ export function VanillaTooltips() {
   // The tooltip state is the logical anchor; the highlighted mark and the
   // tooltip contents are both derived from it.
   const hoveredIndex = tooltip?.index ?? null;
-  const hoveredRow = hoveredIndex === null || rows === null ? null : (rows[hoveredIndex] ?? null);
+  const hoveredRow =
+    hoveredIndex === null || rows === null
+      ? null
+      : (rows[hoveredIndex] ?? null);
 
   return (
     <div ref={divRef} className="relative w-full h-full">
@@ -85,7 +96,11 @@ export function VanillaTooltips() {
               height={dimensions.height}
               margin={margin}
             />
-            <Labels width={dimensions.width} height={dimensions.height} margin={margin} />
+            <Labels
+              width={dimensions.width}
+              height={dimensions.height}
+              margin={margin}
+            />
           </>
         )}
       </svg>
@@ -95,7 +110,9 @@ export function VanillaTooltips() {
           <div>Bill length: {hoveredRow.bill_length_mm} mm</div>
           <div>Bill depth: {hoveredRow.bill_depth_mm} mm</div>
           {Number.isFinite(hoveredRow.body_mass_g) && (
-            <div>Body mass: {numberFormat.format(hoveredRow.body_mass_g)} g</div>
+            <div>
+              Body mass: {numberFormat.format(hoveredRow.body_mass_g)} g
+            </div>
           )}
         </Tooltip>
       )}

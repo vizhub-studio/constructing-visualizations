@@ -27,6 +27,8 @@ export function useHistogramBins(
     // so the bars update in place instead of pointlessly exiting and re-entering.
     const actualBinCount = bins.length;
 
-    return bins.map((bin, index) => Object.assign(bin, { key: `${actualBinCount}-${index}` }));
+    return bins.map((bin, index) =>
+      Object.assign(bin, { key: `${actualBinCount}-${index}` }),
+    );
   }, [data, attribute, binCount]);
 }

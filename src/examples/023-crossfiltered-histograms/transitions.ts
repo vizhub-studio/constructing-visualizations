@@ -11,16 +11,25 @@ export interface MotionTiming {
   updateDuration: number;
 }
 
-export const standardMotion: MotionTiming = { enterDuration, enterStagger, updateDuration };
+export const standardMotion: MotionTiming = {
+  enterDuration,
+  enterStagger,
+  updateDuration,
+};
 
 // null means render final geometry immediately (prefers-reduced-motion).
-export const motionTiming = (reducedMotion: boolean): MotionTiming | null => (reducedMotion ? null : standardMotion);
+export const motionTiming = (reducedMotion: boolean): MotionTiming | null =>
+  reducedMotion ? null : standardMotion;
 
-export const enterDelay = (index: number, timing: MotionTiming) => index * timing.enterStagger;
+export const enterDelay = (index: number, timing: MotionTiming) =>
+  index * timing.enterStagger;
 
 // Time until the last entering bin finishes growing.
 export const settleTime = (binCount: number, timing: MotionTiming | null) =>
-  timing ? timing.enterDuration + Math.max(0, binCount - 1) * timing.enterStagger : 0;
+  timing
+    ? timing.enterDuration + Math.max(0, binCount - 1) * timing.enterStagger
+    : 0;
 
 // Bins are keyed by their boundaries, which depend only on the full data.
-export const binKey = (bin: { x0?: number; x1?: number }) => bin.x0 + ':' + bin.x1;
+export const binKey = (bin: { x0?: number; x1?: number }) =>
+  bin.x0 + ':' + bin.x1;

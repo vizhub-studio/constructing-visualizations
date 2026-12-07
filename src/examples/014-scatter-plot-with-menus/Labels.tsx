@@ -15,7 +15,13 @@ export interface LabelsProps {
   yAxisLabel: string;
 }
 
-export function Labels({ width, height, margin, xAxisLabel, yAxisLabel }: LabelsProps) {
+export function Labels({
+  width,
+  height,
+  margin,
+  xAxisLabel,
+  yAxisLabel,
+}: LabelsProps) {
   // The centers of the plot area define where the axis labels are centered.
   const plotCenterX = margin.left + (width - margin.left - margin.right) / 2;
   const plotCenterY = margin.top + (height - margin.top - margin.bottom) / 2;

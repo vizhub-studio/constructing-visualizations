@@ -35,7 +35,9 @@ export function ScatterPlot({
   const rows = useMemo(
     () =>
       data?.filter(
-        (row) => Number.isFinite(xColumn.accessor(row)) && Number.isFinite(yColumn.accessor(row)),
+        (row) =>
+          Number.isFinite(xColumn.accessor(row)) &&
+          Number.isFinite(yColumn.accessor(row)),
       ) ?? null,
     [data, xColumn, yColumn],
   );
@@ -56,26 +58,34 @@ export function ScatterPlot({
         role="img"
         aria-label={`Scatter plot of Palmer Penguins showing ${xColumn.label} against ${yColumn.label}, colored by species`}
       >
-        {rows && scales && colorScale && dimensions.width > 0 && dimensions.height > 0 && (
-          <>
-            <Marks
-              data={rows}
-              xScale={scales.xScale}
-              yScale={scales.yScale}
-              colorScale={colorScale}
-              xValue={xColumn.accessor}
-              yValue={yColumn.accessor}
-              hoveredSpecies={hoveredSpecies}
-            />
-            <ScatterAxes xScale={scales.xScale} yScale={scales.yScale} height={dimensions.height} />
-            <ScatterLabels
-              width={dimensions.width}
-              height={dimensions.height}
-              xLabel={xColumn.label}
-              yLabel={yColumn.label}
-            />
-          </>
-        )}
+        {rows &&
+          scales &&
+          colorScale &&
+          dimensions.width > 0 &&
+          dimensions.height > 0 && (
+            <>
+              <Marks
+                data={rows}
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+                colorScale={colorScale}
+                xValue={xColumn.accessor}
+                yValue={yColumn.accessor}
+                hoveredSpecies={hoveredSpecies}
+              />
+              <ScatterAxes
+                xScale={scales.xScale}
+                yScale={scales.yScale}
+                height={dimensions.height}
+              />
+              <ScatterLabels
+                width={dimensions.width}
+                height={dimensions.height}
+                xLabel={xColumn.label}
+                yLabel={yColumn.label}
+              />
+            </>
+          )}
       </svg>
     </div>
   );

@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react';
 const query = '(prefers-reduced-motion: reduce)';
 
 export function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia(query).matches);
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia(query).matches,
+  );
   useEffect(() => {
     const media = window.matchMedia(query);
     const onChange = () => setReduced(media.matches);

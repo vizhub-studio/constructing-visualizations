@@ -10,7 +10,10 @@ export interface EncodingMenuProps {
 
 // A labelled select for a chart encoding.
 export function EncodingMenu({
-  label, value, onChange, options,
+  label,
+  value,
+  onChange,
+  options,
 }: EncodingMenuProps) {
   const handleChange = useCallback(
     (event: React.ChangeEvent<HTMLSelectElement>) =>

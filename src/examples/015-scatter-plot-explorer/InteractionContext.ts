@@ -22,12 +22,16 @@ export interface InteractionContextValue {
   showVoronoi: boolean;
 }
 
-export const InteractionContext = createContext<InteractionContextValue | null>(null);
+export const InteractionContext = createContext<InteractionContextValue | null>(
+  null,
+);
 
 export function useInteraction(): InteractionContextValue {
   const value = useContext(InteractionContext);
   if (!value) {
-    throw new Error('useInteraction must be used within an InteractionProvider');
+    throw new Error(
+      'useInteraction must be used within an InteractionProvider',
+    );
   }
   return value;
 }

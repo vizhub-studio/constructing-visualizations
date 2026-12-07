@@ -37,8 +37,12 @@ export const xValue = (datum: SpeciesDatum) => datum.species;
 export const yValue = (datum: SpeciesDatum) => datum.value;
 export const colorValue = (datum: SpeciesDatum) => datum.species;
 
-const integerFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
-const oneDecimalFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const integerFormat = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: 0,
+});
+const oneDecimalFormat = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: 1,
+});
 
 // A measure is the aggregation applied to each species group. Keeping the
 // accessor, label, and number format together makes the measure menu and the

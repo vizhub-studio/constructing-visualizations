@@ -16,7 +16,13 @@ export interface VoronoiOverlayProps {
 
 // The overlay reads the active encodings, the tooltip setter, and the Voronoi
 // visibility from context, so it only needs the rows and geometry as props.
-export function VoronoiOverlay({ data, xScale, yScale, width, height }: VoronoiOverlayProps) {
+export function VoronoiOverlay({
+  data,
+  xScale,
+  yScale,
+  width,
+  height,
+}: VoronoiOverlayProps) {
   const { xColumn, yColumn, setTooltip, showVoronoi } = useInteraction();
   const groupRef = useRef<SVGGElement>(null);
 
@@ -36,7 +42,17 @@ export function VoronoiOverlay({ data, xScale, yScale, width, height }: VoronoiO
       setTooltip,
       showVoronoi,
     });
-  }, [data, xScale, yScale, xColumn, yColumn, width, height, setTooltip, showVoronoi]);
+  }, [
+    data,
+    xScale,
+    yScale,
+    xColumn,
+    yColumn,
+    width,
+    height,
+    setTooltip,
+    showVoronoi,
+  ]);
 
   return <g ref={groupRef} className="voronoi-overlay" />;
 }

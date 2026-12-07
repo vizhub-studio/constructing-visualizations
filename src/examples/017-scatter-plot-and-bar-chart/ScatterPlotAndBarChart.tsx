@@ -41,9 +41,23 @@ export function ScatterPlotAndBarChart() {
   return (
     <div className="flex flex-col w-full h-full">
       <header className="flex flex-wrap items-end gap-6 px-4 py-3 border-b border-gray-200">
-        <EncodingMenu label="X Axis" value={xKey} onChange={setXKey} options={columns} />
-        <EncodingMenu label="Y Axis" value={yKey} onChange={setYKey} options={columns} />
-        <MeasureMenu value={measureKey} onChange={setMeasureKey} options={measures} />
+        <EncodingMenu
+          label="X Axis"
+          value={xKey}
+          onChange={setXKey}
+          options={columns}
+        />
+        <EncodingMenu
+          label="Y Axis"
+          value={yKey}
+          onChange={setYKey}
+          options={columns}
+        />
+        <MeasureMenu
+          value={measureKey}
+          onChange={setMeasureKey}
+          options={measures}
+        />
       </header>
 
       <div className="flex flex-1 min-h-0 flex-col lg:flex-row">

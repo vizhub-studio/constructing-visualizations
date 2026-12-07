@@ -30,7 +30,9 @@ export const defaultBinCount = 20;
 export const minBinCount = 2;
 export const maxBinCount = 50;
 
-const integerFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+const integerFormat = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: 0,
+});
 const oneDecimalFormat = new Intl.NumberFormat('en-US', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
@@ -109,7 +111,10 @@ export const binKey = (bin: HistogramBin) => bin.key;
 
 // The readout spells out the interval boundaries, which is the part of a
 // histogram that the bars themselves cannot show precisely.
-export function formatBinRange(bin: HistogramBin, attribute: NumericAttribute): string {
+export function formatBinRange(
+  bin: HistogramBin,
+  attribute: NumericAttribute,
+): string {
   return `${attribute.format(binStart(bin))}–${attribute.format(binEnd(bin))} ${attribute.unit}`;
 }
 

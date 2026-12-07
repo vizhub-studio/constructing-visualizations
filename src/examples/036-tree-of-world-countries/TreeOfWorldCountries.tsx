@@ -7,9 +7,11 @@ import { useDimensions } from './useDimensions';
 export function TreeOfWorldCountries() {
   const { data, error } = useHierarchyDataset();
   const [layout, setLayout] = useState<Layout>('cartesian');
-  const { ref, dimensions: { width, height } } = useDimensions();
+  const {
+    ref,
+    dimensions: { width, height },
+  } = useDimensions();
   const layer = useRef<SVGGElement>(null);
-
 
   const model = useMemo(() => {
     if (!data) return null;
@@ -30,28 +32,44 @@ export function TreeOfWorldCountries() {
   }, [model, layout, width, height]);
 
   useEffect(() => {
-    if (root && layer.current) renderTree(layer.current, root, layout === 'radial', width, height);
+    if (root && layer.current)
+      renderTree(layer.current, root, layout === 'radial', width, height);
   }, [root, layout, width, height]);
 
   return (
     <main className="flex flex-col w-full h-full">
       <header className="p-2 flex flex-wrap items-center gap-3">
-        <span>World geographic hierarchy (M49); hover a node for its ancestry</span>
+        <span>
+          World geographic hierarchy (M49); hover a node for its ancestry
+        </span>
         <fieldset className="flex gap-2">
           <legend className="sr-only">Tree layout</legend>
           <label className="flex items-center gap-1">
-            <input type="radio" name="tree-layout" checked={layout === 'cartesian'}
-              onChange={() => setLayout('cartesian')} /> Cartesian
+            <input
+              type="radio"
+              name="tree-layout"
+              checked={layout === 'cartesian'}
+              onChange={() => setLayout('cartesian')}
+            />{' '}
+            Cartesian
           </label>
           <label className="flex items-center gap-1">
-            <input type="radio" name="tree-layout" checked={layout === 'radial'}
-              onChange={() => setLayout('radial')} /> Radial
+            <input
+              type="radio"
+              name="tree-layout"
+              checked={layout === 'radial'}
+              onChange={() => setLayout('radial')}
+            />{' '}
+            Radial
           </label>
         </fieldset>
       </header>
       <div ref={ref} className="relative flex-1 min-h-0">
-        <svg className="absolute inset-0 w-full h-full" role="img"
-          aria-label={layout + ' tidy tree of world countries'}>
+        <svg
+          className="absolute inset-0 w-full h-full"
+          role="img"
+          aria-label={layout + ' tidy tree of world countries'}
+        >
           <g ref={layer} />
         </svg>
         {(error || model?.error) && <p role="alert">{error || model?.error}</p>}
