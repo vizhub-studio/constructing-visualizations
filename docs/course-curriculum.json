@@ -887,6 +887,16 @@
         "V152",
         "V114"
       ]
+    },
+    {
+      "id": "A047",
+      "title": "D3 Color Scale Types",
+      "chapter": 10,
+      "teachingOrder": 11,
+      "exampleId": "047",
+      "prerequisites": [
+        "V101"
+      ]
     }
   ]
 }
