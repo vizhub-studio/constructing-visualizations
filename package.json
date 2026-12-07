@@ -14,7 +14,9 @@
     "vizhub:package": "node scripts/package-vizhub-example.mjs",
     "vizhub:compare": "node scripts/compare-vizhub-example.mjs",
     "vizhub:validate": "node scripts/validate-vizhub-registry.mjs",
-    "validate:source-readability": "node scripts/validate-source-readability.mjs"
+    "validate:source-readability": "node scripts/validate-source-readability.mjs",
+    "format:examples": "prettier --write \"src/examples/**/*.{ts,tsx}\"",
+    "format:examples:check": "prettier --check \"src/examples/**/*.{ts,tsx}\""
   },
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.9",
