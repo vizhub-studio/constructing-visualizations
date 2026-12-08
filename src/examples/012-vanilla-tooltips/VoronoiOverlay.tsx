@@ -1,68 +1,33 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
-import {
-  renderVoronoiOverlay,
-  type TooltipState,
-} from './renderVoronoiOverlay';
+import { renderVoronoiOverlay } from './renderVoronoiOverlay';
+import type { TooltipState } from './Tooltip';
 import type { PenguinRow } from './usePenguinsDataset';
-import type { Margin } from './margin';
+import type { Scales } from './useScales';
 
-export interface VoronoiOverlayProps {
-  data: PenguinRow[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
-  xValue: (row: PenguinRow) => number;
-  yValue: (row: PenguinRow) => number;
+interface Props {
+  data: PenguinRow[] | null;
+  scales: Scales | null;
   width: number;
   height: number;
-  margin: Margin;
   setTooltip: (tooltip: TooltipState | null) => void;
   showVoronoi: boolean;
 }
 
-export function VoronoiOverlay({
-  data,
-  xScale,
-  yScale,
-  xValue,
-  yValue,
-  width,
-  height,
-  margin,
-  setTooltip,
-  showVoronoi,
-}: VoronoiOverlayProps) {
-  const groupRef = useRef<SVGGElement>(null);
-
+export function VoronoiOverlay(props: Props) {
+  const { data, scales, width, height, setTooltip, showVoronoi } = props;
+  const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderVoronoiOverlay(select(group), {
+    if (!ref.current || !data || !scales) return;
+    renderVoronoiOverlay(select(ref.current), {
       data,
-      xScale,
-      yScale,
-      xValue,
-      yValue,
+      ...scales,
       width,
       height,
-      margin,
       setTooltip,
       showVoronoi,
     });
-  }, [
-    data,
-    xScale,
-    yScale,
-    xValue,
-    yValue,
-    width,
-    height,
-    margin,
-    setTooltip,
-    showVoronoi,
-  ]);
+  }, [data, scales, width, height, setTooltip, showVoronoi]);
 
-  return <g ref={groupRef} className="voronoi-overlay" />;
+  return <g ref={ref} className="voronoi-overlay" />;
 }
