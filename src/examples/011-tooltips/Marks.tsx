@@ -1,41 +1,28 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
 import { renderMarks } from './renderMarks';
 import type { PenguinRow } from './usePenguinsDataset';
+import type { Scales } from './useScales';
+import { xValue, yValue } from './config';
 
-export interface MarksProps {
-  data: PenguinRow[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
-  xValue: (row: PenguinRow) => number;
-  yValue: (row: PenguinRow) => number;
+interface Props {
+  data: PenguinRow[] | null;
+  scales: Scales | null;
   hoveredIndex: number | null;
 }
 
-export function Marks({
-  data,
-  xScale,
-  yScale,
-  xValue,
-  yValue,
-  hoveredIndex,
-}: MarksProps) {
-  const groupRef = useRef<SVGGElement>(null);
-
+export function Marks({ data, scales, hoveredIndex }: Props) {
+  const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderMarks(select(group), {
+    if (!ref.current || !data || !scales) return;
+    renderMarks(select(ref.current), {
       data,
-      xScale,
-      yScale,
+      ...scales,
       xValue,
       yValue,
       hoveredIndex,
     });
-  }, [data, xScale, yScale, xValue, yValue, hoveredIndex]);
+  }, [data, scales, hoveredIndex]);
 
-  return <g ref={groupRef} className="marks" />;
+  return <g ref={ref} className="marks" />;
 }

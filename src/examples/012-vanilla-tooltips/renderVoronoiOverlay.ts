@@ -1,65 +1,29 @@
-import { Delaunay } from 'd3-delaunay';
 import type { Selection } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
 import type { PenguinRow } from './usePenguinsDataset';
-import type { Margin } from './margin';
+import type { Scales } from './useScales';
+import { voronoiCells } from './voronoiCells';
+import { toViewportPoint } from './toViewportPoint';
+import { xValue, yValue } from './config';
+import type { TooltipState } from './Tooltip';
 
-// The tooltip's anchor point in viewport coordinates, plus the index of the
-// hovered row (so other layers can highlight it).
-export interface TooltipState {
-  x: number;
-  y: number;
-  index: number;
-}
-
-export interface RenderVoronoiOverlayOptions {
+export interface RenderVoronoiOverlayOptions extends Scales {
   data: PenguinRow[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
-  xValue: (row: PenguinRow) => number;
-  yValue: (row: PenguinRow) => number;
   width: number;
   height: number;
-  margin: Margin;
   setTooltip: (tooltip: TooltipState | null) => void;
   showVoronoi: boolean;
 }
 
-// An invisible Voronoi tessellation drawn on top of the marks. Each cell
-// contains exactly one data point, so a cell acts as an oversized (and
-// therefore easy to hit) target for the small circle at its center. The cell
-// borders are hidden unless showVoronoi is set (the "V" easter egg).
+// Invisible Voronoi cells over the marks, as in Example 011. Here the
+// mouseover handler also converts the mark's position to viewport
+// coordinates, so React only has to render a fixed-position element.
 export function renderVoronoiOverlay(
   group: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderVoronoiOverlayOptions,
 ) {
-  const {
-    data,
-    xScale,
-    yScale,
-    xValue,
-    yValue,
-    width,
-    height,
-    margin,
-    setTooltip,
-    showVoronoi,
-  } = options;
-
-  const delaunay = Delaunay.from(
-    data,
-    (d) => xScale(xValue(d)),
-    (d) => yScale(yValue(d)),
-  );
-
-  // Clip the tessellation to the plot area so the cells do not spill over
-  // the axes and labels that live in the margins.
-  const voronoi = delaunay.voronoi([
-    margin.left,
-    margin.top,
-    width - margin.right,
-    height - margin.bottom,
-  ]);
+  const { data, xScale, yScale, width, height } = options;
+  const { setTooltip, showVoronoi } = options;
+  const voronoi = voronoiCells(data, options, width, height);
 
   group
     .selectAll<SVGPathElement, PenguinRow>('path')
@@ -71,23 +35,11 @@ export function renderVoronoiOverlay(
     .attr('stroke-width', 1)
     .attr('pointer-events', 'all')
     .on('mouseover', (event, d) => {
-      // The mark's position is known in SVG coordinates. Convert it to
-      // viewport coordinates here, in D3, so React only ever has to render a
-      // fixed-position HTML element at (x, y).
       const svg = (event.currentTarget as SVGPathElement).ownerSVGElement;
-      const screenCTM = svg?.getScreenCTM();
-      if (!screenCTM) return;
-
-      const anchor = new DOMPoint(
-        xScale(xValue(d)),
-        yScale(yValue(d)),
-      ).matrixTransform(screenCTM);
-
-      // d3 event listeners receive (event, datum) but not the index, so look
-      // the hovered row up to recover its position in the dataset.
-      setTooltip({ x: anchor.x, y: anchor.y, index: data.indexOf(d) });
+      const x = xScale(xValue(d));
+      const anchor = svg && toViewportPoint(svg, x, yScale(yValue(d)));
+      // d3 passes the datum but not its index, so look the row up.
+      if (anchor) setTooltip({ ...anchor, index: data.indexOf(d) });
     })
-    .on('mouseout', () => {
-      setTooltip(null);
-    });
+    .on('mouseout', () => setTooltip(null));
 }

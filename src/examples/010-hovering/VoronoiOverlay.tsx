@@ -1,44 +1,34 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
 import { renderVoronoiOverlay } from './renderVoronoiOverlay';
 import type { CircleDataPoint } from './renderCircles';
+import type { Scales } from './useScales';
 
-export interface VoronoiOverlayProps {
+interface Props {
   data: CircleDataPoint[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
+  scales: Scales;
   width: number;
   height: number;
   setHoveredCircleId: (id: number | null) => void;
   showVoronoi: boolean;
 }
 
-export function VoronoiOverlay({
-  data,
-  xScale,
-  yScale,
-  width,
-  height,
-  setHoveredCircleId,
-  showVoronoi,
-}: VoronoiOverlayProps) {
+export function VoronoiOverlay(props: Props) {
+  const { data, scales, width, height, setHoveredCircleId, showVoronoi } =
+    props;
   const groupRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderVoronoiOverlay(select(group), {
+    if (!groupRef.current) return;
+    renderVoronoiOverlay(select(groupRef.current), {
       data,
-      xScale,
-      yScale,
+      ...scales,
       width,
       height,
       setHoveredCircleId,
       showVoronoi,
     });
-  }, [data, xScale, yScale, width, height, setHoveredCircleId, showVoronoi]);
+  }, [data, scales, width, height, setHoveredCircleId, showVoronoi]);
 
   return <g ref={groupRef} className="voronoi-overlay" />;
 }

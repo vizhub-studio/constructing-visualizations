@@ -19,26 +19,6 @@
     53,
     80
   ],
-  "src/examples/010-hovering/Hovering.tsx": [
-    80,
-    80
-  ],
-  "src/examples/011-tooltips/Labels.tsx": [
-    53,
-    94
-  ],
-  "src/examples/011-tooltips/renderVoronoiOverlay.ts": [
-    73,
-    80
-  ],
-  "src/examples/011-tooltips/Tooltip.tsx": [
-    79,
-    113
-  ],
-  "src/examples/011-tooltips/Tooltips.tsx": [
-    104,
-    99
-  ],
   "src/examples/011-tooltips/usePenguinsDataset.ts": [
     50,
     84
@@ -47,36 +27,12 @@
     53,
     80
   ],
-  "src/examples/011-tooltips/VoronoiOverlay.tsx": [
-    54,
-    80
-  ],
-  "src/examples/012-vanilla-tooltips/Labels.tsx": [
-    53,
-    94
-  ],
-  "src/examples/012-vanilla-tooltips/renderVoronoiOverlay.ts": [
-    80,
-    80
-  ],
-  "src/examples/012-vanilla-tooltips/Tooltip.tsx": [
-    50,
-    93
-  ],
   "src/examples/012-vanilla-tooltips/usePenguinsDataset.ts": [
     50,
     84
   ],
   "src/examples/012-vanilla-tooltips/useScales.ts": [
     53,
-    80
-  ],
-  "src/examples/012-vanilla-tooltips/VanillaTooltips.tsx": [
-    104,
-    99
-  ],
-  "src/examples/012-vanilla-tooltips/VoronoiOverlay.tsx": [
-    54,
     80
   ],
   "src/examples/013-interactive-color-legend/ColorLegend.tsx": [

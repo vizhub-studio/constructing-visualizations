@@ -1,35 +1,25 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
-import { renderCircles } from './renderCircles';
-import type { CircleDataPoint } from './renderCircles';
+import { renderCircles, type CircleDataPoint } from './renderCircles';
+import type { Scales } from './useScales';
 
-export interface CirclesProps {
+interface Props {
   data: CircleDataPoint[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
+  scales: Scales;
   hoveredCircleId: number | null;
 }
 
-export function Circles({
-  data,
-  xScale,
-  yScale,
-  hoveredCircleId,
-}: CirclesProps) {
+export function Circles({ data, scales, hoveredCircleId }: Props) {
   const groupRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderCircles(select(group), {
+    if (!groupRef.current) return;
+    renderCircles(select(groupRef.current), {
       data,
-      xScale,
-      yScale,
+      ...scales,
       hoveredCircleId,
     });
-  }, [data, xScale, yScale, hoveredCircleId]);
+  }, [data, scales, hoveredCircleId]);
 
   return <g ref={groupRef} className="circles" />;
 }

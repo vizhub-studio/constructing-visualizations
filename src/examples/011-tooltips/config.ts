@@ -15,3 +15,15 @@ export const yAxisLabel = 'Bill Depth (mm)';
 export const axisLabelFontSize = 14;
 export const xAxisLabelOffset = 40;
 export const yAxisLabelOffset = 40;
+export const ariaLabel =
+  'Scatter plot of Palmer Penguins bill length and bill depth with tooltips';
+
+// Rows with a missing x or y measurement cannot be placed, so they are left
+// out of the plot (but kept in the loaded data).
+export function filterRows(data: PenguinRow[] | null) {
+  return (
+    data?.filter(
+      (row) => Number.isFinite(xValue(row)) && Number.isFinite(yValue(row)),
+    ) ?? null
+  );
+}

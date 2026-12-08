@@ -4,37 +4,38 @@ import { useDimensions } from './useDimensions';
 import { usePenguinsDataset } from './usePenguinsDataset';
 import { useScales } from './useScales';
 import { renderCircles } from './renderCircles';
-import { xValue, yValue } from './config';
+import { filterRows, xValue, yValue } from './config';
+import { DataStatus } from './DataStatus';
 
 export function ScatterplotBasic() {
   const svgRef = useRef<SVGSVGElement>(null);
   const { ref: divRef, dimensions } = useDimensions();
   const { data, error } = usePenguinsDataset();
-  const valid = useMemo(() => data?.filter((row) =>
-    Number.isFinite(xValue(row)) && Number.isFinite(yValue(row)),
-  ) ?? null, [data]);
-  const scales = useScales({ data: valid, ...dimensions, xValue, yValue });
+  const filteredData = useMemo(() => filterRows(data), [data]);
+  const scales = useScales({
+    data: filteredData,
+    ...dimensions,
+    xValue,
+    yValue,
+  });
 
   useEffect(() => {
     const svg = svgRef.current;
-    if (!svg || !dimensions.width || !dimensions.height || !valid?.length || !scales)
-      return;
+    const { width, height } = dimensions;
+    if (!svg || !width || !height || !filteredData?.length || !scales) return;
 
     renderCircles(select(svg), {
-      data: valid,
+      data: filteredData,
       xScale: scales.xScale,
       yScale: scales.yScale,
       xValue,
       yValue,
     });
-  }, [dimensions, valid, scales]);
-
-  if (error) return <p role="alert">{error}</p>;
-  if (!data) return <p role="status">Loading penguins…</p>;
-  if (!data.length) return <p role="status">No penguin records.</p>;
+  }, [dimensions, filteredData, scales]);
 
   return (
     <div ref={divRef} className="relative w-full h-full">
+      <DataStatus data={data} error={error} />
       <svg
         ref={svgRef}
         className="absolute inset-0 w-full h-full"

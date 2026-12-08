@@ -1,18 +1,12 @@
-import { Delaunay } from 'd3-delaunay';
 import type { Selection } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
 import type { PenguinRow } from './usePenguinsDataset';
-import type { Margin } from './margin';
+import type { Scales } from './useScales';
+import { voronoiCells } from './voronoiCells';
 
-export interface RenderVoronoiOverlayOptions {
+export interface RenderVoronoiOverlayOptions extends Scales {
   data: PenguinRow[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
-  xValue: (row: PenguinRow) => number;
-  yValue: (row: PenguinRow) => number;
   width: number;
   height: number;
-  margin: Margin;
   setHoveredIndex: (index: number | null) => void;
   showVoronoi: boolean;
 }
@@ -25,33 +19,8 @@ export function renderVoronoiOverlay(
   group: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderVoronoiOverlayOptions,
 ) {
-  const {
-    data,
-    xScale,
-    yScale,
-    xValue,
-    yValue,
-    width,
-    height,
-    margin,
-    setHoveredIndex,
-    showVoronoi,
-  } = options;
-
-  const delaunay = Delaunay.from(
-    data,
-    (d) => xScale(xValue(d)),
-    (d) => yScale(yValue(d)),
-  );
-
-  // Clip the tessellation to the plot area so the cells do not spill over
-  // the axes and labels that live in the margins.
-  const voronoi = delaunay.voronoi([
-    margin.left,
-    margin.top,
-    width - margin.right,
-    height - margin.bottom,
-  ]);
+  const { data, width, height, setHoveredIndex, showVoronoi } = options;
+  const voronoi = voronoiCells(data, options, width, height);
 
   group
     .selectAll<SVGPathElement, PenguinRow>('path')

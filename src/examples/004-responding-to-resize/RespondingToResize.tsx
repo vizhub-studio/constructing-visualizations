@@ -1,24 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useDimensions } from './useDimensions';
 
 export function RespondingToResize() {
-  const divRef = useRef<HTMLDivElement>(null);
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-
-  useEffect(() => {
-    const div = divRef.current;
-    if (!div) return;
-
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (!entry) return;
-      const { width, height } = entry.contentRect;
-      setDimensions({ width, height });
-    });
-
-    observer.observe(div);
-    return () => observer.disconnect();
-  }, []);
-
+  const { ref: divRef, dimensions } = useDimensions();
   const { width, height } = dimensions;
 
   return (
