@@ -1,81 +1,16 @@
 import { useMemo } from 'react';
-import { bin } from 'd3-array';
 import { Histogram } from './Histogram';
-import type { HistogramBin } from './renderMarks';
-import { usePenguinsDataset, type PenguinRow } from './usePenguinsDataset';
-
-const targetBinCount = 20;
-
-const bodyMassValue = (penguin: PenguinRow) => penguin.body_mass_g;
-const flipperLengthValue = (penguin: PenguinRow) => penguin.flipper_length_mm;
-const billLengthValue = (penguin: PenguinRow) => penguin.bill_length_mm;
-const billDepthValue = (penguin: PenguinRow) => penguin.bill_depth_mm;
-
-interface HistogramDefinition {
-  id: string;
-  title: string;
-  xAxisLabel: string;
-  binValue: (penguin: PenguinRow) => number;
-}
-
-const histogramDefinitions: HistogramDefinition[] = [
-  {
-    id: 'body-mass',
-    title: 'Body Mass',
-    xAxisLabel: 'Body Mass (g)',
-    binValue: bodyMassValue,
-  },
-  {
-    id: 'flipper-length',
-    title: 'Flipper Length',
-    xAxisLabel: 'Flipper Length (mm)',
-    binValue: flipperLengthValue,
-  },
-  {
-    id: 'bill-length',
-    title: 'Bill Length',
-    xAxisLabel: 'Bill Length (mm)',
-    binValue: billLengthValue,
-  },
-  {
-    id: 'bill-depth',
-    title: 'Bill Depth',
-    xAxisLabel: 'Bill Depth (mm)',
-    binValue: billDepthValue,
-  },
-];
+import { usePenguinsDataset } from './usePenguinsDataset';
+import { prepareHistograms } from './prepareHistograms';
 
 // Repeat the same chart for four quantitative projections of one dataset.
 export function SmallMultiplesHistograms() {
   const data = usePenguinsDataset();
 
-  const prepared = useMemo(() => {
-    if (data === null) return null;
-
-    const histograms = histogramDefinitions.map(
-      ({ id, title, xAxisLabel, binValue }) => {
-        // Keep the full source dataset. Filter only this measurement for binning.
-        const filteredData = data.filter((penguin) =>
-          Number.isFinite(binValue(penguin)),
-        );
-        const bins = filteredData.length
-          ? (bin<PenguinRow, number>()
-              .value(binValue)
-              .thresholds(targetBinCount)(filteredData) as HistogramBin[])
-          : [];
-
-        return { id, title, xAxisLabel, bins };
-      },
-    );
-
-    // A shared count domain makes bar heights comparable across the panels.
-    const yMax = Math.max(
-      1,
-      ...histograms.flatMap(({ bins }) => bins.map((bin) => bin.length)),
-    );
-
-    return { histograms, yMax };
-  }, [data]);
+  const prepared = useMemo(
+    () => data === null ? null : prepareHistograms(data),
+    [data],
+  );
 
   if (prepared === null) {
     return (
