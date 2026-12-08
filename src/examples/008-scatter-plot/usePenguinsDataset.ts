@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { csv } from 'd3-fetch';
+import { parseMeasurement } from './parseMeasurement';
 
 export interface PenguinRow {
   species: string;
@@ -16,6 +17,7 @@ const DATA_URL = `${import.meta.env.BASE_URL}datasets/palmer-penguins/penguins.c
 
 export function usePenguinsDataset() {
   const [data, setData] = useState<PenguinRow[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -23,10 +25,10 @@ export function usePenguinsDataset() {
     csv<PenguinRow>(DATA_URL, (rawRow) => {
       // Mutate the row in place and return it, rather than minting new objects.
       const row = rawRow as unknown as PenguinRow;
-      row.bill_length_mm = +row.bill_length_mm;
-      row.bill_depth_mm = +row.bill_depth_mm;
-      row.flipper_length_mm = +row.flipper_length_mm;
-      row.body_mass_g = +row.body_mass_g;
+      row.bill_length_mm = parseMeasurement(rawRow.bill_length_mm);
+      row.bill_depth_mm = parseMeasurement(rawRow.bill_depth_mm);
+      row.flipper_length_mm = parseMeasurement(rawRow.flipper_length_mm);
+      row.body_mass_g = parseMeasurement(rawRow.body_mass_g);
       return row;
     })
       .then((rows) => {
@@ -34,7 +36,7 @@ export function usePenguinsDataset() {
         setData(rows);
       })
       .catch((error) => {
-        console.error('Failed to load data', error);
+        if (!cancelled) setError(String(error));
       });
 
     return () => {
@@ -42,5 +44,5 @@ export function usePenguinsDataset() {
     };
   }, []);
 
-  return data;
+  return { data, error };
 }

@@ -11,10 +11,9 @@ export function useRowsAndColumnsSummary(
 ): Summary | null {
   return useMemo(() => {
     if (!data) return null;
-    console.log(JSON.stringify(data, null, 2));
     return {
       rows: data.length,
-      columns: Object.keys(data[0]).length,
+      columns: data.length ? Object.keys(data[0]).length : 0,
     };
   }, [data]);
 }

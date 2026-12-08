@@ -8,7 +8,7 @@ import { renderTextSummary } from './renderTextSummary';
 export function LoadingAndSummarizingData() {
   const svgRef = useRef<SVGSVGElement>(null);
   const { ref: divRef, dimensions } = useDimensions();
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
   const summary = useRowsAndColumnsSummary(data);
 
   useEffect(() => {
@@ -22,6 +22,10 @@ export function LoadingAndSummarizingData() {
 
     renderTextSummary(select(svg), { centerX, centerY, label });
   }, [dimensions, summary]);
+
+  if (error) return <p role="alert">{error}</p>;
+  if (!data) return <p role="status">Loading penguins…</p>;
+  if (!data.length) return <p role="status">No penguin records.</p>;
 
   return (
     <div ref={divRef} className="relative w-full h-full">
