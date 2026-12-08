@@ -1,12 +1,10 @@
 import { Delaunay } from 'd3-delaunay';
 import type { Selection } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
 import type { CircleDataPoint } from './renderCircles';
+import type { Scales } from './useScales';
 
-export interface RenderVoronoiOverlayOptions {
+export interface RenderVoronoiOverlayOptions extends Scales {
   data: CircleDataPoint[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
   width: number;
   height: number;
   setHoveredCircleId: (id: number | null) => void;
@@ -21,15 +19,8 @@ export function renderVoronoiOverlay(
   group: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderVoronoiOverlayOptions,
 ) {
-  const {
-    data,
-    xScale,
-    yScale,
-    width,
-    height,
-    setHoveredCircleId,
-    showVoronoi,
-  } = options;
+  const { data, xScale, yScale, width, height } = options;
+  const { setHoveredCircleId, showVoronoi } = options;
 
   const delaunay = Delaunay.from(
     data,

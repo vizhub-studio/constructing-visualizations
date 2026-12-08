@@ -4,6 +4,7 @@ import { useDimensions } from './useDimensions';
 import { usePenguinsDataset } from './usePenguinsDataset';
 import { useRowsAndColumnsSummary } from './useRowsAndColumnsSummary';
 import { renderTextSummary } from './renderTextSummary';
+import { DataStatus } from './DataStatus';
 
 export function LoadingAndSummarizingData() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -23,12 +24,9 @@ export function LoadingAndSummarizingData() {
     renderTextSummary(select(svg), { centerX, centerY, label });
   }, [dimensions, summary]);
 
-  if (error) return <p role="alert">{error}</p>;
-  if (!data) return <p role="status">Loading penguins…</p>;
-  if (!data.length) return <p role="status">No penguin records.</p>;
-
   return (
     <div ref={divRef} className="relative w-full h-full">
+      <DataStatus data={data} error={error} />
       <svg
         ref={svgRef}
         className="absolute inset-0 w-full h-full"

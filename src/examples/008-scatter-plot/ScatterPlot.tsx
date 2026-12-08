@@ -6,6 +6,7 @@ import { filterRows, margin, xValue, yValue } from './config';
 import { Marks } from './Marks';
 import { Axes } from './Axes';
 import { Labels } from './Labels';
+import { DataStatus } from './DataStatus';
 
 export function ScatterPlot() {
   const { ref: divRef, dimensions } = useDimensions();
@@ -21,12 +22,9 @@ export function ScatterPlot() {
   const { width, height } = dimensions;
   const readyScales = width && height ? scales : null;
 
-  if (error) return <p role="alert">{error}</p>;
-  if (!data) return <p role="status">Loading penguins…</p>;
-  if (!data.length) return <p role="status">No penguin records.</p>;
-
   return (
     <div ref={divRef} className="relative w-full h-full">
+      <DataStatus data={data} error={error} />
       <svg
         className="absolute inset-0 w-full h-full"
         role="img"
