@@ -30,7 +30,7 @@ export function useScales({
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
     // No data yet, so no scales can be constructed.
-    if (!data) return null;
+    if (!data?.length) return null;
 
     return {
       // The domain maps data space, and the range maps to screen space.

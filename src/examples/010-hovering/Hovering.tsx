@@ -43,6 +43,10 @@ export function Hovering() {
   // Easter egg: pressing "V" toggles the Voronoi cell borders on and off.
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+      const target = event.target;
+      if (target instanceof HTMLElement &&
+          (target.isContentEditable || target.closest('input, textarea, select'))) return;
       if (event.key.toLowerCase() === 'v') {
         setShowVoronoi((shown) => !shown);
       }

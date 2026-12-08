@@ -9,7 +9,7 @@ import { Labels } from './Labels';
 
 export function ScatterPlot() {
   const { ref: divRef, dimensions } = useDimensions();
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
   const filteredData = useMemo(() => filterRows(data), [data]);
   const scales = useScales({
     data: filteredData,
@@ -20,6 +20,10 @@ export function ScatterPlot() {
   });
   const { width, height } = dimensions;
   const readyScales = width && height ? scales : null;
+
+  if (error) return <p role="alert">{error}</p>;
+  if (!data) return <p role="status">Loading penguins…</p>;
+  if (!data.length) return <p role="status">No penguin records.</p>;
 
   return (
     <div ref={divRef} className="relative w-full h-full">

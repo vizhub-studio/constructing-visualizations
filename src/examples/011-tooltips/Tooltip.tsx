@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { flip, offset, shift, useFloating } from '@floating-ui/react-dom';
+import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react-dom';
 
 export interface TooltipProps {
   // The element that establishes the local coordinate system. `x` and `y` are
@@ -23,6 +23,7 @@ export function Tooltip({ anchorRef, x, y, children }: TooltipProps) {
   // viewport offset to get the viewport coordinates that `fixed` expects.
   const virtualReference = useMemo(
     () => ({
+      contextElement: anchorRef.current ?? undefined,
       getBoundingClientRect() {
         const rect = anchorRef.current?.getBoundingClientRect();
         const left = (rect?.left ?? 0) + x;
@@ -49,6 +50,7 @@ export function Tooltip({ anchorRef, x, y, children }: TooltipProps) {
     // `fixed` positioning uses viewport coordinates, which is what the virtual
     // element above produces.
     strategy: 'fixed',
+    whileElementsMounted: autoUpdate,
     placement: 'top',
     middleware: [
       // Leave a small gap between the point and the tooltip.
