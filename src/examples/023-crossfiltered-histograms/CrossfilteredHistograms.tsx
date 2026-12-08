@@ -1,23 +1,11 @@
-import { useMemo, useState } from 'react';
-import { Histogram, type Interval } from './Histogram';
-import { attributes, matches, type Filters, type Key } from './config';
+import { Histogram } from './Histogram';
+import { attributes } from './config';
+import { useFilters } from './useFilters';
 import { usePenguinsDataset } from './usePenguinsDataset';
 
 export function CrossfilteredHistograms() {
   const { data, error } = usePenguinsDataset();
-  const [filters, setFilters] = useState<Filters>({});
-  const filteredData = useMemo(
-    () => data?.filter((row) => matches(row, filters)) ?? null,
-    [data, filters],
-  );
-  function change(key: Key, range: Interval | null) {
-    setFilters((previous) => {
-      const next = { ...previous };
-      if (range) next[key] = range;
-      else delete next[key];
-      return next;
-    });
-  }
+  const { filters, filteredData, change, clear } = useFilters(data);
   if (error) return <p role="alert">{error}</p>;
   if (data?.length === 0) return <p>No penguin records.</p>;
   if (!data || !filteredData) return <p>Loading penguins…</p>;
@@ -25,7 +13,7 @@ export function CrossfilteredHistograms() {
     <main className="w-full h-full flex flex-col p-3 gap-2 overflow-auto">
       <header className="flex justify-between items-center">
         <h1 className="font-semibold">Crossfiltered Histograms</h1>
-        <button onClick={() => setFilters({})}>Clear filters</button>
+        <button onClick={clear}>Clear filters</button>
       </header>
       <p>
         {filteredData.length} of {data.length} matching records
