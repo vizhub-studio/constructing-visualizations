@@ -1,63 +1,13 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { extent } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
-import { scaleUtc, scaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
-import { line } from 'd3-shape';
-import { useMacroDataset, type MacroRow } from './useMacroDataset';
+import { useMacroDataset } from './useMacroDataset';
 import { useDimensions } from './useDimensions';
-
-const margin = { top: 60, right: 20, bottom: 60, left: 85 };
-const { left, right, top, bottom } = margin;
-const title = 'US monthly unemployment rate (FRED)';
-const titleFontSize = 20;
-const axisLabelFontSize = 14;
-const xAxisLabelOffset = 40;
-const yAxisLabelOffset = 50;
-const date = (row: MacroRow) => new Date(row.date + 'T00:00:00Z');
-const unemployment = (row: MacroRow) => row.unemployment_rate;
-
-function makeScales(rows: MacroRow[], width: number, height: number) {
-  const [first, last] = extent(rows, date);
-  const [minimum, maximum] = extent(
-    rows.map(unemployment).filter(Number.isFinite),
-  );
-  if (
-    !first ||
-    !last ||
-    minimum === undefined ||
-    maximum === undefined ||
-    width <= left + right ||
-    height <= top + bottom
-  )
-    return null;
-  return {
-    x: scaleUtc()
-      .domain([first, last])
-      .range([left, width - right]),
-    y: scaleLinear()
-      .domain([Math.min(0, minimum), maximum])
-      .nice()
-      .range([height - bottom, top]),
-  };
-}
-
-type Scales = NonNullable<ReturnType<typeof makeScales>>;
-
-function renderLine(layer: SVGGElement, rows: MacroRow[], { x, y }: Scales) {
-  const path = line<MacroRow>()
-    .defined((row) => Number.isFinite(unemployment(row)))
-    .x((row) => x(date(row)))
-    .y((row) => y(unemployment(row)));
-  select(layer)
-    .selectAll<SVGPathElement, MacroRow[]>('path')
-    .data([rows])
-    .join('path')
-    .attr('stroke', 'black')
-    .attr('stroke-width', 2)
-    .attr('fill', 'none')
-    .attr('d', path);
-}
+import { date } from './config';
+import { makeScales, margin } from './scales';
+import { renderLine } from './renderLine';
+import { Labels } from './Labels';
+const { left, bottom } = margin;
 
 export function SimpleLineChart() {
   const { data, error } = useMacroDataset();
@@ -93,8 +43,6 @@ export function SimpleLineChart() {
         .tickFormat((value) => value + '%'),
     );
   }, [scales]);
-  const plotCenterX = left + (width - left - right) / 2;
-  const plotCenterY = top + (height - top - bottom) / 2;
   return (
     <main className="w-full h-full flex flex-col">
       <div ref={ref} className="relative flex-1 min-h-0">
@@ -121,34 +69,7 @@ export function SimpleLineChart() {
                 transform={`translate(${left},0)`}
               />
             </g>
-            <g className="labels">
-              <text
-                className="title"
-                x={width / 2}
-                y={top / 2}
-                textAnchor="middle"
-                fontSize={titleFontSize}
-              >
-                {title}
-              </text>
-              <text
-                className="x-axis-label"
-                x={plotCenterX}
-                y={height - bottom + xAxisLabelOffset}
-                textAnchor="middle"
-                fontSize={axisLabelFontSize}
-              >
-                Date
-              </text>
-              <text
-                className="y-axis-label"
-                transform={`translate(${left - yAxisLabelOffset},${plotCenterY}) rotate(-90)`}
-                textAnchor="middle"
-                fontSize={axisLabelFontSize}
-              >
-                Unemployment Rate (%)
-              </text>
-            </g>
+            <Labels width={width} height={height} />
           </svg>
         )}
       </div>
