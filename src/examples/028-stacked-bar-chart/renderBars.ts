@@ -1,0 +1,21 @@
+import { select } from 'd3-selection';
+import type { Model } from './model';
+import type { makeScales } from './scales';
+
+export function renderBars(
+  layer: SVGGElement,
+  model: Model,
+  scales: ReturnType<typeof makeScales>,
+) {
+  const { x, y, color } = scales;
+  select(layer)
+    .selectAll<SVGRectElement, Model['bars'][number]>('rect')
+    .data(model.bars, (bar) => bar.group + ':' + bar.key)
+    .join('rect')
+    .attr('x', (bar) => x(bar.group)!)
+    .attr('width', x.bandwidth())
+    .attr('y', (bar) => y(bar.high))
+    .attr('height', (bar) => y(bar.low) - y(bar.high))
+    .attr('fill', (bar) => color(bar.key));
+}
+
