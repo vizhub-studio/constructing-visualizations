@@ -33,12 +33,7 @@ export function renderMarks(layer: SVGGElement, channel: Channel) {
       channel === 'Length' ? `M0,-10h${10 + 9 * i}v20H0Z` : shape(i),
     )
     .attr('transform', (i) => {
-      const x =
-        channel === 'X position'
-          ? 30 + 10 * i + 15 * i * i
-          : channel === 'Y position'
-            ? 200
-            : 32 + 76 * i;
+      const x = channel === 'Y position' ? 200 : 32 + 76 * i;
       const y = channel === 'Y position' ? 144 - 30 * i : 38;
       return `translate(${x},${y})`;
     })
