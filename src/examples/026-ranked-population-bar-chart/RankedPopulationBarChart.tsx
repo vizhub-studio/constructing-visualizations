@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
 import { scaleBand, scaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
-import { usePopulationDataset, type Population } from './usePopulationDataset';
+import { usePopulationDataset } from './usePopulationDataset';
 import { useDimensions } from './useDimensions';
+import { rankCountries, population, country } from './rankCountries';
+import { renderBars } from './renderBars';
 
-const year = 2024;
 const title = 'Population, 2024 (World Bank WDI)';
 const titleFontSize = 20;
 const axisLabelFontSize = 14;
@@ -14,26 +15,6 @@ const yAxisLabelOffset = 150;
 const top = 64,
   bottom = 65,
   right = 20;
-const population = (row: Population) => row.total_population;
-const country = (row: Population) => row.iso_code;
-
-function renderBars(
-  layer: SVGGElement,
-  rows: Population[],
-  x: (v: number) => number,
-  y: ReturnType<typeof scaleBand<string>>,
-) {
-  select(layer)
-    .selectAll<SVGRectElement, Population>('rect')
-    .data(rows, country)
-    .join('rect')
-    .attr('x', x(0))
-    .attr('y', (row) => y(country(row))!)
-    .attr('height', y.bandwidth())
-    .attr('width', (row) => x(population(row)) - x(0))
-    .attr('fill', 'black');
-}
-
 export function RankedPopulationBarChart() {
   const { data, error } = usePopulationDataset();
   const {
@@ -47,27 +28,7 @@ export function RankedPopulationBarChart() {
   const margin = { top, bottom, right, left };
   const plotCenterX = margin.left + (width - margin.left - margin.right) / 2;
   const plotCenterY = margin.top + (height - margin.top - margin.bottom) / 2;
-  const rows = useMemo(() => {
-    if (!data) return null;
-    const countries = new Set(
-      data.hierarchy
-        .filter((row) => row.level === '4')
-        .map((row) => row.iso_alpha3),
-    );
-    return data.population
-      .filter(
-        (row) =>
-          row.year === year &&
-          countries.has(country(row)) &&
-          Number.isFinite(population(row)) &&
-          population(row) > 0,
-      )
-      .sort(
-        (a, b) =>
-          population(b) - population(a) || country(a).localeCompare(country(b)),
-      )
-      .slice(0, 10);
-  }, [data]);
+  const rows = useMemo(() => data ? rankCountries(data) : null, [data]);
   const scales = useMemo(() => {
     if (!rows?.length || width <= left + right || height <= top + bottom)
       return null;
