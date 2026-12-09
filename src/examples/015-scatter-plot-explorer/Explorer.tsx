@@ -11,13 +11,14 @@ import { ColorLegend } from './ColorLegend';
 import { useData } from './DataContext';
 import { useInteraction } from './InteractionContext';
 import { columns, margin } from './config';
+import { DataStatus } from './DataStatus';
 
 // The explorer: a header of encoding menus plus the color legend, over a
 // responsive scatter plot. It computes the filtered rows and the scales that
 // depend on the measured dimensions, then hands that geometry to the layers.
 // All semantic state (data, hover, encodings) travels through context instead.
 export function Explorer() {
-  const { data } = useData();
+  const { data, error } = useData();
   const { xKey, setXKey, yKey, setYKey, xColumn, yColumn } = useInteraction();
   const { ref: divRef, dimensions } = useDimensions();
 
@@ -63,6 +64,7 @@ export function Explorer() {
       </header>
 
       <div ref={divRef} className="relative flex-1 min-h-0">
+        <DataStatus data={data} error={error} />
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"

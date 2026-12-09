@@ -7,6 +7,7 @@ import type { PenguinRow } from './usePenguinsDataset';
 // receiving them through props from the top of the tree.
 export interface DataContextValue {
   data: PenguinRow[] | null;
+  error: string | null;
   colorScale: ScaleOrdinal<string, string> | null;
 }
 

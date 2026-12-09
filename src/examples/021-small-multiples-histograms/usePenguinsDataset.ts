@@ -18,16 +18,18 @@ const DATA_URL =
 
 export function usePenguinsDataset() {
   const [data, setData] = useState<PenguinRow[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
     csv<PenguinRow>(DATA_URL, parsePenguinRow)
       .then((rows) => {
-        if (!cancelled) setData(rows);
+        if (cancelled) return;
+        setData(rows);
       })
       .catch((error) => {
-        console.error('Failed to load data', error);
+        if (!cancelled) setError(String(error));
       });
 
     return () => {
@@ -35,5 +37,5 @@ export function usePenguinsDataset() {
     };
   }, []);
 
-  return data;
+  return { data, error };
 }

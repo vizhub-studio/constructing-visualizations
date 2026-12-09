@@ -13,11 +13,11 @@ export interface PenguinRow {
   year: string;
 }
 
-const DATA_URL = `${import.meta.env.BASE_URL}datasets/palmer-penguins/penguins.csv`;
+const DATA_URL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
 export function usePenguinsDataset() {
   const [data, setData] = useState<PenguinRow[] | null>(null);
-
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

@@ -18,13 +18,14 @@ import {
   measures,
   type DomainRect,
 } from './config';
+import { DataStatus } from './DataStatus';
 
 // A brush turns a region of the scatter plot into a filter. The parent owns the
 // selection, converts it to a predicate over the rows, and feeds the matching
 // rows to the bar chart, which re-aggregates them. This is the first example
 // where an interaction in one view changes the data another view is built from.
 export function BrushScatterToBars() {
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
   const colorScale = useColorScale(data);
 
   // Encoding state for the scatter plot.
@@ -95,7 +96,8 @@ export function BrushScatterToBars() {
         />
       </header>
 
-      <div className="flex flex-1 min-h-0 flex-col lg:flex-row">
+      <div className="relative flex flex-1 min-h-0 flex-col lg:flex-row">
+        <DataStatus data={data} error={error} />
         <ScatterPlot
           data={data}
           colorScale={colorScale}

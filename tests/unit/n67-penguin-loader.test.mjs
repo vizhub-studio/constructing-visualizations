@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { parseMeasurement } from '../../src/examples/006-loading-and-summarizing-data/parseMeasurement.ts';
+
+const dir = 'src/examples/';
+const read = (path) => readFileSync(dir + path, 'utf8');
+const examples = readdirSync(dir).filter((name) => /^\d{3}-/.test(name));
+const loaderFiles = [
+  'usePenguinsDataset.ts',
+  'parseMeasurement.ts',
+  'parsePenguinRow.ts',
+  'DataStatus.tsx',
+];
+
+test('every penguin example copies the loader, parser and status of 006', () => {
+  const penguinExamples = examples.filter((example) =>
+    existsSync(dir + example + '/usePenguinsDataset.ts'),
+  );
+  assert.ok(penguinExamples.length >= 17, String(penguinExamples.length));
+  for (const file of loaderFiles) {
+    const reference = read('006-loading-and-summarizing-data/' + file);
+    for (const example of penguinExamples) {
+      assert.equal(read(example + '/' + file), reference, example + '/' + file);
+    }
+  }
+});
+
+test('every penguin loader caller reads the error state', () => {
+  for (const example of examples) {
+    for (const file of readdirSync(dir + example)) {
+      if (!/\.tsx?$/.test(file)) continue;
+      const source = read(example + '/' + file);
+      assert.ok(
+        !source.includes('= usePenguinsDataset()') ||
+          source.includes('{ data, error } = usePenguinsDataset()'),
+        example + '/' + file,
+      );
+    }
+  }
+});
+
+test('no example only logs a failed request', () => {
+  for (const example of examples) {
+    for (const file of readdirSync(dir + example)) {
+      if (!/\.tsx?$/.test(file)) continue;
+      assert.ok(
+        !read(example + '/' + file).includes('console.error'),
+        example + '/' + file,
+      );
+    }
+  }
+});
+
+test('a blank measurement is missing, not zero', () => {
+  assert.ok(Number.isNaN(parseMeasurement('')));
+  assert.ok(Number.isNaN(parseMeasurement('  ')));
+  assert.ok(Number.isNaN(parseMeasurement('NA')));
+  assert.ok(Number.isNaN(parseMeasurement(undefined)));
+  assert.equal(parseMeasurement('0'), 0);
+  assert.equal(parseMeasurement('3750'), 3750);
+});

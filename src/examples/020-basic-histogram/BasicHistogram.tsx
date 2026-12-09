@@ -6,6 +6,7 @@ import { select } from 'd3-selection';
 import { usePenguinsDataset, type PenguinRow } from './usePenguinsDataset';
 import { renderMarks, type HistogramBin } from './renderMarks';
 import { useDimensions } from './useDimensions';
+import { DataStatus } from './DataStatus';
 
 const margin = { top: 60, right: 20, bottom: 60, left: 80 };
 const titleFontSize = 20;
@@ -21,7 +22,7 @@ const binValue = (penguin: PenguinRow) => penguin.body_mass_g;
 // The same body-mass histogram as example 019, without controls, hovering,
 // tooltips, or animation. The essential steps are: load, bin, scale, draw.
 export function BasicHistogram() {
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
   const { ref: containerRef, dimensions: size } = useDimensions();
   const marksRef = useRef<SVGGElement>(null);
   const xAxisRef = useRef<SVGGElement>(null);
@@ -76,6 +77,7 @@ export function BasicHistogram() {
 
   return (
     <div ref={containerRef} className="relative w-full h-full">
+      <DataStatus data={data} error={error} />
       <svg
         className="absolute inset-0 w-full h-full"
         role="img"

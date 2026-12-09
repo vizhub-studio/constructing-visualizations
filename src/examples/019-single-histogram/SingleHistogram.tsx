@@ -18,13 +18,14 @@ import {
   margin,
   type HistogramBin,
 } from './config';
+import { DataStatus } from './DataStatus';
 
 // A single histogram: one quantitative attribute is cut into intervals and the
 // rows in each interval are counted. The menu changes which attribute is binned
 // and the slider changes how many intervals d3.bin manufactures. Hovering a bar
 // exposes the interval boundaries behind it.
 export function SingleHistogram() {
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
   const [attributeKey, setAttributeKey] = useState(defaultAttributeKey);
   const attribute = useMemo(() => getAttribute(attributeKey), [attributeKey]);
   const [binCount, setBinCount] = useState(defaultBinCount);
@@ -78,11 +79,12 @@ export function SingleHistogram() {
             ? `${formatBinRange(hoveredBin, attribute)}: ${hoveredBin.length} penguins`
             : rows && bins
               ? `${rows.length} penguins · ${bins.length} bins`
-              : 'Loading…'}
+              : null}
         </p>
       </header>
 
       <div ref={divRef} className="relative flex-1 min-h-0">
+        <DataStatus data={data} error={error} />
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"

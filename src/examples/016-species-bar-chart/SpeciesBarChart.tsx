@@ -16,12 +16,13 @@ import {
   xValue,
   yValue,
 } from './config';
+import { DataStatus } from './DataStatus';
 
 // The species bar chart: a measure menu over a responsive bar chart. It turns
 // the penguin rows into one bar per species, then lets the reader choose which
 // aggregate the bar heights encode (count, or the mean of a measurement).
 export function SpeciesBarChart() {
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
   const [measureKey, setMeasureKey] = useState(defaultMeasureKey);
   const measure = useMemo(() => getMeasure(measureKey), [measureKey]);
   const aggregated = useAggregatedData(data, measure);
@@ -47,6 +48,7 @@ export function SpeciesBarChart() {
       </header>
 
       <div ref={divRef} className="relative flex-1 min-h-0">
+        <DataStatus data={data} error={error} />
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"

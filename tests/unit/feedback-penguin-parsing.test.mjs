@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import vm from 'node:vm';
-const dirs = ["006-loading-and-summarizing-data","007-scatterplot-basic","008-scatter-plot","011-tooltips","012-vanilla-tooltips","013-interactive-color-legend","014-scatter-plot-with-menus","015-scatter-plot-explorer","016-species-bar-chart","017-scatter-plot-and-bar-chart","018-brush-scatter-to-bars","019-single-histogram","020-basic-histogram","021-small-multiples-histograms","022-histogram-with-brushing","023-crossfiltered-histograms","024-crossfiltering-records-table","027-grouped-bar-chart","028-stacked-bar-chart","029-normalized-stacked-bar-chart"];
+const dirs = ["006-loading-and-summarizing-data","007-scatterplot-basic","008-scatter-plot","011-tooltips","012-vanilla-tooltips","013-interactive-color-legend","014-scatter-plot-with-menus","015-scatter-plot-explorer","016-species-bar-chart","017-scatter-plot-and-bar-chart","018-brush-scatter-to-bars","019-single-histogram","020-basic-histogram","021-small-multiples-histograms","022-histogram-with-brushing","023-crossfiltered-histograms","024-crossfiltering-records-table","050-species-scatter-plot","051-accessible-scatter-plot"];
 for (const dir of dirs) test(dir + ' typed immutable row conversion', () => {
   const read = name => readFileSync(new URL('../../src/examples/' + dir + '/' + name, import.meta.url), 'utf8');
   const source = read('parsePenguinRow.ts');

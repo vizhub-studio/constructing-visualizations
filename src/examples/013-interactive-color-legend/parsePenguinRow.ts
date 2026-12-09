@@ -1,10 +1,5 @@
 import type { PenguinRow } from './usePenguinsDataset';
-
-function parseMeasurement(value: string | undefined) {
-  if (!value?.trim()) return NaN;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : NaN;
-}
+import { parseMeasurement } from './parseMeasurement';
 
 export function parsePenguinRow(
   rawRow: Record<string, string | undefined>,
