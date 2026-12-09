@@ -1,33 +1,24 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleBand, ScaleLinear } from 'd3-scale';
 import { renderBarChartAxes } from './renderBarChartAxes';
+import type { BarScales } from './useBarScales';
 import { margin } from './config';
 
-export interface BarChartAxesProps {
-  xScale: ScaleBand<string>;
-  yScale: ScaleLinear<number, number>;
+interface Props {
+  scales: BarScales;
   height: number;
   yTickFormat: (value: number) => string;
 }
 
-export function BarChartAxes({
-  xScale,
-  yScale,
-  height,
-  yTickFormat,
-}: BarChartAxesProps) {
-  const groupRef = useRef<SVGGElement>(null);
-
+export function BarChartAxes({ scales, height, yTickFormat }: Props) {
+  const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderBarChartAxes(select(group), { xScale, yScale, yTickFormat });
-  }, [xScale, yScale, yTickFormat]);
+    if (!ref.current) return;
+    renderBarChartAxes(select(ref.current), { ...scales, yTickFormat });
+  }, [scales, yTickFormat]);
 
   return (
-    <g ref={groupRef} className="axes">
+    <g ref={ref} className="axes">
       <g
         className="x-axis"
         transform={`translate(0, ${height - margin.bottom})`}

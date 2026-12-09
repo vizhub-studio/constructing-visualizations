@@ -1,17 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleBand, ScaleLinear, ScaleOrdinal } from 'd3-scale';
 import { renderBars } from './renderBars';
-import { fadedOpacity, type SpeciesDatum } from './config';
+import type { BarGeometry } from './growBars';
+import type { SpeciesDatum } from './speciesDatum';
+import { fadedOpacity } from './config';
 
-export interface BackgroundBarsProps {
+interface Props extends BarGeometry {
   data: SpeciesDatum[];
-  xScale: ScaleBand<string>;
-  yScale: ScaleLinear<number, number>;
-  colorScale: ScaleOrdinal<string, string>;
-  xValue: (datum: SpeciesDatum) => string;
-  yValue: (datum: SpeciesDatum) => number;
-  colorValue: (datum: SpeciesDatum) => string;
 }
 
 // The context layer: the whole dataset, aggregated once and drawn at the same
@@ -21,32 +16,15 @@ export interface BackgroundBarsProps {
 //
 // It is inert (`pointer-events: none`) so hover and the brush only ever talk to
 // the solid bars in front of it.
-export function BackgroundBars({
-  data,
-  xScale,
-  yScale,
-  colorScale,
-  xValue,
-  yValue,
-  colorValue,
-}: BackgroundBarsProps) {
-  const groupRef = useRef<SVGGElement>(null);
-
+export function BackgroundBars({ data, xScale, yScale, colorScale }: Props) {
+  const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderBars(select(group), {
-      data,
-      xScale,
-      yScale,
-      colorScale,
-      xValue,
-      yValue,
-      colorValue,
+    if (!ref.current) return;
+    renderBars(select(ref.current), {
+      ...{ data, xScale, yScale, colorScale },
       baseOpacity: fadedOpacity,
     });
-  }, [data, xScale, yScale, colorScale, xValue, yValue, colorValue]);
+  }, [data, xScale, yScale, colorScale]);
 
-  return <g ref={groupRef} className="bars-background" pointerEvents="none" />;
+  return <g ref={ref} className="bars-background" pointerEvents="none" />;
 }

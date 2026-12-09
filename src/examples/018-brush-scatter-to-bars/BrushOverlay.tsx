@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
 import { renderBrushOverlay } from './renderBrushOverlay';
-import type { DomainRect } from './config';
+import type { ScatterScales } from './useScatterScales';
+import type { DomainRect } from './brushPredicate';
 
-export interface BrushOverlayProps {
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
+interface Props {
+  scales: ScatterScales;
   width: number;
   height: number;
   range: DomainRect | null;
@@ -16,20 +15,12 @@ export interface BrushOverlayProps {
 // React owns this container group; D3 attaches the brush behavior that draws
 // the draggable selection rectangle inside it. This overlay sits on top of the
 // marks and captures the pointer so dragging selects a region.
-export function BrushOverlay({
-  xScale,
-  yScale,
-  width,
-  height,
-  range,
-  onBrush,
-}: BrushOverlayProps) {
-  const groupRef = useRef<SVGGElement>(null);
+export function BrushOverlay({ scales, width, height, range, onBrush }: Props) {
+  const ref = useRef<SVGGElement>(null);
 
   // The selection is read through a ref so that changing it does not re-run the
   // effect below. Re-initializing the brush on every selection change would
-  // re-project the last committed rectangle in the middle of a drag and fight
-  // the gesture.
+  // re-project the last committed rectangle in the middle of a drag.
   const rangeRef = useRef(range);
   useEffect(() => {
     rangeRef.current = range;
@@ -38,18 +29,15 @@ export function BrushOverlay({
   // Re-runs only when the scales change — a resize or a new encoding — which is
   // exactly when the previous rectangle has to be re-projected.
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderBrushOverlay(select(group), {
-      xScale,
-      yScale,
+    if (!ref.current) return;
+    renderBrushOverlay(select(ref.current), {
+      ...scales,
       width,
       height,
       range: rangeRef.current,
       onBrush,
     });
-  }, [xScale, yScale, width, height, onBrush]);
+  }, [scales, width, height, onBrush]);
 
-  return <g ref={groupRef} className="brush-overlay" />;
+  return <g ref={ref} className="brush-overlay" />;
 }
