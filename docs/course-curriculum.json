@@ -928,6 +928,16 @@
         "A008",
         "A025"
       ]
+    },
+    {
+      "id": "A051",
+      "title": "Accessible Scatter Plot",
+      "chapter": 4,
+      "teachingOrder": 50,
+      "exampleId": "051",
+      "prerequisites": [
+        "A012"
+      ]
     }
   ]
 }
