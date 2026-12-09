@@ -2,34 +2,21 @@ import { useMemo } from 'react';
 import { Histogram } from './Histogram';
 import { usePenguinsDataset } from './usePenguinsDataset';
 import { prepareHistograms } from './prepareHistograms';
+import { DataStatus } from './DataStatus';
 
 // Repeat the same chart for four quantitative projections of one dataset.
 export function SmallMultiplesHistograms() {
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
 
   const prepared = useMemo(
-    () => data === null ? null : prepareHistograms(data),
+    () => (data === null ? null : prepareHistograms(data)),
     [data],
   );
 
-  if (prepared === null) {
+  if (error || !data?.length || prepared === null) {
     return (
-      <div
-        className="flex h-full w-full items-center justify-center"
-        role="status"
-      >
-        Loading Palmer Penguins…
-      </div>
-    );
-  }
-
-  if (data?.length === 0) {
-    return (
-      <div
-        className="flex h-full w-full items-center justify-center"
-        role="status"
-      >
-        No penguin records available.
+      <div className="flex h-full w-full items-center justify-center">
+        <DataStatus data={data} error={error} />
       </div>
     );
   }

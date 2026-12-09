@@ -7,10 +7,11 @@ import { Axes } from './Axes';
 import { Labels } from './Labels';
 import { EncodingMenu } from './EncodingMenu';
 import { columns, defaultXKey, defaultYKey, getColumn, margin } from './config';
+import { DataStatus } from './DataStatus';
 
 export function ScatterPlotWithMenus() {
   const { ref: divRef, dimensions } = useDimensions();
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
 
   // The two menus drive which columns are mapped to the x and y axes.
   const [xKey, setXKey] = useState(defaultXKey);
@@ -59,6 +60,7 @@ export function ScatterPlotWithMenus() {
       </header>
 
       <div ref={divRef} className="relative flex-1 min-h-0">
+        <DataStatus data={data} error={error} />
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"

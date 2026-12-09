@@ -14,6 +14,7 @@ import {
   getMeasure,
   measures,
 } from './config';
+import { DataStatus } from './DataStatus';
 
 // Two views of one dataset. The parent loads the rows once, builds the shared
 // color scale once, and owns the shared interaction state (`hoveredSpecies`).
@@ -21,7 +22,7 @@ import {
 // is the first example where a single set of records drives two coordinated
 // visualizations.
 export function ScatterPlotAndBarChart() {
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
   const colorScale = useColorScale(data);
 
   // Encoding state for the scatter plot.
@@ -59,6 +60,8 @@ export function ScatterPlotAndBarChart() {
           options={measures}
         />
       </header>
+
+      <DataStatus data={data} error={error} />
 
       <div className="flex flex-1 min-h-0 flex-col lg:flex-row">
         <ScatterPlot

@@ -3,6 +3,7 @@ import { Histogram } from './Histogram';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
 import { usePenguinsDataset } from './usePenguinsDataset';
+import { DataStatus } from './DataStatus';
 
 import { RecordsTable } from './RecordsTable';
 
@@ -13,9 +14,9 @@ export function CrossfilteringRecordsTable() {
     () => new Map(data?.map((row, index) => [row, index])),
     [data],
   );
-  if (error) return <p role="alert">{error}</p>;
-  if (data?.length === 0) return <p>No penguin records.</p>;
-  if (!data || !filteredData) return <p>Loading penguins…</p>;
+  if (error || !data?.length || !filteredData) {
+    return <DataStatus data={data} error={error} />;
+  }
   return (
     <main className="w-full h-full flex flex-col p-3 gap-2 overflow-hidden">
       <header className="flex justify-between items-center">

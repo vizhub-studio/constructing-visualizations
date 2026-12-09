@@ -14,10 +14,11 @@ import {
   xValue,
   yValue,
 } from './config';
+import { DataStatus } from './DataStatus';
 
 export function InteractiveColorLegend() {
   const { ref: divRef, dimensions } = useDimensions();
-  const data = usePenguinsDataset();
+  const { data, error } = usePenguinsDataset();
   const [hoveredSpecies, setHoveredSpecies] = useState<string | null>(null);
 
   // Some rows in the dataset have missing measurements (NA), which would
@@ -52,6 +53,7 @@ export function InteractiveColorLegend() {
 
   return (
     <div ref={divRef} className="relative w-full h-full">
+      <DataStatus data={data} error={error} />
       <svg
         className="absolute inset-0 w-full h-full"
         role="img"
