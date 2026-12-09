@@ -4,12 +4,12 @@
 
 At `c3f3400`, ACS has 3,222 rows and unique GEOIDs. CDC PLACES has 3,144 rows and unique county FIPS. Both keys are five-digit text, with 318 leading-zero codes in each source. The join yields 3,144 rows and 3,144 unique IDs. The 78 ACS-only identifiers are all Puerto Rico municipios (prefix 72). There are zero CDC-only identifiers. Reproduction below enumerates each unmatched ID.
 
-| Field | Source and unit | Usable joined counties |
-| --- | --- | ---: |
-| pct_below_poverty | ACS 2019–2023 five-year estimate, percent below poverty | 3,144 |
-| obesity_pct | PLACES 2024 release, adult crude prevalence (%) | 3,144 |
-| diabetes_pct | PLACES 2024 release, adult crude prevalence (%) | 3,144 |
-| median_household_income | ACS 2019–2023, dollars | 3,142 |
+| Field                   | Source and unit                                         | Usable joined counties |
+| ----------------------- | ------------------------------------------------------- | ---------------------: |
+| pct_below_poverty       | ACS 2019–2023 five-year estimate, percent below poverty |                  3,144 |
+| obesity_pct             | PLACES 2024 release, adult crude prevalence (%)         |                  3,144 |
+| diabetes_pct            | PLACES 2024 release, adult crude prevalence (%)         |                  3,144 |
+| median_household_income | ACS 2019–2023, dollars                                  |                  3,142 |
 
 All three pairings among the percentage axes have 3,144 complete pairs. Each pairing involving income has 3,142. Income is blank for Esmeralda County NV (32009) and Kenedy County TX (48261). Preserve those counties in panels that do not need income. The ACS release pools five years. The PLACES release contains modeled estimates and the release year does not identify each measure's survey year. Use county-level associations and disclose differing populations, periods and uncertainty. Each point represents one county regardless of population.
 

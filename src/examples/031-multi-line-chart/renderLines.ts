@@ -25,4 +25,3 @@ export function renderLines(
         .y((row) => y(item.value(row)))(rows),
     );
 }
-

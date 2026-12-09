@@ -4,7 +4,11 @@ import type { MacroRow } from './useMacroDataset';
 import { date, unemployment } from './config';
 import type { Scales } from './scales';
 
-export function renderLine(layer: SVGGElement, rows: MacroRow[], { x, y }: Scales) {
+export function renderLine(
+  layer: SVGGElement,
+  rows: MacroRow[],
+  { x, y }: Scales,
+) {
   const path = line<MacroRow>()
     .defined((row) => Number.isFinite(unemployment(row)))
     .x((row) => x(date(row)))
@@ -18,4 +22,3 @@ export function renderLine(layer: SVGGElement, rows: MacroRow[], { x, y }: Scale
     .attr('fill', 'none')
     .attr('d', path);
 }
-

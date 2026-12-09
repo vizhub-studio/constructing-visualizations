@@ -7,6 +7,7 @@ Part of the [publication source refactor](../PUBLICATION_SOURCE_REFACTOR.md) and
 ## Scope
 
 Targets: 038 ScatterplotMatrix.tsx (68), countyIndicators.ts (140); 039 ParallelCoordinatesWithBrushing.tsx (115), openRouterModels.ts (111).
+
 - 038 extract county parsing, FIPS join/diagnostics, field descriptors/domain, matrixCells, matrix scales and renderCells; retain county data semantics, shared per-field domains, diagonal summaries, identity-based linked brushing from N41, clear and resize.
 - 039 extract parseModelRow, axes, prepareModels, axisScale, matchesFilters, renderLines/renderAxes, useAxisBrushes. Keep shared price domain, context scale and eligibility/free/negative/missing semantics. Preserve N42 dark surface, live AND filtering, data-space intervals, guarded brush moves, keyed interrupted transitions and reduced motion.
 - Reuse N47 data-space brush conventions locally without forcing identical interfaces for 1D horizontal, 2D matrix and nonlinear vertical axes. Keep source disclosures, count/readouts and accessible controls.

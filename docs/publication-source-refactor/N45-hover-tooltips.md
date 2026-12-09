@@ -7,6 +7,7 @@ Part of the [publication source refactor](../PUBLICATION_SOURCE_REFACTOR.md) and
 ## Scope
 
 Targets: 010 Hovering.tsx, 011 Tooltips.tsx and Tooltip.tsx, 012 VanillaTooltips.tsx and renderVoronoiOverlay.ts.
+
 - Extract local point data/config/scales, useVoronoiToggle.ts, hover state/derived datum where substantial, and PenguinTooltipContent.tsx. Split view composition and layer props only when it improves readability.
 - In 011 extract useVirtualReference.ts (visualization-local anchor to viewport rectangle) from Floating UI Tooltip; retain portal, middleware, pointer-event behavior. In 012 preserve direct DOMPoint/getScreenCTM viewport coordinate conversion; extract coordinate helper and rendering logic if needed. Do not unify away the instructional contrast.
 - Align equivalent copies with N46 (015) and N49 (041) via the documented conventions; keep distinct overlay geometry and local modules. Preserve actual V-key and focus semantics in each example, not a new interaction feature.
@@ -31,46 +32,46 @@ Applying this to 011 and 012 is what lets `Tooltips.tsx`, `VanillaTooltips.tsx` 
 
 ### Pattern shared by 010, 011 and 012
 
-| New or changed file | Content | Target |
-| --- | --- | --- |
-| `useVoronoiToggle.ts` (new, one copy per example) | The V-key effect and its cleanup, returning `showVoronoi`. Carries N26's modifier and editable-target guard. Byte-identical in 010, 011 and 012 | 20–25 |
-| `renderVoronoiOverlay.ts` | Import `xValue`, `yValue` and `margin` from the local `config.ts` instead of passing them as options. Removes three fields from the options interface and the destructure | see each example |
-| `VoronoiOverlay.tsx` (010: 45, 011: 66, 012: 69) | Same removal from the props interface, destructure and effect dependencies; take `scales` like 008's layers | ≤ 45 |
+| New or changed file                               | Content                                                                                                                                                                   | Target           |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `useVoronoiToggle.ts` (new, one copy per example) | The V-key effect and its cleanup, returning `showVoronoi`. Carries N26's modifier and editable-target guard. Byte-identical in 010, 011 and 012                           | 20–25            |
+| `renderVoronoiOverlay.ts`                         | Import `xValue`, `yValue` and `margin` from the local `config.ts` instead of passing them as options. Removes three fields from the options interface and the destructure | see each example |
+| `VoronoiOverlay.tsx` (010: 45, 011: 66, 012: 69)  | Same removal from the props interface, destructure and effect dependencies; take `scales` like 008's layers                                                               | ≤ 45             |
 
 ### 010 Hovering
 
-| File | Change | Target |
-| --- | --- | --- |
-| `Hovering.tsx` (85) | Keep dimensions, hover state, the toggle hook and the two layers | ≤ 40 |
-| `config.ts` (new) | The ten points with IDs, `ORIGINAL_WIDTH`, `ORIGINAL_HEIGHT` | ≈ 20 |
-| `useScales.ts` (new) | The memoized pair of linear scales from dimensions, matching 009's `scalesForSize` shape | ≈ 20 |
-| `useVoronoiToggle.ts` (new) | Shared pattern | 20–25 |
-| `renderVoronoiOverlay.ts` (57) | Unchanged geometry (whole SVG, no margin). Measure; split only if over 50 | ≤ 50 |
+| File                           | Change                                                                                   | Target |
+| ------------------------------ | ---------------------------------------------------------------------------------------- | ------ |
+| `Hovering.tsx` (85)            | Keep dimensions, hover state, the toggle hook and the two layers                         | ≤ 40   |
+| `config.ts` (new)              | The ten points with IDs, `ORIGINAL_WIDTH`, `ORIGINAL_HEIGHT`                             | ≈ 20   |
+| `useScales.ts` (new)           | The memoized pair of linear scales from dimensions, matching 009's `scalesForSize` shape | ≈ 20   |
+| `useVoronoiToggle.ts` (new)    | Shared pattern                                                                           | 20–25  |
+| `renderVoronoiOverlay.ts` (57) | Unchanged geometry (whole SVG, no margin). Measure; split only if over 50                | ≤ 50   |
 
 ### 011 Tooltips
 
-| File | Change | Target |
-| --- | --- | --- |
-| `Tooltips.tsx` (122) | Data, `filterRows` from `config.ts`, scales, hover state, derived hovered row and anchor, then `<ScatterLayers>` and `<Tooltip>` | ≤ 45 |
-| `config.ts` (18) | Add `filterRows`, as in 008, and the `aria-label` constant | ≤ 30 |
-| `ScatterLayers.tsx` (new) | The SVG with `Marks`, `VoronoiOverlay`, `Axes`, `Labels`, in the current order, passing a `scales` object. The long `aria-label` moves to `config.ts` to fix the 99-column line. If it is still over 45, pass `dimensions` whole instead of `width` and `height` | ≤ 45 |
-| `Marks.tsx`, `Axes.tsx`, `Labels.tsx` | Take `scales` and read `margin` and the accessors from `config.ts`, as 008 does. Not printed in the book | ≤ 50 |
-| `PenguinTooltipContent.tsx` (new) | Species, bill length, bill depth and formatted body mass, with the `Intl.NumberFormat` | ≈ 20 |
-| `Tooltip.tsx` (80) | `useFloating` with fixed strategy, top placement, `offset(8)`, `flip`, `shift({ padding: 8 })`, plus N26's `autoUpdate`; the portal; `pointer-events: none`. Long class string split across lines | ≤ 40 |
-| `useVirtualReference.ts` (new) | Local point plus the container's `getBoundingClientRect()` as a zero-size viewport rectangle, plus N26's `contextElement` | ≈ 30 |
-| `renderVoronoiOverlay.ts` (74) | Join, styling and the `mouseover`/`mouseout` handlers only | ≤ 45 |
-| `voronoiCells.ts` (new) | `Delaunay.from` and `voronoi(...)` clipped to the plot area inside the margin | ≈ 20 |
-| `Labels.tsx` (54) | Also hoist the Y-label transform string into a named constant. Shared shape with 013–018 (N46), so make the same change in the same way | ≤ 50 / 80 |
+| File                                  | Change                                                                                                                                                                                                                                                           | Target    |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `Tooltips.tsx` (122)                  | Data, `filterRows` from `config.ts`, scales, hover state, derived hovered row and anchor, then `<ScatterLayers>` and `<Tooltip>`                                                                                                                                 | ≤ 45      |
+| `config.ts` (18)                      | Add `filterRows`, as in 008, and the `aria-label` constant                                                                                                                                                                                                       | ≤ 30      |
+| `ScatterLayers.tsx` (new)             | The SVG with `Marks`, `VoronoiOverlay`, `Axes`, `Labels`, in the current order, passing a `scales` object. The long `aria-label` moves to `config.ts` to fix the 99-column line. If it is still over 45, pass `dimensions` whole instead of `width` and `height` | ≤ 45      |
+| `Marks.tsx`, `Axes.tsx`, `Labels.tsx` | Take `scales` and read `margin` and the accessors from `config.ts`, as 008 does. Not printed in the book                                                                                                                                                         | ≤ 50      |
+| `PenguinTooltipContent.tsx` (new)     | Species, bill length, bill depth and formatted body mass, with the `Intl.NumberFormat`                                                                                                                                                                           | ≈ 20      |
+| `Tooltip.tsx` (80)                    | `useFloating` with fixed strategy, top placement, `offset(8)`, `flip`, `shift({ padding: 8 })`, plus N26's `autoUpdate`; the portal; `pointer-events: none`. Long class string split across lines                                                                | ≤ 40      |
+| `useVirtualReference.ts` (new)        | Local point plus the container's `getBoundingClientRect()` as a zero-size viewport rectangle, plus N26's `contextElement`                                                                                                                                        | ≈ 30      |
+| `renderVoronoiOverlay.ts` (74)        | Join, styling and the `mouseover`/`mouseout` handlers only                                                                                                                                                                                                       | ≤ 45      |
+| `voronoiCells.ts` (new)               | `Delaunay.from` and `voronoi(...)` clipped to the plot area inside the margin                                                                                                                                                                                    | ≈ 20      |
+| `Labels.tsx` (54)                     | Also hoist the Y-label transform string into a named constant. Shared shape with 013–018 (N46), so make the same change in the same way                                                                                                                          | ≤ 50 / 80 |
 
 ### 012 Vanilla Tooltips
 
-| File | Change | Target |
-| --- | --- | --- |
-| `VanillaTooltips.tsx` (122) | As 011, with `tooltip: TooltipState` as the single interaction state and `hoveredIndex` derived from it | ≤ 45 |
-| `config.ts`, `ScatterLayers.tsx`, `Marks.tsx`, `Axes.tsx`, `Labels.tsx`, `PenguinTooltipContent.tsx`, `voronoiCells.ts`, `useVoronoiToggle.ts` | Byte-identical to 011's copies, except the overlay prop that sets state | — |
-| `renderVoronoiOverlay.ts` (94) | Join, styling and handlers; the `mouseover` handler calls `toViewportPoint` and sets `{ x, y, index }` | ≤ 45 |
-| `toViewportPoint.ts` (new) | SVG point to viewport point with `getScreenCTM()` and `DOMPoint.matrixTransform` | ≈ 15 |
-| `Tooltip.tsx` (37) | Column fix only: split the class string. Keep `position: fixed` and `translate(-50%, calc(-100% - 8px))` | ≤ 40 / 80 |
+| File                                                                                                                                           | Change                                                                                                   | Target    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------- |
+| `VanillaTooltips.tsx` (122)                                                                                                                    | As 011, with `tooltip: TooltipState` as the single interaction state and `hoveredIndex` derived from it  | ≤ 45      |
+| `config.ts`, `ScatterLayers.tsx`, `Marks.tsx`, `Axes.tsx`, `Labels.tsx`, `PenguinTooltipContent.tsx`, `voronoiCells.ts`, `useVoronoiToggle.ts` | Byte-identical to 011's copies, except the overlay prop that sets state                                  | —         |
+| `renderVoronoiOverlay.ts` (94)                                                                                                                 | Join, styling and handlers; the `mouseover` handler calls `toViewportPoint` and sets `{ x, y, index }`   | ≤ 45      |
+| `toViewportPoint.ts` (new)                                                                                                                     | SVG point to viewport point with `getScreenCTM()` and `DOMPoint.matrixTransform`                         | ≈ 15      |
+| `Tooltip.tsx` (37)                                                                                                                             | Column fix only: split the class string. Keep `position: fixed` and `translate(-50%, calc(-100% - 8px))` | ≤ 40 / 80 |
 
 The contrast between 011 and 012 then sits in exactly three files: `Tooltip.tsx`, `renderVoronoiOverlay.ts`, and `useVirtualReference.ts` versus `toViewportPoint.ts`. Everything else is byte-identical (apart from the one overlay prop), so the book can print 012's differing files and refer to 011 for the rest.
 
@@ -78,10 +79,10 @@ The contrast between 011 and 012 then sits in exactly three files: `Tooltip.tsx`
 
 Today `004-responding-to-resize/RespondingToResize.tsx` (47 lines) writes the `ResizeObserver` effect inline, and 005 is the first example with `useDimensions.ts`. The book therefore prints the same 23 lines twice in chapter 1: inline in 004, then as `useDimensions.ts` in 005. N44 kept 004 inline as a teaching exception; this reverses that decision.
 
-| File | Change | Target |
-| --- | --- | --- |
-| `004-responding-to-resize/useDimensions.ts` (new) | Byte-identical to 005's copy (the same file every later example carries) | 23 |
-| `004-responding-to-resize/RespondingToResize.tsx` (47) | `const { ref: divRef, dimensions } = useDimensions();` replaces the ref, state and effect. Same two diagonal lines, same markup | ≈ 30 |
+| File                                                   | Change                                                                                                                          | Target |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `004-responding-to-resize/useDimensions.ts` (new)      | Byte-identical to 005's copy (the same file every later example carries)                                                        | 23     |
+| `004-responding-to-resize/RespondingToResize.tsx` (47) | `const { ref: divRef, dimensions } = useDimensions();` replaces the ref, state and effect. Same two diagonal lines, same markup | ≈ 30   |
 
 No behavior change. Each example keeps its own local copy (no cross-example imports); the point is that the book shows the hook once, in Example 004, and every later example can say "the dimensions hook from Example 004". Extend the identity test below to include 004's copy.
 

@@ -27,16 +27,16 @@ export function SpeciesScatterPlot() {
     <div className="flex flex-col w-full h-full">
       <SpeciesLegend />
       <div ref={divRef} className="relative flex-1 min-h-0">
-      <DataStatus data={data} error={error} />
-      <svg
-        className="absolute inset-0 w-full h-full"
-        role="img"
-        aria-label="Penguin bill length and depth by species"
-      >
-        <Marks data={filteredData} scales={readyScales} />
-        <Axes scales={readyScales} height={height} />
-        <Labels width={width} height={height} />
-      </svg>
+        <DataStatus data={data} error={error} />
+        <svg
+          className="absolute inset-0 w-full h-full"
+          role="img"
+          aria-label="Penguin bill length and depth by species"
+        >
+          <Marks data={filteredData} scales={readyScales} />
+          <Axes scales={readyScales} height={height} />
+          <Labels width={width} height={height} />
+        </svg>
       </div>
     </div>
   );

@@ -16,11 +16,15 @@ export function renderMarks(
   options: RenderMarksOptions,
 ) {
   const { data, xScale, yScale, xValue, yValue } = options;
-  marks.selectAll('path').data(data).join('path')
-    .attr('d', d => speciesPath(d.species))
-    .attr('fill', d => speciesColor(d.species))
-    .attr('transform', d => {
-      const x = xScale(xValue(d)), y = yScale(yValue(d));
+  marks
+    .selectAll('path')
+    .data(data)
+    .join('path')
+    .attr('d', (d) => speciesPath(d.species))
+    .attr('fill', (d) => speciesColor(d.species))
+    .attr('transform', (d) => {
+      const x = xScale(xValue(d)),
+        y = yScale(yValue(d));
       return `translate(${x},${y})`;
     });
 }

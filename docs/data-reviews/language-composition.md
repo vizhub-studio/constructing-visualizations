@@ -8,18 +8,17 @@ Sexes slice.
 
 ## Decision
 
-| Lesson | Outcome | Condition |
-| --- | --- | --- |
-| V78 | **Pass, conditional on CI** | Use Åland Islands 2020 only. `tests/unit/n7-language-composition.test.mjs` must pass: complete 3 × 3 × 4 grid, one methodology, sex and residence additivity. If any assertion fails, V78 is on hold and this table must be updated. |
-| V79 | **Hold** | Arithmetic closure is necessary but not sufficient. Cite the census definition showing one reported language per person (no multiple responses) and that `Total` is the population denominator before implementation. |
+| Lesson | Outcome                     | Condition                                                                                                                                                                                                                            |
+| ------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| V78    | **Pass, conditional on CI** | Use Åland Islands 2020 only. `tests/unit/n7-language-composition.test.mjs` must pass: complete 3 × 3 × 4 grid, one methodology, sex and residence additivity. If any assertion fails, V78 is on hold and this table must be updated. |
+| V79    | **Hold**                    | Arithmetic closure is necessary but not sufficient. Cite the census definition showing one reported language per person (no multiple responses) and that `Total` is the population denominator before implementation.                |
 
 ## Slice and grid
 
 UNSD table 27, country `Åland Islands`, year `2020`. The census reports three
 areas (`Total`, `Urban`, `Rural`), three sexes (`Both Sexes`, `Male`, `Female`)
 and four language categories (`Swedish`, `Finnish`, `Other`, `Total`), 36
-observations. The 2000 census has only the `Total` area and is not combined with
-2020.
+observations. The 2000 census has only the `Total` area and is not combined with 2020.
 
 The tests assert, for this census:
 

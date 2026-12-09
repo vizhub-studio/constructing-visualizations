@@ -1989,7 +1989,6 @@ So by the end of _Constructing Visualizations_, students have moved well beyond 
 
 Q1–Q13 merged in #58–#70. The [next PR wave](POST_CLEANUP_PR_WAVE.md) prioritizes V76 and five independent data reviews. The [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md) tracks what each review unlocks. Pew remains blocked on licensing.
 
-
 ## December 2 execution reconciliation
 
 PRs #58–#88 are merged. Source registration is 41 examples (42 planned of 83). V76 is 041; sidebar navigation, layout follow-ups, existing-snapshot Pew migration and world population treemap are merged. See [execution DAG](UNIFIED_COURSE_EXAMPLE_DAG.md), [dataset matrix](DATASET_EXAMPLE_MATRIX.md) and [next PR wave](POST_CLEANUP_PR_WAVE.md) for current gates. No runtime or publication acceptance is inferred. Star Wars licensing is resolved for the verified CC BY 3.0 dataset; retain attribution in every downstream lesson. Newer Pew refresh remains held. N6 is complete, leaving six upcoming scopes.

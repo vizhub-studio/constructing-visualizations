@@ -2,15 +2,15 @@
 
 **Use the June 26, 2026 OpenRouter snapshot.** Plot a line per model across context length (tokens, log scale), input price and output price (USD per million tokens, linear scales with a shared zero-based domain). Multiply both per-token columns by one million. Keep the 26 zero-priced models. Exclude four rows with negative pricing from this price comparison, leaving 335 distinct models. Negative values are unusable for this lesson and their meaning is undocumented in the CSV. Keep the snapshot date visible.
 
-| Snapshot and field | Finite / rows | Range in source units | Zeros | Negatives |
-| --- | ---: | --- | ---: | ---: |
-| OpenRouter context_length (tokens) | 339 / 339 | 4,095–10,000,000 | 0 | 0 |
-| prompt_price_per_token (USD/token) | 339 / 339 | −1–0.00015 | 26 | 4 |
-| completion_price_per_token (USD/token) | 339 / 339 | −1–0.0006 | 26 | 4 |
-| NASA pl_rade (Earth radii) | 27,522 / 27,522 | 0.27–4,282.98 | 0 | 0 |
-| pl_bmasse (Earth masses) | 3,398 / 27,522 | 0.065–25,426.4 | 0 | 0 |
-| pl_orbper (days) | 25,210 / 27,522 | 0.1120067–402,000,000 | 0 | 0 |
-| st_teff (kelvin) | 26,354 / 27,522 | 575–27,730 | 0 | 0 |
+| Snapshot and field                     |   Finite / rows | Range in source units | Zeros | Negatives |
+| -------------------------------------- | --------------: | --------------------- | ----: | --------: |
+| OpenRouter context_length (tokens)     |       339 / 339 | 4,095–10,000,000      |     0 |         0 |
+| prompt_price_per_token (USD/token)     |       339 / 339 | −1–0.00015            |    26 |         4 |
+| completion_price_per_token (USD/token) |       339 / 339 | −1–0.0006             |    26 |         4 |
+| NASA pl_rade (Earth radii)             | 27,522 / 27,522 | 0.27–4,282.98         |     0 |         0 |
+| pl_bmasse (Earth masses)               |  3,398 / 27,522 | 0.065–25,426.4        |     0 |         0 |
+| pl_orbper (days)                       | 25,210 / 27,522 | 0.1120067–402,000,000 |     0 |         0 |
+| st_teff (kelvin)                       | 26,354 / 27,522 | 575–27,730            |     0 |         0 |
 
 All 339 model IDs are unique and complete on the three numeric axes. Requiring strictly positive prices would drop the free models and leave 309. The four negative-price IDs are openrouter/fusion, openrouter/pareto-code, openrouter/bodybuilder and openrouter/auto. Per-million linear prices cover $0–150 input and $0–600 output. Explain the visual compression of low prices or offer an explicitly labeled zero-preserving transform in a later lesson.
 

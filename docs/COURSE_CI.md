@@ -40,42 +40,40 @@ no lockfile update was generated with N12, so a maintainer completes it:
 3. Add to the `validate` matrix in `course-pr-validation.yml`:
 
    ```yaml
-          - name: Unit tests
-            command: npm run test:unit
+   - name: Unit tests
+     command: npm run test:unit
    ```
 
 4. Add a separate job and list it in the `required` job's `needs`:
 
    ```yaml
-  browser:
-    name: Browser tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: playwright-report
-          path: playwright-report
+
    ```
 
-   and change the required step to check both results:
+browser:
+name: Browser tests
+runs-on: ubuntu-latest
+timeout-minutes: 30
+steps: - uses: actions/checkout@v4 - uses: actions/setup-node@v4
+with:
+node-version: 24
+cache: npm - run: npm ci - run: npx playwright install --with-deps chromium - run: npm run test:browser - uses: actions/upload-artifact@v4
+if: failure()
+with:
+name: playwright-report
+path: playwright-report
 
-   ```yaml
-    needs: [validate, browser]
-    ...
-        env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: test "$RESULTS" = "success success"
-   ```
+````
+
+and change the required step to check both results:
+
+```yaml
+ needs: [validate, browser]
+ ...
+     env:
+       RESULTS: ${{ join(needs.*.result, ' ') }}
+     run: test "$RESULTS" = "success success"
+````
 
 5. Run the suite, fix spec or code defects in the same PR or file each as a
    follow-up, and confirm the `Course CI required` check now depends on both.
@@ -90,8 +88,7 @@ attach it to the N12 PR showing: the staggered entrance (bins grow left to
 right over about 1.5 s); a brush on one histogram updating the others within
 a fraction of a second; rapid back-and-forth brushing ending in still bars;
 Clear filters restoring full heights; and a window resize keeping the brush.
-Repeat once with the OS reduced-motion setting on (no animation). N10 (022 and
-024) merges only after this check passes.
+Repeat once with the OS reduced-motion setting on (no animation). N10 (022 and 024) merges only after this check passes.
 
 ## Deployment
 
@@ -106,8 +103,7 @@ collision.
 
 ## Baseline and verification
 
-N0 repairs the two stacked bar width attributes and manifests for 027–029 and
-037. Existing local Penguins loaders remain listed; the new Pew and population
+N0 repairs the two stacked bar width attributes and manifests for 027–029 and 037. Existing local Penguins loaders remain listed; the new Pew and population
 CSV files are listed alongside them. No CSV or license is changed.
 N5 retains the substantive 037 year, totals, and missing-leaf reconciliation.
 

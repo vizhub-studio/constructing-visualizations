@@ -1,5 +1,6 @@
 import type { Model } from './model';
 import { margin, type Scales } from './scales';
+import { Legend } from './Legend';
 const { left, right, top, bottom } = margin;
 
 export function Labels({
@@ -26,18 +27,7 @@ export function Labels({
       >
         Religious populations, 2020 (Pew)
       </text>
-      {model?.religionKeys.map((key, i) => {
-        const x = left + ((i % 4) * (width - left - right)) / 4;
-        const y = 48 + Math.floor(i / 4) * 18;
-        return (
-          <g key={key} transform={`translate(${x},${y})`}>
-            <rect width={10} height={10} fill={scales?.color(key)} />
-            <text x={14} y={10} fontSize={10}>
-              {key}
-            </text>
-          </g>
-        );
-      })}
+      <Legend {...{ width, model, scales }} />
       <text
         className="x-axis-label"
         x={centerX}

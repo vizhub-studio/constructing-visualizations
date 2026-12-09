@@ -107,7 +107,10 @@ function useThrottledValue<T>(value: T, delay: number) {
 
 ```tsx
 const throttledFilters = useThrottledValue(filters, 500);
-const filteredRows = useMemo(() => filterRows(rows, throttledFilters), [rows, throttledFilters]);
+const filteredRows = useMemo(
+  () => filterRows(rows, throttledFilters),
+  [rows, throttledFilters],
+);
 ```
 
 Better for brushing:
@@ -228,7 +231,10 @@ self.postMessage({ type: 'result', version, indices });
 ```
 
 ```tsx
-const filteredRows = useMemo(() => indices.map((i) => rows[i]), [indices, rows]);
+const filteredRows = useMemo(
+  () => indices.map((i) => rows[i]),
+  [indices, rows],
+);
 ```
 
 Even better:
@@ -286,7 +292,10 @@ const [searchParams, setSearchParams] = useSearchParams();
 
 const filters = useMemo(() => parseFilters(searchParams), [searchParams]);
 
-function patchFilters(patch: Partial<Filters>, history: 'push' | 'replace' = 'replace') {
+function patchFilters(
+  patch: Partial<Filters>,
+  history: 'push' | 'replace' = 'replace',
+) {
   const next = { ...filters, ...patch };
   setSearchParams(serializeFilters(next), {
     replace: history !== 'push',
@@ -426,7 +435,9 @@ For numeric range filters, avoid scanning whole columns.
 ```ts
 function stableSortedIndex(values: Float64Array) {
   return Uint32Array.from(
-    Array.from({ length: values.length }, (_, i) => i).sort((a, b) => values[a] - values[b]),
+    Array.from({ length: values.length }, (_, i) => i).sort(
+      (a, b) => values[a] - values[b],
+    ),
   );
 }
 ```
@@ -519,9 +530,13 @@ class CrossfilterEngine {
     return {
       selectedCount: this.selectedCount(),
       histograms:
-        viewState.histograms?.map((h) => this.histogram(h.column, h.bins, h.domain)) ?? [],
+        viewState.histograms?.map((h) =>
+          this.histogram(h.column, h.bins, h.domain),
+        ) ?? [],
       categoryCounts:
-        viewState.categoryCounts?.map((c) => this.categoryCount(c.column, c.limit)) ?? [],
+        viewState.categoryCounts?.map((c) =>
+          this.categoryCount(c.column, c.limit),
+        ) ?? [],
       scatter: viewState.scatter ? this.scatter(viewState.scatter) : undefined,
     };
   }
@@ -559,7 +574,12 @@ const effectiveViewState = useMemo(
   [viewState, agePreview],
 );
 
-const { result, isComputing } = useCrossfilterWorker(workerUrl, rows, schema, effectiveViewState);
+const { result, isComputing } = useCrossfilterWorker(
+  workerUrl,
+  rows,
+  schema,
+  effectiveViewState,
+);
 ```
 
 Brush pattern:

@@ -1,10 +1,27 @@
-import { useEffect, useRef, type RefObject, type Dispatch, type SetStateAction } from 'react';
+import {
+  useEffect,
+  useRef,
+  type RefObject,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
 import type { ScalePoint } from 'd3-scale';
 import { axisLeft } from 'd3-axis';
-import { brushY, brushSelection, type BrushBehavior, type D3BrushEvent } from 'd3-brush';
+import {
+  brushY,
+  brushSelection,
+  type BrushBehavior,
+  type D3BrushEvent,
+} from 'd3-brush';
 import { select } from 'd3-selection';
 import { domainInterval } from './brushRange';
-import { axes, type AxisKey, type AxisScale, type Filters, type Interval } from './openRouterModels';
+import {
+  axes,
+  type AxisKey,
+  type AxisScale,
+  type Filters,
+  type Interval,
+} from './openRouterModels';
 import { top, bottom } from './config';
 
 interface AxisBrush {
@@ -107,4 +124,4 @@ export function useAxisBrushes(
       select<SVGGElement, unknown>(layer).call(behavior.move, next);
     }
   }, [scales, filters]);
- }
+}

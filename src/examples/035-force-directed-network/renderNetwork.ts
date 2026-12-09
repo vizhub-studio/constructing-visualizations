@@ -34,8 +34,8 @@ export function renderNetwork(
     .join('circle')
     .attr('r', (node) => radius(node.scenes))
     .attr('fill', nodeColor);
-  circles
-    .selectAll('title')
+  const circleTitles = circles.selectAll('title');
+  circleTitles
     .data((node) => [node.id + ': ' + node.scenes + ' scenes'])
     .join('title')
     .text((text) => text);

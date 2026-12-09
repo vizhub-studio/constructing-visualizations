@@ -26,7 +26,6 @@ The reference examples:
     <script type="module" src="index.jsx"></script>
   </body>
 </html>
-
 ```
 
 **README.md**
@@ -56,7 +55,6 @@ export const data = [
   { id: 4, name: 'D', x: 0, y: 0 },
   { id: 5, name: 'E', x: 0, y: 0 },
 ];
-
 ```
 
 **styles.css**
@@ -71,7 +69,6 @@ body {
   width: 100vw;
   height: 100vh;
 }
-
 ```
 
 **viz.js**
@@ -96,7 +93,6 @@ export const viz = (
     onCircleHover,
   });
 };
-
 ```
 
 **App.jsx**
@@ -171,12 +167,9 @@ export const renderCircles = (
     .transition()
     .duration(transitionDuration)
     .style('opacity', (d) =>
-      hoveredCircleId === null || d.id === hoveredCircleId
-        ? 1
-        : 0.2,
+      hoveredCircleId === null || d.id === hoveredCircleId ? 1 : 0.2,
     );
 };
-
 ```
 
 **renderText.js**
@@ -217,12 +210,9 @@ export const renderText = (
     .transition()
     .duration(transitionDuration)
     .style('opacity', (d) =>
-      hoveredCircleId === null || d.id === hoveredCircleId
-        ? 1
-        : 0.2,
+      hoveredCircleId === null || d.id === hoveredCircleId ? 1 : 0.2,
     );
 };
-
 ```
 
 **renderColorLegend.js**
@@ -253,14 +243,12 @@ export const renderColorLegend = (
   const startY = (height - totalHeight) / 2;
 
   // Create legend items with positions derived from the scale
-  const legendItemsWithPositions = domainValues.map(
-    (name, index) => ({
-      id: index,
-      name,
-      x: centerX,
-      y: startY + index * spacing,
-    }),
-  );
+  const legendItemsWithPositions = domainValues.map((name, index) => ({
+    id: index,
+    name,
+    x: centerX,
+    y: startY + index * spacing,
+  }));
 
   renderCircles(selection, {
     data: legendItemsWithPositions,
@@ -280,7 +268,6 @@ export const renderColorLegend = (
     circleRadius,
   });
 };
-
 ```
 
 **colorScale.js**
@@ -291,29 +278,8 @@ import { scaleOrdinal } from 'd3';
 export const createColorScale = () =>
   scaleOrdinal()
     .domain(['A', 'B', 'C', 'D', 'E'])
-    .range([
-      '#FF6B6B',
-      '#4ECDC4',
-      '#45B7D1',
-      '#FFA07A',
-      '#98D8C8',
-    ]);
-
+    .range(['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8']);
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Another:
 
@@ -396,7 +362,6 @@ export const axes = (
     .attr('y', xScale.range()[0] - yAxisLabelOffset)
     .text(yAxisLabel);
 };
-
 ```
 
 **README.md**
@@ -467,18 +432,12 @@ export const main = (container, { state, setState }) => {
     hoveredValue,
   });
 };
-
 ```
 
 **scatterPlot.js**
 
 ```javascript
-import {
-  extent,
-  scaleLinear,
-  scaleOrdinal,
-  schemeCategory10,
-} from 'd3';
+import { extent, scaleLinear, scaleOrdinal, schemeCategory10 } from 'd3';
 import { axes } from './axes';
 import { colorLegend } from './colorLegend';
 
@@ -499,7 +458,7 @@ export const scatterPlot = (
     colorLegendY,
     setHoveredValue,
     hoveredValue,
-  }
+  },
 ) => {
   const xScale = scaleLinear()
     .domain(extent(data, xValue))
@@ -536,19 +495,12 @@ export const scatterPlot = (
     .attr('class', 'mark')
     .attr('cx', (d) => xScale(xValue(d)))
     .attr('cy', (d) => yScale(yValue(d)))
-    .attr('fill', (d) =>
-      colorScale(colorValue(d))
-    )
+    .attr('fill', (d) => colorScale(colorValue(d)))
     .attr('r', 10)
     .attr('opacity', (d) =>
-      hoveredValue
-        ? colorValue(d) === hoveredValue
-          ? 1
-          : 0.2
-        : 1
+      hoveredValue ? (colorValue(d) === hoveredValue ? 1 : 0.2) : 1,
     );
 };
-
 ```
 
 **colorLegend.js**
@@ -574,10 +526,7 @@ export const colorLegend = (
     .data([null])
     .join('g')
     .attr('class', 'color-legend')
-    .attr(
-      'transform',
-      `translate(${colorLegendX},${colorLegendY})`,
-    );
+    .attr('transform', `translate(${colorLegendX},${colorLegendY})`);
 
   colorLegendG
     .selectAll('text.color-legend-label')
@@ -601,17 +550,11 @@ export const colorLegend = (
           selection.append('text');
         }),
     )
-    .attr(
-      'transform',
-      (d, i) => `translate(0, ${i * tickSpacing})`,
-    )
+    .attr('transform', (d, i) => `translate(0, ${i * tickSpacing})`)
     .attr('font-size', 14)
     .attr('font-family', 'sans-serif')
     .call((selection) => {
-      selection
-        .select('circle')
-        .attr('r', 10)
-        .attr('fill', colorScale);
+      selection.select('circle').attr('r', 10).attr('fill', colorScale);
       selection
         .select('text')
         .attr('dy', '0.32em')
@@ -619,9 +562,7 @@ export const colorLegend = (
         .style('user-select', 'none')
         .text((d) => d);
     })
-    .attr('opacity', (d) =>
-      hoveredValue ? (d === hoveredValue ? 1 : 0.2) : 1,
-    )
+    .attr('opacity', (d) => (hoveredValue ? (d === hoveredValue ? 1 : 0.2) : 1))
     .on('mouseover', (event, d) => {
       setHoveredValue(d);
     })
@@ -629,5 +570,4 @@ export const colorLegend = (
       setHoveredValue(null);
     });
 };
-
 ```

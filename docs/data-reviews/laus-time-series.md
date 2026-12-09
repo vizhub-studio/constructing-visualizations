@@ -8,14 +8,14 @@ BLS Local Area Unemployment Statistics county series (`LAUCN`, not seasonally ad
 
 ## Measured coverage
 
-| Metric | Result |
-| --- | ---: |
-| Rows / distinct county-year keys | 119,103 / 119,103 |
-| Distinct county FIPS | 3,225 |
-| Years | 1990–2026 |
-| Rows with invalid five-character FIPS | 0 |
-| Missing, nonfinite, or out-of-range unemployment rates | 0 |
-| Counties per year | 3,217 (1990–93), 3,218 (1994–2009), 3,220 (2010–19), 3,221 (2020–26) |
+| Metric                                                 |                                                               Result |
+| ------------------------------------------------------ | -------------------------------------------------------------------: |
+| Rows / distinct county-year keys                       |                                                    119,103 / 119,103 |
+| Distinct county FIPS                                   |                                                                3,225 |
+| Years                                                  |                                                            1990–2026 |
+| Rows with invalid five-character FIPS                  |                                                                    0 |
+| Missing, nonfinite, or out-of-range unemployment rates |                                                                    0 |
+| Counties per year                                      | 3,217 (1990–93), 3,218 (1994–2009), 3,220 (2010–19), 3,221 (2020–26) |
 
 Sixteen FIPS codes lack a match in the checked-in county geometry: 02063, 02066, 02158, 02201, 02232, 02280, 09110, 09120, 09130, 09140, 09150, 09160, 09170, 09180, 09190, 46102. County definition changes are not equivalent to missing observations; avoid stitching across changing boundaries without a concordance.
 

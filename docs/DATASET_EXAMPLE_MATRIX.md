@@ -2,47 +2,47 @@
 
 Planning snapshot 2026-12-02. Candidate uses from the repository dataset inventory review; availability, schema, source values and redistribution rights must be verified before new implementation or publication. Existing examples are not automatically evidence of data readiness.
 
-| Dataset family | Intended examples / teaching use |
-| --- | --- |
-| Palmer Penguins | Foundational scatter, histograms, brushing, crossfiltering |
-| World Bank population (un-wpp-2024 directory) | 026 ranked bars, 037 treemap (2023), 045 circle packing (V912, #111); verify source/units and exclude aggregates |
-| UN M49 | 036 tree, 037 treemap, 044 dendrogram (#103), 045 circle packing (#111), V913/V914 hierarchy comparisons |
-| UN Population by Language | 042 (V56), 043 (V78), V79, V86, V124; census observations, not annual panel |
-| Pew Religion | 027–029 existing checked-in snapshot; newer data refresh **blocked on licensing** |
-| ATUS | 032 stacked area/streamgraph; validate shares and missing categories |
-| FRED Macro | 030–031, V76 temporal tooltips |
-| BLS LAUS | V141 annual focus/context (N19 pass, #114): NY counties 2000–2025; monthly held |
-| ACS County Demographics | 034, V97/V98, 038 joined indicators |
-| CDC PLACES | 038 multivariate county indicators; validate FIPS/vintage |
-| BLS QCEW | Industry composition; synthetic current data, disclose |
-| County boundary metadata | FIPS joins |
-| US county geometry | 033–034, 040, geographic drilldown |
-| World country geometry | Checked in (#112): Natural Earth v5.1.2 1:110m direct GeoJSON, M49 code join; incomplete geometry disclosed |
-| ACS Migration Flows | V94/V95/V122; N18 (#113) restricted NY-destination subset pass (207 edges), not national coverage |
-| BTS Airline Routes | V96/V123, domestic first; global coverage separate gate |
-| NYC Taxi Trips | OD matrix/flows and performance candidates |
-| NOAA Storm Events | 040 monthly reports linked to state geography |
-| Star Wars Network | 035 Episode IV (#100), black nodes (#106); V92 interactive network (N17) and V93 matrix; CC BY 3.0 attribution required |
-| Programming Languages Influence | Directed graph extension |
-| NASA Exoplanets | Later multivariate lesson; needs a planet-level solution-selection rule (see parallel-coordinates review) |
-| OpenRouter Models | 039 parallel coordinates (#96), pricing and model comparisons |
-| NPM Packages | V135–V137, partial CSV and embeddings gate |
-| Online Retail II | V111–V114 performance and aggregation, confirm availability |
-| GA4 Ecommerce | Synthetic dashboard exercises |
-| StatsBomb | Spatial shot maps and density extensions |
-| YRBSS | Grouped survey rates and small multiples |
+| Dataset family                                | Intended examples / teaching use                                                                                        |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Palmer Penguins                               | Foundational scatter, histograms, brushing, crossfiltering                                                              |
+| World Bank population (un-wpp-2024 directory) | 026 ranked bars, 037 treemap (2023), 045 circle packing (V912, #111); verify source/units and exclude aggregates        |
+| UN M49                                        | 036 tree, 037 treemap, 044 dendrogram (#103), 045 circle packing (#111), V913/V914 hierarchy comparisons                |
+| UN Population by Language                     | 042 (V56), 043 (V78), V79, V86, V124; census observations, not annual panel                                             |
+| Pew Religion                                  | 027–029 existing checked-in snapshot; newer data refresh **blocked on licensing**                                       |
+| ATUS                                          | 032 stacked area/streamgraph; validate shares and missing categories                                                    |
+| FRED Macro                                    | 030–031, V76 temporal tooltips                                                                                          |
+| BLS LAUS                                      | V141 annual focus/context (N19 pass, #114): NY counties 2000–2025; monthly held                                         |
+| ACS County Demographics                       | 034, V97/V98, 038 joined indicators                                                                                     |
+| CDC PLACES                                    | 038 multivariate county indicators; validate FIPS/vintage                                                               |
+| BLS QCEW                                      | Industry composition; synthetic current data, disclose                                                                  |
+| County boundary metadata                      | FIPS joins                                                                                                              |
+| US county geometry                            | 033–034, 040, geographic drilldown                                                                                      |
+| World country geometry                        | Checked in (#112): Natural Earth v5.1.2 1:110m direct GeoJSON, M49 code join; incomplete geometry disclosed             |
+| ACS Migration Flows                           | V94/V95/V122; N18 (#113) restricted NY-destination subset pass (207 edges), not national coverage                       |
+| BTS Airline Routes                            | V96/V123, domestic first; global coverage separate gate                                                                 |
+| NYC Taxi Trips                                | OD matrix/flows and performance candidates                                                                              |
+| NOAA Storm Events                             | 040 monthly reports linked to state geography                                                                           |
+| Star Wars Network                             | 035 Episode IV (#100), black nodes (#106); V92 interactive network (N17) and V93 matrix; CC BY 3.0 attribution required |
+| Programming Languages Influence               | Directed graph extension                                                                                                |
+| NASA Exoplanets                               | Later multivariate lesson; needs a planet-level solution-selection rule (see parallel-coordinates review)               |
+| OpenRouter Models                             | 039 parallel coordinates (#96), pricing and model comparisons                                                           |
+| NPM Packages                                  | V135–V137, partial CSV and embeddings gate                                                                              |
+| Online Retail II                              | V111–V114 performance and aggregation, confirm availability                                                             |
+| GA4 Ecommerce                                 | Synthetic dashboard exercises                                                                                           |
+| StatsBomb                                     | Spatial shot maps and density extensions                                                                                |
+| YRBSS                                         | Grouped survey rates and small multiples                                                                                |
 
 ## Language sequence
 
 PR #53 added the UN Population by Language CSV (reported 43,861 observations, 92 countries/areas, census years 1995–2024). Country, year, residence, sex and language dimensions with population measure. Inspect coverage, census definitions and footnotes. Do not combine totals and subtotals, infer annual observations or treat overlapping multiple-response categories as additive.
 
-| Node | Design / additional data gate |
-| --- | --- |
-| V56 | Registered as 042 (#94): Åland 2020, Total/Both Sexes, total shown separately. |
-| V78 | Registered as 043 (#99): Åland 2020 grouped bars by sex or residence; gate passed in #92. |
-| V79 | Composition only for documented mutually exclusive and sufficiently complete categories with validated denominator; held by #92 until a single-response definition is cited. |
-| V86 | N15 (#112) merged and CI passed; reviewed aliases, pinned geometry and code join. Map one selected language's share in each country's latest census; distinguish reported zero, missing denominator, not reported, no census and missing geometry. N25 next. |
-| V124 | Coordinated country/year/language/residence selectors, bars, map and underlying observation table with footnotes; composition optional only when V79 gate satisfied. |
+| Node | Design / additional data gate                                                                                                                                                                                                                                |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| V56  | Registered as 042 (#94): Åland 2020, Total/Both Sexes, total shown separately.                                                                                                                                                                               |
+| V78  | Registered as 043 (#99): Åland 2020 grouped bars by sex or residence; gate passed in #92.                                                                                                                                                                    |
+| V79  | Composition only for documented mutually exclusive and sufficiently complete categories with validated denominator; held by #92 until a single-response definition is cited.                                                                                 |
+| V86  | N15 (#112) merged and CI passed; reviewed aliases, pinned geometry and code join. Map one selected language's share in each country's latest census; distinguish reported zero, missing denominator, not reported, no census and missing geometry. N25 next. |
+| V124 | Coordinated country/year/language/residence selectors, bars, map and underlying observation table with footnotes; composition optional only when V79 gate satisfied.                                                                                         |
 
 Pedagogical edges are in course-curriculum.json; data gates are separate and do not reserve example IDs. V56 follows Q3; V78 follows V56 and Q4; V79 follows V78 and Q4 plus composition gate; V86 follows V56 and Q9 plus geography gate; V124 follows V78/V86 and Q1. No language node depends on Pew licensing.
 

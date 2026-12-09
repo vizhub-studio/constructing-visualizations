@@ -19,4 +19,3 @@ export function renderBars(
     .attr('width', (row) => x(population(row)) - x(0))
     .attr('fill', 'black');
 }
-

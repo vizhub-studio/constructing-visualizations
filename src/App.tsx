@@ -5,9 +5,13 @@ import registry from '../docs/example-registry.json';
 import curriculum from '../docs/course-curriculum.json';
 
 const chapters = [...curriculum.chapters].sort((a, b) => a.id - b.id);
-const ordered = [...registry].sort((a,b) => a.chapter-b.chapter || a.teachingOrder-b.teachingOrder);
+const ordered = [...registry].sort(
+  (a, b) => a.chapter - b.chapter || a.teachingOrder - b.teachingOrder,
+);
 
-const navigationIds = ordered.map(entry => String(Number(entry.id))).filter(id => examplesMap.has(id));
+const navigationIds = ordered
+  .map((entry) => String(Number(entry.id)))
+  .filter((id) => examplesMap.has(id));
 
 function App() {
   const selectedButton = useRef<HTMLButtonElement>(null);
@@ -15,7 +19,9 @@ function App() {
   const selectedExampleId = searchParams.get('example') || defaultExample;
   const selectedExample = examplesMap.get(selectedExampleId);
   const SelectedComponent = selectedExample?.component;
-  const vizhubUrl = registry.find(entry => Number(entry.id) === Number(selectedExampleId))?.vizhub?.url;
+  const vizhubUrl = registry.find(
+    (entry) => Number(entry.id) === Number(selectedExampleId),
+  )?.vizhub?.url;
   const hideSidebar = searchParams.has('hideSidebar');
 
   const handleSelectExample = useCallback(
@@ -47,7 +53,10 @@ function App() {
   }, [toggleSidebar]);
 
   useEffect(() => {
-    selectedButton.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    selectedButton.current?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    });
   }, [selectedExampleId, hideSidebar]);
 
   const navigate = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -55,11 +64,19 @@ function App() {
     if (!(event.target instanceof HTMLButtonElement)) return;
     event.preventDefault();
     const index = navigationIds.indexOf(selectedExampleId);
-    const next = Math.max(0, Math.min(navigationIds.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)));
+    const next = Math.max(
+      0,
+      Math.min(
+        navigationIds.length - 1,
+        index + (event.key === 'ArrowDown' ? 1 : -1),
+      ),
+    );
     const id = navigationIds[next];
     if (id) {
       handleSelectExample(id);
-      event.currentTarget.querySelector<HTMLButtonElement>('[data-example-id="' + id + '"]')?.focus({ preventScroll: true });
+      event.currentTarget
+        .querySelector<HTMLButtonElement>('[data-example-id="' + id + '"]')
+        ?.focus({ preventScroll: true });
     }
   };
 
@@ -73,34 +90,61 @@ function App() {
             {chapters.map(({ id, title }) => {
               const entries = ordered.filter((entry) => entry.chapter === id);
               if (!entries.length) return null;
-              return <section key={id}><h3 className="mt-4 mb-1 text-xs font-semibold text-gray-600">{id}. {title}</h3>
-              {entries.map((entry) => {
-                const example = examplesMap.get(String(Number(entry.id)));
-                if (!example) return null;
-                return (
-              <button
-                key={example.id}
-                data-example-id={example.id}
-                ref={selectedExampleId === example.id ? selectedButton : undefined}
-                aria-current={selectedExampleId === example.id ? "page" : undefined}
-                onClick={() => handleSelectExample(example.id)}
-                className={`w-full text-left px-3 py-2 rounded transition-colors font-normal focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-800 ${
-                  selectedExampleId === example.id ? 'bg-gray-100 text-black' : 'hover:bg-gray-50'
-                }`}
-              >
-                {example.name}
-              </button>
-                );
-              })}</section>;
+              return (
+                <section key={id}>
+                  <h3 className="mt-4 mb-1 text-xs font-semibold text-gray-600">
+                    {id}. {title}
+                  </h3>
+                  {entries.map((entry) => {
+                    const example = examplesMap.get(String(Number(entry.id)));
+                    if (!example) return null;
+                    // prettier-ignore
+                    const selectionClass = selectedExampleId === example.id ? 'bg-gray-100 text-black' : 'hover:bg-gray-50';
+                    return (
+                      <button
+                        key={example.id}
+                        data-example-id={example.id}
+                        ref={
+                          selectedExampleId === example.id
+                            ? selectedButton
+                            : undefined
+                        }
+                        aria-current={
+                          selectedExampleId === example.id ? 'page' : undefined
+                        }
+                        onClick={() => handleSelectExample(example.id)}
+                        className={`w-full text-left px-3 py-2 rounded transition-colors font-normal focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-800 ${selectionClass}`}
+                      >
+                        {example.name}
+                      </button>
+                    );
+                  })}
+                </section>
+              );
             })}
-            <div className="h-9 pt-4">{vizhubUrl && <a className="block text-sm underline" href={vizhubUrl} target="_blank" rel="noreferrer">Open in VizHub</a>}</div>
+            <div className="h-9 pt-4">
+              {vizhubUrl && (
+                <a
+                  className="block text-sm underline"
+                  href={vizhubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open in VizHub
+                </a>
+              )}
+            </div>
           </nav>
         </div>
       )}
 
       {/* Right Content - Visualization */}
       <div className="flex-1 flex items-center justify-center overflow-auto">
-        {SelectedComponent ? <SelectedComponent /> : <div>Example not found</div>}
+        {SelectedComponent ? (
+          <SelectedComponent />
+        ) : (
+          <div>Example not found</div>
+        )}
       </div>
     </div>
   );

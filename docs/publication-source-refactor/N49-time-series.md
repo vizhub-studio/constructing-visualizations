@@ -7,6 +7,7 @@ Part of the [publication source refactor](../PUBLICATION_SOURCE_REFACTOR.md) and
 ## Scope
 
 Targets: 030 SimpleLineChart.tsx (78), 031 MultiLineChart.tsx (86), 032 StackedAreaAndStreamgraph.tsx (86), 041 QuantizedVoronoiTooltip.tsx (113).
+
 - Extract local date/series descriptors, useTimeSeries/useScales where warranted, Lines/renderLines or Areas/renderAreas, Axes/renderAxes, Labels/config. Align 031 and 041 line/legend organization, retain 030 simple black line and 032 stacking/stream offset logic.
 - In 041 separate grid lookup, pointer state, exact/quantized overlay and tooltip rendering, and V-key behavior; retain grid.ts/renderOverlay.ts as full modules where suitable. Preserve N23 exact borders and grid tints, focus exclusion, active series and cell-size semantics.
 - Preserve UTC parsing, missing-value line gaps, domains, sorting, N34 color changes, legend hover/focus and existing dataset source/credit; no feature additions.

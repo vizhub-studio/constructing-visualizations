@@ -4,8 +4,22 @@ import { line } from 'd3-shape';
 import { renderLines, highlightLines } from './renderLines';
 import { useDimensions } from './useDimensions';
 import { useOpenRouterModels } from './useOpenRouterModels';
-import { axes, axisScale, matchesFilters, prepareModels, type Filters, type ModelRow } from './openRouterModels';
-import { top, bottom, side, selectedColor, baselineColor, formatUsd } from './config';
+import {
+  axes,
+  axisScale,
+  matchesFilters,
+  prepareModels,
+  type Filters,
+  type ModelRow,
+} from './openRouterModels';
+import {
+  top,
+  bottom,
+  side,
+  selectedColor,
+  baselineColor,
+  formatUsd,
+} from './config';
 import { useAxisBrushes } from './useAxisBrushes';
 
 export function ParallelCoordinatesWithBrushing() {

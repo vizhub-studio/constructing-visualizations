@@ -17,7 +17,7 @@ export function makeLookup(
   size: number,
 ) {
   if (![width, height, size].every((n) => Number.isFinite(n) && n > 0)) {
-    return (_x: number, _y: number): Sample | null => null;
+    return () => null;
   }
   const cells = new Map<number, Sample | null>();
   const columns = Math.ceil(width / size);

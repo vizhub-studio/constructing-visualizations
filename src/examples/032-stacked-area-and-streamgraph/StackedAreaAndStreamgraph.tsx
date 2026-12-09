@@ -21,9 +21,15 @@ export function StackedAreaAndStreamgraph() {
   const marks = useRef<SVGGElement>(null),
     xAxis = useRef<SVGGElement>(null),
     yAxis = useRef<SVGGElement>(null);
-  const model = useMemo(() => data ? prepareModel(data) : null, [data]);
-  const layers = useMemo(() => model && makeLayers(model, stream), [model, stream]);
-  const scales = useMemo(() => makeScales(layers, width, height), [layers, width, height]);
+  const model = useMemo(() => (data ? prepareModel(data) : null), [data]);
+  const layers = useMemo(
+    () => model && makeLayers(model, stream),
+    [model, stream],
+  );
+  const scales = useMemo(
+    () => makeScales(layers, width, height),
+    [layers, width, height],
+  );
   useEffect(() => {
     if (
       !model ||

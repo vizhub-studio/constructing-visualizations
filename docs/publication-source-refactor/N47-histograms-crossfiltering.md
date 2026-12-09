@@ -7,6 +7,7 @@ Part of the [publication source refactor](../PUBLICATION_SOURCE_REFACTOR.md) and
 ## Scope
 
 Targets: 019 SingleHistogram.tsx (104), config.ts, renderBars.ts; 020 BasicHistogram.tsx (110); 021 Histogram.tsx (97) and SmallMultiplesHistograms.tsx; 022–024 Histogram.tsx (119 in 022; shared implementation).
+
 - Extract bins, useHistogramScales, marks/axes/labels, brush installation and synchronization, and transition lifecycle at meaningful boundaries. Basic 020 must remain static and understandable; do not backport interaction or animation to early lessons.
 - Keep 022–024 identical local copies of all shared histogram implementation modules and update identity tests to cover the extracted family. Keep baseline/selected thresholds, full-data domains, N22 black/gray colors, stable keys, motion preferences and cleanup; never alter transition code before N14 verifies it.
 - Split crossfilter state/predicates and records table rendering only where useful; preserve table row identity and self-contained examples.

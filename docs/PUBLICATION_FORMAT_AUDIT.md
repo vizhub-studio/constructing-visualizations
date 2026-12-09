@@ -47,18 +47,18 @@ completed successfully; measured outputs are committed in
 [`5d436059`](https://github.com/vizhub-studio/constructing-visualizations/commit/5d436059d3fbbe8fbd7ff9770a8b823279305959).
 The one-off workflow is removed from the final PR diff.
 
-| Metric | Actual |
-| --- | ---: |
-| Numbered TypeScript/TSX files measured | 391 |
-| Files reformatted | 240 |
-| Over-budget files before formatting | 206 |
-| Over-budget files after formatting | 171 |
-| Existing baseline entries before formatting | 206 |
-| Ratcheted baseline entries after formatting | 131 |
-| Selected complete-file candidates | 68 |
-| Selected candidates still over budget | 30 |
-| Remaining excerpt replacement targets | 14 |
-| Unapproved path-level budget increases | 113 |
+| Metric                                      | Actual |
+| ------------------------------------------- | -----: |
+| Numbered TypeScript/TSX files measured      |    391 |
+| Files reformatted                           |    240 |
+| Over-budget files before formatting         |    206 |
+| Over-budget files after formatting          |    171 |
+| Existing baseline entries before formatting |    206 |
+| Ratcheted baseline entries after formatting |    131 |
+| Selected complete-file candidates           |     68 |
+| Selected candidates still over budget       |     30 |
+| Remaining excerpt replacement targets       |     14 |
+| Unapproved path-level budget increases      |    113 |
 
 All 113 budget increases remain unapproved. The audit preserves the exact
 proposed ceiling separately from the non-increasing baseline; it intentionally

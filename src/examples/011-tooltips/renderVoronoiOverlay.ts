@@ -1,4 +1,8 @@
-import { bindCellPointers, indexedCells, type IndexedCell } from './cellPointers';
+import {
+  bindCellPointers,
+  indexedCells,
+  type IndexedCell,
+} from './cellPointers';
 import { margin } from './config';
 import type { Selection } from 'd3-selection';
 import type { PenguinRow } from './usePenguinsDataset';
@@ -22,7 +26,10 @@ export function renderVoronoiOverlay(
   options: RenderVoronoiOverlayOptions,
 ) {
   const { data, width, height, setHoveredIndex, showVoronoi } = options;
-  if (width <= margin.left + margin.right || height <= margin.top + margin.bottom) {
+  if (
+    width <= margin.left + margin.right ||
+    height <= margin.top + margin.bottom
+  ) {
     group.selectAll('path').remove();
     return;
   }
@@ -30,18 +37,23 @@ export function renderVoronoiOverlay(
 
   const node = group.node();
   if (!node) return;
-  const cells = indexedCells(data, i => voronoi.renderCell(i));
+  const cells = indexedCells(data, (i) => voronoi.renderCell(i));
   const paths = group
     .selectAll<SVGPathElement, IndexedCell<PenguinRow>>('path')
-    .data(cells, d => d.index)
+    .data(cells, (d) => d.index)
     .join('path')
-    .attr('d', d => d.path)
+    .attr('d', (d) => d.path)
     .attr('fill', 'none')
     .attr('stroke', showVoronoi ? 'black' : 'none')
     .attr('stroke-width', 1)
     .attr('pointer-events', 'all');
 
-  return bindCellPointers(paths, node, (_event, cell) => {
+  return bindCellPointers(
+    paths,
+    node,
+    (_event, cell) => {
       setHoveredIndex(cell.index);
-  }, () => setHoveredIndex(null));
+    },
+    () => setHoveredIndex(null),
+  );
 }

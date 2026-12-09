@@ -29,12 +29,18 @@ export function useScales({
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
     if (!data?.length) return null;
-    const valid = data.filter(d =>
-      Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)));
+    const valid = data.filter(
+      (d) => Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)),
+    );
     const [xMin, xMax] = extent(valid, xValue);
     const [yMin, yMax] = extent(valid, yValue);
-    if (xMin === undefined || xMax === undefined ||
-        yMin === undefined || yMax === undefined) return null;
+    if (
+      xMin === undefined ||
+      xMax === undefined ||
+      yMin === undefined ||
+      yMax === undefined
+    )
+      return null;
     const xScale = scaleLinear()
       .domain([xMin, xMax])
       .range([margin.left, width - margin.right]);

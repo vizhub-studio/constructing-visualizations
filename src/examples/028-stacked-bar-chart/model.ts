@@ -32,4 +32,3 @@ export function religionPopulations(data: ReligionRow[]) {
 }
 
 export type Model = ReturnType<typeof religionPopulations>;
-
