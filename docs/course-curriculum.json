@@ -3,19 +3,19 @@
   "chapters": [
     {
       "id": 1,
-      "title": "Foundations"
+      "title": "Introduction"
     },
     {
       "id": 2,
-      "title": "Data Loading and Abstraction"
+      "title": "Loading and Transforming Data"
     },
     {
       "id": 3,
-      "title": "Marks and Channels"
+      "title": "Scatter Plots"
     },
     {
       "id": 4,
-      "title": "Interaction"
+      "title": "Interaction and Tooltips"
     },
     {
       "id": 5,
@@ -35,15 +35,15 @@
     },
     {
       "id": 9,
-      "title": "Geography"
+      "title": "Geographic Visualization"
     },
     {
       "id": 10,
-      "title": "Networks, Flows and Hierarchy"
+      "title": "Networks, Flows, and Hierarchies"
     },
     {
       "id": 11,
-      "title": "Color and Perception"
+      "title": "Color, Shape, and Perception"
     },
     {
       "id": 12,
@@ -51,7 +51,7 @@
     },
     {
       "id": 13,
-      "title": "Exploratory Applications"
+      "title": "Exploratory Visualization Systems"
     },
     {
       "id": 14,
