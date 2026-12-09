@@ -2,7 +2,14 @@ import type { Selection } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
 // Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
-import { fadedOpacity, transitionDuration } from './config';
+import { renderLegendTicks } from './renderLegendTicks';
+import {
+  fadedOpacity,
+  legendFontSize,
+  legendLabel,
+  legendLabelOffset,
+  transitionDuration,
+} from './legendConfig';
 
 export interface RenderColorLegendOptions {
   colorScale: ScaleOrdinal<string, string>;
@@ -10,32 +17,13 @@ export interface RenderColorLegendOptions {
   y: number;
   hoveredSpecies: string | null;
   setHoveredSpecies: (species: string | null) => void;
-  label: string;
-  labelOffset: number;
-  tickSpacing: number;
-  tickPadding: number;
-  dotRadius: number;
-  fontSize: number;
 }
 
 export function renderColorLegend(
   group: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderColorLegendOptions,
 ) {
-  const {
-    colorScale,
-    x,
-    y,
-    hoveredSpecies,
-    setHoveredSpecies,
-    label,
-    labelOffset,
-    tickSpacing,
-    tickPadding,
-    dotRadius,
-    fontSize,
-  } = options;
-
+  const { colorScale, x, y, hoveredSpecies, setHoveredSpecies } = options;
   const legend = group.attr('transform', `translate(${x}, ${y})`);
 
   legend
@@ -44,44 +32,14 @@ export function renderColorLegend(
     .join('text')
     .attr('class', 'color-legend-label')
     .attr('x', 0)
-    .attr('y', labelOffset)
-    .attr('font-size', fontSize)
+    .attr('y', legendLabelOffset)
+    .attr('font-size', legendFontSize)
     .attr('font-family', 'sans-serif')
-    .text(label);
-
-  // Each legend tick is a color swatch plus its species name. Hovering a tick
-  // sets the hovered species, which every layer derives its appearance from.
-  const ticks = legend
-    .selectAll<SVGGElement, string>('g.tick')
-    .data(colorScale.domain())
-    .join((enter) => {
-      const tick = enter.append('g').attr('class', 'tick');
-      tick.append('circle');
-      tick.append('text');
-      return tick;
-    })
-    .attr('transform', (_d, i) => `translate(0, ${i * tickSpacing})`)
-    .style('cursor', 'pointer')
-    .style('user-select', 'none')
-    .on('mouseover', (_event, d) => setHoveredSpecies(d))
-    .on('mouseout', () => setHoveredSpecies(null));
-
-  ticks
-    .select('circle')
-    .attr('r', dotRadius)
-    .attr('fill', (d) => colorScale(d));
-
-  ticks
-    .select('text')
-    .attr('x', tickPadding)
-    .attr('dy', '0.32em')
-    .attr('font-size', fontSize)
-    .attr('font-family', 'sans-serif')
-    .text((d) => d);
+    .text(legendLabel);
 
   // Fade the ticks that do not match the hovered species. A D3 transition
   // animates the opacity so the highlight change feels smooth.
-  ticks
+  renderLegendTicks(legend, colorScale, setHoveredSpecies)
     .transition()
     .duration(transitionDuration)
     .style('opacity', (d) =>
