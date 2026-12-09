@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { max } from 'd3-array';
 import { scaleBand, scaleLinear } from 'd3-scale';
 import type { ScaleBand, ScaleLinear } from 'd3-scale';
-import { barPadding, type SpeciesDatum } from './config';
+import { barPadding } from './config';
+import type { SpeciesDatum } from './speciesDatum';
 import type { Margin } from './margin';
 
 export interface UseBarScalesOptions {
@@ -28,7 +29,6 @@ export function useBarScales({
   yValue,
 }: UseBarScalesOptions): BarScales | null {
   return useMemo(() => {
-    // No data yet, so no scales can be constructed.
     if (!data) return null;
 
     // A band scale places one equally wide slot per species, with padding
