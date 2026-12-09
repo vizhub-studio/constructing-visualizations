@@ -4,65 +4,46 @@ import { renderColorLegend } from './renderColorLegend';
 import { useData } from './DataContext';
 import { useInteraction } from './InteractionContext';
 import {
-  colorLegendDotRadius,
-  colorLegendFontSize,
-  colorLegendHeight,
-  colorLegendLabel,
-  colorLegendLabelWidth,
-  colorLegendTickPadding,
-  colorLegendTickSpacing,
-} from './config';
+  legendFontSize,
+  legendHeight,
+  legendLabel,
+  legendTicksTransform,
+  legendWidth,
+} from './legendConfig';
 
-// The legend is its own small SVG so it can live in the header next to the
-// encoding menus, outside the main chart SVG. It reads the color scale and the
-// hover state from context and owns a local ref for the D3-rendered ticks.
+// A small SVG of its own, so the legend can sit in the header next to the
+// menus. The color scale and the hover state come from context.
 export function ColorLegend() {
   const { colorScale } = useData();
   const { hoveredSpecies, setHoveredSpecies } = useInteraction();
-  const groupRef = useRef<SVGGElement>(null);
+  const ref = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group || !colorScale) return;
-
-    renderColorLegend(select(group), {
-      colorScale,
-      hoveredSpecies,
-      setHoveredSpecies,
-      tickSpacing: colorLegendTickSpacing,
-      tickPadding: colorLegendTickPadding,
-      dotRadius: colorLegendDotRadius,
-      fontSize: colorLegendFontSize,
-    });
+    if (!ref.current || !colorScale) return;
+    const hover = { hoveredSpecies, setHoveredSpecies };
+    renderColorLegend(select(ref.current), { colorScale, ...hover });
   }, [colorScale, hoveredSpecies, setHoveredSpecies]);
 
   if (!colorScale) return null;
 
-  const width =
-    colorLegendLabelWidth + colorScale.domain().length * colorLegendTickSpacing;
-
   return (
     <svg
       className="overflow-visible"
-      width={width}
-      height={colorLegendHeight}
+      width={legendWidth(colorScale.domain().length)}
+      height={legendHeight}
       role="img"
       aria-label="Color legend showing the penguin species"
     >
       <text
         x={0}
-        y={colorLegendHeight / 2}
+        y={legendHeight / 2}
         dy="0.32em"
-        fontSize={colorLegendFontSize}
+        fontSize={legendFontSize}
         className="fill-gray-700"
       >
-        {colorLegendLabel}
+        {legendLabel}
       </text>
-      <g
-        ref={groupRef}
-        className="color-legend"
-        transform={`translate(${colorLegendLabelWidth}, ${colorLegendHeight / 2})`}
-      />
+      <g ref={ref} className="color-legend" transform={legendTicksTransform} />
     </svg>
   );
 }

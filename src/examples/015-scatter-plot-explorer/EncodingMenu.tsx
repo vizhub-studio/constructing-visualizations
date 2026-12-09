@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import type { NumericColumn } from './config';
+import type { NumericColumn } from './columns';
 
 export interface EncodingMenuProps {
   label: string;
@@ -25,7 +25,8 @@ export function EncodingMenu({
     <label className="flex flex-col gap-1 text-sm text-gray-700">
       {label}
       <select
-        className="border border-gray-300 rounded px-2 py-1 text-sm text-gray-900 bg-white"
+        className="border border-gray-300 rounded px-2 py-1 text-sm
+          text-gray-900 bg-white"
         value={value}
         onChange={handleChange}
       >

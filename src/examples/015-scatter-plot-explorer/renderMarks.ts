@@ -1,45 +1,27 @@
 import type { Selection } from 'd3-selection';
-import type { ScaleLinear, ScaleOrdinal } from 'd3-scale';
+import type { ScaleOrdinal } from 'd3-scale';
 // Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import type { PenguinRow } from './usePenguinsDataset';
+import type { Placement } from './voronoiCells';
+import { markOpacityFor, markRadiusFor, type Hover } from './markAppearance';
 import {
   circleDuration,
   circleStaggerMaxDelay,
-  fadedOpacity,
-  hoveredMarkRadius,
-  markRadius,
+  colorValue,
   transitionDuration,
 } from './config';
 
-export interface RenderMarksOptions {
+export interface RenderMarksOptions extends Placement, Hover {
   data: PenguinRow[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
   colorScale: ScaleOrdinal<string, string>;
-  xValue: (row: PenguinRow) => number;
-  yValue: (row: PenguinRow) => number;
-  colorValue: (row: PenguinRow) => string;
-  hoveredSpecies: string | null;
-  hoveredIndex: number | null;
 }
 
 export function renderMarks(
   marks: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderMarksOptions,
 ) {
-  const {
-    data,
-    xScale,
-    yScale,
-    colorScale,
-    xValue,
-    yValue,
-    colorValue,
-    hoveredSpecies,
-    hoveredIndex,
-  } = options;
-
+  const { data, xScale, yScale, colorScale, xValue, yValue } = options;
   // Spread a fixed maximum delay across the marks so they cascade into their
   // new positions instead of all moving at once.
   const delayPerItem = circleStaggerMaxDelay / Math.max(data.length, 1);
@@ -60,17 +42,9 @@ export function renderMarks(
     .attr('cx', (d) => xScale(xValue(d)))
     .attr('cy', (d) => yScale(yValue(d)));
 
-  // Radius and opacity respond immediately to hovering: the hovered mark grows
-  // and everything else fades. A species hovered in the legend fades the marks
-  // of the other species.
   circles
     .transition('appearance')
     .duration(transitionDuration)
-    .attr('r', (_d, i) => (i === hoveredIndex ? hoveredMarkRadius : markRadius))
-    .style('opacity', (d, i) => {
-      if (hoveredSpecies !== null && colorValue(d) !== hoveredSpecies)
-        return fadedOpacity;
-      if (hoveredIndex !== null && i !== hoveredIndex) return fadedOpacity;
-      return 1;
-    });
+    .attr('r', (_d, i) => markRadiusFor(i, options))
+    .style('opacity', (d, i) => markOpacityFor(d, i, options));
 }

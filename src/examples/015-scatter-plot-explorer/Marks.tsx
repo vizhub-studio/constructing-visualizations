@@ -1,44 +1,37 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
 import { renderMarks } from './renderMarks';
 import { useData } from './DataContext';
 import { useInteraction } from './InteractionContext';
-import { colorValue } from './config';
 import type { PenguinRow } from './usePenguinsDataset';
+import type { Scales } from './useScales';
 
-export interface MarksProps {
+interface Props {
   data: PenguinRow[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
+  scales: Scales;
 }
 
 // The marks read their color scale and all interaction state from context, so
 // the only props they need are the rows and the scales that position them.
-export function Marks({ data, xScale, yScale }: MarksProps) {
+export function Marks({ data, scales }: Props) {
   const { colorScale } = useData();
   const { xColumn, yColumn, hoveredSpecies, hoveredIndex } = useInteraction();
-  const groupRef = useRef<SVGGElement>(null);
+  const ref = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group || !colorScale) return;
-
-    renderMarks(select(group), {
+    if (!ref.current || !colorScale) return;
+    renderMarks(select(ref.current), {
       data,
-      xScale,
-      yScale,
+      ...scales,
       colorScale,
       xValue: xColumn.accessor,
       yValue: yColumn.accessor,
-      colorValue,
       hoveredSpecies,
       hoveredIndex,
     });
   }, [
     data,
-    xScale,
-    yScale,
+    scales,
     colorScale,
     xColumn,
     yColumn,
@@ -46,5 +39,5 @@ export function Marks({ data, xScale, yScale }: MarksProps) {
     hoveredIndex,
   ]);
 
-  return <g ref={groupRef} className="marks" />;
+  return <g ref={ref} className="marks" />;
 }
