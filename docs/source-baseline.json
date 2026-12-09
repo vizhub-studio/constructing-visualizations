@@ -311,6 +311,10 @@
     50,
     84
   ],
+  "src/examples/021-small-multiples-histograms/usePenguinsDataset.ts": [
+    50,
+    84
+  ],
   "src/examples/021-small-multiples-histograms/Histogram.tsx": [
     97,
     80
@@ -383,25 +387,13 @@
     56,
     80
   ],
-  "src/examples/027-grouped-bar-chart/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
   "src/examples/028-stacked-bar-chart/StackedBarChart.tsx": [
     88,
     120
   ],
-  "src/examples/028-stacked-bar-chart/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
   "src/examples/029-normalized-stacked-bar-chart/NormalizedStackedBarChart.tsx": [
     89,
     120
-  ],
-  "src/examples/029-normalized-stacked-bar-chart/usePenguinsDataset.ts": [
-    50,
-    84
   ],
   "src/examples/030-simple-line-chart/SimpleLineChart.tsx": [
     78,
