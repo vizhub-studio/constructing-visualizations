@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { csv } from 'd3-fetch';
-import { parseMeasurement } from './parseMeasurement';
+import { parsePenguinRow } from './parsePenguinRow';
 
 export interface PenguinRow {
   species: string;
@@ -13,7 +13,8 @@ export interface PenguinRow {
   year: string;
 }
 
-const DATA_URL = `${import.meta.env.BASE_URL}datasets/palmer-penguins/penguins.csv`;
+const DATA_URL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
 export function usePenguinsDataset() {
   const [data, setData] = useState<PenguinRow[] | null>(null);
@@ -22,15 +23,7 @@ export function usePenguinsDataset() {
   useEffect(() => {
     let cancelled = false;
 
-    csv<PenguinRow>(DATA_URL, (rawRow) => {
-      // Mutate the row in place and return it, rather than minting new objects.
-      const row = rawRow as unknown as PenguinRow;
-      row.bill_length_mm = parseMeasurement(rawRow.bill_length_mm);
-      row.bill_depth_mm = parseMeasurement(rawRow.bill_depth_mm);
-      row.flipper_length_mm = parseMeasurement(rawRow.flipper_length_mm);
-      row.body_mass_g = parseMeasurement(rawRow.body_mass_g);
-      return row;
-    })
+    csv<PenguinRow>(DATA_URL, parsePenguinRow)
       .then((rows) => {
         if (cancelled) return;
         setData(rows);

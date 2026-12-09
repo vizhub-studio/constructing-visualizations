@@ -61,9 +61,8 @@ export function ScatterPlotAndBarChart() {
         />
       </header>
 
-      <DataStatus data={data} error={error} />
-
-      <div className="flex flex-1 min-h-0 flex-col lg:flex-row">
+      <div className="relative flex flex-1 min-h-0 flex-col lg:flex-row">
+        <DataStatus data={data} error={error} />
         <ScatterPlot
           data={data}
           colorScale={colorScale}

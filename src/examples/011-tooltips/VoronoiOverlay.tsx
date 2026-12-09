@@ -17,8 +17,12 @@ export function VoronoiOverlay(props: Props) {
   const { data, scales, width, height, setHoveredIndex, showVoronoi } = props;
   const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    if (!ref.current || !data || !scales) return;
-    renderVoronoiOverlay(select(ref.current), {
+    if (!ref.current) return;
+    if (!data || !scales) {
+      select(ref.current).selectAll('path').remove();
+      return;
+    }
+    return renderVoronoiOverlay(select(ref.current), {
       data,
       ...scales,
       width,

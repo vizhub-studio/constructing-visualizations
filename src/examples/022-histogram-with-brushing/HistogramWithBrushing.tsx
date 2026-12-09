@@ -8,7 +8,11 @@ export function HistogramWithBrushing() {
   const { data, error } = usePenguinsDataset();
   const { filters, filteredData, change, clear } = useFilters(data);
   if (error || !data?.length || !filteredData) {
-    return <DataStatus data={data} error={error} />;
+    return (
+      <div className="relative h-full w-full">
+        <DataStatus data={data} error={error} />
+      </div>
+    );
   }
   const attribute = attributes[0];
   return (

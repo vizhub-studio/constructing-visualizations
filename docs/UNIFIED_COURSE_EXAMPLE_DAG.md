@@ -28,12 +28,14 @@ flowchart TD
     A007["007 Basic Scatter Plot"]
     A008["008 Scatter Plot"]
     A025["025 Labeled Marks and Channels"]
+    A050["050 Species Scatter Plot"]
   end
   subgraph G4["4. Interaction"]
     A009["009 Clickable Circles"]
     A010["010 Hovering"]
     A011["011 Tooltips"]
     A012["012 Vanilla Tooltips"]
+    A051["051 Accessible Scatter Plot"]
   end
   subgraph G5["5. Aggregation and Coordinated Views"]
     A013["013 Interactive Color Legend"]
@@ -135,12 +137,15 @@ flowchart TD
   A006 --> A007
   A007 --> A008
   A008 --> A025
+  A008 --> A050
+  A025 --> A050
   A002 --> A025
   A003 --> A025
   A008 --> A009
   A009 --> A010
   A010 --> A011
   A011 --> A012
+  A012 --> A051
   A010 --> A013
   A008 --> A013
   A013 --> A014
@@ -273,12 +278,16 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [x] **A008 — Scatter Plot** — Merged. Prerequisites: `A007`.
 - [x] **A025 — Labeled Marks and Channels** — Cleanup PR merged; enlarged marks and HCL hues in #109. Prerequisites: `A008`, `A002`, `A003`.
 
+- [ ] **A050 — Species Scatter Plot** — Source proposed in F04; runtime and publication pending. Prerequisites: `A008`, `A025`.
+
 ### 4. Interaction
 
 - [x] **A009 — Clickable Circles** — Merged. Prerequisites: `A008`.
 - [x] **A010 — Hovering** — Merged. Prerequisites: `A009`.
 - [x] **A011 — Tooltips** — Merged. Prerequisites: `A010`.
 - [x] **A012 — Vanilla Tooltips** — Merged. Prerequisites: `A011`.
+
+- [ ] **A051 — Accessible Scatter Plot** — Source proposed in F06; runtime and publication pending. Prerequisites: `A012`.
 
 ### 5. Aggregation and Coordinated Views
 

@@ -9,6 +9,7 @@ const examples = readdirSync(dir).filter((name) => /^\d{3}-/.test(name));
 const loaderFiles = [
   'usePenguinsDataset.ts',
   'parseMeasurement.ts',
+  'parsePenguinRow.ts',
   'DataStatus.tsx',
 ];
 

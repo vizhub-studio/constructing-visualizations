@@ -15,7 +15,11 @@ export function CrossfilteringRecordsTable() {
     [data],
   );
   if (error || !data?.length || !filteredData) {
-    return <DataStatus data={data} error={error} />;
+    return (
+      <div className="relative h-full w-full">
+        <DataStatus data={data} error={error} />
+      </div>
+    );
   }
   return (
     <main className="w-full h-full flex flex-col p-3 gap-2 overflow-hidden">

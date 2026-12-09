@@ -15,7 +15,7 @@ export function SmallMultiplesHistograms() {
 
   if (error || !data?.length || prepared === null) {
     return (
-      <div className="flex h-full w-full items-center justify-center">
+      <div className="relative flex h-full w-full items-center justify-center">
         <DataStatus data={data} error={error} />
       </div>
     );
