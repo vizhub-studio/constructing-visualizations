@@ -1,130 +1,58 @@
 {
-  "src/examples/006-loading-and-summarizing-data/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
-  "src/examples/007-scatterplot-basic/usePenguinsDataset.ts": [
-    50,
-    84
+  "src/examples/007-scatterplot-basic/useScales.ts": [
+    59,
+    80
   ],
   "src/examples/008-scatter-plot/margin.ts": [
     50,
     83
   ],
-  "src/examples/008-scatter-plot/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
   "src/examples/008-scatter-plot/useScales.ts": [
-    53,
+    65,
     80
   ],
-  "src/examples/011-tooltips/usePenguinsDataset.ts": [
-    50,
-    84
+  "src/examples/011-tooltips/cellPointers.ts": [
+    57,
+    80
+  ],
+  "src/examples/011-tooltips/renderVoronoiOverlay.ts": [
+    59,
+    80
   ],
   "src/examples/011-tooltips/useScales.ts": [
-    53,
+    65,
     80
   ],
-  "src/examples/012-vanilla-tooltips/usePenguinsDataset.ts": [
-    50,
-    84
+  "src/examples/012-vanilla-tooltips/cellPointers.ts": [
+    57,
+    80
+  ],
+  "src/examples/012-vanilla-tooltips/renderVoronoiOverlay.ts": [
+    65,
+    80
   ],
   "src/examples/012-vanilla-tooltips/useScales.ts": [
-    53,
+    65,
     80
-  ],
-  "src/examples/013-interactive-color-legend/ColorLegend.tsx": [
-    51,
-    80
-  ],
-  "src/examples/013-interactive-color-legend/InteractiveColorLegend.tsx": [
-    75,
-    133
-  ],
-  "src/examples/013-interactive-color-legend/Labels.tsx": [
-    53,
-    94
-  ],
-  "src/examples/013-interactive-color-legend/renderColorLegend.ts": [
-    88,
-    80
-  ],
-  "src/examples/013-interactive-color-legend/usePenguinsDataset.ts": [
-    50,
-    84
   ],
   "src/examples/013-interactive-color-legend/useScales.ts": [
-    53,
+    65,
     80
-  ],
-  "src/examples/014-scatter-plot-with-menus/EncodingMenu.tsx": [
-    50,
-    91
-  ],
-  "src/examples/014-scatter-plot-with-menus/Labels.tsx": [
-    53,
-    94
-  ],
-  "src/examples/014-scatter-plot-with-menus/ScatterPlotWithMenus.tsx": [
-    83,
-    127
-  ],
-  "src/examples/014-scatter-plot-with-menus/usePenguinsDataset.ts": [
-    50,
-    84
   ],
   "src/examples/014-scatter-plot-with-menus/useScales.ts": [
-    53,
+    65,
     80
   ],
-  "src/examples/015-scatter-plot-explorer/ColorLegend.tsx": [
-    67,
-    83
-  ],
-  "src/examples/015-scatter-plot-explorer/config.ts": [
-    67,
+  "src/examples/015-scatter-plot-explorer/cellPointers.ts": [
+    57,
     80
-  ],
-  "src/examples/015-scatter-plot-explorer/EncodingMenu.tsx": [
-    50,
-    91
-  ],
-  "src/examples/015-scatter-plot-explorer/Explorer.tsx": [
-    78,
-    147
-  ],
-  "src/examples/015-scatter-plot-explorer/Labels.tsx": [
-    55,
-    94
-  ],
-  "src/examples/015-scatter-plot-explorer/renderColorLegend.ts": [
-    68,
-    80
-  ],
-  "src/examples/015-scatter-plot-explorer/renderMarks.ts": [
-    75,
-    80
-  ],
-  "src/examples/015-scatter-plot-explorer/renderVoronoiOverlay.ts": [
-    80,
-    80
-  ],
-  "src/examples/015-scatter-plot-explorer/Tooltip.tsx": [
-    50,
-    93
-  ],
-  "src/examples/015-scatter-plot-explorer/usePenguinsDataset.ts": [
-    50,
-    84
   ],
   "src/examples/015-scatter-plot-explorer/useScales.ts": [
-    53,
+    65,
     80
   ],
   "src/examples/016-species-bar-chart/config.ts": [
-    84,
+    88,
     80
   ],
   "src/examples/016-species-bar-chart/Labels.tsx": [
@@ -140,12 +68,8 @@
     80
   ],
   "src/examples/016-species-bar-chart/SpeciesBarChart.tsx": [
-    77,
+    86,
     95
-  ],
-  "src/examples/016-species-bar-chart/usePenguinsDataset.ts": [
-    50,
-    84
   ],
   "src/examples/017-scatter-plot-and-bar-chart/BarChartLabels.tsx": [
     53,
@@ -156,7 +80,7 @@
     80
   ],
   "src/examples/017-scatter-plot-and-bar-chart/config.ts": [
-    127,
+    143,
     80
   ],
   "src/examples/017-scatter-plot-and-bar-chart/EncodingMenu.tsx": [
@@ -168,32 +92,28 @@
     91
   ],
   "src/examples/017-scatter-plot-and-bar-chart/renderBars.ts": [
-    85,
+    87,
     80
   ],
   "src/examples/017-scatter-plot-and-bar-chart/renderMarks.ts": [
-    60,
+    73,
     80
   ],
   "src/examples/017-scatter-plot-and-bar-chart/ScatterLabels.tsx": [
-    54,
+    59,
     94
   ],
   "src/examples/017-scatter-plot-and-bar-chart/ScatterPlot.tsx": [
-    82,
+    92,
     124
   ],
   "src/examples/017-scatter-plot-and-bar-chart/ScatterPlotAndBarChart.tsx": [
-    67,
+    83,
     92
   ],
   "src/examples/017-scatter-plot-and-bar-chart/SpeciesBarChart.tsx": [
-    78,
+    88,
     87
-  ],
-  "src/examples/017-scatter-plot-and-bar-chart/usePenguinsDataset.ts": [
-    50,
-    84
   ],
   "src/examples/017-scatter-plot-and-bar-chart/useScatterScales.ts": [
     51,
@@ -211,12 +131,16 @@
     64,
     80
   ],
+  "src/examples/018-brush-scatter-to-bars/BrushOverlay.tsx": [
+    55,
+    80
+  ],
   "src/examples/018-brush-scatter-to-bars/BrushScatterToBars.tsx": [
-    100,
+    121,
     92
   ],
   "src/examples/018-brush-scatter-to-bars/config.ts": [
-    173,
+    189,
     80
   ],
   "src/examples/018-brush-scatter-to-bars/EncodingMenu.tsx": [
@@ -224,7 +148,7 @@
     91
   ],
   "src/examples/018-brush-scatter-to-bars/Marks.tsx": [
-    52,
+    61,
     80
   ],
   "src/examples/018-brush-scatter-to-bars/MeasureMenu.tsx": [
@@ -236,32 +160,28 @@
     81
   ],
   "src/examples/018-brush-scatter-to-bars/renderBrushOverlay.ts": [
-    94,
+    100,
     81
   ],
   "src/examples/018-brush-scatter-to-bars/renderMarks.ts": [
-    70,
+    76,
     80
   ],
   "src/examples/018-brush-scatter-to-bars/ScatterLabels.tsx": [
-    54,
+    59,
     94
   ],
   "src/examples/018-brush-scatter-to-bars/ScatterPlot.tsx": [
-    107,
+    122,
     157
   ],
   "src/examples/018-brush-scatter-to-bars/SpeciesBarChart.tsx": [
-    103,
+    109,
     180
   ],
   "src/examples/018-brush-scatter-to-bars/useBarScales.ts": [
     59,
     80
-  ],
-  "src/examples/018-brush-scatter-to-bars/usePenguinsDataset.ts": [
-    50,
-    84
   ],
   "src/examples/018-brush-scatter-to-bars/useScatterScales.ts": [
     51,
@@ -276,7 +196,7 @@
     91
   ],
   "src/examples/019-single-histogram/config.ts": [
-    117,
+    122,
     97
   ],
   "src/examples/019-single-histogram/Labels.tsx": [
@@ -284,7 +204,7 @@
     94
   ],
   "src/examples/019-single-histogram/renderAxes.ts": [
-    77,
+    79,
     81
   ],
   "src/examples/019-single-histogram/renderBars.ts": [
@@ -292,183 +212,331 @@
     80
   ],
   "src/examples/019-single-histogram/SingleHistogram.tsx": [
-    104,
+    119,
     92
   ],
   "src/examples/019-single-histogram/useHistogramBins.ts": [
     50,
     82
   ],
-  "src/examples/019-single-histogram/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
   "src/examples/020-basic-histogram/BasicHistogram.tsx": [
-    110,
+    136,
     102
   ],
-  "src/examples/020-basic-histogram/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
-  "src/examples/021-small-multiples-histograms/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
   "src/examples/021-small-multiples-histograms/Histogram.tsx": [
-    97,
+    118,
     80
   ],
   "src/examples/021-small-multiples-histograms/SmallMultiplesHistograms.tsx": [
-    100,
+    50,
     113
   ],
   "src/examples/022-histogram-with-brushing/Histogram.tsx": [
-    119,
+    196,
     94
   ],
   "src/examples/022-histogram-with-brushing/renderMarks.ts": [
-    54,
+    91,
     103
   ],
   "src/examples/022-histogram-with-brushing/transitions.ts": [
     50,
     90
   ],
-  "src/examples/022-histogram-with-brushing/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
   "src/examples/023-crossfiltered-histograms/CrossfilteredHistograms.tsx": [
     50,
     82
   ],
   "src/examples/023-crossfiltered-histograms/Histogram.tsx": [
-    119,
+    196,
     94
   ],
   "src/examples/023-crossfiltered-histograms/renderMarks.ts": [
-    54,
+    91,
     103
   ],
   "src/examples/023-crossfiltered-histograms/transitions.ts": [
     50,
     90
   ],
-  "src/examples/023-crossfiltered-histograms/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
   "src/examples/024-crossfiltering-records-table/CrossfilteringRecordsTable.tsx": [
-    50,
-    83
+    59,
+    80
   ],
   "src/examples/024-crossfiltering-records-table/Histogram.tsx": [
-    119,
+    196,
     94
   ],
+  "src/examples/024-crossfiltering-records-table/RecordsTable.tsx": [
+    51,
+    81
+  ],
   "src/examples/024-crossfiltering-records-table/renderMarks.ts": [
-    54,
+    91,
     103
   ],
   "src/examples/024-crossfiltering-records-table/transitions.ts": [
     50,
     90
   ],
-  "src/examples/024-crossfiltering-records-table/usePenguinsDataset.ts": [
-    50,
-    84
-  ],
   "src/examples/026-ranked-population-bar-chart/RankedPopulationBarChart.tsx": [
-    71,
+    115,
     113
   ],
   "src/examples/026-ranked-population-bar-chart/usePopulationDataset.ts": [
-    56,
+    76,
     80
   ],
+  "src/examples/027-grouped-bar-chart/GroupedBarPlot.tsx": [
+    51,
+    80
+  ],
+  "src/examples/027-grouped-bar-chart/useReligionDataset.ts": [
+    54,
+    80
+  ],
+  "src/examples/028-stacked-bar-chart/Labels.tsx": [
+    63,
+    114
+  ],
   "src/examples/028-stacked-bar-chart/StackedBarChart.tsx": [
-    88,
-    120
+    72,
+    83
+  ],
+  "src/examples/028-stacked-bar-chart/useReligionDataset.ts": [
+    54,
+    80
+  ],
+  "src/examples/029-normalized-stacked-bar-chart/Labels.tsx": [
+    63,
+    114
   ],
   "src/examples/029-normalized-stacked-bar-chart/NormalizedStackedBarChart.tsx": [
-    89,
-    120
+    72,
+    84
+  ],
+  "src/examples/029-normalized-stacked-bar-chart/useReligionDataset.ts": [
+    54,
+    80
+  ],
+  "src/examples/030-simple-line-chart/Labels.tsx": [
+    50,
+    86
   ],
   "src/examples/030-simple-line-chart/SimpleLineChart.tsx": [
     78,
-    94
+    80
+  ],
+  "src/examples/030-simple-line-chart/useMacroDataset.ts": [
+    53,
+    80
+  ],
+  "src/examples/031-multi-line-chart/Labels.tsx": [
+    50,
+    86
   ],
   "src/examples/031-multi-line-chart/MultiLineChart.tsx": [
     87,
-    94
+    80
+  ],
+  "src/examples/031-multi-line-chart/useMacroDataset.ts": [
+    53,
+    80
+  ],
+  "src/examples/032-stacked-area-and-streamgraph/Labels.tsx": [
+    50,
+    86
   ],
   "src/examples/032-stacked-area-and-streamgraph/StackedAreaAndStreamgraph.tsx": [
-    85,
-    96
+    119,
+    80
   ],
   "src/examples/032-stacked-area-and-streamgraph/useActivityDataset.ts": [
-    54,
+    75,
     86
   ],
   "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
-    50,
+    59,
     89
   ],
+  "src/examples/035-force-directed-network/network.ts": [
+    85,
+    80
+  ],
+  "src/examples/035-force-directed-network/renderNetwork.ts": [
+    51,
+    80
+  ],
   "src/examples/035-force-directed-network/starWarsNetwork.ts": [
-    60,
+    80,
+    80
+  ],
+  "src/examples/036-tree-of-world-countries/renderTree.ts": [
+    63,
     80
   ],
   "src/examples/036-tree-of-world-countries/TreeOfWorldCountries.tsx": [
-    61,
+    79,
     80
   ],
+  "src/examples/036-tree-of-world-countries/useHierarchyDataset.ts": [
+    55,
+    80
+  ],
+  "src/examples/037-treemap/population.ts": [
+    50,
+    89
+  ],
+  "src/examples/037-treemap/renderCells.ts": [
+    68,
+    80
+  ],
+  "src/examples/037-treemap/Treemap.tsx": [
+    73,
+    80
+  ],
+  "src/examples/037-treemap/treemapModel.ts": [
+    50,
+    94
+  ],
   "src/examples/038-scatterplot-matrix/countyIndicators.ts": [
-    140,
+    201,
     99
   ],
+  "src/examples/038-scatterplot-matrix/renderCells.ts": [
+    132,
+    80
+  ],
   "src/examples/038-scatterplot-matrix/ScatterplotMatrix.tsx": [
-    105,
+    92,
     264
   ],
   "src/examples/039-parallel-coordinates-with-brushing/openRouterModels.ts": [
-    111,
+    148,
     82
   ],
   "src/examples/039-parallel-coordinates-with-brushing/ParallelCoordinatesWithBrushing.tsx": [
-    121,
+    127,
     129
   ],
+  "src/examples/039-parallel-coordinates-with-brushing/useAxisBrushes.ts": [
+    127,
+    80
+  ],
+  "src/examples/040-coordinated-map-time-histogram/CoordinatedMapTimeHistogram.tsx": [
+    102,
+    80
+  ],
+  "src/examples/040-coordinated-map-time-histogram/MonthlyHistogram.tsx": [
+    86,
+    80
+  ],
+  "src/examples/040-coordinated-map-time-histogram/StateMap.tsx": [
+    82,
+    80
+  ],
   "src/examples/040-coordinated-map-time-histogram/useStormDataset.ts": [
-    56,
+    79,
     80
   ],
   "src/examples/041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip.tsx": [
-    114,
+    268,
     84
   ],
+  "src/examples/041-quantized-voronoi-tooltip/renderOverlay.ts": [
+    66,
+    80
+  ],
+  "src/examples/041-quantized-voronoi-tooltip/useMacroDataset.ts": [
+    53,
+    80
+  ],
   "src/examples/042-ranked-languages-by-census-population/languageCensus.ts": [
-    75,
+    104,
     80
   ],
   "src/examples/042-ranked-languages-by-census-population/RankedLanguagesByCensusPopulation.tsx": [
-    85,
+    182,
     90
   ],
   "src/examples/043-language-population-grouped-bars/groupedBars.ts": [
-    91,
+    140,
     87
   ],
   "src/examples/043-language-population-grouped-bars/LanguagePopulationGroupedBars.tsx": [
-    100,
+    227,
     118
   ],
   "src/examples/044-dendrogram/dendrogram.ts": [
-    57,
+    77,
     80
   ],
   "src/examples/044-dendrogram/Dendrogram.tsx": [
+    65,
+    144
+  ],
+  "src/examples/044-dendrogram/renderDendrogram.ts": [
+    67,
+    80
+  ],
+  "src/examples/045-circle-packing/CirclePacking.tsx": [
+    76,
+    80
+  ],
+  "src/examples/045-circle-packing/population.ts": [
     50,
-    142
+    89
+  ],
+  "src/examples/045-circle-packing/populationModel.ts": [
+    50,
+    97
+  ],
+  "src/examples/045-circle-packing/renderCircles.ts": [
+    58,
+    80
+  ],
+  "src/examples/046-interactive-star-wars-network/installHighlight.ts": [
+    66,
+    80
+  ],
+  "src/examples/046-interactive-star-wars-network/network.ts": [
+    52,
+    80
+  ],
+  "src/examples/046-interactive-star-wars-network/NetworkCredit.tsx": [
+    50,
+    84
+  ],
+  "src/examples/046-interactive-star-wars-network/renderNetwork.ts": [
+    51,
+    80
+  ],
+  "src/examples/047-color-scale-types/scales.ts": [
+    58,
+    80
+  ],
+  "src/examples/050-species-scatter-plot/margin.ts": [
+    50,
+    83
+  ],
+  "src/examples/050-species-scatter-plot/useScales.ts": [
+    52,
+    80
+  ],
+  "src/examples/051-accessible-scatter-plot/AccessibleLayers.tsx": [
+    69,
+    80
+  ],
+  "src/examples/051-accessible-scatter-plot/AccessibleScatterPlot.tsx": [
+    75,
+    80
+  ],
+  "src/examples/051-accessible-scatter-plot/margin.ts": [
+    50,
+    83
+  ],
+  "src/examples/051-accessible-scatter-plot/useScales.ts": [
+    52,
+    80
   ]
 }
