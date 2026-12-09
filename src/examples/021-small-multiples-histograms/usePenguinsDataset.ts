@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { csv } from 'd3-fetch';
+import { parsePenguinRow } from './parsePenguinRow';
 
 export interface PenguinRow {
   species: string;
@@ -21,15 +22,7 @@ export function usePenguinsDataset() {
   useEffect(() => {
     let cancelled = false;
 
-    csv<PenguinRow>(DATA_URL, (rawRow) => {
-      // Preserve every source row and field, converting numeric measurements.
-      const row = rawRow as unknown as PenguinRow;
-      row.bill_length_mm = +row.bill_length_mm;
-      row.bill_depth_mm = +row.bill_depth_mm;
-      row.flipper_length_mm = +row.flipper_length_mm;
-      row.body_mass_g = +row.body_mass_g;
-      return row;
-    })
+    csv<PenguinRow>(DATA_URL, parsePenguinRow)
       .then((rows) => {
         if (!cancelled) setData(rows);
       })
