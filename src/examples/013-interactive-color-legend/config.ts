@@ -9,8 +9,6 @@ export const colorValue = (row: PenguinRow) => row.species;
 // A small colorblind-friendly palette for the three penguin species.
 export const colorRange = ['#4E79A7', '#F28E2B', '#59A14F'];
 
-// Chart configuration. All tweakable values live here in one place so they
-// can be adjusted without hunting through the components and render functions.
 // The right margin is wide enough to hold the color legend.
 export const margin: Margin = { top: 60, right: 150, bottom: 60, left: 80 };
 export const title = 'Palmer Penguins';
@@ -20,18 +18,13 @@ export const yAxisLabel = 'Bill Depth (mm)';
 export const axisLabelFontSize = 14;
 export const xAxisLabelOffset = 40;
 export const yAxisLabelOffset = 40;
-
-// Marks configuration.
 export const markRadius = 3;
 
-// Interaction configuration shared by the marks and the color legend.
-export const fadedOpacity = 0.2;
-export const transitionDuration = 300;
-
-// Color legend configuration.
-export const colorLegendLabel = 'Species';
-export const colorLegendTickSpacing = 30;
-export const colorLegendTickPadding = 15;
-export const colorLegendLabelOffset = -24;
-export const colorLegendDotRadius = 7;
-export const colorLegendFontSize = 14;
+// Keep only the rows that can be placed: both measurements are present.
+export function filterRows(data: PenguinRow[] | null) {
+  return (
+    data?.filter(
+      (row) => Number.isFinite(xValue(row)) && Number.isFinite(yValue(row)),
+    ) ?? null
+  );
+}

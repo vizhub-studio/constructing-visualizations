@@ -1,58 +1,36 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleLinear } from 'd3-scale';
 import { renderVoronoiOverlay } from './renderVoronoiOverlay';
 import { useInteraction } from './InteractionContext';
-import { margin } from './config';
 import type { PenguinRow } from './usePenguinsDataset';
+import type { Scales } from './useScales';
 
-export interface VoronoiOverlayProps {
+interface Props {
   data: PenguinRow[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
+  scales: Scales;
   width: number;
   height: number;
 }
 
 // The overlay reads the active encodings, the tooltip setter, and the Voronoi
 // visibility from context, so it only needs the rows and geometry as props.
-export function VoronoiOverlay({
-  data,
-  xScale,
-  yScale,
-  width,
-  height,
-}: VoronoiOverlayProps) {
+export function VoronoiOverlay({ data, scales, width, height }: Props) {
   const { xColumn, yColumn, setTooltip, showVoronoi } = useInteraction();
-  const groupRef = useRef<SVGGElement>(null);
+  const ref = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    return renderVoronoiOverlay(select(group), {
+    if (!ref.current) return;
+    return renderVoronoiOverlay(select(ref.current), {
       data,
-      xScale,
-      yScale,
+      ...scales,
       xValue: xColumn.accessor,
       yValue: yColumn.accessor,
       width,
       height,
-      margin,
       setTooltip,
       showVoronoi,
     });
-  }, [
-    data,
-    xScale,
-    yScale,
-    xColumn,
-    yColumn,
-    width,
-    height,
-    setTooltip,
-    showVoronoi,
-  ]);
+  }, [data, scales, xColumn, yColumn, width, height, setTooltip, showVoronoi]);
 
-  return <g ref={groupRef} className="voronoi-overlay" />;
+  return <g ref={ref} className="voronoi-overlay" />;
 }

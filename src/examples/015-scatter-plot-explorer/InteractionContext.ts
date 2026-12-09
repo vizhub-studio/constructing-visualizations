@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
-import type { NumericColumn } from './config';
-import type { TooltipState } from './renderVoronoiOverlay';
+import type { NumericColumn } from './columns';
+import type { TooltipState } from './Tooltip';
 
 // The interaction context owns every piece of interaction state: which columns
 // are encoded on the axes, which species is hovered in the legend, the active

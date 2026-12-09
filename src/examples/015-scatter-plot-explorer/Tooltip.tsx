@@ -1,5 +1,13 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+
+// The tooltip's anchor point in viewport coordinates, plus the index of the
+// hovered row (so other layers can highlight it).
+export interface TooltipState {
+  x: number;
+  y: number;
+  index: number;
+}
 
 export interface TooltipProps {
   // Viewport (screen) coordinates of the point the tooltip is anchored to.
@@ -27,7 +35,8 @@ export function Tooltip({ x, y, children }: TooltipProps) {
         // Let pointer events fall through to the Voronoi overlay underneath.
         pointerEvents: 'none',
       }}
-      className="z-50 rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-lg"
+      className="z-50 rounded-md border border-gray-200 bg-white px-3 py-2
+        text-sm shadow-lg"
     >
       {children}
     </div>,

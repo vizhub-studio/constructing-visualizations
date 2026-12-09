@@ -1,51 +1,23 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleOrdinal } from 'd3-scale';
-import { renderColorLegend } from './renderColorLegend';
 import {
-  colorLegendDotRadius,
-  colorLegendFontSize,
-  colorLegendLabel,
-  colorLegendLabelOffset,
-  colorLegendTickPadding,
-  colorLegendTickSpacing,
-} from './config';
+  renderColorLegend,
+  type RenderColorLegendOptions,
+} from './renderColorLegend';
 
-export interface ColorLegendProps {
-  colorScale: ScaleOrdinal<string, string>;
-  x: number;
-  y: number;
-  hoveredSpecies: string | null;
-  setHoveredSpecies: (species: string | null) => void;
-}
-
-export function ColorLegend({
-  colorScale,
-  x,
-  y,
-  hoveredSpecies,
-  setHoveredSpecies,
-}: ColorLegendProps) {
-  const groupRef = useRef<SVGGElement>(null);
-
+export function ColorLegend(props: RenderColorLegendOptions) {
+  const { colorScale, x, y, hoveredSpecies, setHoveredSpecies } = props;
+  const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderColorLegend(select(group), {
+    if (!ref.current) return;
+    renderColorLegend(select(ref.current), {
       colorScale,
       x,
       y,
       hoveredSpecies,
       setHoveredSpecies,
-      label: colorLegendLabel,
-      labelOffset: colorLegendLabelOffset,
-      tickSpacing: colorLegendTickSpacing,
-      tickPadding: colorLegendTickPadding,
-      dotRadius: colorLegendDotRadius,
-      fontSize: colorLegendFontSize,
     });
   }, [colorScale, x, y, hoveredSpecies, setHoveredSpecies]);
 
-  return <g ref={groupRef} className="color-legend" />;
+  return <g ref={ref} className="color-legend" />;
 }

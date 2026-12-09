@@ -1,31 +1,19 @@
-import type { Margin } from './margin';
 import {
-  axisLabelFontSize,
+  margin,
   title,
   titleFontSize,
+  axisLabelFontSize,
   xAxisLabelOffset,
   yAxisLabelOffset,
 } from './config';
 
-export interface LabelsProps {
-  width: number;
-  height: number;
-  margin: Margin;
-  xAxisLabel: string;
-  yAxisLabel: string;
-}
+type Size = { width: number; height: number };
+type Props = Size & { xAxisLabel: string; yAxisLabel: string };
 
-export function Labels({
-  width,
-  height,
-  margin,
-  xAxisLabel,
-  yAxisLabel,
-}: LabelsProps) {
-  // The centers of the plot area define where the axis labels are centered.
-  const plotCenterX = margin.left + (width - margin.left - margin.right) / 2;
-  const plotCenterY = margin.top + (height - margin.top - margin.bottom) / 2;
-
+export function Labels({ width, height, xAxisLabel, yAxisLabel }: Props) {
+  const plotCenterX = (margin.left + width - margin.right) / 2;
+  const plotCenterY = (margin.top + height - margin.bottom) / 2;
+  const labelX = margin.left - yAxisLabelOffset;
   return (
     <g className="labels">
       <text
@@ -48,7 +36,7 @@ export function Labels({
       </text>
       <text
         className="y-axis-label"
-        transform={`translate(${margin.left - yAxisLabelOffset}, ${plotCenterY}) rotate(-90)`}
+        transform={`translate(${labelX}, ${plotCenterY}) rotate(-90)`}
         textAnchor="middle"
         fontSize={axisLabelFontSize}
       >
