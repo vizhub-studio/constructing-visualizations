@@ -56,6 +56,8 @@ import { ColorSchemeGallery } from './048-color-scheme-gallery/ColorSchemeGaller
 
 import { ColorVisionSimulation } from './049-color-vision-simulation/ColorVisionSimulation';
 
+import { SpeciesScatterPlot } from './050-species-scatter-plot/SpeciesScatterPlot';
+
 export interface Example {
   id: string;
   name: string;
@@ -196,6 +198,7 @@ export const examples: Example[] = [
   { id: '47', name: 'D3 Color Scale Types', component: ColorScaleTypes },
   { id: '48', name: 'D3 Color Scheme Gallery', component: ColorSchemeGallery },
   { id: '49', name: 'Color Vision Deficiency Simulation', component: ColorVisionSimulation },
+  { id: '50', name: 'Species Scatter Plot', component: SpeciesScatterPlot },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

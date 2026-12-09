@@ -28,6 +28,7 @@ flowchart TD
     A007["007 Basic Scatter Plot"]
     A008["008 Scatter Plot"]
     A025["025 Labeled Marks and Channels"]
+    A050["050 Species Scatter Plot"]
   end
   subgraph G4["4. Interaction"]
     A009["009 Clickable Circles"]
@@ -135,6 +136,8 @@ flowchart TD
   A006 --> A007
   A007 --> A008
   A008 --> A025
+  A008 --> A050
+  A025 --> A050
   A002 --> A025
   A003 --> A025
   A008 --> A009
@@ -272,6 +275,8 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [x] **A007 — Basic Scatter Plot** — Merged. Prerequisites: `A005`, `A006`.
 - [x] **A008 — Scatter Plot** — Merged. Prerequisites: `A007`.
 - [x] **A025 — Labeled Marks and Channels** — Cleanup PR merged; enlarged marks and HCL hues in #109. Prerequisites: `A008`, `A002`, `A003`.
+
+- [ ] **A050 — Species Scatter Plot** — Source proposed in F04; runtime and publication pending. Prerequisites: `A008`, `A025`.
 
 ### 4. Interaction
 
