@@ -1,4 +1,5 @@
 import { Delaunay } from 'd3-delaunay';
+import { bindCellPointers, indexedCells, type IndexedCell } from './cellPointers';
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
 import type { PenguinRow } from './usePenguinsDataset';
@@ -46,6 +47,10 @@ export function renderVoronoiOverlay(
     showVoronoi,
   } = options;
 
+  if (width <= margin.left + margin.right || height <= margin.top + margin.bottom) {
+    group.selectAll('path').remove();
+    return;
+  }
   const delaunay = Delaunay.from(
     data,
     (d) => xScale(xValue(d)),
@@ -61,33 +66,26 @@ export function renderVoronoiOverlay(
     height - margin.bottom,
   ]);
 
-  group
-    .selectAll<SVGPathElement, PenguinRow>('path')
-    .data(data)
+  const node = group.node();
+  if (!node) return;
+  const cells = indexedCells(data, i => voronoi.renderCell(i));
+  const paths = group
+    .selectAll<SVGPathElement, IndexedCell<PenguinRow>>('path')
+    .data(cells, d => d.index)
     .join('path')
-    .attr('d', (_d, i) => voronoi.renderCell(i))
+    .attr('d', d => d.path)
     .attr('fill', 'none')
     .attr('stroke', showVoronoi ? 'black' : 'none')
     .attr('stroke-width', 1)
-    .attr('pointer-events', 'all')
-    .on('mouseover', (event, d) => {
-      // The mark's position is known in SVG coordinates. Convert it to
-      // viewport coordinates here, in D3, so React only ever has to render a
-      // fixed-position HTML element at (x, y).
+    .attr('pointer-events', 'all');
+
+  return bindCellPointers(paths, node, (event, cell) => {
       const svg = (event.currentTarget as SVGPathElement).ownerSVGElement;
       const screenCTM = svg?.getScreenCTM();
       if (!screenCTM) return;
-
       const anchor = new DOMPoint(
-        xScale(xValue(d)),
-        yScale(yValue(d)),
+        xScale(xValue(cell.row)), yScale(yValue(cell.row)),
       ).matrixTransform(screenCTM);
-
-      // d3 event listeners receive (event, datum) but not the index, so look
-      // the hovered row up to recover its position in the dataset.
-      setTooltip({ x: anchor.x, y: anchor.y, index: data.indexOf(d) });
-    })
-    .on('mouseout', () => {
-      setTooltip(null);
-    });
+      setTooltip({ x: anchor.x, y: anchor.y, index: cell.index });
+  }, () => setTooltip(null));
 }

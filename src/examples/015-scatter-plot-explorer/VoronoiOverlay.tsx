@@ -30,7 +30,7 @@ export function VoronoiOverlay({
     const group = groupRef.current;
     if (!group) return;
 
-    renderVoronoiOverlay(select(group), {
+    return renderVoronoiOverlay(select(group), {
       data,
       xScale,
       yScale,
