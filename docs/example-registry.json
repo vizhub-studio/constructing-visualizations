@@ -275,8 +275,8 @@
     "title": "Scatter Plot and Bar Chart",
     "directory": "src/examples/017-scatter-plot-and-bar-chart",
     "component": "ScatterPlotAndBarChart",
-    "chapter": 5,
-    "teachingOrder": 60,
+    "chapter": 6,
+    "teachingOrder": 10,
     "vizhub": {
       "id": "cv-017-scatter-plot-and-bar-chart",
       "url": "https://vizhub.com/viz/cv-017-scatter-plot-and-bar-chart",
@@ -293,8 +293,8 @@
     "title": "Brush Scatter to Bars",
     "directory": "src/examples/018-brush-scatter-to-bars",
     "component": "BrushScatterToBars",
-    "chapter": 5,
-    "teachingOrder": 70,
+    "chapter": 6,
+    "teachingOrder": 20,
     "vizhub": {
       "id": "cv-018-brush-scatter-to-bars",
       "url": "https://vizhub.com/viz/cv-018-brush-scatter-to-bars",
@@ -310,7 +310,7 @@
     "title": "Interactive Histogram",
     "directory": "src/examples/019-single-histogram",
     "component": "SingleHistogram",
-    "chapter": 6,
+    "chapter": 7,
     "teachingOrder": 20,
     "vizhub": {
       "id": "cv-019-single-histogram",
@@ -327,7 +327,7 @@
     "title": "Basic Histogram",
     "directory": "src/examples/020-basic-histogram",
     "component": "BasicHistogram",
-    "chapter": 6,
+    "chapter": 7,
     "teachingOrder": 10,
     "vizhub": {
       "id": "cv-020-basic-histogram",
@@ -344,7 +344,7 @@
     "title": "Small Multiples of Histograms",
     "directory": "src/examples/021-small-multiples-histograms",
     "component": "SmallMultiplesHistograms",
-    "chapter": 6,
+    "chapter": 7,
     "teachingOrder": 30,
     "vizhub": {
       "id": null,
@@ -361,7 +361,7 @@
     "title": "Histogram with Brushing",
     "directory": "src/examples/022-histogram-with-brushing",
     "component": "HistogramWithBrushing",
-    "chapter": 6,
+    "chapter": 7,
     "teachingOrder": 40,
     "vizhub": {
       "id": null,
@@ -378,7 +378,7 @@
     "title": "Crossfiltered Histograms",
     "directory": "src/examples/023-crossfiltered-histograms",
     "component": "CrossfilteredHistograms",
-    "chapter": 6,
+    "chapter": 7,
     "teachingOrder": 50,
     "vizhub": {
       "id": null,
@@ -396,7 +396,7 @@
     "title": "Matching Records Table",
     "directory": "src/examples/024-crossfiltering-records-table",
     "component": "CrossfilteringRecordsTable",
-    "chapter": 6,
+    "chapter": 7,
     "teachingOrder": 60,
     "vizhub": {
       "id": null,
@@ -432,8 +432,8 @@
     "title": "Ranked Population Bar Chart",
     "directory": "src/examples/026-ranked-population-bar-chart",
     "component": "RankedPopulationBarChart",
-    "chapter": 5,
-    "teachingOrder": 50,
+    "chapter": 8,
+    "teachingOrder": 10,
     "vizhub": {
       "id": null,
       "url": null,
@@ -449,8 +449,8 @@
     "title": "Grouped Bar Chart",
     "directory": "src/examples/027-grouped-bar-chart",
     "component": "GroupedBarChart",
-    "chapter": 7,
-    "teachingOrder": 10,
+    "chapter": 8,
+    "teachingOrder": 30,
     "vizhub": {
       "id": null,
       "url": null,
@@ -467,8 +467,8 @@
     "title": "Stacked Bar Chart",
     "directory": "src/examples/028-stacked-bar-chart",
     "component": "StackedBarChart",
-    "chapter": 7,
-    "teachingOrder": 20,
+    "chapter": 8,
+    "teachingOrder": 40,
     "vizhub": {
       "id": null,
       "url": null,
@@ -484,8 +484,8 @@
     "title": "Normalized Stacked Bar Chart",
     "directory": "src/examples/029-normalized-stacked-bar-chart",
     "component": "NormalizedStackedBarChart",
-    "chapter": 7,
-    "teachingOrder": 30,
+    "chapter": 8,
+    "teachingOrder": 50,
     "vizhub": {
       "id": null,
       "url": null,
@@ -501,8 +501,8 @@
     "title": "Simple Line Chart",
     "directory": "src/examples/030-simple-line-chart",
     "component": "SimpleLineChart",
-    "chapter": 7,
-    "teachingOrder": 40,
+    "chapter": 8,
+    "teachingOrder": 60,
     "vizhub": {
       "id": null,
       "url": null,
@@ -519,8 +519,8 @@
     "title": "Multiple-Line Chart",
     "directory": "src/examples/031-multi-line-chart",
     "component": "MultiLineChart",
-    "chapter": 7,
-    "teachingOrder": 50,
+    "chapter": 8,
+    "teachingOrder": 70,
     "vizhub": {
       "id": null,
       "url": null,
@@ -537,8 +537,8 @@
     "title": "Stacked Area and Streamgraph",
     "directory": "src/examples/032-stacked-area-and-streamgraph",
     "component": "StackedAreaAndStreamgraph",
-    "chapter": 7,
-    "teachingOrder": 70,
+    "chapter": 8,
+    "teachingOrder": 90,
     "vizhub": {
       "id": null,
       "url": null,
@@ -555,7 +555,7 @@
     "title": "Simple County Map",
     "directory": "src/examples/033-simple-county-map",
     "component": "SimpleCountyMap",
-    "chapter": 8,
+    "chapter": 9,
     "teachingOrder": 10,
     "vizhub": {
       "id": null,
@@ -572,7 +572,7 @@
     "title": "County Choropleth",
     "directory": "src/examples/034-county-choropleth",
     "component": "CountyChoropleth",
-    "chapter": 8,
+    "chapter": 9,
     "teachingOrder": 20,
     "vizhub": {
       "id": null,
@@ -590,7 +590,7 @@
     "title": "Force-Directed Network",
     "directory": "src/examples/035-force-directed-network",
     "component": "ForceDirectedNetwork",
-    "chapter": 9,
+    "chapter": 10,
     "teachingOrder": 10,
     "vizhub": {
       "id": null,
@@ -607,7 +607,7 @@
     "title": "Tree of World Countries",
     "directory": "src/examples/036-tree-of-world-countries",
     "component": "TreeOfWorldCountries",
-    "chapter": 9,
+    "chapter": 10,
     "teachingOrder": 90,
     "vizhub": {
       "id": null,
@@ -624,7 +624,7 @@
     "title": "Treemap",
     "directory": "src/examples/037-treemap",
     "component": "Treemap",
-    "chapter": 9,
+    "chapter": 10,
     "teachingOrder": 110,
     "vizhub": {
       "id": null,
@@ -641,7 +641,7 @@
     "title": "Scatterplot Matrix",
     "directory": "src/examples/038-scatterplot-matrix",
     "component": "ScatterplotMatrix",
-    "chapter": 12,
+    "chapter": 13,
     "teachingOrder": 10,
     "vizhub": {
       "id": null,
@@ -659,7 +659,7 @@
     "title": "Parallel Coordinates with Brushing",
     "directory": "src/examples/039-parallel-coordinates-with-brushing",
     "component": "ParallelCoordinatesWithBrushing",
-    "chapter": 12,
+    "chapter": 13,
     "teachingOrder": 20,
     "vizhub": {
       "id": null,
@@ -677,7 +677,7 @@
     "title": "Coordinated Map and Time Histogram",
     "directory": "src/examples/040-coordinated-map-time-histogram",
     "component": "CoordinatedMapTimeHistogram",
-    "chapter": 8,
+    "chapter": 9,
     "teachingOrder": 30,
     "vizhub": {
       "id": null,
@@ -695,8 +695,8 @@
     "title": "Quantized Voronoi Tooltip",
     "directory": "src/examples/041-quantized-voronoi-tooltip",
     "component": "QuantizedVoronoiTooltip",
-    "chapter": 7,
-    "teachingOrder": 60,
+    "chapter": 8,
+    "teachingOrder": 80,
     "vizhub": {
       "id": null,
       "url": null,
@@ -713,8 +713,8 @@
     "title": "Ranked Languages by Census Population",
     "directory": "src/examples/042-ranked-languages-by-census-population",
     "component": "RankedLanguagesByCensusPopulation",
-    "chapter": 5,
-    "teachingOrder": 80,
+    "chapter": 8,
+    "teachingOrder": 20,
     "vizhub": {
       "id": null,
       "url": null,
@@ -730,8 +730,8 @@
     "title": "Language Population Grouped Bars",
     "directory": "src/examples/043-language-population-grouped-bars",
     "component": "LanguagePopulationGroupedBars",
-    "chapter": 7,
-    "teachingOrder": 80,
+    "chapter": 8,
+    "teachingOrder": 100,
     "vizhub": {
       "id": null,
       "url": null,
@@ -748,7 +748,7 @@
     "title": "Dendrogram",
     "directory": "src/examples/044-dendrogram",
     "component": "Dendrogram",
-    "chapter": 9,
+    "chapter": 10,
     "teachingOrder": 100,
     "vizhub": {
       "id": null,
@@ -765,7 +765,7 @@
     "title": "Circle Packing",
     "directory": "src/examples/045-circle-packing",
     "component": "CirclePacking",
-    "chapter": 9,
+    "chapter": 10,
     "teachingOrder": 120,
     "vizhub": {
       "id": null,
@@ -782,7 +782,7 @@
     "title": "Interactive Star Wars Network",
     "directory": "src/examples/046-interactive-star-wars-network",
     "component": "InteractiveStarWarsNetwork",
-    "chapter": 9,
+    "chapter": 10,
     "teachingOrder": 20,
     "vizhub": {
       "id": null,
@@ -800,7 +800,7 @@
     "title": "D3 Color Scale Types",
     "directory": "src/examples/047-color-scale-types",
     "component": "ColorScaleTypes",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 11,
     "vizhub": {
       "id": null,
@@ -817,7 +817,7 @@
     "title": "D3 Color Scheme Gallery",
     "directory": "src/examples/048-color-scheme-gallery",
     "component": "ColorSchemeGallery",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 12,
     "vizhub": {
       "id": null,
@@ -834,7 +834,7 @@
     "title": "Color Vision Deficiency Simulation",
     "directory": "src/examples/049-color-vision-simulation",
     "component": "ColorVisionSimulation",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 13,
     "vizhub": {
       "id": null,
