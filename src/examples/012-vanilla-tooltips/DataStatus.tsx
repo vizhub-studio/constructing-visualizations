@@ -3,12 +3,19 @@ interface Props {
   error: string | null;
 }
 
-// Says why there is no chart yet: the request failed, is still loading, or
-// returned no records. It renders inside the chart's container, so the
-// container stays mounted and useDimensions can measure it from the start.
+// Keep the measured chart container mounted. The status sits above the
+// absolute SVG without intercepting pointer input or affecting its size.
 export function DataStatus({ data, error }: Props) {
-  if (error) return <p role="alert">{error}</p>;
-  if (!data) return <p role="status">Loading penguins…</p>;
-  if (!data.length) return <p role="status">No penguin records.</p>;
-  return null;
+  const message = error ?? (!data ? 'Loading penguins…' :
+    !data.length ? 'No penguin records.' : '');
+  if (!message) return null;
+
+  return (
+    <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none p-4">
+      <p role={error !== null ? 'alert' : 'status'}
+        className="bg-white text-gray-900 rounded p-2 text-center break-words">
+        {message}
+      </p>
+    </div>
+  );
 }
