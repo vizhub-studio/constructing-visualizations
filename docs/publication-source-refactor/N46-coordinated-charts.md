@@ -6,7 +6,7 @@ Part of the [publication source refactor](../PUBLICATION_SOURCE_REFACTOR.md) and
 
 ## Why now
 
-These six examples are chapter 5 of the book (Aggregation and Coordinated Views). The book prints complete files only, and chapters 1–4 now print the N44/N45 sources. Until 013–018 are split, chapter 5 cannot print them whole, and until N67 lands they teach an older loader than chapter 2 does.
+These six examples are chapters 5 and 6 of the book: 013–016 are chapter 5 (Legends, Menus, and Aggregation) and 017–018 are chapter 6 (Coordinated Views). The curriculum renumbered the course to match. The book prints complete files only, and chapters 1–4 now print the N44/N45 sources. Until 013–018 are split, chapter 5 cannot print them whole, and until N67 lands they teach an older loader than chapter 2 does.
 
 ## Audit (main at `24f17a6`, physical lines after Prettier)
 
@@ -64,6 +64,6 @@ Other findings:
 
 ## Out of scope
 
-- 026 (Ranked Population Bar Chart). The book places it in chapter 5, but N48 owns it. N48 lists `RankedPopulationBarChart.tsx` (71 then, 115 now); `usePopulationDataset.ts` (76) should be added to N48's targets. `rankCountries.ts` (25) already fits.
+- 026 (Ranked Population Bar Chart). The book places it in chapter 8 (Composition and Time), but N48 owns it. N48 lists `RankedPopulationBarChart.tsx` (71 then, 115 now); `usePopulationDataset.ts` (76) should be added to N48's targets. `rankCountries.ts` (25) already fits.
 - 019–024 (N47) and any 022–024 transition change (N14).
 - Visual redesign or new features; no manuscript changes.
