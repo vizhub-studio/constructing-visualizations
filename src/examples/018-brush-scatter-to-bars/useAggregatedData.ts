@@ -1,16 +1,13 @@
 import { useMemo } from 'react';
 import { rollup } from 'd3-array';
 import type { PenguinRow } from './usePenguinsDataset';
-import type { Measure, SpeciesDatum } from './config';
+import type { SpeciesDatum } from './speciesDatum';
+import type { Measure } from './measures';
 
-// Aggregate rows into one value per species. This is the `rows → group →
-// aggregate` half of the bar chart; the encoding half maps the resulting table
-// onto bars.
-//
-// The bar chart calls this twice: once with every row, to draw the faded
-// background, and once with the brushed rows, to draw the solid foreground. A
-// species that a subset happens to exclude is simply absent from the result;
-// the shared band scale still reserves its slot, so the other bars never move.
+// Aggregate the raw penguin rows into one value per species. This is the
+// `rows → group → aggregate` half of the bar chart; the encoding half maps the
+// resulting table onto bars. The same rows that feed the scatter plot feed this
+// transformation, so the two views stay projections of one dataset.
 export function useAggregatedData(
   data: PenguinRow[] | null,
   measure: Measure,

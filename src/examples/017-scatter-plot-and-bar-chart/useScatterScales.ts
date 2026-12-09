@@ -5,9 +5,7 @@ import type { ScaleLinear } from 'd3-scale';
 import type { PenguinRow } from './usePenguinsDataset';
 import type { Margin } from './margin';
 
-export interface Accessor {
-  (row: PenguinRow): number;
-}
+type Accessor = (row: PenguinRow) => number;
 
 export interface UseScatterScalesOptions {
   data: PenguinRow[] | null;

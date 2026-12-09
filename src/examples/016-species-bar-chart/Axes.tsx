@@ -1,28 +1,24 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleBand, ScaleLinear } from 'd3-scale';
 import { renderAxes } from './renderAxes';
+import type { Scales } from './useScales';
 import { margin } from './config';
 
-export interface AxesProps {
-  xScale: ScaleBand<string>;
-  yScale: ScaleLinear<number, number>;
+interface Props {
+  scales: Scales;
   height: number;
   yTickFormat: (value: number) => string;
 }
 
-export function Axes({ xScale, yScale, height, yTickFormat }: AxesProps) {
-  const groupRef = useRef<SVGGElement>(null);
-
+export function Axes({ scales, height, yTickFormat }: Props) {
+  const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderAxes(select(group), { xScale, yScale, yTickFormat });
-  }, [xScale, yScale, yTickFormat]);
+    if (ref.current)
+      renderAxes(select(ref.current), { ...scales, yTickFormat });
+  }, [scales, yTickFormat]);
 
   return (
-    <g ref={groupRef} className="axes">
+    <g ref={ref} className="axes">
       <g
         className="x-axis"
         transform={`translate(0, ${height - margin.bottom})`}

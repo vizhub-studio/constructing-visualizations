@@ -1,48 +1,20 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { ScaleLinear, ScaleOrdinal } from 'd3-scale';
-import { renderMarks } from './renderMarks';
-import { colorValue } from './config';
-import type { PenguinRow } from './usePenguinsDataset';
-
-export interface MarksProps {
-  data: PenguinRow[];
-  xScale: ScaleLinear<number, number>;
-  yScale: ScaleLinear<number, number>;
-  colorScale: ScaleOrdinal<string, string>;
-  xValue: (row: PenguinRow) => number;
-  yValue: (row: PenguinRow) => number;
-  hoveredSpecies: string | null;
-}
+import { renderMarks, type RenderMarksOptions } from './renderMarks';
 
 // React owns this container group; D3 fills it with the circles. The component
 // re-runs the render whenever the rows, scales, or hover state change.
-export function Marks({
-  data,
-  xScale,
-  yScale,
-  colorScale,
-  xValue,
-  yValue,
-  hoveredSpecies,
-}: MarksProps) {
-  const groupRef = useRef<SVGGElement>(null);
-
+export function Marks(props: RenderMarksOptions) {
+  const { data, xScale, yScale, colorScale, xValue, yValue } = props;
+  const { hoveredSpecies } = props;
+  const ref = useRef<SVGGElement>(null);
   useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-
-    renderMarks(select(group), {
-      data,
-      xScale,
-      yScale,
-      colorScale,
-      xValue,
-      yValue,
-      colorValue,
+    if (!ref.current) return;
+    renderMarks(select(ref.current), {
+      ...{ data, xScale, yScale, colorScale, xValue, yValue },
       hoveredSpecies,
     });
   }, [data, xScale, yScale, colorScale, xValue, yValue, hoveredSpecies]);
 
-  return <g ref={groupRef} className="marks" />;
+  return <g ref={ref} className="marks" />;
 }

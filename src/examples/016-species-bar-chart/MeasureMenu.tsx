@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import type { Measure } from './config';
+import type { Measure } from './measures';
 
 export interface MeasureMenuProps {
   value: string;
@@ -19,7 +19,8 @@ export function MeasureMenu({ value, onChange, options }: MeasureMenuProps) {
     <label className="flex flex-col gap-1 text-sm text-gray-700">
       Measure
       <select
-        className="border border-gray-300 rounded px-2 py-1 text-sm text-gray-900 bg-white"
+        className="border border-gray-300 rounded px-2 py-1 text-sm
+          text-gray-900 bg-white"
         value={value}
         onChange={handleChange}
       >

@@ -1,6 +1,6 @@
 # N46 — Legends, menus and coordinated charts
 
-**Status:** scoped, not started; no implementation or validation credit. **Target:** fresh main, non-stacked PR. **Ownership:** 013–018. **Predecessors / coordination:** N43, N44, N45 (merged); N67 (one penguin loader) first; N53 and N54 per the [December 5 board](../DEC05_MANUAL_COURSE_REVIEW.md).
+**Status:** implemented in two PRs: 013–015 (#169) and 016–018 (this one). **Target:** fresh main, non-stacked PR. **Ownership:** 013–018. **Predecessors / coordination:** N43, N44, N45 (merged); N67 (one penguin loader) first; N53 and N54 per the [December 5 board](../DEC05_MANUAL_COURSE_REVIEW.md).
 
 Part of the [publication source refactor](../PUBLICATION_SOURCE_REFACTOR.md) and [engineering execution DAG](../UNIFIED_COURSE_EXAMPLE_DAG.md#engineering-execution-dag).
 
@@ -46,6 +46,21 @@ Other findings:
 - Behavior unchanged: menu selections, aggregation measures, color domains, legend hover, Voronoi hover and tooltip, both coordinated views, rectangle inversion, filtered bar counts, clearing and reset on encoding change, throttle cleanup, resize and rapid interaction. Before/after screenshots at fixed viewports and states.
 - Existing tests kept; parity fixtures and identity tests added.
 - `npm run validate:examples`, `npm run lint`, `npm run build` and formatting pass; required CI green. Report file-level before/after measurements, the complete-file listing candidates for the book's chapter 5, and any check that was not run.
+
+## What was done
+
+- **013–015** (#169): 013 follows 008's layer pattern (`filterRows` in `config.ts`, a `scales` object, `useColoredScatter`, the legend split into `renderColorLegend` and `renderLegendTicks`). 014 and 015 split their configs, menus and hooks; 015 reuses 012's `Tooltip`, `toViewportPoint`, `cellPointers` and `useVoronoiToggle`.
+- **016:** `config.ts` is slim, with `measures.ts`, `formats.ts`, `useMeasureState.ts`, `MeasureHeader.tsx` and `MeasureMenu.tsx` beside it; `renderBars.ts` draws black bars (N53); the unused `useColorScale.ts` is deleted.
+- **017:** one `Labels.tsx` replaces `ScatterLabels`/`BarChartLabels`; `useScatterView.ts` and `useBarView.ts` hold each view's transformation; `highlight.ts`, `growBars.ts` and `speciesDatum.ts` are small shared helpers.
+- **018:** the brush is split into `brushPredicate.ts` (`DomainRect`, `createBrushPredicate`, `filterByBrush`), `brushProjection.ts`, `brushConfig.ts`, `renderBrushOverlay.ts` and `useBrushSelection.ts` (throttling, reset on encoding change), with `focus.ts` for the selected/unselected opacity. Every file shared with 017 is byte-identical.
+- 014–018 share 014's `columns.ts`, `filterRows.ts`, `EncodingMenu.tsx` and `useEncodingState.ts`; 016–018 share 016's `measures.ts`, `formats.ts`, `MeasureMenu.tsx` and `useMeasureState.ts`. `tests/unit/n46-coordinated-charts.test.mjs` keeps these copies identical.
+- `docs/source-baseline.json` lost the 016–018 entries that now fit.
+
+## Verification (016–018)
+
+- `npm run build`, `npm run test:unit` (211 pass), `npm run validate:source-readability`, ESLint on 016–018 and the new test, and Prettier all pass.
+- Rendered markup compared with main (production builds, 1200×800, attributes sorted, after transitions settle): identical for 016 (hover a bar, two measure changes), 017 (point and bar hover, measure and axis changes, V key) and 018 (two brushes, measure and axis changes, bar hover).
+- Not run: the Playwright browser specs, which cannot run in this environment.
 
 ## Out of scope
 

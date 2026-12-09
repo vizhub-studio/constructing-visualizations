@@ -1,21 +1,15 @@
 import type { ScaleOrdinal } from 'd3-scale';
 import { useDimensions } from './useDimensions';
-import { useAggregatedData } from './useAggregatedData';
-import { useBarScales } from './useBarScales';
+import { useBarView } from './useBarView';
 import { BackgroundBars } from './BackgroundBars';
 import { Bars } from './Bars';
 import { BarChartAxes } from './BarChartAxes';
-import { BarChartLabels } from './BarChartLabels';
-import {
-  barColorValue,
-  barXValue,
-  barYValue,
-  margin,
-  type Measure,
-} from './config';
+import { Labels } from './Labels';
+import { barChartTitle } from './config';
+import type { Measure } from './measures';
 import type { PenguinRow } from './usePenguinsDataset';
 
-export interface SpeciesBarChartProps {
+interface Props {
   data: PenguinRow[] | null;
   filteredData: PenguinRow[] | null;
   measure: Measure;
@@ -24,85 +18,32 @@ export interface SpeciesBarChartProps {
   onHoverSpecies: (species: string | null) => void;
 }
 
-// The derived view, drawn as two layers over one shared scale. The background
-// aggregates every row; the foreground aggregates the rows the brush selected.
-// Reading the solid bars against the faded ones answers "how does this subset
-// differ from the whole?", which is the question a coordinated selection is
-// usually asked.
-//
-// Both layers are measured against scales built from the *full* aggregation, so
-// the axis and every bar position hold still while the brush moves. A species
-// the selection excludes simply loses its solid bar; its band slot is still
-// there, because the slot comes from the whole dataset.
-export function SpeciesBarChart({
-  data,
-  filteredData,
-  measure,
-  colorScale,
-  hoveredSpecies,
-  onHoverSpecies,
-}: SpeciesBarChartProps) {
+// Two bar layers over one shared scale: every row faded in the background and
+// the brushed rows solid in front, so the bars show how the subset differs.
+export function SpeciesBarChart(props: Props) {
+  const { data, filteredData, measure, colorScale, ...hover } = props;
   const { ref: divRef, dimensions } = useDimensions();
-
-  const totalAggregated = useAggregatedData(data, measure);
-  const filteredAggregated = useAggregatedData(filteredData, measure);
-
-  const scales = useBarScales({
-    data: totalAggregated,
-    width: dimensions.width,
-    height: dimensions.height,
-    margin,
-    xValue: barXValue,
-    yValue: barYValue,
-  });
+  const { width, height } = dimensions;
+  const view = useBarView({ data, filteredData, ...dimensions, measure });
+  const { total, selected, scales, ariaLabel, text } = view;
+  const ready = total && selected && scales && colorScale;
+  const axes = { height, yTickFormat: measure.format };
 
   return (
     <div ref={divRef} className="relative flex-1 min-w-0 min-h-0">
       <svg
         className="absolute inset-0 w-full h-full"
         role="img"
-        aria-label={`Bar chart of Palmer Penguins showing ${measure.label} by species, with all penguins faded in the background and the brushed selection solid in the foreground`}
+        aria-label={ariaLabel}
       >
-        {totalAggregated &&
-          filteredAggregated &&
-          scales &&
-          colorScale &&
-          dimensions.width > 0 &&
-          dimensions.height > 0 && (
-            <>
-              <BackgroundBars
-                data={totalAggregated}
-                xScale={scales.xScale}
-                yScale={scales.yScale}
-                colorScale={colorScale}
-                xValue={barXValue}
-                yValue={barYValue}
-                colorValue={barColorValue}
-              />
-              <Bars
-                data={filteredAggregated}
-                xScale={scales.xScale}
-                yScale={scales.yScale}
-                colorScale={colorScale}
-                xValue={barXValue}
-                yValue={barYValue}
-                colorValue={barColorValue}
-                hoveredSpecies={hoveredSpecies}
-                onHoverSpecies={onHoverSpecies}
-              />
-              <BarChartAxes
-                xScale={scales.xScale}
-                yScale={scales.yScale}
-                height={dimensions.height}
-                yTickFormat={measure.format}
-              />
-              <BarChartLabels
-                width={dimensions.width}
-                height={dimensions.height}
-                yLabel={measure.label}
-              />
-            </>
-          )}
+        {ready && width > 0 && height > 0 && (
+          <>
+            <BackgroundBars data={total} {...{ ...scales, colorScale }} />
+            <Bars data={selected} {...{ ...scales, colorScale }} {...hover} />
+            <BarChartAxes scales={scales} {...axes} />
+            <Labels {...{ width, height }} title={barChartTitle} {...text} />
+          </>
+        )}
       </svg>
     </div>
   );

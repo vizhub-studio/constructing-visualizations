@@ -1,23 +1,23 @@
 import type { Selection } from 'd3-selection';
-import type { ScaleBand, ScaleLinear } from 'd3-scale';
 // Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
-import { barDuration, barStaggerMaxDelay, type SpeciesDatum } from './config';
+import type { Scales } from './useScales';
+import {
+  barDuration,
+  barStaggerMaxDelay,
+  xValue,
+  yValue,
+  type SpeciesDatum,
+} from './config';
 
-export interface RenderBarsOptions {
+export interface RenderBarsOptions extends Scales {
   data: SpeciesDatum[];
-  xScale: ScaleBand<string>;
-  yScale: ScaleLinear<number, number>;
-  xValue: (datum: SpeciesDatum) => string;
-  yValue: (datum: SpeciesDatum) => number;
 }
 
 export function renderBars(
   bars: Selection<SVGGElement, unknown, null, undefined>,
-  options: RenderBarsOptions,
+  { data, xScale, yScale }: RenderBarsOptions,
 ) {
-  const { data, xScale, yScale, xValue, yValue } = options;
-
   // Spread a small fixed delay across the bars so they grow in a gentle
   // cascade rather than all at once when the measure changes.
   const delayPerItem = barStaggerMaxDelay / Math.max(data.length, 1);
@@ -25,7 +25,7 @@ export function renderBars(
   // New bars start collapsed at the baseline so the transition can grow them.
   const baseline = yScale(0);
 
-  const rects = bars
+  bars
     .selectAll<SVGRectElement, SpeciesDatum>('rect')
     // Key the join by the x accessor so updating the measure moves the same
     // bars rather than replacing them.
@@ -38,9 +38,7 @@ export function renderBars(
         .attr('height', 0)
         .attr('width', xScale.bandwidth())
         .attr('fill', 'black'),
-    );
-
-  rects
+    )
     .transition('bars')
     .delay((_d, i) => i * delayPerItem)
     .duration(barDuration)

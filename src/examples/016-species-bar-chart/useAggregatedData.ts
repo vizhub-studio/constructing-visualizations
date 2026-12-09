@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { rollup } from 'd3-array';
 import type { PenguinRow } from './usePenguinsDataset';
-import type { Measure, SpeciesDatum } from './config';
+import type { SpeciesDatum } from './config';
+import type { Measure } from './measures';
 
 // Aggregate the raw penguin rows into one value per species. This is the
 // `rows → group → aggregate` half of the visualization; the encoding half
