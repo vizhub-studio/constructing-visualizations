@@ -863,5 +863,22 @@
       "A008",
       "A025"
     ]
+  },
+  {
+    "id": "051",
+    "title": "Accessible Scatter Plot",
+    "directory": "src/examples/051-accessible-scatter-plot",
+    "component": "AccessibleScatterPlot",
+    "chapter": 4,
+    "teachingOrder": 50,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A051",
+    "prerequisites": [
+      "A012"
+    ]
   }
 ]
