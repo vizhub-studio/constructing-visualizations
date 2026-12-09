@@ -31,15 +31,21 @@ export function useScales({
   return useMemo(() => {
     // No data yet, so no scales can be constructed.
     if (!data?.length) return null;
+    const valid = data.filter(d =>
+      Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)));
+    const [xMin, xMax] = extent(valid, xValue);
+    const [yMin, yMax] = extent(valid, yValue);
+    if (xMin === undefined || xMax === undefined ||
+        yMin === undefined || yMax === undefined) return null;
 
     return {
       // The domain maps data space, and the range maps to screen space.
       xScale: scaleLinear()
         // `extent` returns the min and max of the data for the domain.
-        .domain(extent(data, xValue) as [number, number])
+        .domain([xMin, xMax])
         .range([0, width]),
       yScale: scaleLinear()
-        .domain(extent(data, yValue) as [number, number])
+        .domain([yMin, yMax])
         // Flip the y range so that larger values appear higher on the screen.
         .range([height, 0]),
     };
