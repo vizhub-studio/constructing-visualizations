@@ -1,84 +1,48 @@
-import { useMemo, useState } from 'react';
-import { usePenguinsDataset } from './usePenguinsDataset';
-import { useAggregatedData } from './useAggregatedData';
 import { useDimensions } from './useDimensions';
-import { useScales } from './useScales';
+import { useMeasureState } from './useMeasureState';
+import { useSpeciesBars } from './useSpeciesBars';
+import { title, xAxisLabel } from './config';
+import { MeasureHeader } from './MeasureHeader';
+import { DataStatus } from './DataStatus';
 import { Bars } from './Bars';
 import { Axes } from './Axes';
 import { Labels } from './Labels';
-import { MeasureMenu } from './MeasureMenu';
-import {
-  defaultMeasureKey,
-  getMeasure,
-  margin,
-  measures,
-  title,
-  xValue,
-  yValue,
-} from './config';
-import { DataStatus } from './DataStatus';
 
 // The species bar chart: a measure menu over a responsive bar chart. It turns
 // the penguin rows into one bar per species, then lets the reader choose which
 // aggregate the bar heights encode (count, or the mean of a measurement).
 export function SpeciesBarChart() {
-  const { data, error } = usePenguinsDataset();
-  const [measureKey, setMeasureKey] = useState(defaultMeasureKey);
-  const measure = useMemo(() => getMeasure(measureKey), [measureKey]);
-  const aggregated = useAggregatedData(data, measure);
   const { ref: divRef, dimensions } = useDimensions();
-
-  const scales = useScales({
-    data: aggregated,
-    width: dimensions.width,
-    height: dimensions.height,
-    margin,
-    xValue,
-    yValue,
+  const { width, height } = dimensions;
+  const menu = useMeasureState();
+  const { measure } = menu;
+  const { data, error, aggregated, scales } = useSpeciesBars({
+    ...dimensions,
+    measure,
   });
+  const ariaLabel = `Bar chart of ${title} by species showing ${measure.label}`;
+  const format = measure.format;
 
   return (
     <div className="flex flex-col w-full h-full">
-      <header className="flex flex-wrap items-center gap-6 px-4 py-3 border-b border-gray-200">
-        <MeasureMenu
-          value={measureKey}
-          onChange={setMeasureKey}
-          options={measures}
-        />
-      </header>
-
+      <MeasureHeader {...menu} />
       <div ref={divRef} className="relative flex-1 min-h-0">
         <DataStatus data={data} error={error} />
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
-          aria-label={`Bar chart of ${title} by species showing ${measure.label}`}
+          aria-label={ariaLabel}
         >
-          {aggregated &&
-            scales &&
-            dimensions.width > 0 &&
-            dimensions.height > 0 && (
-              <>
-                <Bars
-                  data={aggregated}
-                  xScale={scales.xScale}
-                  yScale={scales.yScale}
-                  xValue={xValue}
-                  yValue={yValue}
-                />
-                <Axes
-                  xScale={scales.xScale}
-                  yScale={scales.yScale}
-                  height={dimensions.height}
-                  yTickFormat={measure.format}
-                />
-                <Labels
-                  width={dimensions.width}
-                  height={dimensions.height}
-                  measureLabel={measure.label}
-                />
-              </>
-            )}
+          {aggregated && scales && width > 0 && height > 0 && (
+            <>
+              <Bars data={aggregated} scales={scales} />
+              <Axes scales={scales} height={height} yTickFormat={format} />
+              <Labels
+                {...{ width, height, xAxisLabel }}
+                yAxisLabel={measure.label}
+              />
+            </>
+          )}
         </svg>
       </div>
     </div>
