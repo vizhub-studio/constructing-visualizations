@@ -6,10 +6,10 @@ import vm from 'node:vm';
 const dirs = ["006-loading-and-summarizing-data","007-scatterplot-basic","008-scatter-plot","011-tooltips","012-vanilla-tooltips","013-interactive-color-legend","014-scatter-plot-with-menus","015-scatter-plot-explorer","016-species-bar-chart","017-scatter-plot-and-bar-chart","018-brush-scatter-to-bars","019-single-histogram","020-basic-histogram","021-small-multiples-histograms","022-histogram-with-brushing","023-crossfiltered-histograms","024-crossfiltering-records-table","027-grouped-bar-chart","028-stacked-bar-chart","029-normalized-stacked-bar-chart"];
 for (const dir of dirs) test(dir + ' typed immutable row conversion', () => {
   const read = name => readFileSync(new URL('../../src/examples/' + dir + '/' + name, import.meta.url), 'utf8');
-  const source = read('usePenguinsDataset.ts');
-  const external = source.includes("from './parsePenguinRow'");
-  const parser = external ? read('parsePenguinRow.ts') : source.slice(source.indexOf('export function parsePenguinRow'), source.indexOf('const DATA_URL'));
-  const measurement = external ? '' : source.includes("from './parseMeasurement'") ? read('parseMeasurement.ts') : source.slice(source.indexOf('function parseMeasurement'), source.indexOf('export function parsePenguinRow'));
+  const source = read('parsePenguinRow.ts');
+  const external = source.includes("from './parseMeasurement'");
+  const measurement = external ? read('parseMeasurement.ts') : '';
+  const parser = source.replace(/^import .*;\n/gm, '');
   const js = ts.transpileModule(measurement + '\n' + parser, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
   const context = { exports: {} }; vm.runInNewContext(js, context);
   const raw = Object.freeze({ species: 'Adelie', island: 'Torgersen', bill_length_mm: '39.1', bill_depth_mm: 'NA', flipper_length_mm: '', body_mass_g: '  ', sex: 'female', year: '2007' });
