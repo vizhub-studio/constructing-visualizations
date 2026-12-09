@@ -13,7 +13,8 @@ The book reproduces complete instructional files, including imports, not line-ra
 | [N43](publication-source-refactor/N43-standards-and-audit.md) | Publication source standards and audit | All 001–045; future numbered examples | Merged #118 |
 | [N44](publication-source-refactor/N44-chart-foundations.md) | Foundational chart composition | 001–009, 025 | Ready |
 | [N45](publication-source-refactor/N45-hover-tooltips.md) | Hover, Voronoi and tooltip extraction | 010–012 | N43; N44 for settled foundational conventions (branch from fresh main) |
-| [N46](publication-source-refactor/N46-coordinated-charts.md) | Legends, menus and coordinated charts | 013–018 | N43, N44, N45 |
+| [N67](publication-source-refactor/N67-shared-penguin-loader.md) | One penguin loader for every example | Loader and call sites in 013–024; remove unused copies in 027–029 | N26 and #161 merged; before N46 and N47 |
+| [N46](publication-source-refactor/N46-coordinated-charts.md) | Legends, menus and coordinated charts | 013–018 | N43, N44, N45; N67 |
 | [N47](publication-source-refactor/N47-histograms-crossfiltering.md) | Histograms, brushing and crossfiltering | 019–024 | N43, N44, N46; N14 visual gate before touching 022–024 transition logic |
 | [N48](publication-source-refactor/N48-bar-chart-families.md) | Ranked, grouped, stacked and normalized bars | 026–029, 042–043; horizontal variants from N35–N37 | N43, N44; coordinate N34 palette first; N48 before N35–N37 where not already landed |
 | [N49](publication-source-refactor/N49-time-series.md) | Line, area and quantized tooltip modules | 030–032, 041 | N43, N44, N45; N34 palette before overlapping edits |
