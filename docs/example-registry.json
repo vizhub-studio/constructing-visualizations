@@ -845,5 +845,23 @@
     "prerequisites": [
       "A048"
     ]
+  },
+  {
+    "id": "050",
+    "title": "Species Scatter Plot",
+    "directory": "src/examples/050-species-scatter-plot",
+    "component": "SpeciesScatterPlot",
+    "chapter": 3,
+    "teachingOrder": 40,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A050",
+    "prerequisites": [
+      "A008",
+      "A025"
+    ]
   }
 ]

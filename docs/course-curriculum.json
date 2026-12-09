@@ -917,6 +917,17 @@
       "prerequisites": [
         "A048"
       ]
+    },
+    {
+      "id": "A050",
+      "title": "Species Scatter Plot",
+      "chapter": 3,
+      "teachingOrder": 40,
+      "exampleId": "050",
+      "prerequisites": [
+        "A008",
+        "A025"
+      ]
     }
   ]
 }
