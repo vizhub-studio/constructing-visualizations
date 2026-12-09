@@ -6,7 +6,6 @@ import { Labels } from './Labels';
 import { margin, xValue, yValue } from './config';
 import type { PenguinRow } from './usePenguinsDataset';
 import type { Scales } from './useScales';
-
 interface Props {
   rows: PenguinRow[];
   scales: Scales;
@@ -15,8 +14,8 @@ interface Props {
   index: number | null;
   setIndex: (i: number | null | ((i: number | null) => number | null)) => void;
 }
-
-export function AccessibleLayers({ rows, scales, width, height, index, setIndex }: Props) {
+export function AccessibleLayers(props: Props) {
+  const { rows, scales, width, height, index, setIndex } = props;
   const { xScale, yScale } = scales;
   const sites = useMemo(() => Delaunay.from(rows,
     d => xScale(xValue(d)), d => yScale(yValue(d))), [rows, xScale, yScale]);
@@ -29,10 +28,9 @@ export function AccessibleLayers({ rows, scales, width, height, index, setIndex 
       ))}
       <Axes scales={scales} height={height} />
       <Labels width={width} height={height} />
-      <rect x={margin.left} y={margin.top}
+      <rect x={margin.left} y={margin.top} fill="transparent"
         width={width - margin.left - margin.right}
-        height={height - margin.top - margin.bottom}
-        fill="transparent" pointerEvents="all"
+        height={height - margin.top - margin.bottom} pointerEvents="all"
         onPointerMove={event => {
           if (event.pointerType !== 'mouse' || !rows.length) return;
           const [x,y] = pointer(event, event.currentTarget.ownerSVGElement);
