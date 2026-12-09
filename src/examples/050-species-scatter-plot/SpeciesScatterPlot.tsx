@@ -31,7 +31,7 @@ export function SpeciesScatterPlot() {
       <svg
         className="absolute inset-0 w-full h-full"
         role="img"
-        aria-label="Scatter plot of Palmer Penguins bill length and bill depth by species"
+        aria-label="Penguin bill length and depth by species"
       >
         <Marks data={filteredData} scales={readyScales} />
         <Axes scales={readyScales} height={height} />
