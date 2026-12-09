@@ -7,6 +7,7 @@ Part of the [publication source refactor](../PUBLICATION_SOURCE_REFACTOR.md) and
 ## Scope
 
 Targets: 035 ForceDirectedNetwork.tsx (61), network.ts, starWarsNetwork.ts; 036 TreeOfWorldCountries.tsx (118); 037 Treemap.tsx (76), treemapModel.ts (111); 044 Dendrogram.tsx (75), dendrogram.ts; 045 CirclePacking.tsx (66), populationModel.ts (111).
+
 - Extract renderNetwork and simulation lifecycle where substantial, preserving N39 pan/zoom/drag, transformed coordinates, isolate filtering and cleanup; N17 keeps its 046 slot and inherits the architecture when possible.
 - Separate hierarchy construction, layout, nodes/links/labels and geometry in 036/044; preserve N40 smooth reversible Cartesian/radial changes and reduced motion, black nodes, gray links and dendrogram scroll/label behavior.
 - 037/045 should use identical local population parsing, populationByCode and buildPopulationHierarchy modules where semantically identical; keep layout-specific treemap/pack and mark rendering separate. Preserve 2023 matched root/region totals, missing leaves, order and credits. Apply same architecture to future icicle/sunburst; audit any already landed derived examples without changing registration.

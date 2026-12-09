@@ -34,12 +34,18 @@ export function useScales({
   return useMemo(() => {
     // No data yet, so no scales can be constructed.
     if (!data?.length) return null;
-    const valid = data.filter(d =>
-      Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)));
+    const valid = data.filter(
+      (d) => Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)),
+    );
     const [xMin, xMax] = extent(valid, xValue);
     const [yMin, yMax] = extent(valid, yValue);
-    if (xMin === undefined || xMax === undefined ||
-        yMin === undefined || yMax === undefined) return null;
+    if (
+      xMin === undefined ||
+      xMax === undefined ||
+      yMin === undefined ||
+      yMax === undefined
+    )
+      return null;
 
     // The domain maps data space, and the range maps to screen space.
     // The range is inset by the margin so the plot area leaves room

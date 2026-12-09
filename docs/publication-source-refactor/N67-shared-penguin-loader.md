@@ -10,13 +10,13 @@ N26 fixed the penguin loader in 006–008, and N45 carried it to 011–012. The 
 
 Audit of `usePenguinsDataset.ts` on main at `24f17a6` (21 copies, four variants):
 
-| Variant | Examples | Parsing | Failure | Returns |
-| --- | --- | --- | --- | --- |
-| Current (N26) | 006, 007, 008, 011, 012 | `parseMeasurement` | `error` state | `{ data, error }` |
-| Inline parse | 022, 023, 024 | `?.trim() ? Number() : NaN`, repeated four times | `error` state | `{ data, error }` |
-| Old | 013–020 | unary `+` (`+""` is `0`) | `console.error` only | `data` |
-| Old, reformatted | 021 | unary `+` | `console.error` only | `data` |
-| Old, unused | 027, 028, 029 | unary `+` | `console.error` only | not imported by anything |
+| Variant          | Examples                | Parsing                                          | Failure              | Returns                  |
+| ---------------- | ----------------------- | ------------------------------------------------ | -------------------- | ------------------------ |
+| Current (N26)    | 006, 007, 008, 011, 012 | `parseMeasurement`                               | `error` state        | `{ data, error }`        |
+| Inline parse     | 022, 023, 024           | `?.trim() ? Number() : NaN`, repeated four times | `error` state        | `{ data, error }`        |
+| Old              | 013–020                 | unary `+` (`+""` is `0`)                         | `console.error` only | `data`                   |
+| Old, reformatted | 021                     | unary `+`                                        | `console.error` only | `data`                   |
+| Old, unused      | 027, 028, 029           | unary `+`                                        | `console.error` only | not imported by anything |
 
 Every non-penguin loader (026–032, 035–046 and the 033/034/039 hooks) already returns `{ data, error }` and none logs to the console. The penguin loader in 013–021 is the only outlier, so this scope brings it to the shared contract rather than inventing a new one.
 

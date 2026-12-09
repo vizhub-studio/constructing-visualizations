@@ -15,4 +15,3 @@ export function parsePenguinRow(
     year: rawRow.year ?? '',
   };
 }
-

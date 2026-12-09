@@ -20,15 +20,8 @@ The reference example:
       }
     </script>
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -97,8 +90,7 @@ The reference example:
           0 0 40px rgba(139, 92, 246, 0.15),
           inset 0 1px 0 rgba(255, 255, 255, 0.1);
         opacity: 0;
-        transition: opacity 0.25s
-          cubic-bezier(0.4, 0, 0.2, 1);
+        transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         max-width: 280px;
         backdrop-filter: blur(20px);
         font-family: 'Inter', sans-serif;
@@ -153,7 +145,6 @@ The reference example:
     <script type="module" src="index.jsx"></script>
   </body>
 </html>
-
 ```
 
 **README.md**
@@ -343,11 +334,7 @@ import { getSizeScale } from './getSizeScale';
 import { renderAxes } from './renderAxes';
 import { renderDefs } from './renderDefs';
 import { createTooltip } from './createTooltip';
-import {
-  CHART_CONFIG,
-  ANIMATION_CONFIG,
-  COLORS,
-} from '../../config';
+import { CHART_CONFIG, ANIMATION_CONFIG, COLORS } from '../../config';
 
 export const renderCircles = (
   selection,
@@ -381,11 +368,7 @@ export const renderCircles = (
     yValue,
   });
 
-  const colorScale = getColorScale(
-    data,
-    colorValue,
-    colorEncoding,
-  );
+  const colorScale = getColorScale(data, colorValue, colorEncoding);
 
   const sizeScale = getSizeScale(data, sizeValue);
 
@@ -401,9 +384,7 @@ export const renderCircles = (
     const xVal = xValue(d).toFixed(2);
     const yVal = yValue(d).toFixed(2);
     const colorVal = colorValue ? colorValue(d) : null;
-    const sizeVal = sizeValue
-      ? sizeValue(d).toFixed(2)
-      : null;
+    const sizeVal = sizeValue ? sizeValue(d).toFixed(2) : null;
 
     return `
       <div class="tooltip-row">
@@ -438,8 +419,7 @@ export const renderCircles = (
   };
 
   const delayPerItem =
-    ANIMATION_CONFIG.circleStaggerMaxDelay /
-    Math.max(data.length, 1);
+    ANIMATION_CONFIG.circleStaggerMaxDelay / Math.max(data.length, 1);
 
   selection
     .selectAll('circle')
@@ -451,11 +431,7 @@ export const renderCircles = (
       onClick(d.id === selectedId ? null : d.id);
     })
     .on('pointerenter', (event, d) => {
-      tooltip.show(
-        event.pageX,
-        event.pageY,
-        formatTooltip(d),
-      );
+      tooltip.show(event.pageX, event.pageY, formatTooltip(d));
     })
     .on('pointermove', (event) => {
       const tooltipNode = tooltip.selection.node();
@@ -476,9 +452,7 @@ export const renderCircles = (
         y = event.pageY + padding;
       }
 
-      tooltip.selection
-        .style('left', `${x}px`)
-        .style('top', `${y}px`);
+      tooltip.selection.style('left', `${x}px`).style('top', `${y}px`);
     })
     .on('pointerleave', () => {
       tooltip.hide();
@@ -489,9 +463,7 @@ export const renderCircles = (
     .ease(easeCubicOut)
     .attr('cx', (d) => xScale(xValue(d)))
     .attr('cy', (d) => yScale(yValue(d)))
-    .attr('r', (d) =>
-      sizeScale(sizeValue ? sizeValue(d) : 1),
-    )
+    .attr('r', (d) => sizeScale(sizeValue ? sizeValue(d) : 1))
     .attr('fill', (d) => {
       if (d.id === selectedId) {
         return COLORS.circleSelected;
@@ -502,9 +474,7 @@ export const renderCircles = (
       return `url(#gradient-default)`;
     })
     .attr('stroke', (d) =>
-      d.id === selectedId
-        ? COLORS.circleStrokeSelected
-        : COLORS.circleStroke,
+      d.id === selectedId ? COLORS.circleStrokeSelected : COLORS.circleStroke,
     )
     .attr('stroke-width', (d) =>
       d.id === selectedId
@@ -513,9 +483,7 @@ export const renderCircles = (
     )
     .attr('opacity', CHART_CONFIG.circleOpacity)
     .attr('filter', (d) =>
-      d.id === selectedId
-        ? 'url(#glow-selected)'
-        : 'url(#glow)',
+      d.id === selectedId ? 'url(#glow-selected)' : 'url(#glow)',
     );
 
   renderAxes(selection, {
@@ -530,7 +498,6 @@ export const renderCircles = (
     yAxisLabelOffset,
   });
 };
-
 ```
 
 **hooks/useChartDimensions.js**
@@ -563,7 +530,6 @@ const useChartDimensions = (containerRef) => {
 };
 
 export default useChartDimensions;
-
 ```
 
 **components/Chart/ChartBase.jsx**
@@ -705,7 +671,7 @@ const SelectDropdown = ({
     <select
       value={value}
       onChange={onChange}
-      className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-white/90 
+      className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm text-white/90
                  focus:outline-none focus:border-purple-500/50 focus:bg-white/8
                  cursor-pointer hover:border-white/20 hover:bg-white/8
                  transition-all duration-300 backdrop-blur-sm
@@ -858,7 +824,6 @@ export const useInteraction = () => {
   }
   return context;
 };
-
 ```
 
 **hooks/useData.js**
@@ -898,7 +863,6 @@ const useData = (csvPath = DATA_CONFIG.csvPath) => {
 };
 
 export default useData;
-
 ```
 
 **data.csv**
@@ -964,14 +928,7 @@ import { ANIMATION_CONFIG } from '../../config';
 
 export const renderAxisLabels = (
   selection,
-  {
-    width,
-    height,
-    xAxisLabel,
-    yAxisLabel,
-    xAxisLabelOffset,
-    yAxisLabelOffset,
-  },
+  { width, height, xAxisLabel, yAxisLabel, xAxisLabelOffset, yAxisLabelOffset },
 ) => {
   selection
     .selectAll('.x-axis-label')
@@ -1012,7 +969,6 @@ export const renderAxisLabels = (
     .ease(easeCubicOut)
     .style('opacity', 1);
 };
-
 ```
 
 **components/Chart/createScales.js**
@@ -1045,7 +1001,6 @@ export const createScales = ({
 
   return { xScale, yScale };
 };
-
 ```
 
 **components/Chart/renderAxes.js**
@@ -1079,10 +1034,7 @@ export const renderAxes = (
     .data([null])
     .join('g')
     .attr('class', 'x-axis')
-    .attr(
-      'transform',
-      `translate(0,${height - margin.bottom})`,
-    );
+    .attr('transform', `translate(0,${height - margin.bottom})`);
 
   xAxisGroup
     .transition()
@@ -1097,9 +1049,7 @@ export const renderAxes = (
     .attr('stroke', 'rgba(255, 255, 255, 0.05)')
     .attr('stroke-dasharray', '4,4');
 
-  xAxisGroup
-    .select('.domain')
-    .attr('stroke', 'rgba(255, 255, 255, 0.1)');
+  xAxisGroup.select('.domain').attr('stroke', 'rgba(255, 255, 255, 0.1)');
 
   const yAxis = axisLeft(yScale)
     .ticks(6)
@@ -1126,9 +1076,7 @@ export const renderAxes = (
     .attr('stroke', 'rgba(255, 255, 255, 0.05)')
     .attr('stroke-dasharray', '4,4');
 
-  yAxisGroup
-    .select('.domain')
-    .attr('stroke', 'rgba(255, 255, 255, 0.1)');
+  yAxisGroup.select('.domain').attr('stroke', 'rgba(255, 255, 255, 0.1)');
 
   renderAxisLabels(selection, {
     width,
@@ -1139,7 +1087,6 @@ export const renderAxes = (
     yAxisLabelOffset,
   });
 };
-
 ```
 
 **config.js**
@@ -1283,7 +1230,6 @@ export const CATEGORICAL_COLOR_PALETTE = {
 export const getColumnConfig = (columnKey) => {
   return COLUMNS[columnKey] || COLUMNS[DEFAULT_ENCODING.x];
 };
-
 ```
 
 **components/Chart/getColorScale.js**
@@ -1297,11 +1243,7 @@ import {
   COLUMN_TYPES,
 } from '../../config';
 
-export const getColorScale = (
-  data,
-  colorValue,
-  colorEncoding,
-) => {
+export const getColorScale = (data, colorValue, colorEncoding) => {
   if (!colorValue) {
     return () => '#8b5cf6';
   }
@@ -1314,13 +1256,10 @@ export const getColorScale = (
     // Use predefined palette if available
     if (colorEncoding === 'species') {
       return (value) =>
-        CATEGORICAL_COLOR_PALETTE[value] ||
-        COLOR_SCALE_PALETTE[0];
+        CATEGORICAL_COLOR_PALETTE[value] || COLOR_SCALE_PALETTE[0];
     }
 
-    return scaleOrdinal()
-      .domain(uniqueValues)
-      .range(COLOR_SCALE_PALETTE);
+    return scaleOrdinal().domain(uniqueValues).range(COLOR_SCALE_PALETTE);
   }
 
   const values = data.map(colorValue);
@@ -1331,7 +1270,6 @@ export const getColorScale = (
     .domain([min, (min + max) / 2, max])
     .range(['#f472b6', '#8b5cf6', '#06b6d4']);
 };
-
 ```
 
 **components/Chart/createTooltip.js**
@@ -1383,23 +1321,14 @@ export const createTooltip = (container) => {
     },
   };
 };
-
 ```
 
 **components/Chart/renderDefs.js**
 
 ```javascript
-import {
-  CATEGORICAL_COLOR_PALETTE,
-  COLORS,
-} from '../../config';
+import { CATEGORICAL_COLOR_PALETTE, COLORS } from '../../config';
 
-export const renderDefs = (
-  selection,
-  data,
-  colorValue,
-  colorScale,
-) => {
+export const renderDefs = (selection, data, colorValue, colorScale) => {
   // Remove existing defs
   selection.selectAll('defs').remove();
 
@@ -1421,9 +1350,7 @@ export const renderDefs = (
 
   const glowMerge = glowFilter.append('feMerge');
   glowMerge.append('feMergeNode').attr('in', 'coloredBlur');
-  glowMerge
-    .append('feMergeNode')
-    .attr('in', 'SourceGraphic');
+  glowMerge.append('feMergeNode').attr('in', 'SourceGraphic');
 
   // Create selected glow filter (stronger)
   const glowSelectedFilter = defs
@@ -1439,20 +1366,13 @@ export const renderDefs = (
     .attr('stdDeviation', '8')
     .attr('result', 'coloredBlur');
 
-  const glowSelectedMerge =
-    glowSelectedFilter.append('feMerge');
-  glowSelectedMerge
-    .append('feMergeNode')
-    .attr('in', 'coloredBlur');
-  glowSelectedMerge
-    .append('feMergeNode')
-    .attr('in', 'SourceGraphic');
+  const glowSelectedMerge = glowSelectedFilter.append('feMerge');
+  glowSelectedMerge.append('feMergeNode').attr('in', 'coloredBlur');
+  glowSelectedMerge.append('feMergeNode').attr('in', 'SourceGraphic');
 
   // Create gradients for each data point
   data.forEach((d) => {
-    const baseColor = colorValue
-      ? colorScale(colorValue(d))
-      : COLORS.circle;
+    const baseColor = colorValue ? colorScale(colorValue(d)) : COLORS.circle;
 
     const gradient = defs
       .append('radialGradient')
@@ -1466,10 +1386,7 @@ export const renderDefs = (
       .attr('offset', '0%')
       .attr('stop-color', lightenColor(baseColor, 40));
 
-    gradient
-      .append('stop')
-      .attr('offset', '50%')
-      .attr('stop-color', baseColor);
+    gradient.append('stop').attr('offset', '50%').attr('stop-color', baseColor);
 
     gradient
       .append('stop')
@@ -1518,7 +1435,6 @@ function darkenColor(color, percent) {
   const B = Math.max(0, (num & 0x0000ff) - amt);
   return `#${((1 << 24) | (R << 16) | (G << 8) | B).toString(16).slice(1)}`;
 }
-
 ```
 
 **components/Chart/getSizeScale.js**
@@ -1537,10 +1453,6 @@ export const getSizeScale = (data, sizeValue) => {
 
   return scaleLinear()
     .domain([min, max])
-    .range([
-      CHART_CONFIG.circleRadiusMin,
-      CHART_CONFIG.circleRadiusMax,
-    ]);
+    .range([CHART_CONFIG.circleRadiusMin, CHART_CONFIG.circleRadiusMax]);
 };
-
 ```

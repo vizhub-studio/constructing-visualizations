@@ -3,7 +3,12 @@ import { scaleLinear } from 'd3-scale';
 import type { Window } from './selection';
 import { useDimensions } from './useDimensions';
 import { useCountyIndicatorsDataset } from './useCountyIndicatorsDataset';
-import { fieldDomain, fields, joinCounties, matrixCells } from './countyIndicators';
+import {
+  fieldDomain,
+  fields,
+  joinCounties,
+  matrixCells,
+} from './countyIndicators';
 import { gap, titleBand, formatCount } from './config';
 import { renderCells } from './renderCells';
 

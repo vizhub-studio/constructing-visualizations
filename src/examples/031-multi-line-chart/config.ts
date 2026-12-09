@@ -14,4 +14,3 @@ export const series = [
     value: (row: MacroRow) => row.treasury_10y,
   },
 ];
-

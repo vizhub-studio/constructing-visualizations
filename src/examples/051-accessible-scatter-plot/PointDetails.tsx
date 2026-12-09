@@ -9,15 +9,19 @@ interface Props {
 
 export function PointDetails({ id, row, index, count }: Props) {
   return (
-    <div className="min-h-12 border-t p-2 text-sm" aria-live="polite"
-      aria-atomic="true">
+    <div
+      className="min-h-12 border-t p-2 text-sm"
+      aria-live="polite"
+      aria-atomic="true"
+    >
       {row && index !== null ? (
         <div id={id} role="tooltip">
-          Record {index + 1} of {count}: {row.species}, {row.island}.
-          Bill length {row.bill_length_mm} mm;
-          bill depth {row.bill_depth_mm} mm.
+          Record {index + 1} of {count}: {row.species}, {row.island}. Bill
+          length {row.bill_length_mm} mm; bill depth {row.bill_depth_mm} mm.
         </div>
-      ) : 'No record selected.'}
+      ) : (
+        'No record selected.'
+      )}
     </div>
   );
 }

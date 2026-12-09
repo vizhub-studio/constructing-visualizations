@@ -18,4 +18,3 @@ export function renderBars(
     .attr('height', (bar) => y(bar.low) - y(bar.high))
     .attr('fill', (bar) => color(bar.key));
 }
-

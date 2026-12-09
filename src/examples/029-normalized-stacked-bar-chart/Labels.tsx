@@ -6,7 +6,12 @@ const axisLabelFontSize = 14;
 const xAxisLabelOffset = 40;
 const yAxisLabelOffset = 50;
 
-export function Labels({ width, height, model, scales }: {
+export function Labels({
+  width,
+  height,
+  model,
+  scales,
+}: {
   width: number;
   height: number;
   model: Model | null;
@@ -54,6 +59,5 @@ export function Labels({ width, height, model, scales }: {
         Share of represented population (%)
       </text>
     </g>
-
   );
 }

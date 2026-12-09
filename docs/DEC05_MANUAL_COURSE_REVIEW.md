@@ -4,22 +4,22 @@ Baseline: [main 722d9c7b](https://github.com/vizhub-studio/constructing-visualiz
 
 ## Scope board
 
-| Scope | Example | Deliverable | Ordering |
-| --- | --- | --- | --- |
-| [N53](manual-review-2026-12-05/N53-species-bars-black.md) | 016 | Species bars: remove redundant color | N46 follows |
-| [N54](manual-review-2026-12-05/N54-brush-overlay-grayscale.md) | 018 | Scatter-to-bars grayscale brush | N46 follows |
-| [N55](manual-review-2026-12-05/N55-ranked-languages-title-axes.md) | 042 | Ranked languages: simple title and axis labels | N48 follows |
-| [N56](manual-review-2026-12-05/N56-interactive-histogram-hover.md) | 019 | Interactive histogram: gray to black hover | N47 follows |
-| [N57](manual-review-2026-12-05/N57-records-table-stable-layout.md) | 024 | Records table: fixed two-thirds / one-third layout | N47 follows; N14 gates transition changes only |
-| [N58](manual-review-2026-12-05/N58-streamgraph-interactive-legend.md) | 032 | Streamgraph: allocated interactive color legend | N49 follows |
-| [N59](manual-review-2026-12-05/N59-grouped-language-explorer-menus.md) | 043 | Grouped languages: explorer menus and x label | N48 follows |
-| [N60](manual-review-2026-12-05/N60-county-hover.md) | 033 | Simple county map: neutral hover | N50 follows |
-| [N61](manual-review-2026-12-05/N61-county-choropleth-legend-title.md) | 034 | County choropleth: centered top legend and title | N50 follows |
-| [N62](manual-review-2026-12-05/N62-world-tree-layout-menus.md) | 036 | World tree: explorer menus and four layout combinations | After N51 |
-| [N63](manual-review-2026-12-05/N63-treemap-tight-padding.md) | 037 | Treemap: reduce padding and remove footer | After N51 |
-| [N64](manual-review-2026-12-05/N64-circle-packing-label-halo.md) | 045 | Circle packing: translucent white text outline | After N51 |
-| [N65](manual-review-2026-12-05/N65-scatterplot-matrix-performance-layout.md) | 038 | Scatterplot matrix: fast brushing and centered full-size layout | N52 follows |
-| [N66](manual-review-2026-12-05/N66-parallel-coordinates-light-brush.md) | 039 | Parallel coordinates: light mode and reliable crossfiltering | N52 follows |
+| Scope                                                                        | Example | Deliverable                                                     | Ordering                                       |
+| ---------------------------------------------------------------------------- | ------- | --------------------------------------------------------------- | ---------------------------------------------- |
+| [N53](manual-review-2026-12-05/N53-species-bars-black.md)                    | 016     | Species bars: remove redundant color                            | N46 follows                                    |
+| [N54](manual-review-2026-12-05/N54-brush-overlay-grayscale.md)               | 018     | Scatter-to-bars grayscale brush                                 | N46 follows                                    |
+| [N55](manual-review-2026-12-05/N55-ranked-languages-title-axes.md)           | 042     | Ranked languages: simple title and axis labels                  | N48 follows                                    |
+| [N56](manual-review-2026-12-05/N56-interactive-histogram-hover.md)           | 019     | Interactive histogram: gray to black hover                      | N47 follows                                    |
+| [N57](manual-review-2026-12-05/N57-records-table-stable-layout.md)           | 024     | Records table: fixed two-thirds / one-third layout              | N47 follows; N14 gates transition changes only |
+| [N58](manual-review-2026-12-05/N58-streamgraph-interactive-legend.md)        | 032     | Streamgraph: allocated interactive color legend                 | N49 follows                                    |
+| [N59](manual-review-2026-12-05/N59-grouped-language-explorer-menus.md)       | 043     | Grouped languages: explorer menus and x label                   | N48 follows                                    |
+| [N60](manual-review-2026-12-05/N60-county-hover.md)                          | 033     | Simple county map: neutral hover                                | N50 follows                                    |
+| [N61](manual-review-2026-12-05/N61-county-choropleth-legend-title.md)        | 034     | County choropleth: centered top legend and title                | N50 follows                                    |
+| [N62](manual-review-2026-12-05/N62-world-tree-layout-menus.md)               | 036     | World tree: explorer menus and four layout combinations         | After N51                                      |
+| [N63](manual-review-2026-12-05/N63-treemap-tight-padding.md)                 | 037     | Treemap: reduce padding and remove footer                       | After N51                                      |
+| [N64](manual-review-2026-12-05/N64-circle-packing-label-halo.md)             | 045     | Circle packing: translucent white text outline                  | After N51                                      |
+| [N65](manual-review-2026-12-05/N65-scatterplot-matrix-performance-layout.md) | 038     | Scatterplot matrix: fast brushing and centered full-size layout | N52 follows                                    |
+| [N66](manual-review-2026-12-05/N66-parallel-coordinates-light-brush.md)      | 039     | Parallel coordinates: light mode and reliable crossfiltering    | N52 follows                                    |
 
 ## Execution and ownership
 

@@ -3,13 +3,13 @@
 **Use 2023 population in persons for a treemap of matched countries and areas.** The checked-in population generator `public/datasets/un-wpp-2024/fetch-unwpp-v2.mjs` reads World Bank WDI indicator `SP.POP.TOTL`. Credit WDI for observations and UN M49 for the hierarchy. Label the root “Population of matched countries and areas, 2023.”
 
 | M49 region | Sum of matched leaf populations |
-| --- | ---: |
-| Africa | 1,478,961,489 |
-| Americas | 1,034,627,795 |
-| Asia | 4,740,398,099 |
-| Europe | 739,077,966 |
-| Oceania | 45,768,939 |
-| **Root** | **8,038,834,288** |
+| ---------- | ------------------------------: |
+| Africa     |                   1,478,961,489 |
+| Americas   |                   1,034,627,795 |
+| Asia       |                   4,740,398,099 |
+| Europe     |                     739,077,966 |
+| Oceania    |                      45,768,939 |
+| **Root**   |               **8,038,834,288** |
 
 At `c3f3400` the hierarchy has 279 unique M49 codes and zero unresolved parent codes. All 249 ISO3-bearing rows are leaves with unique ISO3 identifiers. The 2023 population file has 261 rows and 261 distinct identifiers. The exact join includes 215 leaves and excludes 46 population-side identifiers, including WLD, regional/income aggregates and unmatched areas such as XKX. Matching by country name would introduce an unreviewed concordance.
 

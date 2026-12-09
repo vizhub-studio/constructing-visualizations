@@ -64,7 +64,8 @@ export function StackedBarChart() {
               transform={`translate(${left},0)`}
             />
           </g>
-          <Labels {...{ width, height, model, scales }} />        </svg>
+          <Labels {...{ width, height, model, scales }} />{' '}
+        </svg>
       )}
     </div>
   );

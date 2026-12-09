@@ -2,11 +2,11 @@
 
 **Hold N38.** The [reference visualization](https://vizhub.com/viz/0cea9786a7f94dd4b2e49982e3aa4f04) names BLS unemployment for August 2016, USDA educational attainment for 2018–22 and US Atlas county geometry. Its filenames do not establish the upstream revision, source flags or redistribution terms of each derivative. The repository's [LAUS review](laus-time-series.md) and [county indicators review](county-indicators.md) cover different inputs. Their join counts cannot certify this pair.
 
-| Input | Evidence required for release |
-| --- | --- |
-| BLS LAUS | Pin the August 2016 county rate release, revision date, seasonal-adjustment status, labor-force universe, flags, URL and license. Check for annual averages or aggregate areas accidentally mixed into the extract. |
+| Input              | Evidence required for release                                                                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BLS LAUS           | Pin the August 2016 county rate release, revision date, seasonal-adjustment status, labor-force universe, flags, URL and license. Check for annual averages or aggregate areas accidentally mixed into the extract.  |
 | USDA ERS education | Pin the county-level education workbook and column for the percentage of adults aged 25+ with a bachelor's degree or higher, 2018–22. Record workbook notes, original ACS source, suppression rules and reuse terms. |
-| Geometry | Pin US Atlas version, originating Census boundary vintage, topology object, county-equivalent definitions, attribution and redistribution terms. |
+| Geometry           | Pin US Atlas version, originating Census boundary vintage, topology object, county-equivalent definitions, attribution and redistribution terms.                                                                     |
 
 ## Existing repository inputs
 

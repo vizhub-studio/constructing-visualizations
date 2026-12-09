@@ -3,10 +3,10 @@
 **Use Åland Islands, census year 2020, for V56.** In the checked-in UNSD table 27 export, select area `Total` and sex `Both Sexes`. The four records are final de jure census figures with complete tabulation, published in 2024. Their footnote cells are empty. Label the residual category explicitly.
 
 | Reported category | Population |
-| --- | ---: |
-| Swedish | 25,986 |
-| Other | 2,738 |
-| Finnish | 1,405 |
+| ----------------- | ---------: |
+| Swedish           |     25,986 |
+| Other             |      2,738 |
+| Finnish           |      1,405 |
 
 The three rows sum to the reported total of 30,129. Display that total separately. Including it as a fourth bar would compare the whole census with its parts. Comparisons within this country and census use the same area, sex and method. Cross-country rankings require compatible language definitions and census dates.
 

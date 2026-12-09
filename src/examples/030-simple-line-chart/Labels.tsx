@@ -6,10 +6,7 @@ const axisLabelFontSize = 14;
 const xAxisLabelOffset = 40;
 const yAxisLabelOffset = 50;
 
-export function Labels({ width, height }: {
-  width: number;
-  height: number;
-}) {
+export function Labels({ width, height }: { width: number; height: number }) {
   const plotCenterX = left + (width - left - right) / 2;
   const plotCenterY = top + (height - top - bottom) / 2;
   return (

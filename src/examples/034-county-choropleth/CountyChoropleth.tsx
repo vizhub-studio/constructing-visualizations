@@ -6,8 +6,7 @@ import { countyId } from './geo';
 import { makePath } from './projection';
 import { incomeLookup } from './incomeLookup';
 import { renderCounties } from './renderCounties';
-import { ticks, color, missing } from './color';
-import { ColorLegend } from './ColorLegend';
+import { CountyChoroplethView } from './CountyChoroplethView';
 
 export function CountyChoropleth() {
   const { data: geometry, error: geometryError } = useCountyGeometry();
@@ -34,46 +33,13 @@ export function CountyChoropleth() {
       renderCounties(layer.current, geometry.features, lookup, path);
   }, [geometry, lookup, path]);
   const error = geometryError || incomeError;
+  if (!geometry || !lookup || !path || matched === null)
+    return (
+      <p role={error ? 'alert' : undefined}>{error || 'Loading counties…'}</p>
+    );
   return (
-    <main className="flex flex-col w-full h-full">
-      <svg
-        className="w-full shrink-0"
-        height={45}
-        viewBox="0 0 600 45"
-        aria-hidden="true"
-      >
-        <text
-          className="title"
-          x="50%"
-          y={30}
-          textAnchor="middle"
-          fontSize={20}
-        >
-          County median household income, ACS 2019–2023
-        </text>
-      </svg>
-      <ColorLegend ticks={ticks} color={color} missing={missing} />
-      <div ref={ref} className="relative flex-1 min-h-0">
-        {error ? (
-          <p role="alert">{error}</p>
-        ) : !lookup || !geometry ? (
-          <p>Loading counties…</p>
-        ) : (
-          <svg
-            width={width}
-            height={height}
-            role="img"
-            aria-label="Median household income by county"
-          >
-            <desc>
-              {matched !== null &&
-                `${matched} / ${geometry.features.length} matched by FIPS. `}
-              Historical boundary vintage unverified.
-            </desc>
-            <g ref={layer} />
-          </svg>
-        )}
-      </div>
-    </main>
+    <CountyChoroplethView
+      {...{ geometry, width, height, matched, error, layer, ref }}
+    />
   );
 }

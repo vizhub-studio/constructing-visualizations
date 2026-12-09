@@ -31,4 +31,3 @@ export function makeScales(rows: MacroRow[], width: number, height: number) {
 }
 
 export type Scales = NonNullable<ReturnType<typeof makeScales>>;
-

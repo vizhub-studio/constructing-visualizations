@@ -8,17 +8,17 @@ The source is the Census Bureau's 2016–2020 ACS five-year county-to-county mig
 
 ## Measured coverage
 
-| Metric | Result |
-| --- | ---: |
-| Edges and unique ordered pairs | 254,348 |
-| Distinct origins / destinations | 3,220 / 3,219 |
-| Sum of estimated movers in retained edges | 18,061,885 |
-| Invalid five-character endpoints / self flows | 0 / 0 |
-| Missing or nonpositive flows / invalid or missing MOEs | 0 / 0 |
-| Endpoint lookup codes | 3,221 |
-| Edges with missing lookup endpoint | 0 |
-| County geometry features | 3,221 |
-| Edges with missing geometry endpoint | 155 |
+| Metric                                                 |        Result |
+| ------------------------------------------------------ | ------------: |
+| Edges and unique ordered pairs                         |       254,348 |
+| Distinct origins / destinations                        | 3,220 / 3,219 |
+| Sum of estimated movers in retained edges              |    18,061,885 |
+| Invalid five-character endpoints / self flows          |         0 / 0 |
+| Missing or nonpositive flows / invalid or missing MOEs |         0 / 0 |
+| Endpoint lookup codes                                  |         3,221 |
+| Edges with missing lookup endpoint                     |             0 |
+| County geometry features                               |         3,221 |
+| Edges with missing geometry endpoint                   |           155 |
 
 Unmatched geometry codes: 02063, 02066, 02158, 46102. Do not replace them with nearby counties or silently drop them in a nationwide claim; different county vintages require separate reconciliation.
 

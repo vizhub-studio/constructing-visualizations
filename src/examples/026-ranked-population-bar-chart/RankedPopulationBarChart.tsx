@@ -28,7 +28,7 @@ export function RankedPopulationBarChart() {
   const margin = { top, bottom, right, left };
   const plotCenterX = margin.left + (width - margin.left - margin.right) / 2;
   const plotCenterY = margin.top + (height - margin.top - margin.bottom) / 2;
-  const rows = useMemo(() => data ? rankCountries(data) : null, [data]);
+  const rows = useMemo(() => (data ? rankCountries(data) : null), [data]);
   const scales = useMemo(() => {
     if (!rows?.length || width <= left + right || height <= top + bottom)
       return null;

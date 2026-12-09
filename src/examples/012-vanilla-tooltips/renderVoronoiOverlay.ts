@@ -1,4 +1,8 @@
-import { bindCellPointers, indexedCells, type IndexedCell } from './cellPointers';
+import {
+  bindCellPointers,
+  indexedCells,
+  type IndexedCell,
+} from './cellPointers';
 import { margin } from './config';
 import type { Selection } from 'd3-selection';
 import type { PenguinRow } from './usePenguinsDataset';
@@ -25,7 +29,10 @@ export function renderVoronoiOverlay(
 ) {
   const { data, xScale, yScale, width, height } = options;
   const { setTooltip, showVoronoi } = options;
-  if (width <= margin.left + margin.right || height <= margin.top + margin.bottom) {
+  if (
+    width <= margin.left + margin.right ||
+    height <= margin.top + margin.bottom
+  ) {
     group.selectAll('path').remove();
     return;
   }
@@ -33,21 +40,26 @@ export function renderVoronoiOverlay(
 
   const node = group.node();
   if (!node) return;
-  const cells = indexedCells(data, i => voronoi.renderCell(i));
+  const cells = indexedCells(data, (i) => voronoi.renderCell(i));
   const paths = group
     .selectAll<SVGPathElement, IndexedCell<PenguinRow>>('path')
-    .data(cells, d => d.index)
+    .data(cells, (d) => d.index)
     .join('path')
-    .attr('d', d => d.path)
+    .attr('d', (d) => d.path)
     .attr('fill', 'none')
     .attr('stroke', showVoronoi ? 'black' : 'none')
     .attr('stroke-width', 1)
     .attr('pointer-events', 'all');
 
-  return bindCellPointers(paths, node, (event, cell) => {
+  return bindCellPointers(
+    paths,
+    node,
+    (event, cell) => {
       const svg = (event.currentTarget as SVGPathElement).ownerSVGElement;
       const x = xScale(xValue(cell.row));
       const anchor = svg && toViewportPoint(svg, x, yScale(yValue(cell.row)));
       if (anchor) setTooltip({ ...anchor, index: cell.index });
-  }, () => setTooltip(null));
+    },
+    () => setTooltip(null),
+  );
 }

@@ -18,4 +18,3 @@ export function makeScales(model: Model, width: number, height: number) {
     .range(schemeTableau10);
   return { x, y, color };
 }
-

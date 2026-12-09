@@ -38,4 +38,3 @@ export const histogramDefinitions: HistogramDefinition[] = [
     binValue: billDepthValue,
   },
 ];
-

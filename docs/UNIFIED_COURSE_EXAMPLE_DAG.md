@@ -3,8 +3,8 @@
 Planning snapshot: **2026-12-05** (after #128). Source coverage, not a publication ledger.
 
 | Registered on main | Covered by merged cleanup PRs | New planned | Total |
-| ---: | ---: | ---: | ---: |
-| 45 | 19 | 38 | 83 |
+| -----------------: | ----------------------------: | ----------: | ----: |
+|                 45 |                            19 |          38 |    83 |
 
 [PR #55](https://github.com/vizhub-studio/constructing-visualizations/pull/55) established the curriculum; [#52](https://github.com/vizhub-studio/constructing-visualizations/pull/52) merged examples 022–040. [#53](https://github.com/vizhub-studio/constructing-visualizations/pull/53) supplied the language dataset. Earlier [roadmap](UPDATED_COURSE_ROADMAP.md) and [progress DAG](PROGRESS_AND_VIDEO_PR_DAG.md) remain context. [course-curriculum.json](course-curriculum.json) is authoritative for stable identities, chapter order and pedagogical prerequisites. V nodes do not reserve directory IDs. No renumbering. See [dataset matrix](DATASET_EXAMPLE_MATRIX.md) and [code audit](NEW_EXAMPLE_CODE_AUDIT.md) for execution.
 
@@ -391,7 +391,6 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 - [ ] **V151 — From Dataset to Visualization System** — Planned. Prerequisites: `V121`.
 - [ ] **V152 — Refactoring a Substantial Application** — Planned. Prerequisites: `V121`.
 - [ ] **V153 — Visualization Architecture Ladder** — Planned. Prerequisites: `V151`, `V152`, `V114`.
-
 
 ## Engineering execution DAG
 

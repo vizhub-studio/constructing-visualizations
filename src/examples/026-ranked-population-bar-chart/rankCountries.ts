@@ -4,7 +4,9 @@ const year = 2024;
 export const population = (row: Population) => row.total_population;
 export const country = (row: Population) => row.iso_code;
 
-export function rankCountries(data: NonNullable<ReturnType<typeof usePopulationDataset>['data']>) {
+export function rankCountries(
+  data: NonNullable<ReturnType<typeof usePopulationDataset>['data']>,
+) {
   const countries = new Set(
     data.hierarchy
       .filter((row) => row.level === '4')

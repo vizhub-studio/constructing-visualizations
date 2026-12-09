@@ -13,9 +13,9 @@ export function prepareHistograms(data: PenguinRow[]) {
         Number.isFinite(binValue(penguin)),
       );
       const bins = filteredData.length
-        ? (bin<PenguinRow, number>()
-            .value(binValue)
-            .thresholds(targetBinCount)(filteredData) as HistogramBin[])
+        ? (bin<PenguinRow, number>().value(binValue).thresholds(targetBinCount)(
+            filteredData,
+          ) as HistogramBin[])
         : [];
 
       return { id, title, xAxisLabel, bins };

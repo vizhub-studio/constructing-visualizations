@@ -18,7 +18,7 @@ Example `020-basic-histogram` illustrates a minimal static chart,
   being visualized, and do not throw away the rest of each CSV row.
 - Define a row type for the entire dataset, including unused fields. Convert
   numeric columns in the loader according to the source data format.
-- Keep the loaded `data` intact. Filter or transform it *after loading* for a
+- Keep the loaded `data` intact. Filter or transform it _after loading_ for a
   particular visualization; do not change the shared dataset just because
   some measurements are missing.
 - Use a `datasets.json` manifest for every numbered example, as required by
@@ -28,17 +28,17 @@ Example `020-basic-histogram` illustrates a minimal static chart,
 
 - An asynchronous dataset hook should return `Row[] | null`: start with
   `null` while loading, and set the actual rows when loading completes.
-  `null` is *not* the same as a successfully loaded empty array (`[]`).
+  `null` is _not_ the same as a successfully loaded empty array (`[]`).
 - Similarly, return `null` for derived bins or scales that cannot yet be
   computed because required data or dimensions are unavailable. Guard once
   at the boundary before computing them or rendering marks.
 - Do not replace `null` with placeholder objects, artificial zero-valued
   rows, `?? []`, or `?? 0` merely to avoid handling loading states. That
-  hides the distinction between *not yet available* and *real data*.
+  hides the distinction between _not yet available_ and _real data_.
 - If a dataset fetch fails, handle the error explicitly. A `null` value on
   its own does not distinguish loading from failure; add error state when an
   example needs to show that distinction.
-- Missing *individual measurements* should follow the dataset's parsing
+- Missing _individual measurements_ should follow the dataset's parsing
   convention (e.g. a non-finite numeric value). Filter invalid measurements
   for the particular calculation without discarding the original rows.
 
@@ -67,9 +67,9 @@ Example `020-basic-histogram` illustrates a minimal static chart,
       Number.isFinite(binValue(penguin)),
     );
     if (!filteredData.length) return null;
-    return bin<PenguinRow, number>()
-      .value(binValue)
-      .thresholds(targetBinCount)(filteredData);
+    return bin<PenguinRow, number>().value(binValue).thresholds(targetBinCount)(
+      filteredData,
+    );
   }, [data]);
   ```
 
@@ -86,7 +86,11 @@ Example `020-basic-histogram` illustrates a minimal static chart,
   ```tsx
   const { ref: containerRef, dimensions: size } = useDimensions();
   // ...
-  return <div ref={containerRef} className="relative w-full h-full">...</div>;
+  return (
+    <div ref={containerRef} className="relative w-full h-full">
+      ...
+    </div>
+  );
   ```
 
 - Keep data fetching in a dataset hook and other independently useful

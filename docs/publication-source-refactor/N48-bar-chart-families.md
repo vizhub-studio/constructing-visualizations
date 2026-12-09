@@ -7,6 +7,7 @@ Part of the [publication source refactor](../PUBLICATION_SOURCE_REFACTOR.md) and
 ## Scope
 
 Targets: 026 RankedPopulationBarChart.tsx (71), 027 GroupedBarChart.tsx (86), 028 StackedBarChart.tsx (88), 029 NormalizedStackedBarChart.tsx (89); 042 RankedLanguagesByCensusPopulation.tsx, 043 LanguagePopulationGroupedBars.tsx and model modules (size candidates).
+
 - Extract local ranking/aggregation model, useScales, Bars/renderBars, Axes/renderAxes, Labels, config and legends as warranted. Align 027–029 using religionPopulations.ts and parallel module names/signatures; differences should primarily be nested bands, stacking and normalization. Avoid general-purpose chart framework.
 - Preserve N34 Tableau 10 and existing approved Pew snapshot/rights hold; no dataset refresh. Preserve exact ordering, units, denominator, zero/missing semantics, attribution, existing labels/margins.
 - Apply analogous rank/aggregation split to 042–043 with their own source-specific logic. N35–N37 should inherit the refactored vertical patterns; if any land first, include those new horizontal directories in this family audit/refactor, without changing IDs or registration order.

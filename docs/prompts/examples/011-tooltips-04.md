@@ -17,7 +17,8 @@ Don’t add mouse coordinates to the hover state unless you actually want the to
 The hovered circle already gives you the logical anchor:
 
 ```ts
-const hoveredCircle = hoveredCircleId === null ? null : data.find((d) => d.id === hoveredCircleId);
+const hoveredCircle =
+  hoveredCircleId === null ? null : data.find((d) => d.id === hoveredCircleId);
 ```
 
 Then the existing scales give you the anchor in visualization-local coordinates:
@@ -238,7 +239,8 @@ Hovering
 The important addition would be approximately:
 
 ```tsx
-const hoveredCircle = hoveredCircleId === null ? null : data.find((d) => d.id === hoveredCircleId);
+const hoveredCircle =
+  hoveredCircleId === null ? null : data.find((d) => d.id === hoveredCircleId);
 
 let tooltipPosition = null;
 

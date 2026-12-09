@@ -5,7 +5,13 @@ import { selectedCountyIds, type Window } from './selection';
 import { createHighlight } from './createHighlight';
 import { scheduleHighlight } from './scheduleHighlight';
 import type { Cell, County } from './countyIndicators';
-import { gap, pointColor, pointRadius, pointOpacity, formatCount } from './config';
+import {
+  gap,
+  pointColor,
+  pointRadius,
+  pointOpacity,
+  formatCount,
+} from './config';
 
 export function renderCells(
   layer: SVGGElement,

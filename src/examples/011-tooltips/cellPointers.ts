@@ -7,7 +7,8 @@ export interface IndexedCell<T> {
 }
 
 export function indexedCells<T>(
-  data: T[], render: (index: number) => string | null,
+  data: T[],
+  render: (index: number) => string | null,
 ): IndexedCell<T>[] {
   return data.flatMap((row, index) => {
     const path = render(index);
@@ -22,7 +23,10 @@ export function bindCellPointers<T>(
   clear: () => void,
 ) {
   let tapped: number | null = null;
-  const dismiss = () => { tapped = null; clear(); };
+  const dismiss = () => {
+    tapped = null;
+    clear();
+  };
   const outside = (event: PointerEvent) => {
     if (event.target instanceof Node && !group.contains(event.target)) {
       dismiss();
@@ -38,7 +42,10 @@ export function bindCellPointers<T>(
     .on('pointerup.cell', (event: PointerEvent, cell) => {
       if (event.pointerType === 'mouse') return;
       if (tapped === cell.index) dismiss();
-      else { tapped = cell.index; show(event, cell); }
+      else {
+        tapped = cell.index;
+        show(event, cell);
+      }
     })
     .on('pointercancel.cell', dismiss);
   window.addEventListener('pointerdown', outside);
