@@ -1,7 +1,8 @@
 import { extent } from 'd3-array';
 import { scaleUtc, scaleLinear } from 'd3-scale';
-import type { MacroRow } from './useMacroDataset';
-import { date, unemployment } from './config';
+import type { MacroRow } from './parseMacroRow';
+import { unemployment } from './config';
+import { date } from './datedRows';
 
 export const margin = { top: 60, right: 20, bottom: 60, left: 85 };
 const { left, right, top, bottom } = margin;

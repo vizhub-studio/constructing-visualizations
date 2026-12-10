@@ -4,7 +4,8 @@ test('activity legend has reserved space and highlights bands in both modes', as
   const ticks = page.locator('.color-legend .tick');
   const marks = page.locator('.marks path');
   await expect(ticks.first()).toBeVisible();
-  await expect(marks).toHaveCount(await ticks.count());
+  await expect(marks).toHaveCount(18);
+  await expect(ticks).toHaveCount(18);
   for (const stream of [false, true]) {
     await page.getByRole('checkbox', {name:'Streamgraph'}).setChecked(stream);
     await ticks.first().dispatchEvent('mouseenter');
@@ -15,5 +16,9 @@ test('activity legend has reserved space and highlights bands in both modes', as
   }
   await page.setViewportSize({width:375,height:650});
   await expect(ticks.first()).toBeVisible();
+  await ticks.last().focus();
+  await expect(ticks.last()).toBeFocused();
+  await expect(marks.last()).toHaveAttribute('opacity', '1');
+  await expect(marks.first()).toHaveAttribute('opacity', '0.2');
   await expect(page.locator('details')).toHaveCount(0);
 });

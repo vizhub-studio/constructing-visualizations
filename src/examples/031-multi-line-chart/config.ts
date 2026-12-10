@@ -1,7 +1,6 @@
 import { schemeTableau10 } from 'd3-scale-chromatic';
-import type { MacroRow } from './useMacroDataset';
+import type { MacroRow } from './parseMacroRow';
 
-export const date = (row: MacroRow) => new Date(row.date + 'T00:00:00Z');
 export const series = [
   {
     label: 'Federal funds rate',

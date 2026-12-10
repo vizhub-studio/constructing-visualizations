@@ -1,8 +1,9 @@
 import type { Selection } from 'd3-selection';
 import { line } from 'd3-shape';
-import type { MacroRow } from './useMacroDataset';
+import type { MacroRow } from './parseMacroRow';
 import type { Scales } from './makeScales';
-import { date, series } from './config';
+import { series } from './config';
+import { date } from './datedRows';
 
 export function renderLines(
   selection: Selection<SVGGElement, unknown, null, undefined>,
