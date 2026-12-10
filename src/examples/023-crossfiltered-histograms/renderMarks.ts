@@ -1,17 +1,10 @@
-import 'd3-transition';
-import { easeLinear } from 'd3-ease';
-import type { Bin } from 'd3-array';
 import type { ScaleLinear } from 'd3-scale';
 import type { Selection } from 'd3-selection';
-import type { PenguinRow } from './usePenguinsDataset';
-import {
-  binKey,
-  enterDelay,
-  transitionName,
-  type MotionTiming,
-} from './transitions';
-
-export type HistogramBin = Bin<PenguinRow, number> & { x0: number; x1: number };
+import type { HistogramBin } from './bins';
+import { binGeometry } from './binGeometry';
+import { growEntering, moveUpdating } from './enterAndUpdate';
+import { shrinkExiting, snapToFinal } from './exitAndSnap';
+import { binKey, type MotionTiming } from './transitions';
 
 interface Options {
   x: ScaleLinear<number, number>;
@@ -19,20 +12,19 @@ interface Options {
   bins: HistogramBin[];
   className: string;
   color: string;
-  // null renders final geometry immediately (reduced motion).
+  // null draws final geometry at once (reduced motion).
   timing: MotionTiming | null;
-  // Snap existing bins instead of animating them, e.g. when a resize changed the scales.
+  // Snap existing bins, e.g. after a resize.
   immediate: boolean;
 }
 
-// Transition pattern ported from histogram.js in https://vizhub.com/curran/multidimensional-filtering:
-// enter grows from the baseline with a stagger, update and exit are short and linear.
+// Ported from histogram.js in vizhub.com/curran/multidimensional-filtering:
+// enter grows with a stagger, update and exit are short and linear.
 export function renderMarks(
   selection: Selection<SVGGElement, unknown, null, undefined>,
   { x, y, bins, className, color, timing, immediate }: Options,
 ) {
-  const top = (bin: HistogramBin) => y(bin.length);
-  const height = (bin: HistogramBin) => y(0) - y(bin.length);
+  const geometry = binGeometry(y);
   const update = selection
     .selectAll<SVGRectElement, HistogramBin>('rect.' + className)
     .data(bins, binKey);
@@ -42,7 +34,7 @@ export function renderMarks(
     .enter()
     .append('rect')
     .attr('class', className)
-    .attr('y', y(0))
+    .attr('y', geometry.baseline)
     .attr('height', 0);
   // Horizontal geometry always updates immediately.
   enter
@@ -51,41 +43,8 @@ export function renderMarks(
     .attr('fill', color)
     .attr('x', (bin) => x(bin.x0))
     .attr('width', (bin) => Math.max(0, x(bin.x1) - x(bin.x0) - 1));
-
-  if (!timing) {
-    enter
-      .merge(update)
-      .interrupt(transitionName)
-      .attr('y', top)
-      .attr('height', height);
-    exit.interrupt(transitionName).remove();
-    return;
-  }
-  const motion: MotionTiming = timing;
-  enter
-    .transition(transitionName)
-    .duration(motion.enterDuration)
-    .delay((_, i) => enterDelay(i, motion))
-    .attr('y', top)
-    .attr('height', height);
-  if (immediate) {
-    update.interrupt(transitionName).attr('y', top).attr('height', height);
-  } else {
-    // Interrupt any running transition and animate from the currently rendered geometry.
-    update
-      .interrupt(transitionName)
-      .transition(transitionName)
-      .duration(motion.updateDuration)
-      .ease(easeLinear)
-      .attr('y', top)
-      .attr('height', height);
-  }
-  exit
-    .interrupt(transitionName)
-    .transition(transitionName)
-    .duration(motion.updateDuration)
-    .ease(easeLinear)
-    .attr('y', y(0))
-    .attr('height', 0)
-    .remove();
+  if (!timing) return snapToFinal({ enter, update, exit }, geometry);
+  growEntering(enter, geometry, timing);
+  moveUpdating(update, geometry, timing, immediate);
+  shrinkExiting(exit, geometry, timing);
 }

@@ -16,7 +16,13 @@ const data = csvParse(await read('public/datasets/palmer-penguins/penguins.csv')
 }));
 
 const examples = ['022-histogram-with-brushing', '024-crossfiltering-records-table'];
-const moduleFiles = ['transitions.ts', 'bins.ts', 'renderMarks.ts', 'usePrefersReducedMotion.ts', 'Histogram.tsx'];
+// Every module of the shared histogram family (N47 split Histogram.tsx and renderMarks.ts into these).
+const moduleFiles = [
+  'transitions.ts', 'bins.ts', 'binGeometry.ts', 'enterAndUpdate.ts', 'exitAndSnap.ts', 'renderMarks.ts',
+  'usePrefersReducedMotion.ts', 'plotStyle.ts', 'config.ts', 'useFilters.ts', 'useHistogramScales.ts',
+  'useBaselineLayer.ts', 'useSelectedLayer.ts', 'useBinLayers.ts', 'useAxes.ts', 'useBrushBehavior.ts',
+  'useBrushSync.ts', 'useBrush.ts', 'HistogramLabels.tsx', 'HistogramPlot.tsx', 'Histogram.tsx', 'HistogramPanel.tsx',
+];
 
 for (const example of examples) {
   const base = `../../src/examples/${example}/`;

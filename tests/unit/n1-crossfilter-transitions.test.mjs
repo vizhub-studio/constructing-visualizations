@@ -123,12 +123,14 @@ test('filters intersect, include their bounds and drop missing values only on ac
 });
 
 test('renderMarks follows the reference pattern without d3-rosetta', async () => {
-  const source = await read('src/examples/023-crossfiltered-histograms/renderMarks.ts');
+  const base = 'src/examples/023-crossfiltered-histograms/';
+  // The join, the enter/update motion and the exit/snap motion live in three files.
+  const source = (await Promise.all(['renderMarks.ts', 'enterAndUpdate.ts', 'exitAndSnap.ts'].map(file => read(base + file)))).join('\n');
   assert.match(source, /\.data\(bins, binKey\)/);
   assert.match(source, /easeLinear/);
   assert.match(source, /\.interrupt\(transitionName\)/);
   assert.match(source, /enterDelay\(i, motion\)/);
   assert.doesNotMatch(source, /d3-rosetta/);
-  const histogram = await read('src/examples/023-crossfiltered-histograms/Histogram.tsx');
-  assert.match(histogram, /usePrefersReducedMotion\(\)/);
+  const layers = await read(base + 'useBinLayers.ts');
+  assert.match(layers, /usePrefersReducedMotion\(\)/);
 });

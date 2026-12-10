@@ -1,4 +1,5 @@
-// Timing ported from histogram.js in https://vizhub.com/curran/multidimensional-filtering
+// Timing ported from histogram.js in
+// https://vizhub.com/curran/multidimensional-filtering
 export const enterDuration = 750;
 export const enterStagger = 40;
 export const updateDuration = 70;
