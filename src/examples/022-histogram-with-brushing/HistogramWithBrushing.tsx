@@ -1,4 +1,4 @@
-import { Histogram } from './Histogram';
+import { HistogramPanel } from './HistogramPanel';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
 import { usePenguinsDataset } from './usePenguinsDataset';
@@ -25,22 +25,13 @@ export function HistogramWithBrushing() {
         {filteredData.length} of {data.length} matching records
       </p>
       <div className="flex-1 min-h-[240px]">
-        <section className="flex flex-col min-h-[200px]">
-          <button
-            className="text-sm self-end"
-            onClick={() => change(attribute.key, null)}
-          >
-            Clear {attribute.label}
-          </button>
-          <Histogram
-            data={data}
-            filteredData={filteredData}
-            value={attribute.value}
-            label={attribute.label}
-            interval={filters[attribute.key] ?? null}
-            onInterval={(range) => change(attribute.key, range)}
-          />
-        </section>
+        <HistogramPanel
+          attribute={attribute}
+          data={data}
+          filteredData={filteredData}
+          interval={filters[attribute.key] ?? null}
+          onChange={(range) => change(attribute.key, range)}
+        />
       </div>
     </main>
   );
