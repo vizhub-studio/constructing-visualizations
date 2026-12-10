@@ -15,13 +15,11 @@ export function CrossfilteringRecordsTable() {
   const { data, error } = useDataset(dataURL, parsePenguinRow);
   const { filters, filteredData, change, clear } = useFilters(data);
   const rowIds = useMemo(() => indexRows(data), [data]);
-  if (error || !data?.length || !filteredData) {
-    return (
-      <div className="relative h-full w-full">
-        <DataStatus data={data} error={error} />
-      </div>
-    );
-  }
+  if (error || !data?.length || !filteredData) return (
+    <div className="relative h-full w-full">
+      <DataStatus data={data} error={error} />
+    </div>
+  );
   return (
     <main className="w-full h-full flex flex-col p-3 gap-2 overflow-hidden">
       <header className="flex justify-between items-center">
@@ -38,7 +36,9 @@ export function CrossfilteringRecordsTable() {
         {attributes.map((attribute) => (
           <HistogramPanel
             key={attribute.key}
-            {...{ attribute, data, filteredData }}
+            attribute={attribute}
+            data={data}
+            filteredData={filteredData}
             interval={filters[attribute.key] ?? null}
             onChange={(range) => change(attribute.key, range)}
           />
