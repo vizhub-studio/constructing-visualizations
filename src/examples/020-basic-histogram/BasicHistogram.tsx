@@ -7,8 +7,8 @@ import { Axes } from './Axes';
 import { Labels } from './Labels';
 import { DataStatus } from './DataStatus';
 
-// The same body-mass histogram as example 019, without controls, hovering,
-// tooltips, or animation. The essential steps are: load, bin, scale, draw.
+// A static body-mass histogram. The essential steps are: load, bin, scale,
+// and draw. Controls and interaction come in the next lesson.
 export function BasicHistogram() {
   const { data, error } = usePenguinsDataset();
   const { ref: containerRef, dimensions: size } = useDimensions();

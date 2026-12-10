@@ -25,12 +25,15 @@ export function useScales({
   margin,
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
-    // No bins yet, so there is nothing to scale.
-    if (!bins || bins.length === 0) return null;
+    // Draw only with data and a positive plot area.
+    if (
+      !bins?.length ||
+      width <= margin.left + margin.right ||
+      height <= margin.top + margin.bottom
+    )
+      return null;
 
-    // The x domain runs from the lower edge of the first bin to the upper edge
-    // of the last. d3.bin picks nice boundaries, so the axis lands on round
-    // numbers without further rounding.
+    // The first and last bin boundaries define the nice x domain.
     const xScale = scaleLinear()
       .domain([binStart(bins[0]), binEnd(bins[bins.length - 1])])
       .range([margin.left, width - margin.right]);

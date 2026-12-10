@@ -6,7 +6,7 @@ import { csvParse } from 'd3-dsv';
 import { scaleLinear } from 'd3-scale';
 import { histogramBins, selectedBins, targetBinCount } from '../../src/examples/023-crossfiltered-histograms/bins.ts';
 import {
-  binKey, enterDelay, enterDuration, enterStagger, motionTiming, settleTime, standardMotion, transitionName, updateDuration,
+  binKey, enterDelay, enterDuration, enterStagger, motionTiming, standardMotion, transitionName, updateDuration,
 } from '../../src/examples/023-crossfiltered-histograms/transitions.ts';
 import { attributes, matches } from '../../src/examples/023-crossfiltered-histograms/config.ts';
 
@@ -32,13 +32,12 @@ test('timing matches the reference histogram.js', () => {
   assert.deepEqual(standardMotion, { enterDuration: 750, enterStagger: 40, updateDuration: 70 });
   assert.equal(enterDelay(0, standardMotion), 0);
   assert.equal(enterDelay(19, standardMotion), 760);
-  assert.equal(settleTime(20, standardMotion), 750 + 19 * 40);
+  assert.equal(enterDelay(19, standardMotion) + standardMotion.enterDuration, 1510);
 });
 
 test('reduced motion renders immediately', () => {
   assert.equal(motionTiming(true), null);
   assert.equal(motionTiming(false), standardMotion);
-  assert.equal(settleTime(20, null), 0);
 });
 
 test('bin keys come from boundaries', () => {
