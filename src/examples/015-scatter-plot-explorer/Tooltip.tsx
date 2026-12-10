@@ -26,17 +26,10 @@ export function Tooltip({ x, y, children }: TooltipProps) {
   return createPortal(
     <div
       role="tooltip"
-      style={{
-        position: 'fixed',
-        left: x,
-        top: y,
-        // Center horizontally on the anchor point and sit just above it.
-        transform: 'translate(-50%, calc(-100% - 8px))',
-        // Let pointer events fall through to the Voronoi overlay underneath.
-        pointerEvents: 'none',
-      }}
-      className="z-50 rounded-md border border-gray-200 bg-white px-3 py-2
-        text-sm shadow-lg"
+      style={{ left: x, top: y }}
+      className="pointer-events-none fixed z-50 -translate-x-1/2
+        -translate-y-[calc(100%+8px)] rounded-md border border-gray-200
+        bg-white px-3 py-2 text-sm shadow-lg"
     >
       {children}
     </div>,

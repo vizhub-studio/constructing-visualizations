@@ -135,14 +135,6 @@
     76,
     80
   ],
-  "src/examples/027-grouped-bar-chart/GroupedBarPlot.tsx": [
-    51,
-    80
-  ],
-  "src/examples/027-grouped-bar-chart/useReligionDataset.ts": [
-    54,
-    80
-  ],
   "src/examples/028-stacked-bar-chart/Labels.tsx": [
     63,
     114
@@ -151,10 +143,6 @@
     72,
     83
   ],
-  "src/examples/028-stacked-bar-chart/useReligionDataset.ts": [
-    54,
-    80
-  ],
   "src/examples/029-normalized-stacked-bar-chart/Labels.tsx": [
     63,
     114
@@ -162,10 +150,6 @@
   "src/examples/029-normalized-stacked-bar-chart/NormalizedStackedBarChart.tsx": [
     72,
     84
-  ],
-  "src/examples/029-normalized-stacked-bar-chart/useReligionDataset.ts": [
-    54,
-    80
   ],
   "src/examples/030-simple-line-chart/Labels.tsx": [
     50,

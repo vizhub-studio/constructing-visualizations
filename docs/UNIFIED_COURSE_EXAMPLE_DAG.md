@@ -530,3 +530,25 @@ These are proposed pedagogical edges, not the engineering registration order. Th
 ## Validation
 
 Previous graph audit: 83 unique nodes and 117 pedagogical edges. Reconciled against course-curriculum.json on #114: 83 unique nodes, 117 pedagogical edges, 45 registered (including V912 mapped to 045), 38 planned. All nine PR workflows reported success; combined main deployment pending at review. No runtime or Mermaid render checks performed in that reconciliation. December 3 planning addition retains the canonical pedagogical graph and all prior engineering nodes/edges, adding N43–N52 only; no implementation or runtime credit.
+
+### December 10 code-quality reconciliation (CQ01–CQ06)
+
+[PR #175](https://github.com/vizhub-studio/constructing-visualizations/pull/175)
+records an engineering-only quality pass across the 51 registered examples.
+See [quality audit](EXAMPLE_QUALITY_AUDIT.md) for evidence and remaining gates.
+CQ01–CQ06 complement the existing publication and review scopes; they do
+not add lesson IDs, alter pedagogical edges, or mark overlapping N scopes
+complete. N14 browser verification remains a prerequisite for transition
+changes; the existing animation timing and reference behavior are preserved.
+
+```mermaid
+flowchart LR
+  N43 --> CQ01[Responsive correctness]
+  CQ01 --> CQ02[Lifecycle]
+  CQ02 --> CQ03[React and D3 ownership]
+  CQ03 --> CQ04[CSS]
+  CQ03 --> CQ05[Readability]
+  CQ04 --> CQ06[Regression checks]
+  CQ05 --> CQ06
+  N14 --> CQ06
+```

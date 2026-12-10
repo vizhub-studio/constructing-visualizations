@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useLatest } from './useLatest';
 
-// A throttle with leading and trailing edges: the callback runs at once, then
-// at most once every `interval` ms while calls keep arriving, and once more
-// after the last call so the final value is never dropped. That suits
-// brushing: the first response is instant, a drag's work is capped, and the
-// committed selection is exact. (A debounce would freeze the bars mid-drag.)
+// Leading and trailing edges keep brushing responsive and final values exact.
 export function useThrottledCallback<Args extends unknown[]>(
   callback: (...args: Args) => void,
   interval: number,
@@ -19,6 +15,8 @@ export function useThrottledCallback<Args extends unknown[]>(
   useEffect(
     () => () => {
       if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+      pendingArgsRef.current = null;
     },
     [],
   );
@@ -26,14 +24,16 @@ export function useThrottledCallback<Args extends unknown[]>(
   return useCallback(
     (...args: Args) => {
       const elapsed = Date.now() - lastRunRef.current;
-      // Leading edge: nothing has run recently, so respond right away.
       if (elapsed >= interval) {
+        if (timeoutRef.current !== null)
+          window.clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+        pendingArgsRef.current = null;
         lastRunRef.current = Date.now();
         callbackRef.current(...args);
         return;
       }
-      // Too soon: remember the newest arguments and make sure a single
-      // trailing call is scheduled to deliver them.
+      // Keep only the newest trailing arguments.
       pendingArgsRef.current = args;
       if (timeoutRef.current !== null) return;
       timeoutRef.current = window.setTimeout(() => {

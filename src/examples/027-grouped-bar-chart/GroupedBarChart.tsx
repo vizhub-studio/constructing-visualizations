@@ -20,7 +20,7 @@ export function GroupedBarChart() {
         <p role="alert">{error}</p>
       ) : data === null ? (
         <p>Loading religion data…</p>
-      ) : !data.length ? (
+      ) : !model?.bars.length ? (
         <p>No religion records</p>
       ) : (
         <svg
@@ -28,7 +28,7 @@ export function GroupedBarChart() {
           role="img"
           aria-label="Estimated religious populations in 2020"
         >
-          {model && <GroupedBarPlot {...{ width, height, model }} />}
+          <GroupedBarPlot {...{ width, height, model }} />
         </svg>
       )}
     </div>

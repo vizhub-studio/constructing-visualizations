@@ -200,3 +200,20 @@ rationale and whole-file multipage treatment for any exception.
 For repository-wide 80-column formatting and a measured print-budget handoff,
 follow [Publication formatting and print-budget audit](PUBLICATION_FORMAT_AUDIT.md).
 Do not increase the existing readability baseline without explicit path-level review.
+
+## Responsive and CSS quality checks
+
+Mount the measured container even before data or geometry is ready. Mount
+D3-owned groups only while their inputs are valid, or clear their contents
+when inputs become unavailable. Clean up observers, event handlers, timers,
+transitions and simulations. Test shrink-and-restore, not just initial render.
+
+Use Tailwind for static HTML layout, SVG attributes for visual encodings,
+and inline styles for dynamic values or a demonstrated layout requirement.
+Avoid nested SVGs unless a distinct coordinate system is intentional.
+
+The example-quality unit test scans every registered source directory for
+local ResizeObserver ownership, document-wide selection and CSS overrides.
+Its static-inline-style report is advisory: data-driven styles and intentional
+pedagogical differences are valid. Browser specs require the existing
+Playwright setup documented in COURSE_CI.md.

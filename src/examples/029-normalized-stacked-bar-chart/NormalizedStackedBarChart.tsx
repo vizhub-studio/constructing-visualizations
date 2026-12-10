@@ -43,9 +43,9 @@ export function NormalizedStackedBarChart() {
         <p role="alert">{error}</p>
       ) : data === null ? (
         <p>Loading religion data…</p>
-      ) : !data.length ? (
+      ) : !model?.bars.length ? (
         <p>No religion records</p>
-      ) : (
+      ) : scales ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
@@ -64,9 +64,9 @@ export function NormalizedStackedBarChart() {
               transform={`translate(${left},0)`}
             />
           </g>
-          <Labels {...{ width, height, model, scales }} />{' '}
+          <Labels {...{ width, height, model, scales }} />
         </svg>
-      )}
+      ) : null}
     </div>
   );
 }
