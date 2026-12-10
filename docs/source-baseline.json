@@ -43,30 +43,6 @@
     55,
     80
   ],
-  "src/examples/026-ranked-population-bar-chart/RankedPopulationBarChart.tsx": [
-    115,
-    113
-  ],
-  "src/examples/026-ranked-population-bar-chart/usePopulationDataset.ts": [
-    76,
-    80
-  ],
-  "src/examples/028-stacked-bar-chart/Labels.tsx": [
-    63,
-    114
-  ],
-  "src/examples/028-stacked-bar-chart/StackedBarChart.tsx": [
-    72,
-    83
-  ],
-  "src/examples/029-normalized-stacked-bar-chart/Labels.tsx": [
-    63,
-    114
-  ],
-  "src/examples/029-normalized-stacked-bar-chart/NormalizedStackedBarChart.tsx": [
-    72,
-    84
-  ],
   "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
     59,
     89
@@ -146,22 +122,6 @@
   "src/examples/040-coordinated-map-time-histogram/useStormDataset.ts": [
     79,
     80
-  ],
-  "src/examples/042-ranked-languages-by-census-population/languageCensus.ts": [
-    104,
-    80
-  ],
-  "src/examples/042-ranked-languages-by-census-population/RankedLanguagesByCensusPopulation.tsx": [
-    103,
-    86
-  ],
-  "src/examples/043-language-population-grouped-bars/groupedBars.ts": [
-    140,
-    87
-  ],
-  "src/examples/043-language-population-grouped-bars/LanguagePopulationGroupedBars.tsx": [
-    127,
-    118
   ],
   "src/examples/044-dendrogram/dendrogram.ts": [
     77,

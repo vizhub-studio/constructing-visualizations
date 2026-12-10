@@ -3,7 +3,7 @@ import { csv } from 'd3-fetch';
 import {
   parseLanguageCensusRow,
   type LanguageCensusRow,
-} from './languageCensus';
+} from './parseLanguageCensusRow';
 
 // Loads every row and column of the UNSD export; the example filters it.
 export function useLanguageCensusDataset() {

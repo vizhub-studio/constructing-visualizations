@@ -1,4 +1,4 @@
-// Reviewed in docs/data-reviews/language-census.md and language-composition.md.
+// Reviewed in docs/data-reviews/language-census.md.
 export interface LanguageCensusRow {
   country: string;
   year: number;

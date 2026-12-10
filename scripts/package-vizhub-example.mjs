@@ -35,7 +35,7 @@ async function sourceFiles(directory, prefix = '') {
         const result = ts.transpileModule(code.replaceAll('import.meta.env.BASE_URL', "'./'"), {
           fileName: relative,
           reportDiagnostics: true,
-          compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX },
+          compilerOptions: { rewriteRelativeImportExtensions: true, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX },
         });
         if (result.diagnostics?.some(d => d.category === ts.DiagnosticCategory.Error)) throw new Error('Cannot transpile ' + relative);
         const compiled = result.outputText.replace(/(from\s+['"]|import\s*['"])(\.\.?\/[^'"]+)(['"])/g, (_, a, b, c) => a + (b.match(/\.[a-z]+$/i) ? b : b + '.js') + c);

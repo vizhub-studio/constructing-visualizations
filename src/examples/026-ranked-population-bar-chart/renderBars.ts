@@ -1,6 +1,6 @@
 import { select } from 'd3-selection';
 import type { scaleBand } from 'd3-scale';
-import type { Population } from './usePopulationDataset';
+import type { Population } from './parsePopulation';
 import { population, country } from './rankCountries';
 
 export function renderBars(
