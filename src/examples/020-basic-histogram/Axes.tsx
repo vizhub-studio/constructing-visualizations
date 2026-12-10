@@ -16,8 +16,12 @@ export function Axes({ scales, height }: Props) {
   useEffect(() => {
     if (!xAxisRef.current || !yAxisRef.current) return;
     const { xScale, yScale } = scales;
-    select(xAxisRef.current).call(axisBottom(xScale).ticks(xAxisTicks));
-    select(yAxisRef.current).call(axisLeft(yScale).ticks(yAxisTicks));
+    select(xAxisRef.current)
+      .style('font-size', '12px')
+      .call(axisBottom(xScale).ticks(xAxisTicks));
+    select(yAxisRef.current)
+      .style('font-size', '12px')
+      .call(axisLeft(yScale).ticks(yAxisTicks));
   }, [scales]);
   return (
     <g className="axes">

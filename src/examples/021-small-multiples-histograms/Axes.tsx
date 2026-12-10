@@ -17,8 +17,12 @@ export function Axes({ scales, width, height }: Props) {
     if (!xAxisRef.current || !yAxisRef.current) return;
     const { xScale, yScale } = scales;
     const xAxisTicks = width < 470 ? 4 : 7;
-    select(xAxisRef.current).call(axisBottom(xScale).ticks(xAxisTicks));
-    select(yAxisRef.current).call(axisLeft(yScale).ticks(yAxisTicks));
+    select(xAxisRef.current)
+      .style('font-size', '12px')
+      .call(axisBottom(xScale).ticks(xAxisTicks));
+    select(yAxisRef.current)
+      .style('font-size', '12px')
+      .call(axisLeft(yScale).ticks(yAxisTicks));
   }, [scales, width]);
   return (
     <>

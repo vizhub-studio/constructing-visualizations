@@ -22,6 +22,7 @@ export function renderAxes(
   // an animated update rather than a jump.
   axes
     .select<SVGGElement>('g.x-axis')
+    .style('font-size', '12px')
     .transition()
     .delay(axisTransitionDelay)
     .duration(axisTransitionDuration)
@@ -29,6 +30,7 @@ export function renderAxes(
 
   axes
     .select<SVGGElement>('g.y-axis')
+    .style('font-size', '12px')
     .transition()
     .delay(axisTransitionDelay)
     .duration(axisTransitionDuration)

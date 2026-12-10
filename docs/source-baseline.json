@@ -43,6 +43,14 @@
     55,
     80
   ],
+  "src/examples/019-single-histogram/renderAxes.ts": [
+    51,
+    80
+  ],
+  "src/examples/026-ranked-population-bar-chart/PopulationPlot.tsx": [
+    52,
+    80
+  ],
   "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
     59,
     89
@@ -104,7 +112,7 @@
     129
   ],
   "src/examples/039-parallel-coordinates-with-brushing/useAxisBrushes.ts": [
-    127,
+    128,
     80
   ],
   "src/examples/040-coordinated-map-time-histogram/CoordinatedMapTimeHistogram.tsx": [
@@ -112,7 +120,7 @@
     80
   ],
   "src/examples/040-coordinated-map-time-histogram/MonthlyHistogram.tsx": [
-    86,
+    90,
     80
   ],
   "src/examples/040-coordinated-map-time-histogram/StateMap.tsx": [

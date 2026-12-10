@@ -27,9 +27,11 @@ export function PopulationPlot({
   useEffect(() => {
     if (!scales || !marks.current || !xAxis.current || !yAxis.current) return;
     renderBars(marks.current, rows, scales.x, scales.y);
-    select(xAxis.current).call(axisBottom(scales.x).ticks(4, '~s'));
+    select(xAxis.current)
+      .style('font-size', '12px')
+      .call(axisBottom(scales.x).ticks(4, '~s'));
     const names = new Map(rows.map((row) => [country(row), row.location]));
-    select(yAxis.current).call(
+    select(yAxis.current).style('font-size', '12px').call(
       axisLeft(scales.y).tickFormat((code) => names.get(code) ?? code),
     );
   }, [rows, scales]);

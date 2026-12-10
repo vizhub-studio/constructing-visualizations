@@ -28,6 +28,7 @@ export function renderAxes(
 
   // The axes transition between attributes and bin counts, not snap.
   xAxis
+    .style('font-size', '12px')
     .transition()
     .ease(easeLinear)
     .duration(transitionDuration)
@@ -38,6 +39,7 @@ export function renderAxes(
     );
 
   yAxis
+    .style('font-size', '12px')
     .transition()
     .ease(easeLinear)
     .duration(transitionDuration)

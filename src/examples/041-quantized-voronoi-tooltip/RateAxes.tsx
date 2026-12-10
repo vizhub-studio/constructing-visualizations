@@ -15,8 +15,10 @@ export function RateAxes({
   const yAxis = useRef<SVGGElement>(null);
   useEffect(() => {
     if (!xAxis.current || !yAxis.current) return;
-    select(xAxis.current).call(axisBottom(scales.x).ticks(5));
-    select(yAxis.current).call(
+    select(xAxis.current)
+      .style('font-size', '12px')
+      .call(axisBottom(scales.x).ticks(5));
+    select(yAxis.current).style('font-size', '12px').call(
       axisLeft(scales.y)
         .ticks(5)
         .tickFormat((value) => value + '%'),

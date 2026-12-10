@@ -27,8 +27,10 @@ export function GroupedBarPlot({
   useEffect(() => {
     if (!scales || !marks.current || !xAxis.current || !yAxis.current) return;
     renderBars(marks.current, model, scales);
-    select(xAxis.current).call(axisBottom(scales.x));
-    select(yAxis.current).call(axisLeft(scales.y).ticks(5, '~s'));
+    select(xAxis.current).style('font-size', '12px').call(axisBottom(scales.x));
+    select(yAxis.current)
+      .style('font-size', '12px')
+      .call(axisLeft(scales.y).ticks(5, '~s'));
   }, [model, scales]);
   if (!scales) return null;
   return (

@@ -21,6 +21,7 @@ export function renderScatterAxes(
   // ticks, transitioning between encodings rather than snapping.
   axes
     .select<SVGGElement>('g.x-axis')
+    .style('font-size', '12px')
     .transition()
     .delay(axisTransitionDelay)
     .duration(axisTransitionDuration)
@@ -28,6 +29,7 @@ export function renderScatterAxes(
 
   axes
     .select<SVGGElement>('g.y-axis')
+    .style('font-size', '12px')
     .transition()
     .delay(axisTransitionDelay)
     .duration(axisTransitionDuration)

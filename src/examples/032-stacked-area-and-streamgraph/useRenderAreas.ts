@@ -32,13 +32,15 @@ export function useRenderAreas({
       model.color,
       model.labels,
     );
-    select(xAxis.current).call(
+    select(xAxis.current).style('font-size', '12px').call(
       axisBottom(scales.x)
         .tickValues([0, 360, 720, 1080, 1439])
         .tickFormat(clockLabel),
     );
     if (stream) select(yAxis.current).selectAll('*').remove();
-    else select(yAxis.current).call(axisLeft(scales.y).ticks(4, '.0%'));
+    else select(yAxis.current)
+      .style('font-size', '12px')
+      .call(axisLeft(scales.y).ticks(4, '.0%'));
   }, [model, layers, scales, stream]);
   useEffect(() => {
     if (marks.current) highlightAreas(marks.current, hoveredActivity);

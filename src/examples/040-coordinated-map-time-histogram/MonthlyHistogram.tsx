@@ -40,8 +40,12 @@ export function MonthlyHistogram({
   );
   useEffect(() => {
     if (!xAxis.current || !yAxis.current) return;
-    select(xAxis.current).call(axisBottom(scales.x).tickFormat(String));
-    select(yAxis.current).call(axisLeft(scales.y).ticks(3));
+    select(xAxis.current)
+      .style('font-size', '12px')
+      .call(axisBottom(scales.x).tickFormat(String));
+    select(yAxis.current)
+      .style('font-size', '12px')
+      .call(axisLeft(scales.y).ticks(3));
   }, [scales]);
   useEffect(() => {
     if (!marks.current) return;

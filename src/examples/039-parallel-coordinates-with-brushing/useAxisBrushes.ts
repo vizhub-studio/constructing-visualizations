@@ -66,6 +66,7 @@ export function useAxisBrushes(
         .data([null])
         .join('g')
         .attr('class', 'ticks')
+        .style('font-size', '12px')
         .call(axisLeft(y).ticks(5, axis.scale === 'log' ? '~s' : '$~f'));
       g.selectAll('.ticks text')
         .attr('fill', '#222')
