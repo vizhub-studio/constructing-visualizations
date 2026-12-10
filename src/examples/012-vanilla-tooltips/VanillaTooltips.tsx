@@ -6,23 +6,21 @@ import { DataStatus } from './DataStatus';
 import { ScatterLayers } from './ScatterLayers';
 import { VoronoiOverlay } from './VoronoiOverlay';
 import { Tooltip, type TooltipState } from './Tooltip';
+import { getHoveredRow } from './getHoveredRow';
 import { PenguinTooltipContent } from './PenguinTooltipContent';
 
 export function VanillaTooltips() {
   const { ref: divRef, dimensions } = useDimensions();
   const { data, error, filteredData, scales } = usePenguinScatter(dimensions);
   const showVoronoi = useVoronoiToggle();
-  // The single piece of interaction state. D3 fills in the viewport
-  // coordinates of the hovered mark; React just renders a tooltip there.
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const hoveredIndex = tooltip?.index ?? null;
-  const hoveredRow =
-    hoveredIndex === null ? null : filteredData?.[hoveredIndex];
+  const hoveredRow = getHoveredRow(tooltip, filteredData);
 
   return (
     <div ref={divRef} className="relative w-full h-full">
       <DataStatus data={data} error={error} />
-      {dimensions && (
+      {dimensions && scales && (
         <ScatterLayers
           data={filteredData}
           scales={scales}
