@@ -1,15 +1,7 @@
 {
-  "src/examples/007-scatterplot-basic/useScales.ts": [
-    59,
-    80
-  ],
   "src/examples/008-scatter-plot/margin.ts": [
     50,
     83
-  ],
-  "src/examples/008-scatter-plot/useScales.ts": [
-    65,
-    80
   ],
   "src/examples/011-tooltips/cellPointers.ts": [
     57,
@@ -17,10 +9,6 @@
   ],
   "src/examples/011-tooltips/renderVoronoiOverlay.ts": [
     59,
-    80
-  ],
-  "src/examples/011-tooltips/useScales.ts": [
-    65,
     80
   ],
   "src/examples/012-vanilla-tooltips/cellPointers.ts": [
@@ -31,24 +19,8 @@
     65,
     80
   ],
-  "src/examples/012-vanilla-tooltips/useScales.ts": [
-    65,
-    80
-  ],
-  "src/examples/013-interactive-color-legend/useScales.ts": [
-    65,
-    80
-  ],
-  "src/examples/014-scatter-plot-with-menus/useScales.ts": [
-    65,
-    80
-  ],
   "src/examples/015-scatter-plot-explorer/cellPointers.ts": [
     57,
-    80
-  ],
-  "src/examples/015-scatter-plot-explorer/useScales.ts": [
-    65,
     80
   ],
   "src/examples/019-single-histogram/AttributeMenu.tsx": [

@@ -1,13 +1,12 @@
 import { useMemo } from 'react';
-import { extent } from 'd3-array';
+import { getDomains } from './getDomains';
+import type { Accessor } from './getDomains';
 import { scaleLinear } from 'd3-scale';
 import type { ScaleLinear } from 'd3-scale';
 import type { PenguinRow } from './usePenguinsDataset';
 import type { Margin } from './margin';
 
-export interface Accessor {
-  (row: PenguinRow): number;
-}
+export type { Accessor } from './getDomains';
 
 export interface UseScalesOptions {
   data: PenguinRow[] | null;
@@ -32,32 +31,18 @@ export function useScales({
   yValue,
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
-    // No data yet, so no scales can be constructed.
-    if (!data?.length) return null;
-    const valid = data.filter(
-      (d) => Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)),
-    );
-    const [xMin, xMax] = extent(valid, xValue);
-    const [yMin, yMax] = extent(valid, yValue);
-    if (
-      xMin === undefined ||
-      xMax === undefined ||
-      yMin === undefined ||
-      yMax === undefined
-    )
-      return null;
+    const domains = getDomains(data, xValue, yValue);
+    if (!domains) return null;
 
-    // The domain maps data space, and the range maps to screen space.
-    // The range is inset by the margin so the plot area leaves room
-    // for the axes and labels around it.
+    // Inset the ranges to leave room for axes and labels.
     const xScale = scaleLinear()
-      // `extent` returns the min and max of the data for the domain.
-      .domain([xMin, xMax])
+
+      .domain(domains.xDomain)
       .range([margin.left, width - margin.right]);
 
     // Flip the y range so that larger values appear higher on the screen.
     const yScale = scaleLinear()
-      .domain([yMin, yMax])
+      .domain(domains.yDomain)
       .range([height - margin.bottom, margin.top]);
 
     return { xScale, yScale };
