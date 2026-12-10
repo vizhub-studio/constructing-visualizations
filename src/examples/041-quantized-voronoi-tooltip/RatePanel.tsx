@@ -12,7 +12,7 @@ export function RatePanel({
   showOverlay: boolean;
 }) {
   const rates = useQuantizedRates(active, cellSize);
-  const { ref, rows, scales, error, lookup } = rates;
+  const { ref, dimensions, rows, scales, error, lookup } = rates;
   return (
     <>
       <Output sample={lookup.sample} />
@@ -22,9 +22,11 @@ export function RatePanel({
         ) : !rows ? (
           <p>Loading rates…</p>
         ) : (
-          scales && (
+          dimensions && scales && (
             <QuantizedRatePlot
-              {...rates}
+              {...dimensions}
+              points={rates.points}
+              lookup={lookup}
               {...{ rows, scales, active, cellSize, showOverlay }}
             />
           )

@@ -22,7 +22,6 @@ export function renderLines(
     .style('pointer-events', 'none');
 }
 
-// Keep the marks stable during gestures. No transition can race a rebrush.
 export function highlightLines(layer: SVGGElement, selected: Set<ModelRow>) {
   select(layer)
     .selectAll<SVGPathElement, ModelRow>('path')

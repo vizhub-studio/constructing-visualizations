@@ -8,7 +8,6 @@ export interface EncodingMenuProps {
   options: readonly Option[];
 }
 
-// A labelled select for a chart encoding.
 export function EncodingMenu({
   label,
   value,

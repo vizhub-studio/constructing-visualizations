@@ -1,4 +1,3 @@
-// Reviewed in docs/data-reviews/language-census.md.
 export interface LanguageCensusRow {
   country: string;
   year: number;
@@ -17,7 +16,6 @@ export interface LanguageCensusRow {
 const number = (text: string | undefined) =>
   text?.trim() ? Number(text) : NaN;
 
-// Missing counts stay NaN; they are never treated as zero.
 export function parseLanguageCensusRow(
   row: Record<string, string>,
 ): LanguageCensusRow {

@@ -12,11 +12,9 @@ interface HistogramProps {
   yMax: number;
 }
 
-// The same chart is reused for each measurement, with independent x domains.
 export function Histogram({ title, xAxisLabel, bins, yMax }: HistogramProps) {
   const { ref: containerRef, dimensions: size } = useDimensions();
-  const { width, height } = size;
-  const scales = useHistogramScales(bins, yMax, width, height);
+  const scales = useHistogramScales(bins, yMax, size);
 
   return (
     <div ref={containerRef} className="relative h-full min-h-[310px] w-full">
@@ -25,19 +23,24 @@ export function Histogram({ title, xAxisLabel, bins, yMax }: HistogramProps) {
         role="img"
         aria-label={title + ' histogram of Palmer Penguins measurements'}
       >
-        {scales ? (
+        {size && scales ? (
           <>
             <Marks bins={bins} scales={scales} />
-            <Axes scales={scales} width={width} height={height} />
+            <Axes scales={scales} width={size.width} height={size.height} />
             <Labels
               title={title}
               xAxisLabel={xAxisLabel}
-              width={width}
-              height={height}
+              width={size.width}
+              height={size.height}
             />
           </>
-        ) : bins.length === 0 ? (
-          <text x={width / 2} y={height / 2} textAnchor="middle" fontSize={14}>
+        ) : size && bins.length === 0 ? (
+          <text
+            x={size.width / 2}
+            y={size.height / 2}
+            textAnchor="middle"
+            fontSize={14}
+          >
             No valid measurements
           </text>
         ) : null}

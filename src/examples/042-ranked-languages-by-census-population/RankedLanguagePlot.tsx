@@ -25,8 +25,12 @@ export function RankedLanguagePlot({
   useEffect(() => {
     if (!marks.current || !xAxis.current || !yAxis.current) return;
     renderBars(select(marks.current), rows, scales.x, scales.y);
-    select(xAxis.current).call(axisBottom(scales.x).ticks(5, '~s'));
-    select(yAxis.current).call(axisLeft(scales.y).tickFormat(languageLabel));
+    select(xAxis.current)
+      .call(axisBottom(scales.x).ticks(5, '~s'))
+      .attr('font-size', 12);
+    select(yAxis.current)
+      .call(axisLeft(scales.y).tickFormat(languageLabel))
+      .attr('font-size', 12);
   }, [rows, scales]);
   return (
     <>

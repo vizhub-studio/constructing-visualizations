@@ -3,7 +3,6 @@ import { easeLinear } from 'd3-ease';
 import type { BinGeometry, Rects } from './binGeometry';
 import { enterDelay, transitionName, type MotionTiming } from './transitions';
 
-// Entering bars grow from the baseline with a stagger.
 export function growEntering(
   enter: Rects,
   { top, height }: BinGeometry,
@@ -17,7 +16,6 @@ export function growEntering(
     .attr('height', height);
 }
 
-// Updating bars are short and linear, or snap after a resize.
 export function moveUpdating(
   update: Rects,
   { top, height }: BinGeometry,
@@ -27,7 +25,6 @@ export function moveUpdating(
   if (immediate) {
     update.interrupt(transitionName).attr('y', top).attr('height', height);
   } else {
-    // Interrupt a running transition and animate from the rendered geometry.
     update
       .interrupt(transitionName)
       .transition(transitionName)

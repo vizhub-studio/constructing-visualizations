@@ -6,7 +6,7 @@ import { BrushOverlay } from './BrushOverlay';
 import { scatterTitle } from './config';
 import type { DomainRect } from './brushPredicate';
 import type { ScatterScales } from './useScatterScales';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[];
@@ -25,8 +25,6 @@ interface Props {
   onBrush: (rect: DomainRect | null) => void;
 }
 
-// The layers of the scatter plot, once there is something to draw. The brush
-// sits on top so it can capture the pointer drag.
 export function ScatterLayers(props: Props) {
   const { data, scales, colorScale, marks, text, width, height } = props;
   const brush = { range: props.brushRange, onBrush: props.onBrush };

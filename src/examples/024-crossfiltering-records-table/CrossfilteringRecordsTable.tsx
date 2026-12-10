@@ -3,23 +3,23 @@ import { HistogramPanel } from './HistogramPanel';
 import { RecordsTable } from './RecordsTable';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import { indexRows } from './indexRows';
 import { DataStatus } from './DataStatus';
 
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
+
 export function CrossfilteringRecordsTable() {
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset(dataURL, parsePenguinRow);
   const { filters, filteredData, change, clear } = useFilters(data);
-  const rowIds = useMemo(
-    () => new Map(data?.map((row, index) => [row, index])),
-    [data],
+  const rowIds = useMemo(() => indexRows(data), [data]);
+  if (error || !data?.length || !filteredData) return (
+    <div className="relative h-full w-full">
+      <DataStatus data={data} error={error} />
+    </div>
   );
-  if (error || !data?.length || !filteredData) {
-    return (
-      <div className="relative h-full w-full">
-        <DataStatus data={data} error={error} />
-      </div>
-    );
-  }
   return (
     <main className="w-full h-full flex flex-col p-3 gap-2 overflow-hidden">
       <header className="flex justify-between items-center">

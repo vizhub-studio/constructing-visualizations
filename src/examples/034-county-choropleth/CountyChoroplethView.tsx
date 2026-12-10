@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import type { RefObject } from 'react';
 import type { FeatureCollection } from 'geojson';
 import { CountyHeader } from './CountyHeader';
@@ -5,8 +6,7 @@ import { CountyMap } from './CountyMap';
 
 export function CountyChoroplethView({
   geometry,
-  width,
-  height,
+  dimensions,
   matched,
   error,
   layer,
@@ -14,8 +14,7 @@ export function CountyChoroplethView({
   ready,
 }: {
   geometry: FeatureCollection | null;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   matched: number | null;
   ready: boolean;
   error: string | null;
@@ -28,11 +27,11 @@ export function CountyChoroplethView({
       <div ref={ref} className="relative flex-1 min-h-0">
         {error ? (
           <p role="alert">{error}</p>
-        ) : !geometry || matched === null || !ready ? (
+        ) : !geometry || matched === null ? (
           <p>Loading counties…</p>
-        ) : (
-          <CountyMap {...{ geometry, width, height, matched, layer }} />
-        )}
+        ) : ready && dimensions ? (
+          <CountyMap {...dimensions} {...{ geometry, matched, layer }} />
+        ) : null}
       </div>
     </main>
   );

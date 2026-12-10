@@ -8,16 +8,11 @@ import { Bars } from './Bars';
 import { Axes } from './Axes';
 import { Labels } from './Labels';
 
-// The species bar chart: a measure menu over a responsive bar chart. It turns
-// the penguin rows into one bar per species, then lets the reader choose
-// which aggregate the bar heights encode (count, or the mean of a
-// measurement).
 export function SpeciesBarChart() {
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
   const menu = useMeasureState();
   const { measure } = menu;
-  const bars = useSpeciesBars({ ...dimensions, measure });
+  const bars = useSpeciesBars({ dimensions, measure });
   const { data, error, aggregated, scales } = bars;
   const ariaLabel = `Bar chart of ${title} by species showing ${measure.label}`;
   const format = measure.format;
@@ -32,10 +27,14 @@ export function SpeciesBarChart() {
           role="img"
           aria-label={ariaLabel}
         >
-          {aggregated && scales && width > 0 && height > 0 && (
+          {aggregated && scales && dimensions && (
             <>
               <Bars data={aggregated} scales={scales} />
-              <Axes scales={scales} height={height} yTickFormat={format} />
+              <Axes
+                scales={scales}
+                height={dimensions.height}
+                yTickFormat={format}
+              />
               <Labels
                 {...dimensions}
                 xAxisLabel={xAxisLabel}

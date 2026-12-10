@@ -1,6 +1,6 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import { speciesColor, speciesPath } from './speciesEncoding';
 
 export interface RenderMarksOptions {

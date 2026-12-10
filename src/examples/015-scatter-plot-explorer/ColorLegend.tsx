@@ -11,8 +11,6 @@ import {
   legendWidth,
 } from './legendConfig';
 
-// A small SVG of its own, so the legend can sit in the header next to the
-// menus. The color scale and the hover state come from context.
 export function ColorLegend() {
   const { colorScale } = useData();
   const { hoveredSpecies, setHoveredSpecies } = useInteraction();

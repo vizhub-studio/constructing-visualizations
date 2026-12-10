@@ -25,8 +25,12 @@ export function StackedBarPlot({
   useEffect(() => {
     if (!marks.current || !xAxis.current || !yAxis.current) return;
     renderBars(marks.current, model, scales);
-    select(xAxis.current).call(axisBottom(scales.x));
-    select(yAxis.current).call(axisLeft(scales.y).ticks(5, '~s'));
+    select(xAxis.current)
+      .call(axisBottom(scales.x))
+      .attr('font-size', 12);
+    select(yAxis.current)
+      .call(axisLeft(scales.y).ticks(5, '~s'))
+      .attr('font-size', 12);
   }, [model, scales]);
   return (
     <>

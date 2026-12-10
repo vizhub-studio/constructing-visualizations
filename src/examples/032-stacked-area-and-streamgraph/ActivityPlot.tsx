@@ -34,10 +34,14 @@ export function ActivityPlot({
       <g className="axes">
         <g
           ref={xAxis}
-          className="x-axis"
+          className="x-axis text-xs"
           transform={`translate(0,${height - bottom})`}
         />
-        <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
+        <g
+          ref={yAxis}
+          className="y-axis text-xs"
+          transform={`translate(${left},0)`}
+        />
       </g>
       <Labels width={width} height={height} stream={plot.stream} />
     </svg>

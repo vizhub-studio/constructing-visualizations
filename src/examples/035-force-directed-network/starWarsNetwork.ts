@@ -1,9 +1,6 @@
-// Reviewed in docs/data-reviews/star-wars.md. Character IDs are episode-scoped:
-// never combine a film partition with the aggregate `all` partition.
 export interface CharacterRow {
   episode: string;
   name: string;
-  // Scenes the character appears in.
   scenes: number;
   colour: string;
 }
@@ -12,7 +9,6 @@ export interface InteractionRow {
   episode: string;
   source: string;
   target: string;
-  // Scenes the two characters share; edge order is arbitrary.
   scenes: number;
 }
 

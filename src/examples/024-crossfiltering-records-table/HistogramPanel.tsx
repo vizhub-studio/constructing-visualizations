@@ -1,6 +1,6 @@
 import { Histogram } from './Histogram';
 import type { attributes, Interval } from './config';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   attribute: (typeof attributes)[number];
@@ -10,7 +10,6 @@ interface Props {
   onChange: (range: Interval | null) => void;
 }
 
-// One histogram with its own button for clearing its interval.
 export function HistogramPanel(props: Props) {
   const { attribute, data, filteredData, interval, onChange } = props;
   return (

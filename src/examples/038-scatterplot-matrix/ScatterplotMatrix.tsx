@@ -10,14 +10,13 @@ import { renderCells } from './renderCells';
 
 export function ScatterplotMatrix() {
   const { data, error } = useCountyIndicatorsDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const active = useRef<Window | null>(null);
-  const size = Math.min(width, Math.max(0, height - titleBand)) / fields.length;
-  const matrixSize = size * fields.length;
+  const size = dimensions
+    ? Math.min(dimensions.width, Math.max(0, dimensions.height - titleBand)) /
+      fields.length
+    : null;
   const model = useMemo(() => {
     if (!data) return null;
     const join = joinCounties(data.acs, data.cdc);
@@ -27,20 +26,23 @@ export function ScatterplotMatrix() {
       domains: fields.map((field) => fieldDomain(join.counties, field)),
     };
   }, [data]);
-  const scales = useMemo(
-    () =>
-      model?.domains.map((domain) =>
-        domain
-          ? scaleLinear()
-              .domain(domain)
-              .nice()
-              .range([gap, size - gap])
-          : null,
-      ) ?? null,
-    [model, size],
-  );
+  const scales = useMemo(() => {
+    if (!model || size === null || size <= 2 * gap) return null;
+    return model.domains.map((domain) =>
+      domain
+        ? scaleLinear().domain(domain).nice().range([gap, size - gap])
+        : null,
+    );
+  }, [model, size]);
+  const offset =
+    dimensions && size !== null
+      ? [
+          (dimensions.width - size * fields.length) / 2,
+          titleBand + (dimensions.height - titleBand - size * fields.length) / 2,
+        ]
+      : null;
   useEffect(() => {
-    if (model && scales && layer.current && size > 2 * gap) {
+    if (model && scales && layer.current && size !== null && size > 2 * gap) {
       return renderCells(layer.current, model.cells, size, scales, active);
     }
   }, [model, scales, size]);
@@ -53,34 +55,32 @@ export function ScatterplotMatrix() {
     <main className="flex flex-col w-full h-full">
       {error && <p role="alert">{error}</p>}
       <div ref={ref} className="relative flex-1 min-h-0">
-        <svg
-          width={width}
-          height={height}
-          role="img"
-          aria-label="Three-by-three scatterplot matrix of county poverty, adult obesity and adult diabetes"
-        >
-          <desc>
-            {summary} Sources: U.S. Census Bureau ACS 2019–2023 5-year
-            estimates; CDC PLACES 2024 (model-based estimates). Periods,
-            populations and uncertainty differ; associations are descriptive and
-            county-level.
-          </desc>
-          <text
-            className="title"
-            x={width / 2}
-            y={titleBand / 2}
-            textAnchor="middle"
-            fontSize={20}
+        {dimensions && (
+          <svg
+            width={dimensions.width}
+            height={dimensions.height}
+            role="img"
+            aria-label="Three-by-three scatterplot matrix of county poverty, adult obesity and adult diabetes"
           >
-            US county indicators
-          </text>
-          {model && scales && size > 2 * gap && (
-            <g
-              ref={layer}
-              transform={`translate(${(width - matrixSize) / 2},${titleBand + (height - titleBand - matrixSize) / 2})`}
-            />
-          )}
-        </svg>
+            <desc>
+              {summary} Sources: U.S. Census Bureau ACS 2019–2023 5-year
+              estimates; CDC PLACES 2024 (model-based estimates). Periods,
+              populations and uncertainty differ. Associations are county-level.
+            </desc>
+            <text
+              className="title"
+              x={dimensions.width / 2}
+              y={titleBand / 2}
+              textAnchor="middle"
+              fontSize={20}
+            >
+              US county indicators
+            </text>
+            {scales && offset && (
+              <g ref={layer} transform={`translate(${offset.join(',')})`} />
+            )}
+          </svg>
+        )}
         {!model && !error && (
           <p className="absolute top-12 left-2">Loading county indicators…</p>
         )}

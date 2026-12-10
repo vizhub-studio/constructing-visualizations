@@ -3,8 +3,6 @@ import { binGap } from './config';
 import { binEnd, binFrequency, binStart } from './binAccessors';
 import type { HistogramBin } from './binAccessors';
 
-// Every bar grows from the baseline. The one-pixel gap separates adjacent
-// intervals, which helps the eye read the bars as discrete bins.
 export function barGeometry(
   xScale: ScaleLinear<number, number>,
   yScale: ScaleLinear<number, number>,

@@ -6,7 +6,7 @@ import { BarChartAxes } from './BarChartAxes';
 import { Labels } from './Labels';
 import { barChartTitle } from './config';
 import type { Measure } from './measures';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[] | null;
@@ -16,14 +16,10 @@ interface Props {
   onHoverSpecies: (species: string | null) => void;
 }
 
-// The second coordinated view. It reads the same rows as the scatter plot but
-// groups them by species and aggregates, giving one bar per species colored
-// with the shared scale and linked through the shared hover state.
 export function SpeciesBarChart(props: Props) {
   const { data, measure, colorScale, ...hover } = props;
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const view = useBarView({ data, ...dimensions, measure });
+  const view = useBarView({ data, dimensions, measure });
   const { aggregated, scales, ariaLabel, text } = view;
 
   return (
@@ -33,7 +29,7 @@ export function SpeciesBarChart(props: Props) {
         role="group"
         aria-label={ariaLabel}
       >
-        {aggregated && scales && colorScale && width > 0 && height > 0 && (
+        {aggregated && scales && colorScale && dimensions && (
           <>
             <Bars
               data={aggregated}
@@ -43,7 +39,7 @@ export function SpeciesBarChart(props: Props) {
             />
             <BarChartAxes
               scales={scales}
-              height={height}
+              height={dimensions.height}
               yTickFormat={measure.format}
             />
             <Labels {...dimensions} title={barChartTitle} {...text} />

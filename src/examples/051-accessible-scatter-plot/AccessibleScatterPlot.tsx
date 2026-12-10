@@ -1,19 +1,24 @@
 import { useId, useMemo, useState } from 'react';
 import { useDimensions } from './useDimensions';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import type { PenguinRow } from './PenguinRow';
 import { useScales } from './useScales';
 import { filterRows, margin, xValue, yValue } from './config';
 import { DataStatus } from './DataStatus';
 import { AccessibleLayers } from './AccessibleLayers';
 import { navigationKeys, nextIndex } from './navigation';
 import { PointDetails } from './PointDetails';
+
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 export function AccessibleScatterPlot() {
   const { ref, dimensions } = useDimensions();
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const rows = useMemo(() => filterRows(data), [data]);
   const scales = useScales({
     data: rows,
-    ...dimensions,
+    dimensions,
     margin,
     xValue,
     yValue,
@@ -22,7 +27,6 @@ export function AccessibleScatterPlot() {
   const active = index === null ? null : (rows?.[index] ?? null);
   const instructions = useId(),
     details = useId();
-  const { width, height } = dimensions;
   return (
     <div className="flex flex-col w-full h-full">
       <p id={instructions} className="p-2 text-sm">
@@ -50,19 +54,15 @@ export function AccessibleScatterPlot() {
         }}
       >
         <DataStatus data={rows} error={error} />
-        {rows &&
-          scales &&
-          width > margin.left + margin.right &&
-          height > margin.top + margin.bottom && (
-            <AccessibleLayers
-              rows={rows}
-              scales={scales}
-              width={width}
-              height={height}
-              index={index}
-              setIndex={setIndex}
-            />
-          )}
+        {rows && scales && dimensions && (
+          <AccessibleLayers
+            rows={rows}
+            scales={scales}
+            {...dimensions}
+            index={index}
+            setIndex={setIndex}
+          />
+        )}
       </div>
       <PointDetails
         id={details}

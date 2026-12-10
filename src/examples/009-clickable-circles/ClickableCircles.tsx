@@ -9,10 +9,10 @@ export function ClickableCircles() {
   const { ref: divRef, dimensions } = useDimensions();
   const [selectedCircleId, setSelectedCircleId] = useState<number | null>(null);
 
-  // The scales only depend on the measured size, so memoize them to avoid
-  // rebuilding them on every render (e.g. each selection change).
-  const { width, height } = dimensions;
-  const scales = useMemo(() => scalesForSize(width, height), [width, height]);
+  const scales = useMemo(
+    () => dimensions && scalesForSize(dimensions.width, dimensions.height),
+    [dimensions],
+  );
 
   useEffect(() => {
     const marks = marksRef.current;

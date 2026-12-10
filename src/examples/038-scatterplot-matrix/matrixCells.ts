@@ -5,7 +5,6 @@ import type { County, Field } from './countyTypes.ts';
 export const isUsable = (field: Field, county: County) =>
   field.valid(field.value(county));
 
-// Pairwise, not listwise: keep a county in panels that have both measures.
 export function pairPoints(counties: County[], x: Field, y: Field) {
   return counties.filter(
     (county) => isUsable(x, county) && isUsable(y, county),

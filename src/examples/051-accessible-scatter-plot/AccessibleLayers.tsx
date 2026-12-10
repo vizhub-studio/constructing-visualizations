@@ -4,7 +4,7 @@ import { pointer } from 'd3-selection';
 import { Axes } from './Axes';
 import { Labels } from './Labels';
 import { margin, xValue, yValue } from './config';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
 interface Props {
   rows: PenguinRow[];

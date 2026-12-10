@@ -5,8 +5,6 @@ import type { Interval } from './config';
 import { margin } from './plotStyle';
 import type { Plot } from './useHistogramScales';
 
-// Install the brush once per plot size, reading the latest callback from a
-// ref so re-renders with new selected records do not rebuild the behavior.
 export function useBrushBehavior(
   brushLayer: RefObject<SVGGElement | null>,
   plot: Plot | null,

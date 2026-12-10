@@ -9,10 +9,7 @@ import { GroupedLanguagePlot } from './GroupedLanguagePlot';
 
 export function LanguagePopulationGroupedBars() {
   const { data, error } = useLanguageCensusDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const [groupingKey, setGroupingKey] = useState<GroupingKey>('sex');
   const [measure, setMeasure] = useState<Measure>('count');
   const grouping =
@@ -21,9 +18,9 @@ export function LanguagePopulationGroupedBars() {
     () => scaleOrdinal<string, string>().domain(grouping.groups).range(palette),
     [grouping],
   );
-  if (error) return <p role="alert">{error}</p>;
   return (
     <main className="flex flex-col w-full h-full">
+      {error && <p role="alert">{error}</p>}
       <Controls
         {...{
           groupingKey,
@@ -35,9 +32,12 @@ export function LanguagePopulationGroupedBars() {
         }}
       />
       <div ref={ref} className="relative flex-1 min-h-0">
-        <GroupedLanguagePlot
-          {...{ data, grouping, measure, color, width, height }}
-        />
+        {dimensions && (
+          <GroupedLanguagePlot
+            {...dimensions}
+            {...{ data, grouping, measure, color }}
+          />
+        )}
       </div>
     </main>
   );

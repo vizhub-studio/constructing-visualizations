@@ -6,7 +6,7 @@ import { ScatterAxes } from './ScatterAxes';
 import { Labels } from './Labels';
 import { scatterTitle } from './config';
 import type { NumericColumn } from './columns';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[] | null;
@@ -16,13 +16,10 @@ interface Props {
   hoveredSpecies: string | null;
 }
 
-// One of the two coordinated views. Its color and its hover state both come
-// from the parent, which is what links it to the bar chart.
 export function ScatterPlot(props: Props) {
   const { data, colorScale, hoveredSpecies, ...columns } = props;
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const view = useScatterView({ data, ...dimensions, ...columns });
+  const view = useScatterView({ data, dimensions, ...columns });
   const { filteredData, scales, ariaLabel, text, values } = view;
   const marks = { ...values, hoveredSpecies };
 
@@ -33,7 +30,7 @@ export function ScatterPlot(props: Props) {
         role="img"
         aria-label={ariaLabel}
       >
-        {filteredData && scales && colorScale && width > 0 && height > 0 && (
+        {filteredData && scales && colorScale && dimensions && (
           <>
             <Marks
               data={filteredData}
@@ -41,7 +38,7 @@ export function ScatterPlot(props: Props) {
               colorScale={colorScale}
               {...marks}
             />
-            <ScatterAxes scales={scales} height={height} />
+            <ScatterAxes scales={scales} height={dimensions.height} />
             <Labels {...dimensions} title={scatterTitle} {...text} />
           </>
         )}

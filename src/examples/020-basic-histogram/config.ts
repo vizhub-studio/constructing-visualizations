@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export const margin = { top: 60, right: 20, bottom: 60, left: 80 };
 export const titleFontSize = 20;

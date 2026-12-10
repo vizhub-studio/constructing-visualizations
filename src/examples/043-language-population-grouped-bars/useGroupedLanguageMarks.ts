@@ -34,10 +34,14 @@ export function useGroupedLanguageMarks({
       scales.y,
       color,
     );
-    select(xAxis.current).call(axisBottom(scales.x0).tickFormat(languageLabel));
-    select(yAxis.current).call(
-      axisLeft(scales.y).ticks(5, measure === 'count' ? '~s' : '.0%'),
-    );
+    select(xAxis.current)
+      .call(axisBottom(scales.x0).tickFormat(languageLabel))
+      .attr('font-size', 12);
+    select(yAxis.current)
+      .call(
+        axisLeft(scales.y).ticks(5, measure === 'count' ? '~s' : '.0%'),
+      )
+      .attr('font-size', 12);
   }, [cells, scales, measure, color]);
   return { marks, xAxis, yAxis };
 }

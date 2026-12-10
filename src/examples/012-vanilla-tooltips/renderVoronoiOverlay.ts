@@ -1,15 +1,10 @@
-import {
-  bindCellPointers,
-  indexedCells,
-  type IndexedCell,
-} from './cellPointers';
+import { indexedCells, type IndexedCell } from './cellPointers';
+import { bindTooltipPointers } from './bindTooltipPointers';
 import { margin } from './config';
 import type { Selection } from 'd3-selection';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
 import { voronoiCells } from './voronoiCells';
-import { toViewportPoint } from './toViewportPoint';
-import { xValue, yValue } from './config';
 import type { TooltipState } from './Tooltip';
 
 export interface RenderVoronoiOverlayOptions extends Scales {
@@ -20,14 +15,11 @@ export interface RenderVoronoiOverlayOptions extends Scales {
   showVoronoi: boolean;
 }
 
-// Invisible Voronoi cells over the marks, as in Example 010. Here the
-// pointer handler also converts the mark's position to viewport
-// coordinates, so React only has to render a fixed-position element.
 export function renderVoronoiOverlay(
   group: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderVoronoiOverlayOptions,
 ) {
-  const { data, xScale, yScale, width, height } = options;
+  const { data, width, height } = options;
   const { setTooltip, showVoronoi } = options;
   if (
     width <= margin.left + margin.right ||
@@ -51,15 +43,5 @@ export function renderVoronoiOverlay(
     .attr('stroke-width', 1)
     .attr('pointer-events', 'all');
 
-  return bindCellPointers(
-    paths,
-    node,
-    (event, cell) => {
-      const svg = (event.currentTarget as SVGPathElement).ownerSVGElement;
-      const x = xScale(xValue(cell.row));
-      const anchor = svg && toViewportPoint(svg, x, yScale(yValue(cell.row)));
-      if (anchor) setTooltip({ ...anchor, index: cell.index });
-    },
-    () => setTooltip(null),
-  );
+  return bindTooltipPointers(paths, node, options, setTooltip);
 }

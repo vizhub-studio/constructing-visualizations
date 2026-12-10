@@ -4,7 +4,6 @@ import { parseReligionRow, type ReligionRow } from './parseReligionRow';
 
 export type { ReligionRow } from './parseReligionRow';
 
-// Existing course snapshot; zeros may include suppressed source estimates.
 export function useReligionDataset() {
   const [data, setData] = useState<ReligionRow[] | null>(null);
   const [error, setError] = useState('');

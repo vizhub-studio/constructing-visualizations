@@ -1,9 +1,7 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 const numberFormat = new Intl.NumberFormat('en-US');
 
-// The details shown on demand for one penguin. Body mass is missing for some
-// rows, so it is shown only when it was measured.
 export function PenguinTooltipContent({ row }: { row: PenguinRow }) {
   return (
     <>

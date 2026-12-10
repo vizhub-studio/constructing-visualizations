@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import {
   colorValue,
   fadedOpacity,
@@ -11,8 +11,6 @@ export interface Hover {
   hoveredIndex: number | null;
 }
 
-// The hovered mark grows. A species hovered in the legend fades the marks of
-// the other species, and a hovered mark fades everything else.
 export function markRadiusFor(i: number, { hoveredIndex }: Hover) {
   return i === hoveredIndex ? hoveredMarkRadius : markRadius;
 }

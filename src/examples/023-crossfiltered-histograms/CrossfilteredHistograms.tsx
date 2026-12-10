@@ -1,13 +1,18 @@
 import { HistogramPanel } from './HistogramPanel';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import type { PenguinRow } from './PenguinRow';
 import { DataStatus } from './DataStatus';
+
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
 const grid = 'grid grid-cols-1 sm:grid-cols-2 flex-1 min-h-[440px] gap-2';
 
 export function CrossfilteredHistograms() {
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const { filters, filteredData, change, clear } = useFilters(data);
   if (error || !data?.length || !filteredData) {
     return (

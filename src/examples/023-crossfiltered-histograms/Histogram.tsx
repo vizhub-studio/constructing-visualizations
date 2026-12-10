@@ -2,7 +2,7 @@ import type { Interval } from './config';
 import { HistogramPlot } from './HistogramPlot';
 import { useDimensions } from './useDimensions';
 import { useHistogramScales } from './useHistogramScales';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[];
@@ -16,11 +16,10 @@ interface Props {
 export function Histogram(props: Props) {
   const { data, filteredData, value, label, interval, onInterval } = props;
   const { ref, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const view = useHistogramScales({ data, filteredData, value, width, height });
+  const view = useHistogramScales({ data, filteredData, value, dimensions });
   return (
     <div ref={ref} className="relative w-full h-full min-h-[180px]">
-      {view.plot && (
+      {dimensions && view.plot && (
         <HistogramPlot
           label={label}
           size={dimensions}

@@ -4,7 +4,7 @@ import { attributes } from './attributes';
 import type { HistogramBin } from './binAccessors';
 import { histogramReadout } from './histogramReadout';
 import type { HistogramControls } from './useHistogramControls';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   controls: HistogramControls;

@@ -11,8 +11,6 @@ export interface Grouping {
   sex: (group: string) => string;
 }
 
-// Each grouping holds the other dimension at its total, so groups are
-// components of one total and never sit beside that total.
 export const groupings: Grouping[] = [
   {
     key: 'sex',

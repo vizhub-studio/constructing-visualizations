@@ -14,7 +14,6 @@ export interface ReligionRow {
 const number = (value: string | undefined) =>
   value?.trim() ? Number(value) : NaN;
 
-// Keep all source rows and columns; filter only in the chart model.
 export function parseReligionRow(row: Record<string, string>): ReligionRow {
   return {
     country: row.country,

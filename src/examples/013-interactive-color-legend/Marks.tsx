@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
 import { renderMarks } from './renderMarks';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
 
 interface Props {

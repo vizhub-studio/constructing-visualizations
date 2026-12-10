@@ -7,15 +7,13 @@ import { makeScales } from './makeScales';
 import { populationMargin } from './margin';
 import { Labels } from './Labels';
 import type { Population } from './parsePopulation';
-export function PopulationPlot({
-  rows,
-  width,
-  height,
-}: {
+interface Props {
   rows: Population[];
   width: number;
   height: number;
-}) {
+}
+
+export function PopulationPlot({ rows, width, height }: Props) {
   const marks = useRef<SVGGElement>(null);
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
@@ -36,14 +34,16 @@ export function PopulationPlot({
   return (
     <>
       <g ref={marks} className="marks" />
-      <g className="axes">
-        <g
-          ref={xAxis}
-          className="x-axis"
-          transform={`translate(0,${height - bottom})`}
-        />
-        <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
-      </g>
+      <g
+        ref={xAxis}
+        className="x-axis text-xs"
+        transform={`translate(0,${height - bottom})`}
+      />
+      <g
+        ref={yAxis}
+        className="y-axis text-xs"
+        transform={`translate(${left},0)`}
+      />
       <Labels width={width} height={height} />
     </>
   );

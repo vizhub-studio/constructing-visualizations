@@ -21,7 +21,6 @@ export function validateActivity(records: Activity[]) {
     buckets.add(id);
     totals.set(m, (totals.get(m) ?? 0) + row.share);
   }
-  // The export rounds each tier to six decimals. A complete minute sums to one.
   if (
     totals.size !== 1440 ||
     [...totals.values()].some((total) => Math.abs(total - 1) > 0.00001)

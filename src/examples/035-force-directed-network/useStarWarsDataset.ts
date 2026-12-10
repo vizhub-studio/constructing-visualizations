@@ -7,7 +7,6 @@ import {
   type InteractionRow,
 } from './starWarsNetwork';
 
-// Loads every partition; the example selects one episode.
 export function useStarWarsDataset() {
   const [data, setData] = useState<{
     characters: CharacterRow[];

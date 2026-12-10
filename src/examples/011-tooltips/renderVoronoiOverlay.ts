@@ -5,7 +5,7 @@ import {
 } from './cellPointers';
 import { margin } from './config';
 import type { Selection } from 'd3-selection';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
 import { voronoiCells } from './voronoiCells';
 
@@ -17,10 +17,6 @@ export interface RenderVoronoiOverlayOptions extends Scales {
   showVoronoi: boolean;
 }
 
-// An invisible Voronoi tessellation drawn on top of the marks. Each cell
-// contains exactly one data point, so a cell acts as an oversized (and
-// therefore easy to hit) target for the small circle at its center. The cell
-// borders are hidden unless showVoronoi is set (the "V" easter egg).
 export function renderVoronoiOverlay(
   group: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderVoronoiOverlayOptions,

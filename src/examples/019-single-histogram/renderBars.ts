@@ -1,7 +1,7 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
 import { easeLinear } from 'd3-ease';
-import 'd3-transition'; // Adds the `.transition()` method to selections.
+import 'd3-transition';
 import { barGeometry } from './barGeometry';
 import { binKey, type HistogramBin } from './binAccessors';
 import { barFill, transitionDuration } from './config';
@@ -24,12 +24,9 @@ export function renderBars(
   const { baseline, barX, barWidth, barTop, barHeight } = geometry;
   const rects = bars
     .selectAll<SVGRectElement, HistogramBin>('rect')
-    // Keys combine the actual bin count and the index. A new count changes
-    // every key, so D3 exits the old bars and enters a fresh set.
     .data(bins, binKey)
     .join(
       (enter) => enterBars(enter, geometry),
-      // A bar that is still shrinking can be reclaimed, so unmark it.
       (update) => update.classed('exiting', false),
       (exit) => exitBars(exit, baseline),
     );
@@ -39,7 +36,7 @@ export function renderBars(
     .attr('fill', barFill);
   rects
     .transition('bars')
-    .ease(easeLinear) // Steady while the slider is dragged.
+    .ease(easeLinear)
     .duration(transitionDuration)
     .attr('x', barX)
     .attr('y', barTop)

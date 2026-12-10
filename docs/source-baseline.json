@@ -1,41 +1,21 @@
 {
-  "src/examples/008-scatter-plot/margin.ts": [
-    50,
-    83
-  ],
   "src/examples/011-tooltips/cellPointers.ts": [
     57,
     80
   ],
   "src/examples/011-tooltips/renderVoronoiOverlay.ts": [
-    59,
+    55,
     80
   ],
   "src/examples/012-vanilla-tooltips/cellPointers.ts": [
     57,
     80
   ],
-  "src/examples/012-vanilla-tooltips/renderVoronoiOverlay.ts": [
-    65,
-    80
-  ],
-  "src/examples/013-interactive-color-legend/InteractiveColorLegend.tsx": [
-    51,
-    80
-  ],
   "src/examples/015-scatter-plot-explorer/cellPointers.ts": [
     57,
     80
   ],
-  "src/examples/017-scatter-plot-and-bar-chart/ScatterPlot.tsx": [
-    51,
-    80
-  ],
   "src/examples/017-scatter-plot-and-bar-chart/SpeciesBarChart.tsx": [
-    55,
-    80
-  ],
-  "src/examples/018-brush-scatter-to-bars/ScatterPlot.tsx": [
     51,
     80
   ],
@@ -44,11 +24,11 @@
     80
   ],
   "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
-    59,
+    58,
     89
   ],
   "src/examples/035-force-directed-network/network.ts": [
-    85,
+    83,
     80
   ],
   "src/examples/035-force-directed-network/renderNetwork.ts": [
@@ -56,7 +36,7 @@
     80
   ],
   "src/examples/035-force-directed-network/starWarsNetwork.ts": [
-    80,
+    76,
     80
   ],
   "src/examples/036-tree-of-world-countries/renderTree.ts": [
@@ -80,7 +60,7 @@
     80
   ],
   "src/examples/037-treemap/Treemap.tsx": [
-    73,
+    72,
     80
   ],
   "src/examples/037-treemap/treemapModel.ts": [
@@ -96,11 +76,11 @@
     264
   ],
   "src/examples/039-parallel-coordinates-with-brushing/openRouterModels.ts": [
-    148,
-    82
+    141,
+    80
   ],
   "src/examples/039-parallel-coordinates-with-brushing/ParallelCoordinatesWithBrushing.tsx": [
-    127,
+    126,
     129
   ],
   "src/examples/039-parallel-coordinates-with-brushing/useAxisBrushes.ts": [
@@ -108,7 +88,7 @@
     80
   ],
   "src/examples/040-coordinated-map-time-histogram/CoordinatedMapTimeHistogram.tsx": [
-    102,
+    99,
     80
   ],
   "src/examples/040-coordinated-map-time-histogram/MonthlyHistogram.tsx": [
@@ -124,11 +104,11 @@
     80
   ],
   "src/examples/044-dendrogram/dendrogram.ts": [
-    77,
+    71,
     80
   ],
   "src/examples/044-dendrogram/Dendrogram.tsx": [
-    65,
+    64,
     144
   ],
   "src/examples/044-dendrogram/renderDendrogram.ts": [
@@ -136,7 +116,7 @@
     80
   ],
   "src/examples/045-circle-packing/CirclePacking.tsx": [
-    76,
+    75,
     80
   ],
   "src/examples/045-circle-packing/population.ts": [
@@ -171,28 +151,12 @@
     58,
     80
   ],
-  "src/examples/050-species-scatter-plot/margin.ts": [
-    50,
-    83
-  ],
-  "src/examples/050-species-scatter-plot/useScales.ts": [
-    52,
-    80
-  ],
   "src/examples/051-accessible-scatter-plot/AccessibleLayers.tsx": [
     69,
     80
   ],
   "src/examples/051-accessible-scatter-plot/AccessibleScatterPlot.tsx": [
     75,
-    80
-  ],
-  "src/examples/051-accessible-scatter-plot/margin.ts": [
-    50,
-    83
-  ],
-  "src/examples/051-accessible-scatter-plot/useScales.ts": [
-    52,
     80
   ]
 }

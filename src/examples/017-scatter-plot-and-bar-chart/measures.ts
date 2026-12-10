@@ -1,11 +1,8 @@
 import { mean } from 'd3-array';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 import { integerFormat, oneDecimalFormat } from './formats';
 
-// A measure is the aggregation applied to each species group. Keeping the
-// accessor, label, and number format together makes the measure menu and the
-// axis derive everything from one selected value.
 export interface Measure {
   key: string;
   label: string;

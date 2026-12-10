@@ -12,7 +12,6 @@ interface Props {
   setMeasureKey: (key: string) => void;
 }
 
-// The menus for both views: the scatter plot's two axes and the bar measure.
 export function CoordinatedHeader(props: Props) {
   const { xKey, setXKey, yKey, setYKey, measureKey, setMeasureKey } = props;
   return (

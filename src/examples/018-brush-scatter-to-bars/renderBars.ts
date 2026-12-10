@@ -1,6 +1,5 @@
 import type { Selection } from 'd3-selection';
 import { easeLinear } from 'd3-ease';
-// Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import { growBars, type BarGeometry } from './growBars';
 import { barColorValue, barXValue, type SpeciesDatum } from './speciesDatum';
@@ -9,13 +8,11 @@ import { transitionDuration } from './config';
 
 export interface RenderBarsOptions extends BarGeometry {
   data: SpeciesDatum[];
-  // Faded for the inert background, solid for the hoverable selection.
   baseOpacity: number;
   hoveredSpecies?: string | null;
   onHoverSpecies?: (species: string | null) => void;
 }
 
-// One join and transitions shared by both layers, so they grow in step.
 export function renderBars(
   bars: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderBarsOptions,
@@ -24,7 +21,6 @@ export function renderBars(
   const { hoveredSpecies = null, onHoverSpecies } = options;
   const rects = bars
     .selectAll<SVGRectElement, SpeciesDatum>('rect')
-    // Key the join by species so the measure or the brush moves the same bars.
     .data(data, barXValue)
     .join((enter) =>
       enter
@@ -41,7 +37,6 @@ export function renderBars(
       .on('mouseleave', () => onHoverSpecies(null));
   }
   growBars(rects, options);
-  // Fade quickly, so the highlight reads even while the bars are growing.
   rects
     .transition('appearance')
     .ease(easeLinear)

@@ -4,7 +4,7 @@ import { useScatterView } from './useScatterView';
 import { ScatterLayers } from './ScatterLayers';
 import type { DomainRect } from './brushPredicate';
 import type { NumericColumn } from './columns';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[] | null;
@@ -16,14 +16,10 @@ interface Props {
   onBrush: (rect: DomainRect | null) => void;
 }
 
-// The source view. Every mark stays on screen; the brush fades the marks
-// outside the selection and reports the selected interval upward, where the
-// parent turns it into the rows that feed the bar chart.
 export function ScatterPlot(props: Props) {
   const { colorScale, brushRange, onBrush, ...rest } = props;
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const view = useScatterView({ ...rest, ...dimensions, brushRange });
+  const view = useScatterView({ ...rest, dimensions, brushRange });
   const { filteredData, scales, ariaLabel, text, marks } = view;
 
   return (
@@ -33,7 +29,7 @@ export function ScatterPlot(props: Props) {
         role="group"
         aria-label={ariaLabel}
       >
-        {filteredData && scales && colorScale && width > 0 && height > 0 && (
+        {filteredData && scales && colorScale && dimensions && (
           <ScatterLayers
             data={filteredData}
             scales={scales}

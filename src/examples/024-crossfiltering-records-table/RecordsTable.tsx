@@ -1,5 +1,5 @@
 import { columns } from './columns';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   filteredData: PenguinRow[];

@@ -32,7 +32,6 @@ export const fields: Field[] = [
   },
 ];
 
-// Not plotted: two counties lack income, leaving 3,142 complete cases.
 export const incomeField: Field = {
   key: 'income',
   label: 'Median household income',

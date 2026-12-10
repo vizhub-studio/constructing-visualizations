@@ -1,7 +1,7 @@
 import type { Bin } from 'd3-array';
 import type { ScaleLinear } from 'd3-scale';
 import type { Selection } from 'd3-selection';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export type HistogramBin = Bin<PenguinRow, number> & { x0: number; x1: number };
 
@@ -12,7 +12,6 @@ interface RenderMarksOptions {
   binGap: number;
 }
 
-// React owns the groups. D3 draws the data-driven rectangles in each panel.
 export function renderMarks(
   selection: Selection<SVGGElement, unknown, null, undefined>,
   { bins, xScale, yScale, binGap }: RenderMarksOptions,

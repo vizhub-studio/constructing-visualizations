@@ -17,10 +17,7 @@ const palette = [
 ];
 export function Treemap() {
   const { data, error } = usePopulationDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const model = useMemo(() => {
     if (!data) return null;
@@ -35,13 +32,15 @@ export function Treemap() {
   }, [data]);
   const root = useMemo(() => {
     const value = model?.value;
-    if (!value?.root.value || width < 100 || height < 100) return null;
+    if (!dimensions || !value?.root.value) return null;
+    const { width, height } = dimensions;
+    if (width < 100 || height < 100) return null;
     return treemap<TreemapNode>()
       .size([width, height])
       .paddingOuter(3)
       .paddingTop((node) => (node.depth <= 1 ? 20 : 2))
       .paddingInner(2)(value.root.copy());
-  }, [model, width, height]);
+  }, [model, dimensions]);
   const color = useMemo(
     () =>
       scaleOrdinal<string, string>()

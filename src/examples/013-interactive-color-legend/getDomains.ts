@@ -1,11 +1,10 @@
 import { extent } from 'd3-array';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export interface Accessor {
   (row: PenguinRow): number;
 }
 
-// A point needs both coordinates. Compute both domains from the same rows.
 export function getDomains(
   data: PenguinRow[] | null,
   xValue: Accessor,

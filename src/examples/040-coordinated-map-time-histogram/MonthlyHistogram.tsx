@@ -79,8 +79,8 @@ export function MonthlyHistogram({
   return (
     <g role="group" aria-label="Select a month">
       <g ref={marks} />
-      <g ref={xAxis} transform={`translate(0,${bottom})`} />
-      <g ref={yAxis} transform="translate(45,0)" />
+      <g ref={xAxis} className="text-xs" transform={`translate(0,${bottom})`} />
+      <g ref={yAxis} className="text-xs" transform="translate(45,0)" />
     </g>
   );
 }

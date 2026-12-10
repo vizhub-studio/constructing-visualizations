@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 const bodyMassValue = (penguin: PenguinRow) => penguin.body_mass_g;
 const flipperLengthValue = (penguin: PenguinRow) => penguin.flipper_length_mm;

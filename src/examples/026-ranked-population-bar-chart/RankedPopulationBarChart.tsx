@@ -6,10 +6,7 @@ import { PopulationPlot } from './PopulationPlot';
 
 export function RankedPopulationBarChart() {
   const { data, error } = usePopulationDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const rows = useMemo(() => (data ? rankCountries(data) : null), [data]);
   return (
     <div ref={ref} className="relative w-full h-full">
@@ -19,15 +16,15 @@ export function RankedPopulationBarChart() {
         <p>Loading population…</p>
       ) : !rows.length ? (
         <p>No matching country records</p>
-      ) : (
+      ) : dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
           aria-label="Top ten countries by population in 2024"
         >
-          <PopulationPlot {...{ rows, width, height }} />
+          <PopulationPlot {...{ rows, ...dimensions }} />
         </svg>
-      )}
+      ) : null}
     </div>
   );
 }

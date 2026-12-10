@@ -2,7 +2,6 @@ import { bothSexes, totalArea, totalLanguage } from './census.ts';
 import type { LanguageCensusRow } from './parseLanguageCensusRow';
 
 export function rankLanguages(censusRows: LanguageCensusRow[]) {
-  // Order languages by the overall census count, largest first.
   const overall = new Map<string, number>();
   for (const row of censusRows) {
     if (

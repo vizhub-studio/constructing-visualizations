@@ -12,14 +12,10 @@ interface Options {
   bins: HistogramBin[];
   className: string;
   color: string;
-  // null draws final geometry at once (reduced motion).
   timing: MotionTiming | null;
-  // Snap existing bins, e.g. after a resize.
   immediate: boolean;
 }
 
-// Ported from histogram.js in vizhub.com/curran/multidimensional-filtering:
-// enter grows with a stagger, update and exit are short and linear.
 export function renderMarks(
   selection: Selection<SVGGElement, unknown, null, undefined>,
   { x, y, bins, className, color, timing, immediate }: Options,
@@ -28,7 +24,6 @@ export function renderMarks(
   const update = selection
     .selectAll<SVGRectElement, HistogramBin>('rect.' + className)
     .data(bins, binKey);
-  // Rename exiting rects so the next render cannot select and revive them.
   const exit = update.exit<HistogramBin>().attr('class', className + '-exit');
   const enter = update
     .enter()
@@ -36,7 +31,6 @@ export function renderMarks(
     .attr('class', className)
     .attr('y', geometry.baseline)
     .attr('height', 0);
-  // Horizontal geometry always updates immediately.
   enter
     .merge(update)
     .attr('data-key', binKey)

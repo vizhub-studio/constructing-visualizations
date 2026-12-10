@@ -7,10 +7,7 @@ import { NetworkCredit } from './NetworkCredit';
 
 export function InteractiveStarWarsNetwork() {
   const { data, error } = useStarWarsDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const reset = useRef<() => void>(() => {});
   const graph = useMemo(
@@ -18,25 +15,27 @@ export function InteractiveStarWarsNetwork() {
     [data],
   );
   useEffect(() => {
-    if (!graph || !layer.current || width < 100 || height < 100) return;
+    if (!dimensions || !graph || !layer.current) return;
+    const { width, height } = dimensions;
+    if (width < 100 || height < 100) return;
     const running = runNetwork(layer.current, graph, width, height);
     reset.current = running.reset;
     return () => {
       reset.current = () => {};
       running.dispose();
     };
-  }, [graph, width, height]);
-  if (error) return <p role="alert">{error}</p>;
+  }, [graph, dimensions]);
   return (
     <main className="flex flex-col w-full h-full">
+      {error && <p role="alert">{error}</p>}
       <button onClick={() => reset.current()}>Reset view</button>
       {graph && graph.problems.length > 0 && (
         <p role="alert">{graph.problems.join('; ')}</p>
       )}
       <div ref={ref} className="relative flex-1 min-h-0">
         <svg
-          width={width}
-          height={height}
+          width={dimensions?.width}
+          height={dimensions?.height}
           role="group"
           aria-label="Interactive Star Wars Episode IV character network"
         >

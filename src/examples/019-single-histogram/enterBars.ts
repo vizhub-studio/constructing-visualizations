@@ -3,7 +3,6 @@ import type { BarGeometry } from './barGeometry';
 import type { HistogramBin } from './binAccessors';
 import { barFill } from './config';
 
-// New bars start with no height at the baseline, then grow to their geometry.
 export function enterBars(
   enter: Selection<EnterElement, HistogramBin, SVGGElement, unknown>,
   { baseline, barX, barWidth }: BarGeometry,

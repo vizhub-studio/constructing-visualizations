@@ -7,14 +7,14 @@ import { LinePlot } from './LinePlot';
 
 export function SimpleLineChart() {
   const { data, error } = useMacroDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const rows = useMemo(() => datedRows(data), [data]);
   const scales = useMemo(
-    () => (rows ? makeScales(rows, width, height) : null),
-    [rows, width, height],
+    () =>
+      rows && dimensions
+        ? makeScales(rows, dimensions.width, dimensions.height)
+        : null,
+    [rows, dimensions],
   );
   return (
     <main className="w-full h-full flex flex-col">
@@ -23,13 +23,13 @@ export function SimpleLineChart() {
           <p role="alert">{error}</p>
         ) : !rows ? (
           <p>Loading rates…</p>
-        ) : !scales ? null : (
+        ) : !scales || !dimensions ? null : (
           <svg
             className="absolute inset-0 w-full h-full"
             role="img"
             aria-label="Monthly US unemployment rate"
           >
-            <LinePlot {...{ rows, scales, width, height }} />
+            <LinePlot {...{ rows, scales, ...dimensions }} />
           </svg>
         )}
       </div>

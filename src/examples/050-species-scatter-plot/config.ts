@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Margin } from './margin';
 
 export const xValue = (row: PenguinRow) => row.bill_length_mm;

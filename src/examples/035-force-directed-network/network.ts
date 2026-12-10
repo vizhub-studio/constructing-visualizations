@@ -35,14 +35,12 @@ export function createNetwork(
   width: number,
   height: number,
 ) {
-  // Circle area, not radius, is proportional to scenes.
   const radius = scaleSqrt()
     .domain([0, max(characters, (row) => row.scenes) ?? 1])
     .range([minRadius, maxRadius]);
   const strokeWidth = scaleLinear()
     .domain([1, max(interactions, (row) => row.scenes) ?? 1])
     .range([minStroke, maxStroke]);
-  // NaN lets D3 initialize positions on its deterministic phyllotaxis spiral.
   const candidates: NetworkNode[] = characters.map((row) => ({
     id: row.name,
     scenes: row.scenes,
