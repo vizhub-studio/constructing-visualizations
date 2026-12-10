@@ -1,0 +1,31 @@
+export interface ReligionRow {
+  country: string;
+  iso3: string;
+  region: string;
+  year: number;
+  religion: string;
+  pct_2010: number;
+  pct_2020: number;
+  population_2010: number;
+  population_2020: number;
+  diversity_index: number;
+}
+
+const number = (value: string | undefined) =>
+  value?.trim() ? Number(value) : NaN;
+
+// Keep all source rows and columns; filter only in the chart model.
+export function parseReligionRow(row: Record<string, string>): ReligionRow {
+  return {
+    country: row.country,
+    iso3: row.iso3,
+    region: row.region,
+    year: number(row.year),
+    religion: row.religion,
+    pct_2010: number(row.pct_2010),
+    pct_2020: number(row.pct_2020),
+    population_2010: number(row.population_2010),
+    population_2020: number(row.population_2020),
+    diversity_index: number(row.diversity_index),
+  };
+}

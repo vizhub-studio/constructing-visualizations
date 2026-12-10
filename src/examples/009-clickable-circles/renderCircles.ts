@@ -18,15 +18,15 @@ export interface RenderCirclesOptions {
 const RADIUS = 34;
 
 export function renderCircles(
-  svg: Selection<SVGSVGElement, unknown, null, undefined>,
+  selection: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderCirclesOptions,
 ) {
   const { data, xScale, yScale, selectedCircleId, setSelectedCircleId } =
     options;
 
-  svg
-    .selectAll('circle')
-    .data(data)
+  selection
+    .selectAll<SVGCircleElement, CircleDataPoint>('circle')
+    .data(data, (d) => d.id)
     .join('circle')
     .attr('cx', (d) => xScale(d.x))
     .attr('cy', (d) => yScale(d.y))

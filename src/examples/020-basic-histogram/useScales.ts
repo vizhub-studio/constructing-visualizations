@@ -9,7 +9,12 @@ export function useScales(
   height: number,
 ) {
   return useMemo(() => {
-    if (!bins || !width || !height) return null;
+    if (
+      !bins?.length ||
+      width <= margin.left + margin.right ||
+      height <= margin.top + margin.bottom
+    )
+      return null;
     const xScale = scaleLinear()
       .domain([bins[0].x0, bins[bins.length - 1].x1])
       .range([margin.left, width - margin.right]);

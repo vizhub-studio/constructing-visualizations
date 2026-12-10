@@ -65,7 +65,7 @@ export function CirclePacking() {
           role="img"
           aria-label={rootLabel + ', packed by UN M49 region and subregion'}
         >
-          <g ref={layer} className="marks" />
+          {root && <g ref={layer} className="marks" />}
         </svg>
         {(error || model?.error) && <p role="alert">{error || model?.error}</p>}
         {!data && !error && <p>Loading population…</p>}

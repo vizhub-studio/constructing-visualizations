@@ -20,13 +20,15 @@ export function Histogram(props: Props) {
   const view = useHistogramScales({ data, filteredData, value, width, height });
   return (
     <div ref={ref} className="relative w-full h-full min-h-[180px]">
-      <HistogramPlot
-        label={label}
-        size={dimensions}
-        view={view}
-        interval={interval}
-        onInterval={onInterval}
-      />
+      {view.plot && (
+        <HistogramPlot
+          label={label}
+          size={dimensions}
+          view={view}
+          interval={interval}
+          onInterval={onInterval}
+        />
+      )}
     </div>
   );
 }

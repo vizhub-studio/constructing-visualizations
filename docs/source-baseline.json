@@ -51,14 +51,6 @@
     76,
     80
   ],
-  "src/examples/027-grouped-bar-chart/GroupedBarPlot.tsx": [
-    51,
-    80
-  ],
-  "src/examples/027-grouped-bar-chart/useReligionDataset.ts": [
-    54,
-    80
-  ],
   "src/examples/028-stacked-bar-chart/Labels.tsx": [
     63,
     114
@@ -67,10 +59,6 @@
     72,
     83
   ],
-  "src/examples/028-stacked-bar-chart/useReligionDataset.ts": [
-    54,
-    80
-  ],
   "src/examples/029-normalized-stacked-bar-chart/Labels.tsx": [
     63,
     114
@@ -78,10 +66,6 @@
   "src/examples/029-normalized-stacked-bar-chart/NormalizedStackedBarChart.tsx": [
     72,
     84
-  ],
-  "src/examples/029-normalized-stacked-bar-chart/useReligionDataset.ts": [
-    54,
-    80
   ],
   "src/examples/030-simple-line-chart/Labels.tsx": [
     50,
@@ -163,16 +147,12 @@
     50,
     94
   ],
-  "src/examples/038-scatterplot-matrix/countyIndicators.ts": [
-    201,
-    99
-  ],
   "src/examples/038-scatterplot-matrix/renderCells.ts": [
-    132,
+    130,
     80
   ],
   "src/examples/038-scatterplot-matrix/ScatterplotMatrix.tsx": [
-    92,
+    90,
     264
   ],
   "src/examples/039-parallel-coordinates-with-brushing/openRouterModels.ts": [
@@ -204,7 +184,7 @@
     80
   ],
   "src/examples/041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip.tsx": [
-    268,
+    187,
     84
   ],
   "src/examples/041-quantized-voronoi-tooltip/renderOverlay.ts": [
@@ -220,15 +200,15 @@
     80
   ],
   "src/examples/042-ranked-languages-by-census-population/RankedLanguagesByCensusPopulation.tsx": [
-    182,
-    90
+    103,
+    86
   ],
   "src/examples/043-language-population-grouped-bars/groupedBars.ts": [
     140,
     87
   ],
   "src/examples/043-language-population-grouped-bars/LanguagePopulationGroupedBars.tsx": [
-    227,
+    127,
     118
   ],
   "src/examples/044-dendrogram/dendrogram.ts": [

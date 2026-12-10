@@ -11,9 +11,9 @@ test('ranking uses country membership, year, positive population and stable ISO 
 });
 test('stack counts and normalization preserve category order and zero totals', () => {
   const rows = [
-    {iso3:'AAA', religion:'B', population:100, share:25},
-    {iso3:'AAA', religion:'A', population:100, share:75},
-    {iso3:'BBB', religion:'A', population:50, share:0},
+    {country:'Test',iso3:'AAA', religion:'B', population_2020:100, pct_2020:25},
+    {country:'Test',iso3:'AAA', religion:'A', population_2020:100, pct_2020:75},
+    {country:'Test',iso3:'BBB', religion:'A', population_2020:50, pct_2020:0},
   ];
   assert.deepEqual(counts(rows).religionKeys, ['A','B']);
   assert.equal(Math.max(...counts(rows).bars.filter(b => b.group === 'AAA').map(b => b.high)), 100);

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
 import { select } from 'd3-selection';
 import type { Model } from './model';
@@ -19,10 +19,11 @@ export function GroupedBarPlot({
   const marks = useRef<SVGGElement>(null);
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
-  const scales =
+  const scales = useMemo(() =>
     width > left + right && height > top + bottom
-      ? makeScales(model, width, height)
-      : null;
+      ? makeScales(model, width, height) : null,
+    [model, width, height],
+  );
   useEffect(() => {
     if (!scales || !marks.current || !xAxis.current || !yAxis.current) return;
     renderBars(marks.current, model, scales);
@@ -31,11 +32,7 @@ export function GroupedBarPlot({
   }, [model, scales]);
   if (!scales) return null;
   return (
-    <svg
-      className="absolute inset-0 w-full h-full"
-      role="img"
-      aria-label="Estimated religious populations in 2020"
-    >
+    <>
       <g ref={marks} className="marks" />
       <g className="axes">
         <g
@@ -46,6 +43,6 @@ export function GroupedBarPlot({
         <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
       </g>
       <Labels {...{ width, height, model, scales }} />
-    </svg>
+    </>
   );
 }

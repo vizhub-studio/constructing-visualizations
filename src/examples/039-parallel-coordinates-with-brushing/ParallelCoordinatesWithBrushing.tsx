@@ -97,7 +97,7 @@ export function ParallelCoordinatesWithBrushing() {
       </header>
       <div ref={ref} className="relative flex-1 min-h-0">
         <svg
-          style={{ background: 'white', color: '#222' }}
+          className="bg-white text-[#222]"
           width={width}
           height={height}
           role="img"

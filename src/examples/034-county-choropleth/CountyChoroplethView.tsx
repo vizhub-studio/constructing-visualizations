@@ -11,11 +11,13 @@ export function CountyChoroplethView({
   error,
   layer,
   ref,
+  ready,
 }: {
-  geometry: FeatureCollection;
+  geometry: FeatureCollection | null;
   width: number;
   height: number;
-  matched: number;
+  matched: number | null;
+  ready: boolean;
   error: string | null;
   layer: RefObject<SVGGElement | null>;
   ref: RefObject<HTMLDivElement | null>;
@@ -26,6 +28,8 @@ export function CountyChoroplethView({
       <div ref={ref} className="relative flex-1 min-h-0">
         {error ? (
           <p role="alert">{error}</p>
+        ) : !geometry || matched === null || !ready ? (
+          <p>Loading counties…</p>
         ) : (
           <CountyMap {...{ geometry, width, height, matched, layer }} />
         )}
