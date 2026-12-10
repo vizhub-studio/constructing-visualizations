@@ -33,3 +33,17 @@ manual semantic or visual inspection. The remaining source-budget exceptions
 retain the existing N43–N52 publication scopes; do not mark them done merely
 because this pass lowers some budgets. No data files, teaching order, IDs or
 intended visual encodings are changed.
+
+## Reconciliation against current main
+
+Main f377570f7bca4fcc0c20d9db2a41a8a727ba99b8 independently completed N47's 019–024
+histogram-family decomposition. Retain its publication-sized modules,
+accessibility roles, shared-family parity tests and source-budget reductions.
+PR #175's alternative 020 and 022–024 helper modules are superseded rather
+than duplicated. Carry forward 020's nonnegative bar widths and minimum
+plot dimensions into main's renderMarks/useScales, and conditionally mount
+main's HistogramPlot in 022–024 so invalid dimensions remove stale layers
+and execute existing transition/brush cleanup. Preserve animation timing,
+interval state, all other independent changes, and the browser regression
+specs. Re-run required CI for the reconciled head; browser execution remains
+subject to the existing maintainer runner setup.

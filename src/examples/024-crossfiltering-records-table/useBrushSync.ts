@@ -1,16 +1,16 @@
 import { useEffect, type RefObject } from 'react';
 import { brushSelection, type BrushBehavior } from 'd3-brush';
 import { select } from 'd3-selection';
-import type { Interval } from './histogramConfig';
-import type { HistogramPlot } from './useHistogramPlot';
+import type { Interval } from './config';
+import type { Plot } from './useHistogramScales';
 
-export function useBrushSelection(
-  brushLayer: RefObject<SVGGElement | null>,
+// Move the overlay only when a resize or external state update changes it.
+export function useBrushSync(
   behaviorRef: RefObject<BrushBehavior<unknown> | null>,
-  plot: HistogramPlot | null,
+  brushLayer: RefObject<SVGGElement | null>,
+  plot: Plot | null,
   interval: Interval | null,
 ) {
-  // Move the overlay only when a resize or external state update changes it.
   useEffect(() => {
     const behavior = behaviorRef.current;
     if (!behavior || !plot || !brushLayer.current) return;
@@ -25,5 +25,5 @@ export function useBrushSelection(
     )
       return;
     layer.call(behavior.move, next);
-  }, [plot, interval, brushLayer, behaviorRef]);
+  }, [behaviorRef, brushLayer, plot, interval]);
 }

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
-import { renderBarHighlight, renderBars } from './renderBars';
-import type { HistogramBin } from './config';
+import { renderBarHighlight } from './renderBarHighlight';
+import { renderBars } from './renderBars';
+import type { HistogramBin } from './binAccessors';
 
 export interface BarsProps {
   bins: HistogramBin[];

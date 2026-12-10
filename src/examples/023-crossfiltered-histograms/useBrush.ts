@@ -1,50 +1,20 @@
-import { useEffect, useRef, type RefObject } from 'react';
-import { brushX, type BrushBehavior, type D3BrushEvent } from 'd3-brush';
-import { select } from 'd3-selection';
-import { margin, type Interval } from './histogramConfig';
-import type { HistogramPlot } from './useHistogramPlot';
-import { useBrushSelection } from './useBrushSelection';
+import { useRef } from 'react';
+import type { Interval } from './config';
+import { useBrushBehavior } from './useBrushBehavior';
+import { useBrushSync } from './useBrushSync';
+import type { Plot } from './useHistogramScales';
 
-export function useBrush(
-  brushLayer: RefObject<SVGGElement | null>,
-  plot: HistogramPlot | null,
-  width: number,
-  height: number,
-  interval: Interval | null,
-  onInterval: (range: Interval | null) => void,
-) {
-  const onIntervalRef = useRef(onInterval);
-  useEffect(() => {
-    onIntervalRef.current = onInterval;
-  }, [onInterval]);
-  const behaviorRef = useRef<BrushBehavior<unknown> | null>(null);
-  // Install the brush once per plot size, reading the latest callback from a
-  // ref so re-renders with new selected records do not rebuild the behavior.
-  useEffect(() => {
-    if (!brushLayer.current) return;
-    if (!plot) {
-      select(brushLayer.current).selectAll('*').remove();
-      return;
-    }
-    const layer = select(brushLayer.current);
-    const behavior = brushX<unknown>()
-      .extent([
-        [margin.left, margin.top],
-        [width - margin.right, height - margin.bottom],
-      ])
-      .on('brush end', (event: D3BrushEvent<unknown>) => {
-        if (!event.sourceEvent) return;
-        const pixels = event.selection as Interval | null;
-        onIntervalRef.current(
-          pixels ? [plot.x.invert(pixels[0]), plot.x.invert(pixels[1])] : null,
-        );
-      });
-    behaviorRef.current = behavior;
-    layer.call(behavior);
-    return () => {
-      layer.on('.brush', null);
-      behaviorRef.current = null;
-    };
-  }, [plot, width, height, brushLayer]);
-  useBrushSelection(brushLayer, behaviorRef, plot, interval);
+interface Options {
+  plot: Plot | null;
+  size: { width: number; height: number };
+  interval: Interval | null;
+  onInterval: (range: Interval | null) => void;
+}
+
+// The brush reports pixel drags as intervals; the interval moves the brush.
+export function useBrush({ plot, size, interval, onInterval }: Options) {
+  const brushLayer = useRef<SVGGElement>(null);
+  const behavior = useBrushBehavior(brushLayer, plot, size, onInterval);
+  useBrushSync(behavior, brushLayer, plot, interval);
+  return brushLayer;
 }

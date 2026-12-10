@@ -1,10 +1,11 @@
-import { bin, extent, type HistogramGeneratorNumber } from 'd3-array';
+import { bin, extent, type Bin, type HistogramGeneratorNumber } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
-import type { HistogramBin } from './renderMarks';
 import type { PenguinRow } from './usePenguinsDataset';
 
 export const targetBinCount = 20;
+export type HistogramBin = Bin<PenguinRow, number> & { x0: number; x1: number };
 export type BinGenerator = HistogramGeneratorNumber<PenguinRow, number>;
+export type BinSet = NonNullable<ReturnType<typeof histogramBins>>;
 
 // Domain and thresholds come from the full data only, never from pixel size,
 // so bin boundaries (and keys) are identical across resizes and filters.

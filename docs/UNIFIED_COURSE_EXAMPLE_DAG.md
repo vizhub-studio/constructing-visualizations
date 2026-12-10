@@ -552,3 +552,8 @@ flowchart LR
   CQ05 --> CQ06
   N14 --> CQ06
 ```
+
+Reconciliation with main f377570f7bca4fcc0c20d9db2a41a8a727ba99b8: N47's histogram-family
+implementation takes precedence over the overlapping CQ05 decomposition.
+CQ01/CQ02 retain their invalid-dimension fixes in N47's local modules;
+no duplicate helper families or new pedagogical IDs are introduced.

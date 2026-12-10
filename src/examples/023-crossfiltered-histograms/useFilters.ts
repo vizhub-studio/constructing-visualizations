@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { Interval } from './Histogram';
-import { matches, type Filters, type Key } from './config';
+import { matches, type Filters, type Interval, type Key } from './config';
 import type { PenguinRow } from './usePenguinsDataset';
 
 export function useFilters(data: PenguinRow[] | null) {

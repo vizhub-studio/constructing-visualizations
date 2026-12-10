@@ -1,18 +1,28 @@
 import { useMemo } from 'react';
-import { scaleLinear } from 'd3-scale';
+import { scaleLinear, type ScaleLinear } from 'd3-scale';
 import { histogramBins, selectedBins } from './bins';
-import { margin } from './histogramConfig';
+import { margin } from './plotStyle';
 import type { PenguinRow } from './usePenguinsDataset';
 
-export function useHistogramPlot(
-  data: PenguinRow[],
-  filteredData: PenguinRow[],
-  value: (row: PenguinRow) => number,
-  width: number,
-  height: number,
-) {
+export interface Plot {
+  x: ScaleLinear<number, number>;
+  y: ScaleLinear<number, number>;
+}
+
+interface Options {
+  data: PenguinRow[];
+  filteredData: PenguinRow[];
+  value: (row: PenguinRow) => number;
+  width: number;
+  height: number;
+}
+
+export type HistogramView = ReturnType<typeof useHistogramScales>;
+
+export function useHistogramScales(options: Options) {
+  const { data, filteredData, value, width, height } = options;
   const bins = useMemo(() => histogramBins(data, value), [data, value]);
-  const plot = useMemo(() => {
+  const plot = useMemo((): Plot | null => {
     if (
       !bins ||
       width <= margin.left + margin.right ||
@@ -34,6 +44,3 @@ export function useHistogramPlot(
   );
   return { bins, plot, selected };
 }
-export type HistogramPlot = NonNullable<
-  ReturnType<typeof useHistogramPlot>['plot']
->;
