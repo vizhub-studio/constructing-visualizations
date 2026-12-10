@@ -17,8 +17,6 @@ interface Options {
   yColumn: NumericColumn;
 }
 
-// The data side of the scatter plot: load the penguins, keep the rows that
-// can be placed on the selected columns, and build the scales for them.
 export function useMenuScatter({ dimensions, xColumn, yColumn }: Options) {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const filteredData = useMemo(

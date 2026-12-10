@@ -33,16 +33,12 @@ export function useScatterScales({
     const { width, height } = dimensions;
     if (width <= margin.left + margin.right) return null;
     if (height <= margin.top + margin.bottom) return null;
-    // No data yet, so no scales can be constructed.
     if (!data) return null;
 
-    // The domain maps data space, and the range maps to screen space. The range
-    // is inset by the margin so the plot area leaves room for axes and labels.
     const xScale = scaleLinear()
       .domain(extent(data, xValue) as [number, number])
       .range([margin.left, width - margin.right]);
 
-    // Flip the y range so that larger values appear higher on the screen.
     const yScale = scaleLinear()
       .domain(extent(data, yValue) as [number, number])
       .range([height - margin.bottom, margin.top]);

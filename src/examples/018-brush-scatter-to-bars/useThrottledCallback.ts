@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useLatest } from './useLatest';
 
-// Leading and trailing edges keep brushing responsive and final values exact.
 export function useThrottledCallback<Args extends unknown[]>(
   callback: (...args: Args) => void,
   interval: number,
@@ -11,7 +10,6 @@ export function useThrottledCallback<Args extends unknown[]>(
   const lastRunRef = useRef(0);
   const pendingArgsRef = useRef<Args | null>(null);
 
-  // Drop any pending trailing call when the component goes away.
   useEffect(
     () => () => {
       if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
@@ -33,7 +31,6 @@ export function useThrottledCallback<Args extends unknown[]>(
         callbackRef.current(...args);
         return;
       }
-      // Keep only the newest trailing arguments.
       pendingArgsRef.current = args;
       if (timeoutRef.current !== null) return;
       timeoutRef.current = window.setTimeout(() => {

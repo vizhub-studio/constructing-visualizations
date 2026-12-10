@@ -27,8 +27,6 @@ export function renderMarks(
     .join('circle')
     .attr('cx', (d) => xScale(xValue(d)))
     .attr('cy', (d) => yScale(yValue(d)))
-    // The hovered mark grows slightly, and the rest fade into the background
-    // so the hovered point stands out.
     .attr('r', (_d, i) => (i === hoveredIndex ? HOVERED_RADIUS : RADIUS))
     .attr('fill', 'black')
     .attr('opacity', (_d, i) =>

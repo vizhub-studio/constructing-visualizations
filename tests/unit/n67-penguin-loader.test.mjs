@@ -33,8 +33,8 @@ test('every penguin loader caller reads the error state', () => {
       if (!/\.tsx?$/.test(file)) continue;
       const source = read(example + '/' + file);
       assert.ok(
-        !source.includes('useDataset<PenguinRow>(') ||
-          /\{ data, error \} =\s*useDataset<PenguinRow>\(dataURL, parsePenguinRow\)/.test(source),
+        !/\buseDataset(?:<PenguinRow>)?\(dataURL, parsePenguinRow\)/.test(source) ||
+          /\{ data, error \} =\s*useDataset(?:<PenguinRow>)?\(dataURL, parsePenguinRow\)/.test(source),
         example + '/' + file,
       );
     }

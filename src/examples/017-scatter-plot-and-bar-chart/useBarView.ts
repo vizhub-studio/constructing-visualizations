@@ -12,8 +12,6 @@ interface Options {
   measure: Measure;
 }
 
-// The bar chart's transformation: group the same rows by species, aggregate
-// each group with the selected measure, and build the bar scales.
 export function useBarView({ data, dimensions, measure }: Options) {
   const aggregated = useAggregatedData(data, measure);
   const scales = useBarScales({

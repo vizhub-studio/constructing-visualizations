@@ -8,8 +8,6 @@ interface Options extends Placement {
   setTooltip: (tooltip: TooltipState | null) => void;
 }
 
-// Shows the tooltip at the hovered cell's mark, converted once from the
-// SVG's own coordinates to viewport coordinates.
 export function anchorTooltip(options: Options) {
   const { xScale, yScale, xValue, yValue, setTooltip } = options;
   return (event: PointerEvent, cell: IndexedCell<PenguinRow>) => {

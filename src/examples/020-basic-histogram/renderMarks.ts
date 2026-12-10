@@ -12,7 +12,6 @@ export interface RenderMarksOptions {
   binGap: number;
 }
 
-// React owns the marks group; D3 joins one static rectangle per histogram bin.
 export function renderMarks(
   selection: Selection<SVGGElement, unknown, null, undefined>,
   { bins, xScale, yScale, binGap }: RenderMarksOptions,

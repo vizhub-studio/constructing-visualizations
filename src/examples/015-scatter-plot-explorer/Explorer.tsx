@@ -8,9 +8,6 @@ import { Axes } from './Axes';
 import { Labels } from './Labels';
 import { TooltipLayer } from './TooltipLayer';
 
-// The explorer: a header of encoding menus plus the color legend, over a
-// responsive scatter plot. It hands the rows and scales to the layers; all
-// semantic state (data, hover, encodings) travels through context instead.
 export function Explorer() {
   const { ref: divRef, dimensions } = useDimensions();
   const { data, error, filteredData, scales, ariaLabel, axisLabels } =

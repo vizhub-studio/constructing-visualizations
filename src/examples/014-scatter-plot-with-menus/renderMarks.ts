@@ -1,6 +1,5 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
-// Importing d3-transition adds the `.transition()` method to selections.
 import 'd3-transition';
 import type { PenguinRow } from './PenguinRow';
 import { circleDuration, circleStaggerMaxDelay, markRadius } from './config';
@@ -19,8 +18,6 @@ export function renderMarks(
 ) {
   const { data, xScale, yScale, xValue, yValue } = options;
 
-  // Spread a fixed maximum delay across the marks so they cascade into their
-  // new positions instead of all moving at once.
   const delayPerItem = circleStaggerMaxDelay / Math.max(data.length, 1);
 
   marks

@@ -16,8 +16,6 @@ interface Props {
   hoveredSpecies: string | null;
 }
 
-// One of the two coordinated views. Its color and its hover state both come
-// from the parent, which is what links it to the bar chart.
 export function ScatterPlot(props: Props) {
   const { data, colorScale, hoveredSpecies, ...columns } = props;
   const { ref: divRef, dimensions } = useDimensions();

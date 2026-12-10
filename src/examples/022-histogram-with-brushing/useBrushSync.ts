@@ -4,7 +4,6 @@ import { select } from 'd3-selection';
 import type { Interval } from './config';
 import type { Plot } from './useHistogramScales';
 
-// Move the overlay only when a resize or external state update changes it.
 export function useBrushSync(
   behaviorRef: RefObject<BrushBehavior<unknown> | null>,
   brushLayer: RefObject<SVGGElement | null>,

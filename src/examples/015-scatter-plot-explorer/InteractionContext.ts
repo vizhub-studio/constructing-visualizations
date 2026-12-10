@@ -2,11 +2,6 @@ import { createContext, useContext } from 'react';
 import type { NumericColumn } from './columns';
 import type { TooltipState } from './Tooltip';
 
-// The interaction context owns every piece of interaction state: which
-// columns are encoded on the axes, which species is hovered in the legend,
-// the active tooltip, and the Voronoi visibility toggle. Derived values (the
-// selected columns and the hovered row index) are exposed alongside the raw
-// state so consumers do not repeat the derivation.
 export interface InteractionContextValue {
   xKey: string;
   setXKey: (key: string) => void;

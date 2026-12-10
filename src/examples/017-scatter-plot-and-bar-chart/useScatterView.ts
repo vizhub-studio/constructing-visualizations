@@ -13,8 +13,6 @@ interface Options {
   yColumn: NumericColumn;
 }
 
-// The scatter plot's transformation: keep the rows that can be placed on the
-// selected columns, and build the position scales for them.
 export function useScatterView(options: Options) {
   const { data, dimensions, xColumn, yColumn } = options;
   const filteredData = useMemo(

@@ -9,9 +9,6 @@ import { filterRows, margin, xValue, yValue } from './config';
 const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
-// The data side of the scatter plot from Example 008: load the penguins,
-// keep the rows that can be placed, and build the scales once the container
-// has a size.
 export function usePenguinScatter(dimensions: Dimensions | null) {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const filteredData = useMemo(() => filterRows(data), [data]);

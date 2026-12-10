@@ -16,9 +16,6 @@ interface Props {
   onBrush: (rect: DomainRect | null) => void;
 }
 
-// The source view. Every mark stays on screen; the brush fades the marks
-// outside the selection and reports the selected interval upward, where the
-// parent turns it into the rows that feed the bar chart.
 export function ScatterPlot(props: Props) {
   const { colorScale, brushRange, onBrush, ...rest } = props;
   const { ref: divRef, dimensions } = useDimensions();

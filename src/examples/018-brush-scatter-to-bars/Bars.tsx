@@ -4,9 +4,6 @@ import { renderBars, type RenderBarsOptions } from './renderBars';
 
 type Props = Omit<RenderBarsOptions, 'baseOpacity'>;
 
-// The foreground layer: the same aggregation applied to the brushed rows, drawn
-// solid on top of the faded background. React owns this container group; D3
-// fills it with the bars.
 export function Bars(props: Props) {
   const { data, xScale, yScale, colorScale } = props;
   const { hoveredSpecies, onHoverSpecies } = props;

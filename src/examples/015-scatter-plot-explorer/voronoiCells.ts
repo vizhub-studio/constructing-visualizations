@@ -8,9 +8,6 @@ export interface Placement extends Scales {
   yValue: (row: PenguinRow) => number;
 }
 
-// One Voronoi cell per row, around the row's mark. The tessellation is
-// clipped to the plot area so the cells do not spill over the axes and
-// labels that live in the margins. There are no cells without a plot area.
 export function voronoiCells(
   data: PenguinRow[],
   { xScale, yScale, xValue, yValue }: Placement,

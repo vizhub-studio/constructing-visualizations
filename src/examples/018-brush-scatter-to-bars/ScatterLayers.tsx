@@ -25,8 +25,6 @@ interface Props {
   onBrush: (rect: DomainRect | null) => void;
 }
 
-// The layers of the scatter plot, once there is something to draw. The brush
-// sits on top so it can capture the pointer drag.
 export function ScatterLayers(props: Props) {
   const { data, scales, colorScale, marks, text, width, height } = props;
   const brush = { range: props.brushRange, onBrush: props.onBrush };

@@ -3,7 +3,6 @@ import { ColorLegend } from './ColorLegend';
 import { columns } from './columns';
 import { useInteraction } from './InteractionContext';
 
-// The encoding menus and the color legend, above the scatter plot.
 export function ExplorerHeader() {
   const { xKey, setXKey, yKey, setYKey } = useInteraction();
   return (

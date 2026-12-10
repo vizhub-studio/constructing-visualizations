@@ -31,10 +31,9 @@ export function TreeOfWorldCountries() {
   }, [model, layout, dimensions]);
 
   useEffect(() => {
-    if (root && layer.current && dimensions) {
-      const { width, height } = dimensions;
-      renderTree(layer.current, root, layout === 'radial', width, height);
-    }
+    if (!root || !layer.current || !dimensions) return;
+    const { width, height } = dimensions;
+    renderTree(layer.current, root, layout === 'radial', width, height);
   }, [root, layout, dimensions]);
 
   return (

@@ -9,15 +9,18 @@ interface Props {
   height: number;
 }
 
-// D3 draws the axes immediately. There are no transitions.
 export function Axes({ scales, height }: Props) {
   const xAxisRef = useRef<SVGGElement>(null);
   const yAxisRef = useRef<SVGGElement>(null);
   useEffect(() => {
     if (!xAxisRef.current || !yAxisRef.current) return;
     const { xScale, yScale } = scales;
-    select(xAxisRef.current).call(axisBottom(xScale).ticks(xAxisTicks));
-    select(yAxisRef.current).call(axisLeft(yScale).ticks(yAxisTicks));
+    select(xAxisRef.current)
+      .call(axisBottom(xScale).ticks(xAxisTicks))
+      .attr('font-size', 12);
+    select(yAxisRef.current)
+      .call(axisLeft(yScale).ticks(yAxisTicks))
+      .attr('font-size', 12);
   }, [scales]);
   return (
     <g className="axes">

@@ -9,7 +9,6 @@ interface Props {
   scales: Scales;
 }
 
-// Render the histogram marks with D3, as in the earlier examples.
 export function Marks({ bins, scales }: Props) {
   const marksRef = useRef<SVGGElement>(null);
   useEffect(() => {

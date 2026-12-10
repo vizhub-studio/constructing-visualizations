@@ -6,8 +6,6 @@ import { renderMarks } from './renderMarks';
 import type { MotionTiming } from './transitions';
 import type { Plot } from './useHistogramScales';
 
-// Highlighted bins follow every active filter. They animate when the filter
-// changes and snap when the plot itself changed (resize).
 export function useSelectedLayer(
   layer: RefObject<SVGGElement | null>,
   plot: Plot | null,

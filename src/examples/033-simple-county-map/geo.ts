@@ -8,7 +8,6 @@ import type {
 export type CountyFeature = Feature<Polygon | MultiPolygon>;
 export type Counties = FeatureCollection<Polygon | MultiPolygon>;
 
-// D3's spherical convention uses clockwise exteriors for small polygons.
 const signedArea = (ring: Position[]) =>
   ring.reduce((sum, p, i) => {
     const q = ring[(i + 1) % ring.length];

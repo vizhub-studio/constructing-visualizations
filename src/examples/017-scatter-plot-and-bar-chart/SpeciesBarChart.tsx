@@ -16,9 +16,6 @@ interface Props {
   onHoverSpecies: (species: string | null) => void;
 }
 
-// The second coordinated view. It reads the same rows as the scatter plot but
-// groups them by species and aggregates, giving one bar per species colored
-// with the shared scale and linked through the shared hover state.
 export function SpeciesBarChart(props: Props) {
   const { data, measure, colorScale, ...hover } = props;
   const { ref: divRef, dimensions } = useDimensions();

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-// Typing "v" into a form field should not toggle the cells.
 function isEditable(target: EventTarget | null) {
   return (
     target instanceof HTMLElement &&
@@ -8,7 +7,6 @@ function isEditable(target: EventTarget | null) {
   );
 }
 
-// Easter egg: pressing "V" toggles the Voronoi cell borders on and off.
 export function useVoronoiToggle() {
   const [showVoronoi, setShowVoronoi] = useState(false);
 

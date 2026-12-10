@@ -12,7 +12,6 @@ interface RenderMarksOptions {
   binGap: number;
 }
 
-// React owns the groups. D3 draws the data-driven rectangles in each panel.
 export function renderMarks(
   selection: Selection<SVGGElement, unknown, null, undefined>,
   { bins, xScale, yScale, binGap }: RenderMarksOptions,

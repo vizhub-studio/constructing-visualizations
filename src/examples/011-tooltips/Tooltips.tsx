@@ -37,7 +37,6 @@ export function Tooltips() {
         </ScatterLayers>
       )}
       {hoveredRow && scales && (
-        // Anchor at the hovered mark, in the container's local coordinates.
         <Tooltip
           anchorRef={divRef}
           x={scales.xScale(xValue(hoveredRow))}

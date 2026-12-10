@@ -7,7 +7,6 @@ import {
   type CdcCounty,
 } from './countyIndicators';
 
-// Loads both complete county tables; the example joins them by FIPS text.
 export function useCountyIndicatorsDataset() {
   const [data, setData] = useState<{
     acs: AcsCounty[];

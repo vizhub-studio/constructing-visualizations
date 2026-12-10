@@ -1,7 +1,5 @@
 import type { AxisScale, Interval } from './openRouterModels';
 
-// The pixel range is reversed on vertical axes. Preserve exact domain
-// endpoints (including zero price) when the brush touches the scale edge.
 export function domainInterval(y: AxisScale, pixels: Interval): Interval {
   const [low, high] = y.domain();
   const [start, end] = y.range();

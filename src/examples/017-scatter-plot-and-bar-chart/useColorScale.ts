@@ -4,9 +4,6 @@ import type { ScaleOrdinal } from 'd3-scale';
 import type { PenguinRow } from './PenguinRow';
 import { colorRange, colorValue } from './config';
 
-// The species color scale is built once and shared by both views. Sharing the
-// scale (rather than building one per view) is what makes a species the same
-// color in the scatter plot and in the bar chart.
 export function useColorScale(
   data: PenguinRow[] | null,
 ): ScaleOrdinal<string, string> | null {

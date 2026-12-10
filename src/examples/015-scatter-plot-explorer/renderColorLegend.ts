@@ -1,6 +1,5 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
-// Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import { renderLegendTicks } from './renderLegendTicks';
 import { fadedOpacity, transitionDuration } from './config';
@@ -17,8 +16,6 @@ export function renderColorLegend(
 ) {
   const { colorScale, hoveredSpecies, setHoveredSpecies } = options;
 
-  // Fade the ticks that do not match the hovered species. A D3 transition
-  // animates the opacity so the highlight change feels smooth.
   renderLegendTicks(group, colorScale, setHoveredSpecies)
     .transition()
     .duration(transitionDuration)

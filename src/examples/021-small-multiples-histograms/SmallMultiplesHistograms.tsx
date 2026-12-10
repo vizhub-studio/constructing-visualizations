@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { Histogram } from './Histogram';
 import { useDataset } from './useDataset';
 import { parsePenguinRow } from './parsePenguinRow';
-import type { PenguinRow } from './PenguinRow';
 import { prepareHistograms } from './prepareHistograms';
 import { DataStatus } from './DataStatus';
 
@@ -14,15 +13,13 @@ const gridClasses = [
   'grid-cols-1 gap-4 p-4 sm:grid-cols-2',
 ].join(' ');
 
-// Repeat the same chart for four quantitative projections of one dataset.
 export function SmallMultiplesHistograms() {
-  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
+  const { data, error } = useDataset(dataURL, parsePenguinRow);
 
   const prepared = useMemo(
-    () => (data === null ? null : prepareHistograms(data)),
+    () => data && prepareHistograms(data),
     [data],
   );
-
   if (error || !data?.length || prepared === null) {
     return (
       <div className="relative flex h-full w-full items-center justify-center">

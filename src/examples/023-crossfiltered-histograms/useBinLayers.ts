@@ -6,7 +6,6 @@ import type { HistogramView } from './useHistogramScales';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 import { useSelectedLayer } from './useSelectedLayer';
 
-// Two layers of bars: the baseline from all rows under the selected rows.
 export function useBinLayers({ plot, bins, selected }: HistogramView) {
   const baselineLayer = useRef<SVGGElement>(null);
   const selectedLayer = useRef<SVGGElement>(null);
@@ -14,7 +13,6 @@ export function useBinLayers({ plot, bins, selected }: HistogramView) {
   useBaselineLayer(baselineLayer, plot, bins, timing);
   useSelectedLayer(selectedLayer, plot, selected, timing);
 
-  // Stop running transitions when the histogram unmounts.
   useEffect(() => {
     const layers = [baselineLayer.current, selectedLayer.current];
     return () => {

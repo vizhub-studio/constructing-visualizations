@@ -1,6 +1,5 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
-// Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import type { BarScales } from './useBarScales';
 import { barColorValue, barXValue, barYValue } from './speciesDatum';
@@ -11,8 +10,6 @@ export interface BarGeometry extends BarScales {
   colorScale: ScaleOrdinal<string, string>;
 }
 
-// Moves and grows the bars to their values. A small fixed delay is spread
-// across the bars so they grow in a gentle cascade rather than all at once.
 export function growBars(
   rects: Selection<SVGRectElement, SpeciesDatum, SVGGElement, unknown>,
   { xScale, yScale, colorScale }: BarGeometry,

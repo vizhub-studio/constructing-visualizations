@@ -4,7 +4,6 @@ interface LegendProps {
   missing: string;
 }
 
-// Ordered income swatches use the scatterplot legend's circular marks.
 export function ColorLegend({ ticks, color, missing }: LegendProps) {
   return (
     <ul

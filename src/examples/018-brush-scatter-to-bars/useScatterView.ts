@@ -16,9 +16,6 @@ interface Options {
   hoveredSpecies: string | null;
 }
 
-// The scatter plot's transformation: the placeable rows, the position scales,
-// and the brush predicate. The parent filters with the same predicate, so the
-// marks and the bars always agree on what is selected.
 export function useScatterView(options: Options) {
   const { data, dimensions, xColumn, yColumn, brushRange } = options;
   const { hoveredSpecies } = options;

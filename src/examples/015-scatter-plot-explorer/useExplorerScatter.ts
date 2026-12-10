@@ -7,8 +7,6 @@ import { scatterAriaLabel } from './columns';
 import { useData } from './DataContext';
 import { useInteraction } from './InteractionContext';
 
-// The rows that can be placed on the selected columns, and the scales that
-// depend on the measured dimensions. Data and encodings come from context.
 export function useExplorerScatter(dimensions: Dimensions | null) {
   const { data, error } = useData();
   const { xColumn, yColumn } = useInteraction();

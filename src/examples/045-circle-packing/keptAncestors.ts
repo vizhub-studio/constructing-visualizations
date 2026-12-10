@@ -1,6 +1,5 @@
 import type { HierarchyRow } from './population.ts';
 
-// Keep matched leaves and their ancestors, never empty parents.
 export function keptAncestors(
   hierarchy: HierarchyRow[],
   matched: HierarchyRow[],

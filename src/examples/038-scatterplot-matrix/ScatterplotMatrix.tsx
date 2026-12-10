@@ -34,12 +34,11 @@ export function ScatterplotMatrix() {
         : null,
     );
   }, [model, size]);
-  const matrixSize = size === null ? null : size * fields.length;
   const offset =
-    dimensions && matrixSize !== null
+    dimensions && size !== null
       ? [
-          (dimensions.width - matrixSize) / 2,
-          titleBand + (dimensions.height - titleBand - matrixSize) / 2,
+          (dimensions.width - size * fields.length) / 2,
+          titleBand + (dimensions.height - titleBand - size * fields.length) / 2,
         ]
       : null;
   useEffect(() => {
@@ -66,8 +65,7 @@ export function ScatterplotMatrix() {
             <desc>
               {summary} Sources: U.S. Census Bureau ACS 2019–2023 5-year
               estimates; CDC PLACES 2024 (model-based estimates). Periods,
-              populations and uncertainty differ; associations are descriptive and
-              county-level.
+              populations and uncertainty differ. Associations are county-level.
             </desc>
             <text
               className="title"

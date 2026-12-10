@@ -1,7 +1,6 @@
 import { axisBottom, axisLeft } from 'd3-axis';
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
-// Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import { axisTransitionDelay, axisTransitionDuration } from './config';
 
@@ -16,21 +15,19 @@ export function renderAxes(
 ) {
   const { xScale, yScale } = options;
 
-  // The axes group is a React-rendered container for the axes. The axis
-  // generators fill the positioned x and y axis groups with a domain line and
-  // ticks, fading the new ticks in with a short delay so the change reads as
-  // an animated update rather than a jump.
   axes
     .select<SVGGElement>('g.x-axis')
     .transition()
     .delay(axisTransitionDelay)
     .duration(axisTransitionDuration)
-    .call(axisBottom(xScale));
+    .call(axisBottom(xScale))
+    .attr('font-size', 12);
 
   axes
     .select<SVGGElement>('g.y-axis')
     .transition()
     .delay(axisTransitionDelay)
     .duration(axisTransitionDuration)
-    .call(axisLeft(yScale));
+    .call(axisLeft(yScale))
+    .attr('font-size', 12);
 }

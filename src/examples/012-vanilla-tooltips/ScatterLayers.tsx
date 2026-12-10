@@ -12,7 +12,6 @@ interface Props {
   width: number;
   height: number;
   hoveredIndex: number | null;
-  // The interaction layer, drawn above the marks and below the axes.
   children: ReactNode;
 }
 

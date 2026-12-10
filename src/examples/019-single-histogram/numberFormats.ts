@@ -6,5 +6,4 @@ export const oneDecimalFormat = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 1,
 });
 
-// Counts are whole penguins, so the y axis offers only whole-number ticks.
 export const countFormat = (value: number) => integerFormat.format(value);

@@ -3,8 +3,6 @@ interface Props {
   error: string | null;
 }
 
-// Keep the measured chart container mounted. The status sits above the
-// absolute SVG without intercepting pointer input or affecting its size.
 export function DataStatus({ data, error }: Props) {
   const message =
     error ??

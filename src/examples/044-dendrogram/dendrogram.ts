@@ -5,7 +5,6 @@ import {
   type HierarchyPointNode,
 } from 'd3-hierarchy';
 
-// UN M49 hierarchy, as reviewed in docs/data-reviews/m49-population.md.
 export interface Row {
   name: string;
   level: string;
@@ -41,7 +40,6 @@ export function parseRow(row: Record<string, string>): Row {
 export const code = (row: Row) => row.m49_code;
 const parentCode = (row: Row) => row.parent_m49 || null;
 
-// Children sorted by name so the order is stable and readable.
 export function buildHierarchy(rows: Row[]): HierarchyNode<Row> {
   return stratify<Row>()
     .id(code)
@@ -53,9 +51,6 @@ export const leafSpacing = 12;
 export const minLabelSpacing = 8;
 export const labelWidth = 220;
 
-// d3.cluster places every leaf at the same depth coordinate, so countries
-// align at the right edge even when some sit under intermediate regions and
-// Antarctica and Taiwan sit directly under World.
 export function layoutDendrogram(
   root: HierarchyNode<Row>,
   depthExtent: number,
@@ -64,7 +59,6 @@ export function layoutDendrogram(
   return cluster<Row>().size([breadthExtent, depthExtent])(root.copy());
 }
 
-// Content height that gives each country at least leafSpacing pixels.
 export const contentHeight = (leafCount: number, viewportHeight: number) =>
   Math.max(viewportHeight, leafCount * leafSpacing);
 

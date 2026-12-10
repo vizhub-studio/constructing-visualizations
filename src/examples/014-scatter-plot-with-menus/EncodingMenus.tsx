@@ -8,7 +8,6 @@ interface Props {
   setYKey: (key: string) => void;
 }
 
-// The header of menus that choose the columns on the x and y axes.
 export function EncodingMenus({ xKey, yKey, setXKey, setYKey }: Props) {
   return (
     <header

@@ -1,4 +1,3 @@
-// Reviewed in docs/data-reviews/m49-population.md (PR #81).
 export const observationYear = 2023;
 export const rootLabel = `Population of matched countries and areas, ${observationYear}`;
 export const credit =

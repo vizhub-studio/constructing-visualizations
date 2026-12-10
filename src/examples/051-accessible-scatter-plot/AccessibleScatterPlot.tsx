@@ -54,17 +54,15 @@ export function AccessibleScatterPlot() {
         }}
       >
         <DataStatus data={rows} error={error} />
-        {rows &&
-          scales &&
-          dimensions && (
-            <AccessibleLayers
-              rows={rows}
-              scales={scales}
-              {...dimensions}
-              index={index}
-              setIndex={setIndex}
-            />
-          )}
+        {rows && scales && dimensions && (
+          <AccessibleLayers
+            rows={rows}
+            scales={scales}
+            {...dimensions}
+            index={index}
+            setIndex={setIndex}
+          />
+        )}
       </div>
       <PointDetails
         id={details}

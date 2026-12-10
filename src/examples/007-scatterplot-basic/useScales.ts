@@ -34,13 +34,11 @@ export function useScales({
     if (!domains) return null;
 
     return {
-      // The domain maps data space, and the range maps to screen space.
       xScale: scaleLinear()
         .domain(domains.xDomain)
         .range([0, width]),
       yScale: scaleLinear()
         .domain(domains.yDomain)
-        // Flip the y range so that larger values appear higher on the screen.
         .range([height, 0]),
     };
   }, [data, dimensions, xValue, yValue]);

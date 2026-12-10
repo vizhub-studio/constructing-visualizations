@@ -8,7 +8,6 @@ const targetBinCount = 20;
 export function prepareHistograms(data: PenguinRow[]) {
   const histograms = histogramDefinitions.map(
     ({ id, title, xAxisLabel, binValue }) => {
-      // Keep the full source dataset. Filter only this measurement for binning.
       const filteredData = data.filter((penguin) =>
         Number.isFinite(binValue(penguin)),
       );
@@ -22,7 +21,6 @@ export function prepareHistograms(data: PenguinRow[]) {
     },
   );
 
-  // A shared count domain makes bar heights comparable across the panels.
   const yMax = Math.max(
     1,
     ...histograms.flatMap(({ bins }) => bins.map((bin) => bin.length)),

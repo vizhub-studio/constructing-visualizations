@@ -7,15 +7,13 @@ import { renderBars } from './renderBars';
 import { Labels } from './Labels';
 const { left, right, top, bottom } = margin;
 
-export function GroupedBarPlot({
-  model,
-  width,
-  height,
-}: {
+interface Props {
   model: Model;
   width: number;
   height: number;
-}) {
+}
+
+export function GroupedBarPlot({ model, width, height }: Props) {
   const marks = useRef<SVGGElement>(null);
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
@@ -34,14 +32,16 @@ export function GroupedBarPlot({
   return (
     <>
       <g ref={marks} className="marks" />
-      <g className="axes">
-        <g
-          ref={xAxis}
-          className="x-axis"
-          transform={`translate(0,${height - bottom})`}
-        />
-        <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
-      </g>
+      <g
+        ref={xAxis}
+        className="x-axis text-xs"
+        transform={`translate(0,${height - bottom})`}
+      />
+      <g
+        ref={yAxis}
+        className="y-axis text-xs"
+        transform={`translate(${left},0)`}
+      />
       <Labels {...{ width, height, model, scales }} />
     </>
   );

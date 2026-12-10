@@ -10,8 +10,6 @@ import { filterRows, margin, xValue, yValue } from './config';
 const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
-// The data side of the scatter plot from Example 008, plus a color scale
-// built from the species that are present in the placeable rows.
 export function useColoredScatter(dimensions: Dimensions | null) {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const filteredData = useMemo(() => filterRows(data), [data]);

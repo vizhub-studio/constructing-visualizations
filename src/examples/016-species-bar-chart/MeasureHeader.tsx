@@ -6,7 +6,6 @@ interface Props {
   setMeasureKey: (key: string) => void;
 }
 
-// The header with the menu that chooses what the bar heights encode.
 export function MeasureHeader({ measureKey, setMeasureKey }: Props) {
   return (
     <header

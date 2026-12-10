@@ -18,8 +18,6 @@ interface Props {
   onHoverSpecies: (species: string | null) => void;
 }
 
-// Two bar layers over one shared scale: every row faded in the background and
-// the brushed rows solid in front, so the bars show how the subset differs.
 export function SpeciesBarChart(props: Props) {
   const { data, filteredData, measure, colorScale, ...hover } = props;
   const { ref: divRef, dimensions } = useDimensions();

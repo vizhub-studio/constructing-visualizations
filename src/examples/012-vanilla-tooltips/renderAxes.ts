@@ -13,9 +13,10 @@ export function renderAxes(
 ) {
   const { xScale, yScale } = options;
 
-  // The axes group is a React-rendered container for the axes. The
-  // axis generators fill the positioned x and y axis groups with a
-  // domain line and ticks.
-  axes.select<SVGGElement>('g.x-axis').call(axisBottom(xScale));
-  axes.select<SVGGElement>('g.y-axis').call(axisLeft(yScale));
+  axes.select<SVGGElement>('g.x-axis')
+    .call(axisBottom(xScale))
+    .attr('font-size', 12);
+  axes.select<SVGGElement>('g.y-axis')
+    .call(axisLeft(yScale))
+    .attr('font-size', 12);
 }

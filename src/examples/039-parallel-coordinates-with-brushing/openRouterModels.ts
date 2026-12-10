@@ -1,7 +1,6 @@
 import { extent, max, median } from 'd3-array';
 import { scaleLinear, scaleLog, type ScaleContinuousNumeric } from 'd3-scale';
 
-// Reviewed in docs/data-reviews/parallel-coordinates.md.
 export interface ModelRow {
   model_id: string;
   name: string;
@@ -33,8 +32,6 @@ export function parseModelRow(row: Record<string, string>): ModelRow {
   };
 }
 
-// USD per token to USD per million tokens, rounded to a millionth of a dollar
-// so floating-point noise (150.00000000000003) cannot widen the domain.
 export const perMillion = (perToken: number) =>
   Math.round(perToken * 1e12) / 1e6;
 
@@ -74,8 +71,6 @@ export const axes: Axis[] = [
 const inputPrice = axes[1].value;
 const outputPrice = axes[2].value;
 
-// Prices must be known and non-negative (zero is a real, free price); context
-// must be positive for the log scale. Negative prices have no documented meaning.
 export function isEligible(row: ModelRow) {
   return (
     Number.isFinite(row.context_length) &&
@@ -93,7 +88,6 @@ export interface ModelSet {
   free: ModelRow[];
   snapshotDates: string[];
   contextDomain: Interval | null;
-  // Shared by the input and output axes so their heights are comparable.
   priceDomain: Interval;
   medians: { input: number; output: number };
 }
@@ -124,7 +118,6 @@ export function prepareModels(rows: ModelRow[]): ModelSet {
   };
 }
 
-// range is [bottom, top] in pixels.
 export function axisScale(
   axis: Axis,
   set: ModelSet,

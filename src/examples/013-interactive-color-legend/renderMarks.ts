@@ -1,6 +1,5 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear, ScaleOrdinal } from 'd3-scale';
-// Importing d3-transition adds the `.transition()` method to selections.
 import 'd3-transition';
 import type { PenguinRow } from './PenguinRow';
 import { colorValue, markRadius, xValue, yValue } from './config';
@@ -30,8 +29,6 @@ export function renderMarks(
     .attr('cy', (d) => yScale(yValue(d)))
     .attr('r', markRadius)
     .attr('fill', (d) => colorScale(colorValue(d)))
-    // Fade the marks that do not match the hovered species. A D3 transition
-    // animates the opacity so the highlight change feels smooth.
     .transition()
     .duration(transitionDuration)
     .style('opacity', (d) => (isFaded(d) ? fadedOpacity : 1));

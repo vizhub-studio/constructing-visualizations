@@ -9,8 +9,6 @@ interface Props {
   scales: Scales;
 }
 
-// React owns this container group; D3 fills it with the bars. The component
-// re-runs the render whenever the aggregated data or the scales change.
 export function Bars({ data, scales }: Props) {
   const ref = useRef<SVGGElement>(null);
   useEffect(() => {

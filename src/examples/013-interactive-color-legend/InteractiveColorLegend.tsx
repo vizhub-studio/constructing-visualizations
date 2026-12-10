@@ -39,7 +39,7 @@ export function InteractiveColorLegend() {
             <Labels {...dimensions} />
             <ColorLegend
               colorScale={colorScale}
-              {...legendPosition(colorScale, dimensions.width, dimensions.height)}
+              {...legendPosition(colorScale, dimensions)}
               {...hover}
             />
           </>

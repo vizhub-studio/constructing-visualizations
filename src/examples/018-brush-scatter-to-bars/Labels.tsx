@@ -9,7 +9,6 @@ import {
 type Size = { width: number; height: number };
 type Text = { title: string; xAxisLabel: string; yAxisLabel: string };
 
-// Static text for either view: its title and the labels of its two axes.
 export function Labels(props: Size & Text) {
   const { width, height, title, xAxisLabel, yAxisLabel } = props;
   const plotCenterX = (margin.left + width - margin.right) / 2;

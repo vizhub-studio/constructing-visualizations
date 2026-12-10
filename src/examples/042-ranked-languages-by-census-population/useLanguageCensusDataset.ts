@@ -5,7 +5,6 @@ import {
   type LanguageCensusRow,
 } from './parseLanguageCensusRow';
 
-// Loads every row and column of the UNSD export; the example filters it.
 export function useLanguageCensusDataset() {
   const [data, setData] = useState<LanguageCensusRow[] | null>(null);
   const [error, setError] = useState('');

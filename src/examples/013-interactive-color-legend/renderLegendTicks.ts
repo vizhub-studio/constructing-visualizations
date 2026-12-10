@@ -7,8 +7,6 @@ import {
   legendTickSpacing,
 } from './legendConfig';
 
-// Each legend tick is a color swatch plus its species name. Hovering a tick
-// sets the hovered species, which every layer derives its appearance from.
 export function renderLegendTicks(
   legend: Selection<SVGGElement, unknown, null, undefined>,
   colorScale: ScaleOrdinal<string, string>,

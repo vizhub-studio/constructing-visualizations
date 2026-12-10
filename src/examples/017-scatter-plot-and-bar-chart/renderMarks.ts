@@ -1,6 +1,5 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
-// Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import type { PenguinRow } from './PenguinRow';
 import type { ScatterScales } from './useScatterScales';
@@ -21,8 +20,6 @@ export function renderMarks(
 ) {
   const { data, xScale, yScale, colorScale, xValue, yValue } = options;
   const { hoveredSpecies } = options;
-  // Spread a fixed maximum delay across the marks so they cascade into their
-  // new positions instead of all moving at once.
   const delayPerItem = scatterStaggerMaxDelay / Math.max(data.length, 1);
 
   const circles = marks
@@ -31,8 +28,6 @@ export function renderMarks(
     .join('circle')
     .attr('fill', (d) => colorScale(colorValue(d)));
 
-  // Positions use their own named transition so the slow, staggered move
-  // between encodings can coexist with the quick hover response below.
   circles
     .transition('position')
     .delay((_d, i) => i * delayPerItem)

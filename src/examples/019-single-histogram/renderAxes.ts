@@ -2,7 +2,6 @@ import { axisBottom, axisLeft } from 'd3-axis';
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
 import { easeLinear } from 'd3-ease';
-// Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import { transitionDuration } from './config';
 import { integerTicks } from './integerTicks';
@@ -26,7 +25,6 @@ export function renderAxes(
   removeStaleTicks(xAxis, xScale.ticks(8));
   removeStaleTicks(yAxis, yTicks);
 
-  // The axes transition between attributes and bin counts, not snap.
   xAxis
     .transition()
     .ease(easeLinear)
@@ -35,7 +33,8 @@ export function renderAxes(
       axisBottom(xScale)
         .ticks(8)
         .tickFormat((value) => xTickFormat(Number(value))),
-    );
+    )
+    .attr('font-size', 12);
 
   yAxis
     .transition()
@@ -45,5 +44,6 @@ export function renderAxes(
       axisLeft(yScale)
         .tickValues(yTicks)
         .tickFormat((value) => countFormat(Number(value))),
-    );
+    )
+    .attr('font-size', 12);
 }

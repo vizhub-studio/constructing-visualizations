@@ -10,7 +10,6 @@ interface Props {
   onChange: (range: Interval | null) => void;
 }
 
-// One histogram with its own button for clearing its interval.
 export function HistogramPanel(props: Props) {
   const { attribute, data, filteredData, interval, onChange } = props;
   return (

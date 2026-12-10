@@ -15,8 +15,6 @@ interface Options {
   measure: Measure;
 }
 
-// The data side of the bar chart: load the penguins, aggregate them into one
-// value per species for the selected measure, and build the scales.
 export function useSpeciesBars({ dimensions, measure }: Options) {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const aggregated = useAggregatedData(data, measure);

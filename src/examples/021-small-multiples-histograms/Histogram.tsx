@@ -12,7 +12,6 @@ interface HistogramProps {
   yMax: number;
 }
 
-// The same chart is reused for each measurement, with independent x domains.
 export function Histogram({ title, xAxisLabel, bins, yMax }: HistogramProps) {
   const { ref: containerRef, dimensions: size } = useDimensions();
   const scales = useHistogramScales(bins, yMax, size);
@@ -36,7 +35,12 @@ export function Histogram({ title, xAxisLabel, bins, yMax }: HistogramProps) {
             />
           </>
         ) : size && bins.length === 0 ? (
-          <text x={size.width / 2} y={size.height / 2} textAnchor="middle" fontSize={14}>
+          <text
+            x={size.width / 2}
+            y={size.height / 2}
+            textAnchor="middle"
+            fontSize={14}
+          >
             No valid measurements
           </text>
         ) : null}

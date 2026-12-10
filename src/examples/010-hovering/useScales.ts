@@ -8,8 +8,6 @@ export interface Scales {
   yScale: ScaleLinear<number, number>;
 }
 
-// The scales only depend on the measured size, so memoize them to avoid
-// rebuilding them on every render (e.g. each hover change).
 export function useScales(dimensions: Dimensions | null): Scales | null {
   return useMemo(() => {
     if (!dimensions) return null;

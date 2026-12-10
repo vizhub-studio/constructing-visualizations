@@ -1,6 +1,5 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
-// Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
 import type { PenguinRow } from './PenguinRow';
 import type { ScatterScales } from './useScatterScales';
@@ -34,9 +33,6 @@ export function renderMarks(
     .join('circle')
     .attr('r', markRadius)
     .attr('fill', (d) => colorScale(colorValue(d)));
-  // Position is the only thing on a mark that animates: the slow, staggered
-  // move between encodings. Opacity is set directly, so the fade lands exactly
-  // when the brush or the hover changes.
   circles
     .transition('position')
     .delay((_d, i) => i * delayPerItem)

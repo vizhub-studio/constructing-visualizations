@@ -1,7 +1,5 @@
 import type { CircleDataPoint } from './renderCircles';
 
-// Ten points in the coordinates of a 960 by 500 drawing, each with an ID
-// that the hover state refers to.
 export const data: CircleDataPoint[] = [
   { id: 0, x: 132, y: 391 },
   { id: 1, x: 330, y: 349 },

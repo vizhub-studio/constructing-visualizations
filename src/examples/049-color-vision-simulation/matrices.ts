@@ -1,5 +1,3 @@
-// Machado, Oliveira & Fernandes (2009), severity 1.0, linear RGB.
-// https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/
 export const matrices = {
   Original: [
     [1, 0, 0],

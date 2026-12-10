@@ -10,9 +10,6 @@ export function useColorScale(
   return useMemo(() => {
     if (!data) return null;
 
-    // The domain is the distinct species present in the data, in first-seen
-    // order. Deriving it from the data (rather than hardcoding it) keeps the
-    // legend in sync with whatever the dataset actually contains.
     const domain = Array.from(new Set(data.map(colorValue)));
 
     return scaleOrdinal<string, string>().domain(domain).range(colorRange);

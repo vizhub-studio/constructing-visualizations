@@ -5,19 +5,16 @@ import { attributes } from './config';
 import { useFilters } from './useFilters';
 import { useDataset } from './useDataset';
 import { parsePenguinRow } from './parsePenguinRow';
-import type { PenguinRow } from './PenguinRow';
+import { indexRows } from './indexRows';
 import { DataStatus } from './DataStatus';
 
 const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
 export function CrossfilteringRecordsTable() {
-  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
+  const { data, error } = useDataset(dataURL, parsePenguinRow);
   const { filters, filteredData, change, clear } = useFilters(data);
-  const rowIds = useMemo(
-    () => new Map(data?.map((row, index) => [row, index])),
-    [data],
-  );
+  const rowIds = useMemo(() => indexRows(data), [data]);
   if (error || !data?.length || !filteredData) {
     return (
       <div className="relative h-full w-full">
@@ -41,9 +38,7 @@ export function CrossfilteringRecordsTable() {
         {attributes.map((attribute) => (
           <HistogramPanel
             key={attribute.key}
-            attribute={attribute}
-            data={data}
-            filteredData={filteredData}
+            {...{ attribute, data, filteredData }}
             interval={filters[attribute.key] ?? null}
             onChange={(range) => change(attribute.key, range)}
           />

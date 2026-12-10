@@ -3,9 +3,6 @@ import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
 import { margin, xValue, yValue } from './config';
 
-// One Voronoi cell per row, around the row's mark. The tessellation is
-// clipped to the plot area so the cells do not spill over the axes and
-// labels that live in the margins.
 export function voronoiCells(
   data: PenguinRow[],
   { xScale, yScale }: Scales,

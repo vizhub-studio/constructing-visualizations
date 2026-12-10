@@ -13,10 +13,6 @@ interface Options {
   measure: Measure;
 }
 
-// The bar chart's transformation, applied twice: to every row for the faded
-// background, and to the brushed rows for the solid foreground. The scales
-// come from the full aggregation, so the axis and every bar slot hold still
-// while the brush moves; a species the selection excludes keeps its slot.
 export function useBarView(options: Options) {
   const { data, filteredData, dimensions, measure } = options;
   const total = useAggregatedData(data, measure);

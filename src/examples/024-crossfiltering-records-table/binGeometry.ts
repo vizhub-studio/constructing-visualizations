@@ -9,7 +9,6 @@ export type Rects = Selection<
   unknown
 >;
 
-// Where every bar sits vertically once its transition has finished.
 export interface BinGeometry {
   top: (bin: HistogramBin) => number;
   height: (bin: HistogramBin) => number;

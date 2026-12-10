@@ -7,7 +7,6 @@ export interface MeasureMenuProps {
   options: Measure[];
 }
 
-// A labelled select that chooses which aggregate the bar heights encode.
 export function MeasureMenu({ value, onChange, options }: MeasureMenuProps) {
   const handleChange = useCallback(
     (event: React.ChangeEvent<HTMLSelectElement>) =>

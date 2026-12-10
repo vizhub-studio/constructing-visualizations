@@ -37,13 +37,8 @@ export function useScales({
     );
     const [xMin, xMax] = extent(valid, xValue);
     const [yMin, yMax] = extent(valid, yValue);
-    if (
-      xMin === undefined ||
-      xMax === undefined ||
-      yMin === undefined ||
-      yMax === undefined
-    )
-      return null;
+    if (xMin === undefined || xMax === undefined) return null;
+    if (yMin === undefined || yMax === undefined) return null;
     const xScale = scaleLinear()
       .domain([xMin, xMax])
       .range([margin.left, width - margin.right]);

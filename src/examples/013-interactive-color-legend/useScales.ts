@@ -37,12 +37,10 @@ export function useScales({
     const domains = getDomains(data, xValue, yValue);
     if (!domains) return null;
 
-    // Inset the ranges to leave room for axes and labels.
     const xScale = scaleLinear()
       .domain(domains.xDomain)
       .range([margin.left, width - margin.right]);
 
-    // Flip the y range so that larger values appear higher on the screen.
     const yScale = scaleLinear()
       .domain(domains.yDomain)
       .range([height - margin.bottom, margin.top]);

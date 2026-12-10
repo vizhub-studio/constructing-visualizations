@@ -12,7 +12,6 @@ const selectClasses = [
   'text-sm text-gray-900 bg-white',
 ].join(' ');
 
-// A labelled select that chooses which quantitative column is binned.
 export function AttributeMenu({
   value,
   onChange,

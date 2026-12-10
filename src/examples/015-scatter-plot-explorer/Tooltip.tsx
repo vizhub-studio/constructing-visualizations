@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-// The tooltip's anchor point in viewport coordinates, plus the index of the
-// hovered row (so other layers can highlight it).
 export interface TooltipState {
   x: number;
   y: number;
@@ -10,18 +8,11 @@ export interface TooltipState {
 }
 
 export interface TooltipProps {
-  // Viewport (screen) coordinates of the point the tooltip is anchored to.
-  // These are exactly what `position: fixed` expects, so no SVG or DOM
-  // coordinate-system math is needed here.
   x: number;
   y: number;
   children: ReactNode;
 }
 
-// A tooltip rendered into `document.body` through a React portal, positioned
-// with `position: fixed` in viewport coordinates. Portalling it out of the
-// visualization means no ancestor's `position`, `overflow: hidden`, or
-// stacking context can clip or displace it.
 export function Tooltip({ x, y, children }: TooltipProps) {
   return createPortal(
     <div

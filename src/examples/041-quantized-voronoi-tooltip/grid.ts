@@ -9,7 +9,6 @@ export interface Sample {
   color: string;
 }
 
-// Sample each visited cell at its center, including clipped boundary cells.
 export function makeLookup(
   points: Sample[],
   width: number,
@@ -34,7 +33,6 @@ export function makeLookup(
     if (cells.has(key)) return cells.get(key) ?? null;
     const cx = (col * size + Math.min(width, (col + 1) * size)) / 2;
     const cy = (row * size + Math.min(height, (row + 1) * size)) / 2;
-    // Same deterministic search seed as the overlay, including exact ties.
     const best = points.length ? points[delaunay.find(cx, cy, 0)] : null;
     cells.set(key, best);
     return best;

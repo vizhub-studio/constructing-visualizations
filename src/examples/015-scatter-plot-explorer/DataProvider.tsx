@@ -8,9 +8,6 @@ import { useColorScale } from './useColorScale';
 const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
-// Loads and parses the dataset once for the whole explorer. The derived color
-// scale lives here too, so every layer that needs the species colors reads
-// the same scale instance from the context rather than rebuilding it.
 export function DataProvider({ children }: { children: ReactNode }) {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const colorScale = useColorScale(data);

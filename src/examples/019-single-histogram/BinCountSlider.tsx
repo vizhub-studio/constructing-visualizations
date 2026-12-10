@@ -6,8 +6,6 @@ export interface BinCountSliderProps {
   onChange: (value: number) => void;
 }
 
-// A continuous control rather than a menu, so the effect of changing the bin
-// count can be explored by dragging and watching the distribution reshuffle.
 export function BinCountSlider({ value, onChange }: BinCountSliderProps) {
   const handleChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) =>

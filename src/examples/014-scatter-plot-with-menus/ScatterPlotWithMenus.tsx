@@ -10,7 +10,6 @@ import { Labels } from './Labels';
 
 export function ScatterPlotWithMenus() {
   const { ref: divRef, dimensions } = useDimensions();
-  // The two menus drive which columns are mapped to the x and y axes.
   const encoding = useEncodingState();
   const { xColumn, yColumn } = encoding;
   const { data, error, filteredData, scales } = useMenuScatter({

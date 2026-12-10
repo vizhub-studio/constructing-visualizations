@@ -14,18 +14,12 @@ import { SpeciesBarChart } from './SpeciesBarChart';
 const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
-// A brush turns a region of the scatter plot into a filter. The parent owns
-// the selection, converts it to a predicate over the rows, and feeds the
-// matching rows to the bar chart, which re-aggregates them. This is the first
-// example where an interaction in one view changes the data another view is
-// built from.
 export function BrushScatterToBars() {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const colorScale = useColorScale(data);
   const encoding = useEncodingState();
   const menu = useMeasureState();
   const brush = useBrushSelection(data, encoding);
-  // A transient hover that focuses one species in both views.
   const [hoveredSpecies, setHoveredSpecies] = useState<string | null>(null);
   const shared = { data, colorScale, hoveredSpecies };
   const { xColumn, yColumn } = encoding;

@@ -26,7 +26,6 @@ export function useScales({
   return useMemo(() => {
     if (!dimensions) return null;
     const { width, height } = dimensions;
-    // Draw only with data and a positive plot area.
     if (
       !bins?.length ||
       width <= margin.left + margin.right ||
@@ -34,12 +33,10 @@ export function useScales({
     )
       return null;
 
-    // The first and last bin boundaries define the nice x domain.
     const xScale = scaleLinear()
       .domain([binStart(bins[0]), binEnd(bins[bins.length - 1])])
       .range([margin.left, width - margin.right]);
 
-    // Counts start at zero and use a little headroom above the tallest bar.
     const yScale = scaleLinear()
       .domain([0, max(bins, binFrequency) ?? 0])
       .nice()

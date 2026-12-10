@@ -11,8 +11,6 @@ interface Props {
   scales: Scales;
 }
 
-// The marks read their color scale and all interaction state from context, so
-// the only props they need are the rows and the scales that position them.
 export function Marks({ data, scales }: Props) {
   const { colorScale } = useData();
   const { xColumn, yColumn, hoveredSpecies, hoveredIndex } = useInteraction();

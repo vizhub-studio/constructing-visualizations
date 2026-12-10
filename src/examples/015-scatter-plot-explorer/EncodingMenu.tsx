@@ -8,7 +8,6 @@ export interface EncodingMenuProps {
   options: NumericColumn[];
 }
 
-// A labelled select that chooses which numeric column feeds one axis.
 export function EncodingMenu({
   label,
   value,

@@ -21,7 +21,6 @@ export function Axes({ xScale, yScale, height, xTickFormat }: AxesProps) {
     renderAxes(select(group), { xScale, yScale, xTickFormat });
   }, [xScale, yScale, xTickFormat]);
 
-  // Interrupt axis and tick transitions only when the plot unmounts.
   useEffect(() => {
     const group = groupRef.current;
     return () => {

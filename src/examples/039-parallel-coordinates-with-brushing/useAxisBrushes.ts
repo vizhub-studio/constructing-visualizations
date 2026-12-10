@@ -31,7 +31,6 @@ interface AxisBrush {
   behavior: BrushBehavior<unknown>;
   y: AxisScale;
 }
-
 export function useAxisBrushes(
   axesLayer: RefObject<SVGGElement | null>,
   scales: { x: ScalePoint<string>; ys: (AxisScale | null)[] } | null,
@@ -66,7 +65,7 @@ export function useAxisBrushes(
       g.selectAll<SVGGElement, unknown>('g.ticks')
         .data([null])
         .join('g')
-        .attr('class', 'ticks')
+        .attr('class', 'ticks text-xs')
         .call(axisLeft(y).ticks(5, axis.scale === 'log' ? '~s' : '$~f'));
       g.selectAll('.ticks text')
         .attr('fill', '#222')
