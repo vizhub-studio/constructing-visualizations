@@ -300,7 +300,7 @@
     80
   ],
   "src/examples/042-ranked-languages-by-census-population/RankedLanguagesByCensusPopulation.tsx": [
-    115,
+    103,
     86
   ],
   "src/examples/043-language-population-grouped-bars/groupedBars.ts": [
@@ -308,7 +308,7 @@
     87
   ],
   "src/examples/043-language-population-grouped-bars/LanguagePopulationGroupedBars.tsx": [
-    171,
+    127,
     118
   ],
   "src/examples/044-dendrogram/dendrogram.ts": [

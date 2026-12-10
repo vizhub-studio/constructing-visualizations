@@ -1,18 +1,17 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
-import { scaleBand, scaleLinear } from 'd3-scale';
+import { makeScales } from './makeScales';
 import { select } from 'd3-selection';
 import { useDimensions } from './useDimensions';
 import { useLanguageCensusDataset } from './useLanguageCensusDataset';
 import {
   census,
-  language,
   languageLabel,
   population,
   selectRankedLanguages,
 } from './languageCensus';
 
-import { title, top, bottom, right, left, formatCount } from './config';
+import { title, bottom, left, formatCount } from './config';
 import { renderBars } from './renderBars';
 import { Labels } from './Labels';
 
@@ -29,21 +28,10 @@ export function RankedLanguagesByCensusPopulation() {
     () => (data ? selectRankedLanguages(data) : null),
     [data],
   );
-  const scales = useMemo(() => {
-    const rows = ranked?.languages;
-    if (!rows?.length || width <= left + right || height <= top + bottom)
-      return null;
-    return {
-      x: scaleLinear()
-        .domain([0, population(rows[0])])
-        .nice()
-        .range([left, width - right]),
-      y: scaleBand<string>()
-        .domain(rows.map(language))
-        .range([top, height - bottom])
-        .padding(0.2),
-    };
-  }, [ranked, width, height]);
+  const scales = useMemo(
+    () => makeScales(ranked?.languages, width, height),
+    [ranked, width, height],
+  );
   useEffect(() => {
     if (
       !ranked ||
@@ -74,7 +62,7 @@ export function RankedLanguagesByCensusPopulation() {
         <p>Loading language census…</p>
       ) : !ranked.languages.length ? (
         <p>No matching census records</p>
-      ) : (
+      ) : scales ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
@@ -104,7 +92,7 @@ export function RankedLanguagesByCensusPopulation() {
           </g>
           <Labels {...{ width, height }} />
         </svg>
-      )}
+      ) : null}
       {problems.length > 0 && (
         <p role="alert" className="absolute top-0 left-2 text-xs">
           {problems.join('; ')}
