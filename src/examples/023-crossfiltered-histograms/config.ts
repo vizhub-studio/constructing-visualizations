@@ -1,5 +1,6 @@
 import type { PenguinRow } from './usePenguinsDataset';
-import type { Interval } from './Histogram';
+
+export type Interval = [number, number];
 export const attributes = [
   {
     key: 'body_mass_g',
