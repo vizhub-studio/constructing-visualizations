@@ -18,8 +18,8 @@ export function useBrushSelection(data: PenguinRow[] | null, enc: Encoding) {
   const { xColumn, yColumn, setXKey, setYKey } = enc;
   const [brushRange, setBrushRange] = useState<DomainRect | null>(null);
 
-  // Changing an encoding moves every mark, so the old rectangle no longer means
-  // the same thing. Clear the brush whenever the axes change.
+  // Changing an encoding moves every mark, so the old rectangle no longer
+  // means the same thing. Clear the brush whenever the axes change.
   const onXChange = useCallback(
     (key: string) => {
       setXKey(key);
@@ -35,8 +35,9 @@ export function useBrushSelection(data: PenguinRow[] | null, enc: Encoding) {
     [setYKey],
   );
 
-  // Brushing emits a rectangle on every pointer move. Throttling caps the work
-  // at one update per interval; the trailing edge commits the final rectangle.
+  // Brushing emits a rectangle on every pointer move. Throttling caps the
+  // work at one update per interval; the trailing edge commits the final
+  // rectangle.
   const onBrush = useThrottledCallback(setBrushRange, brushThrottleInterval);
 
   const filteredData = useMemo(

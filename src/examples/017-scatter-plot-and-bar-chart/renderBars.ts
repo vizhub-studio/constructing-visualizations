@@ -1,5 +1,5 @@
 import type { Selection } from 'd3-selection';
-// Importing d3-transition augments selections with the `.transition()` method.
+// Importing d3-transition adds the `.transition()` method to selections.
 import 'd3-transition';
 import { growBars, type BarGeometry } from './growBars';
 import { highlightOpacity } from './highlight';
@@ -32,8 +32,8 @@ export function renderBars(
         .attr('width', xScale.bandwidth())
         .attr('fill', (d) => colorScale(barColorValue(d))),
     )
-    // Hovering a bar reports its species, which highlights that species in the
-    // scatter plot as well.
+    // Hovering a bar reports its species, which highlights that species in
+    // the scatter plot as well.
     .on('mouseenter', (_event, d) => onHoverSpecies(barColorValue(d)))
     .on('mouseleave', () => onHoverSpecies(null));
 

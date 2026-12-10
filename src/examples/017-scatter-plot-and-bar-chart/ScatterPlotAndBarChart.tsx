@@ -10,9 +10,9 @@ import { SpeciesBarChart } from './SpeciesBarChart';
 
 // Two views of one dataset. The parent loads the rows once, builds the shared
 // color scale once, and owns the shared interaction state (`hoveredSpecies`).
-// Each child view then applies its own transformation and its own scales. This
-// is the first example where a single set of records drives two coordinated
-// visualizations.
+// Each child view then applies its own transformation and its own scales.
+// This is the first example where a single set of records drives two
+// coordinated visualizations.
 export function ScatterPlotAndBarChart() {
   const { data, error } = usePenguinsDataset();
   const colorScale = useColorScale(data);

@@ -6,7 +6,8 @@ import { margin } from './config';
 export type RectSelection = [[number, number], [number, number]];
 
 // Pixels are only one projection of the selection; the data-space interval is
-// the source of truth, so it can be projected onto whatever scales are current.
+// the source of truth, so it can be projected onto whatever scales are
+// current.
 export function projectRange(
   range: DomainRect,
   { xScale, yScale }: ScatterScales,

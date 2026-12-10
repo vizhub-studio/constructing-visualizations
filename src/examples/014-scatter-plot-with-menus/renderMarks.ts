@@ -1,6 +1,6 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
-// Importing d3-transition augments selections with the `.transition()` method.
+// Importing d3-transition adds the `.transition()` method to selections.
 import 'd3-transition';
 import type { PenguinRow } from './usePenguinsDataset';
 import { circleDuration, circleStaggerMaxDelay, markRadius } from './config';
