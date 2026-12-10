@@ -13,9 +13,7 @@ export interface BarsProps {
   onHoverBin: (bin: HistogramBin | null) => void;
 }
 
-// React owns this container group; D3 fills it with one rect per bin. The join
-// re-runs when the bins or scales change; hover is applied separately so it
-// cannot disturb an exit animation in progress.
+// React owns the group; D3 joins bars when bins or scales change.
 export function Bars({
   bins,
   xScale,
@@ -28,12 +26,18 @@ export function Bars({
   useEffect(() => {
     const group = groupRef.current;
     if (!group) return;
-
     renderBars(select(group), { bins, xScale, yScale, onHoverBin });
   }, [bins, xScale, yScale, onHoverBin]);
 
-  // Highlighting is separate from the join so that hovering a bar does not
-  // re-run the join and cut short the exit animation of an older generation.
+  // Stop detached transitions when a collapsed plot unmounts.
+  useEffect(() => {
+    const group = groupRef.current;
+    return () => {
+      if (group) select(group).selectAll('rect').interrupt('bars');
+      onHoverBin(null);
+    };
+  }, [onHoverBin]);
+  // Highlighting never restarts the join or an exiting generation.
   useEffect(() => {
     const group = groupRef.current;
     if (!group) return;

@@ -25,12 +25,6 @@ export const motionTiming = (reducedMotion: boolean): MotionTiming | null =>
 export const enterDelay = (index: number, timing: MotionTiming) =>
   index * timing.enterStagger;
 
-// Time until the last entering bin finishes growing.
-export const settleTime = (binCount: number, timing: MotionTiming | null) =>
-  timing
-    ? timing.enterDuration + Math.max(0, binCount - 1) * timing.enterStagger
-    : 0;
-
 // Bins are keyed by their boundaries, which depend only on the full data.
 export const binKey = (bin: { x0?: number; x1?: number }) =>
   bin.x0 + ':' + bin.x1;

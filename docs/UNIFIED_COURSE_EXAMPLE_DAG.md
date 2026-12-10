@@ -557,3 +557,9 @@ Reconciliation with main f377570f7bca4fcc0c20d9db2a41a8a727ba99b8: N47's histogr
 implementation takes precedence over the overlapping CQ05 decomposition.
 CQ01/CQ02 retain their invalid-dimension fixes in N47's local modules;
 no duplicate helper families or new pedagogical IDs are introduced.
+
+CV-H01 closes source-level residuals after N47 (#176): 019 invalid-size guard
+and detached transition cleanup, 020 lesson-order comment, and test-only timing
+helper cleanup across 022–024. The focused browser spec supplements existing
+N1/N10 checks. No new DAG identity or edge; N14 browser/visual evidence and
+VizHub/book synchronization remain outstanding. See the N47 scope for details.
