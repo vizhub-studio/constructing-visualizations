@@ -29,10 +29,16 @@ export function HistogramPlot({ bins, scales, height }: Props) {
     <>
       <g ref={marks} className="marks" />
       <g className="axes">
-        <g ref={xAxis} className="x-axis"
-          transform={`translate(0, ${height - margin.bottom})`} />
-        <g ref={yAxis} className="y-axis"
-          transform={`translate(${margin.left}, 0)`} />
+        <g
+          ref={xAxis}
+          className="x-axis"
+          transform={`translate(0, ${height - margin.bottom})`}
+        />
+        <g
+          ref={yAxis}
+          className="y-axis"
+          transform={`translate(${margin.left}, 0)`}
+        />
       </g>
     </>
   );

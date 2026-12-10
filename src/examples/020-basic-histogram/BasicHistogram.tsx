@@ -7,7 +7,10 @@ import { HistogramLabels } from './HistogramLabels';
 
 export function BasicHistogram() {
   const { data, error } = usePenguinsDataset();
-  const { ref, dimensions: { width, height } } = useDimensions();
+  const {
+    ref,
+    dimensions: { width, height },
+  } = useDimensions();
   const { bins, scales } = useHistogram(data, width, height);
   return (
     <div ref={ref} className="relative w-full h-full">

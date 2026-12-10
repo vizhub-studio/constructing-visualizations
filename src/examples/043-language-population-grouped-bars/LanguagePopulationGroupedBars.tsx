@@ -1,15 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { max } from 'd3-array';
 import { axisBottom, axisLeft } from 'd3-axis';
-import {
-  scaleBand,
-  scaleLinear,
-  scaleOrdinal,
-  type ScaleBand,
-  type ScaleLinear,
-} from 'd3-scale';
+import { scaleBand, scaleLinear, scaleOrdinal } from 'd3-scale';
 import { select } from 'd3-selection';
-import { EncodingMenu } from './EncodingMenu';
+import { Controls } from './Controls';
 import { useDimensions } from './useDimensions';
 import { useLanguageCensusDataset } from './useLanguageCensusDataset';
 import {
@@ -18,36 +12,12 @@ import {
   groupings,
   languageLabel,
   measureValue,
-  type GroupedCell,
   type GroupingKey,
   type Measure,
 } from './groupedBars';
 
-const margin = { top: 64, right: 20, bottom: 80, left: 80 };
-const palette = ['#4c78a8', '#f58518'];
-const axisLabelFontSize = 14;
-const cellKey = (cell: GroupedCell) => cell.language + '|' + cell.group;
-
-function renderBars(
-  layer: SVGGElement,
-  cells: GroupedCell[],
-  measure: Measure,
-  x0: ScaleBand<string>,
-  x1: ScaleBand<string>,
-  y: ScaleLinear<number, number>,
-  color: (group: string) => string,
-) {
-  select(layer)
-    .selectAll<SVGRectElement, GroupedCell>('rect')
-    .data(cells, cellKey)
-    .join('rect')
-    .attr('data-key', cellKey)
-    .attr('x', (cell) => x0(cell.language)! + x1(cell.group)!)
-    .attr('width', x1.bandwidth())
-    .attr('y', (cell) => y(measureValue(cell, measure)))
-    .attr('height', (cell) => y(0) - y(measureValue(cell, measure)))
-    .attr('fill', (cell) => color(cell.group));
-}
+import { margin, palette, axisLabelFontSize } from './config';
+import { renderBars } from './renderBars';
 
 export function LanguagePopulationGroupedBars() {
   const { data, error } = useLanguageCensusDataset();
@@ -104,8 +74,7 @@ export function LanguagePopulationGroupedBars() {
     if (!cells || !scales || !marks.current || !xAxis.current || !yAxis.current)
       return;
     renderBars(
-      marks.current,
-      cells,
+      select(marks.current),      cells,
       measure,
       scales.x0,
       scales.x1,
@@ -131,34 +100,9 @@ export function LanguagePopulationGroupedBars() {
     : [];
   return (
     <main className="flex flex-col w-full h-full">
-      <header className="flex flex-wrap items-center gap-6 px-4 py-3 border-b border-gray-200">
-        <EncodingMenu
-          label="Group by"
-          value={groupingKey}
-          options={groupings}
-          onChange={(key) => setGroupingKey(key as GroupingKey)}
-        />
-        <EncodingMenu
-          label="Measure"
-          value={measure}
-          options={[
-            { key: 'count', label: 'Counts' },
-            { key: 'share', label: 'Shares of group total' },
-          ]}
-          onChange={(key) => setMeasure(key as Measure)}
-        />
-        <ul className="legend flex gap-3 ml-auto">
-          {grouping.groups.map((group) => (
-            <li key={group} className="flex items-center gap-1">
-              <span
-                className="inline-block w-3 h-3"
-                style={{ background: color(group) }}
-              />
-              {group}
-            </li>
-          ))}
-        </ul>
-      </header>
+      <Controls
+        {...{ groupingKey, setGroupingKey, measure, setMeasure, grouping, color }}
+      />
       <div ref={ref} className="relative flex-1 min-h-0">
         {!model ? (
           <p>Loading language census…</p>

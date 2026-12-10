@@ -41,7 +41,9 @@ export function ScatterplotBasic() {
         role="img"
         aria-label="Scatter plot of penguin bill length and bill depth"
       >
-        <g ref={marksRef} className="marks" />
+        {filteredData?.length && scales ? (
+          <g ref={marksRef} className="marks" />
+        ) : null}
       </svg>
     </div>
   );

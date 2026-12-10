@@ -21,7 +21,9 @@ export function ResponsivePseudoScatterPlot() {
         role="img"
         aria-label="Responsive scatter plot showing 6 data points"
       >
-        <g ref={marksRef} className="marks" />
+        {dimensions.width > 0 && dimensions.height > 0 ? (
+          <g ref={marksRef} className="marks" />
+        ) : null}
       </svg>
     </div>
   );

@@ -288,7 +288,7 @@
     80
   ],
   "src/examples/041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip.tsx": [
-    268,
+    187,
     84
   ],
   "src/examples/041-quantized-voronoi-tooltip/renderOverlay.ts": [
@@ -304,15 +304,15 @@
     80
   ],
   "src/examples/042-ranked-languages-by-census-population/RankedLanguagesByCensusPopulation.tsx": [
-    182,
-    90
+    115,
+    86
   ],
   "src/examples/043-language-population-grouped-bars/groupedBars.ts": [
     140,
     87
   ],
   "src/examples/043-language-population-grouped-bars/LanguagePopulationGroupedBars.tsx": [
-    227,
+    171,
     118
   ],
   "src/examples/044-dendrogram/dendrogram.ts": [

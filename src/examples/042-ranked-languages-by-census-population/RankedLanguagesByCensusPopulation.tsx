@@ -1,11 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
-import {
-  scaleBand,
-  scaleLinear,
-  type ScaleBand,
-  type ScaleLinear,
-} from 'd3-scale';
+import { scaleBand, scaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
 import { useDimensions } from './useDimensions';
 import { useLanguageCensusDataset } from './useLanguageCensusDataset';
@@ -15,47 +10,12 @@ import {
   languageLabel,
   population,
   selectRankedLanguages,
-  type LanguageCensusRow,
 } from './languageCensus';
 
-const title = `Population by language, ${census.country} census ${census.year}`;
-const titleFontSize = 20;
-const axisLabelFontSize = 14;
-const noteFontSize = 12;
-const xAxisLabelOffset = 40;
-const top = 60,
-  bottom = 60,
-  right = 72,
-  left = 210;
-const formatCount = (value: number) => value.toLocaleString('en-US');
+import { title, top, bottom, right, left, formatCount } from './config';
+import { renderBars } from './renderBars';
+import { Labels } from './Labels';
 
-function renderBars(
-  layer: SVGGElement,
-  rows: LanguageCensusRow[],
-  x: ScaleLinear<number, number>,
-  y: ScaleBand<string>,
-) {
-  const group = select(layer);
-  group
-    .selectAll<SVGRectElement, LanguageCensusRow>('rect')
-    .data(rows, language)
-    .join('rect')
-    .attr('x', x(0))
-    .attr('y', (row) => y(language(row))!)
-    .attr('height', y.bandwidth())
-    .attr('width', (row) => x(population(row)) - x(0))
-    .attr('fill', 'black');
-  group
-    .selectAll<SVGTextElement, LanguageCensusRow>('text.value')
-    .data(rows, language)
-    .join('text')
-    .attr('class', 'value')
-    .attr('x', (row) => x(population(row)) + 6)
-    .attr('y', (row) => y(language(row))! + y.bandwidth() / 2)
-    .attr('dy', '0.35em')
-    .attr('font-size', noteFontSize)
-    .text((row) => formatCount(population(row)));
-}
 export function RankedLanguagesByCensusPopulation() {
   const { data, error } = useLanguageCensusDataset();
   const {
@@ -93,7 +53,7 @@ export function RankedLanguagesByCensusPopulation() {
       !yAxis.current
     )
       return;
-    renderBars(marks.current, ranked.languages, scales.x, scales.y);
+    renderBars(select(marks.current), ranked.languages, scales.x, scales.y);
     select(xAxis.current).call(axisBottom(scales.x).ticks(5, '~s'));
     select(yAxis.current).call(axisLeft(scales.y).tickFormat(languageLabel));
   }, [ranked, scales]);
@@ -142,34 +102,7 @@ export function RankedLanguagesByCensusPopulation() {
               transform={`translate(${left},0)`}
             />
           </g>
-          <g className="labels">
-            <text
-              className="title"
-              x={width / 2}
-              y={top / 2}
-              textAnchor="middle"
-              fontSize={titleFontSize}
-            >
-              {title}
-            </text>
-            <text
-              className="x-axis-label"
-              x={left + (width - left - right) / 2}
-              y={height - bottom + xAxisLabelOffset}
-              textAnchor="middle"
-              fontSize={axisLabelFontSize}
-            >
-              Population (persons)
-            </text>
-            <text
-              className="y-axis-label"
-              transform={`translate(18,${top + (height - top - bottom) / 2}) rotate(-90)`}
-              textAnchor="middle"
-              fontSize={axisLabelFontSize}
-            >
-              Language
-            </text>
-          </g>
+          <Labels {...{ width, height }} />
         </svg>
       )}
       {problems.length > 0 && (

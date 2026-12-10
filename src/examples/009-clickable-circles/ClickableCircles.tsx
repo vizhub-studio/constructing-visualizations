@@ -34,7 +34,9 @@ export function ClickableCircles() {
         role="group"
         aria-label="Responsive scatter plot showing 6 clickable data points"
       >
-        <g ref={marksRef} className="marks" />
+        {scales ? (
+          <g ref={marksRef} className="marks" />
+        ) : null}
       </svg>
     </div>
   );

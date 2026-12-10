@@ -1,9 +1,15 @@
 import {
-  margin, titleFontSize, axisLabelFontSize,
-  xAxisLabelOffset, yAxisLabelOffset,
+  margin,
+  titleFontSize,
+  axisLabelFontSize,
+  xAxisLabelOffset,
+  yAxisLabelOffset,
 } from './config';
 
-export function HistogramLabels({ width, height }: {
+export function HistogramLabels({
+  width,
+  height,
+}: {
   width: number;
   height: number;
 }) {
