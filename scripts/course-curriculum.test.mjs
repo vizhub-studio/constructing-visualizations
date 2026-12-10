@@ -10,7 +10,7 @@ const findEntry = (data, id) => data.find(n => n.id === id);
 
 test('actual curriculum and registry agree; teaching sequence is topological', () => {
   validateRegistryCurriculum(curriculum, registry);
-  assert.equal(find(curriculum, 'A040').chapter, 9);
+  assert.equal(find(curriculum, 'A040').chapter, 13);
   assert.deepEqual(new Set(find(curriculum, 'A040').prerequisites), new Set(['A020', 'A034']));
   assert.ok(find(curriculum, 'A008').teachingOrder < find(curriculum, 'A025').teachingOrder);
   assert.ok(find(curriculum, 'A020').teachingOrder < find(curriculum, 'A019').teachingOrder);
