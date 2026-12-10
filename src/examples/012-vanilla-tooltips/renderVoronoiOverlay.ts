@@ -21,7 +21,7 @@ export interface RenderVoronoiOverlayOptions extends Scales {
 }
 
 // Invisible Voronoi cells over the marks, as in Example 010. Here the
-// mouseover handler also converts the mark's position to viewport
+// pointer handler also converts the mark's position to viewport
 // coordinates, so React only has to render a fixed-position element.
 export function renderVoronoiOverlay(
   group: Selection<SVGGElement, unknown, null, undefined>,
