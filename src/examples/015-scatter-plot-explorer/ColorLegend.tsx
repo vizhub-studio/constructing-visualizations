@@ -31,7 +31,7 @@ export function ColorLegend() {
       className="overflow-visible"
       width={legendWidth(colorScale.domain().length)}
       height={legendHeight}
-      role="img"
+      role="group"
       aria-label="Color legend showing the penguin species"
     >
       <text

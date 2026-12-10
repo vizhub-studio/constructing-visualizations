@@ -17,7 +17,7 @@ export function Hovering() {
     <div ref={divRef} className="relative w-full h-full">
       <svg
         className="absolute inset-0 w-full h-full"
-        role="img"
+        role="group"
         aria-label="Responsive scatter plot showing 10 hoverable data points"
       >
         {scales && (
