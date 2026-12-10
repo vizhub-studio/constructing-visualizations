@@ -12,8 +12,14 @@ export function Marks(props: RenderMarksOptions) {
   useEffect(() => {
     if (!ref.current) return;
     renderMarks(select(ref.current), {
-      ...{ data, xScale, yScale, colorScale, xValue, yValue },
-      ...{ hoveredSpecies, isSelected },
+      data,
+      xScale,
+      yScale,
+      colorScale,
+      xValue,
+      yValue,
+      hoveredSpecies,
+      isSelected,
     });
   }, [
     data,

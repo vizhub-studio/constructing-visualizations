@@ -34,8 +34,8 @@ export function ScatterLayers(props: Props) {
     <>
       <Marks data={data} {...scales} colorScale={colorScale} {...marks} />
       <ScatterAxes scales={scales} height={height} />
-      <Labels {...{ width, height }} title={scatterTitle} {...text} />
-      <BrushOverlay {...{ scales, width, height }} {...brush} />
+      <Labels width={width} height={height} title={scatterTitle} {...text} />
+      <BrushOverlay scales={scales} width={width} height={height} {...brush} />
     </>
   );
 }

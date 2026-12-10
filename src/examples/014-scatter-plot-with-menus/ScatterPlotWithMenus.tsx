@@ -36,7 +36,7 @@ export function ScatterPlotWithMenus() {
               <Marks data={filteredData} scales={scales} {...values} />
               <Axes scales={scales} height={height} />
               <Labels
-                {...{ width, height }}
+                {...dimensions}
                 xAxisLabel={xColumn.label}
                 yAxisLabel={yColumn.label}
               />

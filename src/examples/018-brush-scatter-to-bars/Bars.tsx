@@ -14,8 +14,13 @@ export function Bars(props: Props) {
   useEffect(() => {
     if (!ref.current) return;
     renderBars(select(ref.current), {
-      ...{ data, xScale, yScale, colorScale, baseOpacity: 1 },
-      ...{ hoveredSpecies, onHoverSpecies },
+      data,
+      xScale,
+      yScale,
+      colorScale,
+      baseOpacity: 1,
+      hoveredSpecies,
+      onHoverSpecies,
     });
   }, [data, xScale, yScale, colorScale, hoveredSpecies, onHoverSpecies]);
 
