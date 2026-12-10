@@ -8,7 +8,7 @@ import { filterRows, xValue, yValue } from './config';
 import { DataStatus } from './DataStatus';
 
 export function ScatterplotBasic() {
-  const svgRef = useRef<SVGSVGElement>(null);
+  const marksRef = useRef<SVGGElement>(null);
   const { ref: divRef, dimensions } = useDimensions();
   const { data, error } = usePenguinsDataset();
   const filteredData = useMemo(() => filterRows(data), [data]);
@@ -20,11 +20,11 @@ export function ScatterplotBasic() {
   });
 
   useEffect(() => {
-    const svg = svgRef.current;
+    const marks = marksRef.current;
     const { width, height } = dimensions;
-    if (!svg || !width || !height || !filteredData?.length || !scales) return;
+    if (!marks || !width || !height || !filteredData?.length || !scales) return;
 
-    renderCircles(select(svg), {
+    renderCircles(select(marks), {
       data: filteredData,
       xScale: scales.xScale,
       yScale: scales.yScale,
@@ -37,11 +37,12 @@ export function ScatterplotBasic() {
     <div ref={divRef} className="relative w-full h-full">
       <DataStatus data={data} error={error} />
       <svg
-        ref={svgRef}
         className="absolute inset-0 w-full h-full"
         role="img"
         aria-label="Scatter plot of penguin bill length and bill depth"
-      ></svg>
+      >
+        <g ref={marksRef} className="marks" />
+      </svg>
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { data } from './config';
 import { useDimensions } from './useDimensions';
 import { renderCircles } from './renderCircles';
 export function ClickableCircles() {
-  const svgRef = useRef<SVGSVGElement>(null);
+  const marksRef = useRef<SVGGElement>(null);
   const { ref: divRef, dimensions } = useDimensions();
   const [selectedCircleId, setSelectedCircleId] = useState<number | null>(null);
 
@@ -15,10 +15,10 @@ export function ClickableCircles() {
   const scales = useMemo(() => scalesForSize(width, height), [width, height]);
 
   useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg || !scales) return;
+    const marks = marksRef.current;
+    if (!marks || !scales) return;
 
-    renderCircles(select(svg), {
+    renderCircles(select(marks), {
       data,
       xScale: scales.xScale,
       yScale: scales.yScale,
@@ -30,11 +30,12 @@ export function ClickableCircles() {
   return (
     <div ref={divRef} className="relative w-full h-full">
       <svg
-        ref={svgRef}
         className="absolute inset-0 w-full h-full"
         role="group"
         aria-label="Responsive scatter plot showing 6 clickable data points"
-      ></svg>
+      >
+        <g ref={marksRef} className="marks" />
+      </svg>
     </div>
   );
 }

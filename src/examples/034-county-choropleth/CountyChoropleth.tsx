@@ -33,13 +33,10 @@ export function CountyChoropleth() {
       renderCounties(layer.current, geometry.features, lookup, path);
   }, [geometry, lookup, path]);
   const error = geometryError || incomeError;
-  if (!geometry || !lookup || !path || matched === null)
-    return (
-      <p role={error ? 'alert' : undefined}>{error || 'Loading counties…'}</p>
-    );
   return (
     <CountyChoroplethView
       {...{ geometry, width, height, matched, error, layer, ref }}
+      ready={path !== null}
     />
   );
 }

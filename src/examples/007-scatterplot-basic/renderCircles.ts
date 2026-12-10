@@ -13,7 +13,7 @@ export interface RenderCirclesOptions {
 }
 
 export function renderCircles(
-  selection: Selection<SVGSVGElement, unknown, null, undefined>,
+  selection: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderCirclesOptions,
 ) {
   const { data, xScale, yScale, xValue, yValue } = options;
