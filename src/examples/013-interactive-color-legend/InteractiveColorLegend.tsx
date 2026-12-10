@@ -14,7 +14,6 @@ const ariaLabel =
 
 export function InteractiveColorLegend() {
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
   const { data, error, filteredData, scales, colorScale } =
     useColoredScatter(dimensions);
   const [hoveredSpecies, setHoveredSpecies] = useState<string | null>(null);
@@ -28,7 +27,7 @@ export function InteractiveColorLegend() {
         role="group"
         aria-label={ariaLabel}
       >
-        {filteredData && scales && colorScale && width > 0 && height > 0 && (
+        {filteredData && scales && colorScale && dimensions && (
           <>
             <Marks
               data={filteredData}
@@ -36,11 +35,11 @@ export function InteractiveColorLegend() {
               colorScale={colorScale}
               {...hover}
             />
-            <Axes scales={scales} height={height} />
+            <Axes scales={scales} height={dimensions.height} />
             <Labels {...dimensions} />
             <ColorLegend
               colorScale={colorScale}
-              {...legendPosition(colorScale, width, height)}
+              {...legendPosition(colorScale, dimensions.width, dimensions.height)}
               {...hover}
             />
           </>

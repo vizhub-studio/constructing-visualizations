@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { scaleLinear, type ScaleLinear } from 'd3-scale';
 import { histogramBins, selectedBins } from './bins';
@@ -13,16 +14,17 @@ interface Options {
   data: PenguinRow[];
   filteredData: PenguinRow[];
   value: (row: PenguinRow) => number;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
 }
 
 export type HistogramView = ReturnType<typeof useHistogramScales>;
 
 export function useHistogramScales(options: Options) {
-  const { data, filteredData, value, width, height } = options;
+  const { data, filteredData, value, dimensions } = options;
   const bins = useMemo(() => histogramBins(data, value), [data, value]);
   const plot = useMemo((): Plot | null => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
     if (
       !bins ||
       width <= margin.left + margin.right ||
@@ -37,7 +39,7 @@ export function useHistogramScales(options: Options) {
       .nice()
       .range([height - margin.bottom, margin.top]);
     return { x, y };
-  }, [bins, width, height]);
+  }, [bins, dimensions]);
   const selected = useMemo(
     () => (bins ? selectedBins(bins.generator, filteredData, value) : null),
     [bins, filteredData, value],

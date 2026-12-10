@@ -33,20 +33,21 @@ export function SingleHistogram() {
 
   const bins = useHistogramBins(rows, attribute, binCount);
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const scales = useScales({ bins, width, height, margin });
+  const scales = useScales({ bins, dimensions, margin });
 
   return (
     <div className="flex flex-col w-full h-full">
       <HistogramHeader controls={controls} rows={rows} bins={bins} />
       <div ref={divRef} className="relative flex-1 min-h-0">
         <DataStatus data={data} error={error} />
-        <HistogramPlot
-          controls={controls}
-          bins={bins}
-          scales={scales}
-          size={dimensions}
-        />
+        {dimensions && (
+          <HistogramPlot
+            controls={controls}
+            bins={bins}
+            scales={scales}
+            size={dimensions}
+          />
+        )}
       </div>
     </div>
   );

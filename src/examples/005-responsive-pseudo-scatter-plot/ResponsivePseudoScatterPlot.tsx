@@ -8,10 +8,8 @@ export function ResponsivePseudoScatterPlot() {
   const { ref: divRef, dimensions } = useDimensions();
 
   useEffect(() => {
-    const marks = marksRef.current;
-    if (!marks || dimensions.width === 0 || dimensions.height === 0) return;
-
-    renderMarks(select(marks), dimensions);
+    if (dimensions === null || !marksRef.current) return;
+    renderMarks(select(marksRef.current), dimensions);
   }, [dimensions]);
 
   return (
@@ -21,7 +19,7 @@ export function ResponsivePseudoScatterPlot() {
         role="img"
         aria-label="Responsive scatter plot showing 6 data points"
       >
-        {dimensions.width > 0 && dimensions.height > 0 ? (
+        {dimensions && dimensions.width > 0 && dimensions.height > 0 ? (
           <g ref={marksRef} className="marks" />
         ) : null}
       </svg>

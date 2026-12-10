@@ -18,7 +18,7 @@ export function AccessibleScatterPlot() {
   const rows = useMemo(() => filterRows(data), [data]);
   const scales = useScales({
     data: rows,
-    ...dimensions,
+    dimensions,
     margin,
     xValue,
     yValue,
@@ -27,7 +27,6 @@ export function AccessibleScatterPlot() {
   const active = index === null ? null : (rows?.[index] ?? null);
   const instructions = useId(),
     details = useId();
-  const { width, height } = dimensions;
   return (
     <div className="flex flex-col w-full h-full">
       <p id={instructions} className="p-2 text-sm">
@@ -57,13 +56,11 @@ export function AccessibleScatterPlot() {
         <DataStatus data={rows} error={error} />
         {rows &&
           scales &&
-          width > margin.left + margin.right &&
-          height > margin.top + margin.bottom && (
+          dimensions && (
             <AccessibleLayers
               rows={rows}
               scales={scales}
-              width={width}
-              height={height}
+              {...dimensions}
               index={index}
               setIndex={setIndex}
             />

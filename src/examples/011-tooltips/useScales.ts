@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { getDomains } from './getDomains';
 import type { Accessor } from './getDomains';
@@ -10,8 +11,7 @@ export type { Accessor } from './getDomains';
 
 export interface UseScalesOptions {
   data: PenguinRow[] | null;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   margin: Margin;
   xValue: Accessor;
   yValue: Accessor;
@@ -24,13 +24,16 @@ export interface Scales {
 
 export function useScales({
   data,
-  width,
-  height,
+  dimensions,
   margin,
   xValue,
   yValue,
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
+    if (width <= margin.left + margin.right) return null;
+    if (height <= margin.top + margin.bottom) return null;
     const domains = getDomains(data, xValue, yValue);
     if (!domains) return null;
 
@@ -45,5 +48,5 @@ export function useScales({
       .range([height - margin.bottom, margin.top]);
 
     return { xScale, yScale };
-  }, [data, width, height, margin, xValue, yValue]);
+  }, [data, dimensions, margin, xValue, yValue]);
 }

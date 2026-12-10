@@ -8,15 +8,15 @@ import { useActiveSeries } from './useActiveSeries';
 
 export function MultiLineChart() {
   const { data, error } = useMacroDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const { active, legend } = useActiveSeries();
   const rows = useMemo(() => datedRows(data), [data]);
   const scales = useMemo(
-    () => (rows ? makeScales(rows, width, height) : null),
-    [rows, width, height],
+    () =>
+      rows && dimensions
+        ? makeScales(rows, dimensions.width, dimensions.height)
+        : null,
+    [rows, dimensions],
   );
   return (
     <main className="w-full h-full flex flex-col">
@@ -25,13 +25,13 @@ export function MultiLineChart() {
           <p role="alert">{error}</p>
         ) : !rows ? (
           <p>Loading rates…</p>
-        ) : !scales ? null : (
+        ) : !scales || !dimensions ? null : (
           <svg
             className="absolute inset-0 w-full h-full"
             role="img"
             aria-label="Two monthly US interest rates"
           >
-            <LinePlot {...{ rows, scales, width, height, active }} />
+            <LinePlot {...{ rows, scales, active, ...dimensions }} />
           </svg>
         )}
       </div>

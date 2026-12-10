@@ -6,14 +6,11 @@ import { renderCounties } from './renderCounties';
 
 export function SimpleCountyMap() {
   const { data: geometry, error } = useCountyGeometry();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const path = useMemo(
-    () => makePath(geometry, width, height),
-    [geometry, width, height],
+    () => dimensions && makePath(geometry, dimensions.width, dimensions.height),
+    [geometry, dimensions],
   );
   useEffect(() => {
     if (geometry && path && layer.current)
@@ -23,16 +20,16 @@ export function SimpleCountyMap() {
     <div ref={ref} className="relative w-full h-full">
       {error ? (
         <p role="alert">{error}</p>
-      ) : (
+      ) : dimensions ? (
         <svg
-          width={width}
-          height={height}
+          width={dimensions.width}
+          height={dimensions.height}
           role="img"
           aria-label="Simple county map of the United States"
         >
           <g ref={layer} />
         </svg>
-      )}
+      ) : null}
     </div>
   );
 }

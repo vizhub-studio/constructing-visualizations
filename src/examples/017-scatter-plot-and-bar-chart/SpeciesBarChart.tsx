@@ -22,8 +22,7 @@ interface Props {
 export function SpeciesBarChart(props: Props) {
   const { data, measure, colorScale, ...hover } = props;
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const view = useBarView({ data, ...dimensions, measure });
+  const view = useBarView({ data, dimensions, measure });
   const { aggregated, scales, ariaLabel, text } = view;
 
   return (
@@ -33,7 +32,7 @@ export function SpeciesBarChart(props: Props) {
         role="group"
         aria-label={ariaLabel}
       >
-        {aggregated && scales && colorScale && width > 0 && height > 0 && (
+        {aggregated && scales && colorScale && dimensions && (
           <>
             <Bars
               data={aggregated}
@@ -43,7 +42,7 @@ export function SpeciesBarChart(props: Props) {
             />
             <BarChartAxes
               scales={scales}
-              height={height}
+              height={dimensions.height}
               yTickFormat={measure.format}
             />
             <Labels {...dimensions} title={barChartTitle} {...text} />

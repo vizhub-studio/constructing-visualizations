@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { getDomains } from './getDomains';
 import type { Accessor } from './getDomains';
@@ -9,8 +10,7 @@ export type { Accessor } from './getDomains';
 
 export interface UseScalesOptions {
   data: PenguinRow[] | null;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   xValue: Accessor;
   yValue: Accessor;
 }
@@ -22,12 +22,14 @@ export interface Scales {
 
 export function useScales({
   data,
-  width,
-  height,
+  dimensions,
   xValue,
   yValue,
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
+    if (width <= 0 || height <= 0) return null;
     const domains = getDomains(data, xValue, yValue);
     if (!domains) return null;
 
@@ -41,5 +43,5 @@ export function useScales({
         // Flip the y range so that larger values appear higher on the screen.
         .range([height, 0]),
     };
-  }, [data, width, height, xValue, yValue]);
+  }, [data, dimensions, xValue, yValue]);
 }

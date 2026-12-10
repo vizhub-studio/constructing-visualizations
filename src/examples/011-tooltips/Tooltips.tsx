@@ -20,20 +20,22 @@ export function Tooltips() {
   return (
     <div ref={divRef} className="relative w-full h-full">
       <DataStatus data={data} error={error} />
-      <ScatterLayers
-        data={filteredData}
-        scales={scales}
-        {...dimensions}
-        hoveredIndex={hoveredIndex}
-      >
-        <VoronoiOverlay
+      {dimensions && (
+        <ScatterLayers
           data={filteredData}
           scales={scales}
           {...dimensions}
-          setHoveredIndex={setHoveredIndex}
-          showVoronoi={showVoronoi}
-        />
-      </ScatterLayers>
+          hoveredIndex={hoveredIndex}
+        >
+          <VoronoiOverlay
+            data={filteredData}
+            scales={scales}
+            {...dimensions}
+            setHoveredIndex={setHoveredIndex}
+            showVoronoi={showVoronoi}
+          />
+        </ScatterLayers>
+      )}
       {hoveredRow && scales && (
         // Anchor at the hovered mark, in the container's local coordinates.
         <Tooltip

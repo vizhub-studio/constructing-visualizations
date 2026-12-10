@@ -22,8 +22,7 @@ interface Props {
 export function ScatterPlot(props: Props) {
   const { colorScale, brushRange, onBrush, ...rest } = props;
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const view = useScatterView({ ...rest, ...dimensions, brushRange });
+  const view = useScatterView({ ...rest, dimensions, brushRange });
   const { filteredData, scales, ariaLabel, text, marks } = view;
 
   return (
@@ -33,7 +32,7 @@ export function ScatterPlot(props: Props) {
         role="group"
         aria-label={ariaLabel}
       >
-        {filteredData && scales && colorScale && width > 0 && height > 0 && (
+        {filteredData && scales && colorScale && dimensions && (
           <ScatterLayers
             data={filteredData}
             scales={scales}

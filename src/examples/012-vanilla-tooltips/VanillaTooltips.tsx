@@ -22,20 +22,22 @@ export function VanillaTooltips() {
   return (
     <div ref={divRef} className="relative w-full h-full">
       <DataStatus data={data} error={error} />
-      <ScatterLayers
-        data={filteredData}
-        scales={scales}
-        {...dimensions}
-        hoveredIndex={hoveredIndex}
-      >
-        <VoronoiOverlay
+      {dimensions && (
+        <ScatterLayers
           data={filteredData}
           scales={scales}
           {...dimensions}
-          setTooltip={setTooltip}
-          showVoronoi={showVoronoi}
-        />
-      </ScatterLayers>
+          hoveredIndex={hoveredIndex}
+        >
+          <VoronoiOverlay
+            data={filteredData}
+            scales={scales}
+            {...dimensions}
+            setTooltip={setTooltip}
+            showVoronoi={showVoronoi}
+          />
+        </ScatterLayers>
+      )}
       {tooltip && hoveredRow && (
         <Tooltip x={tooltip.x} y={tooltip.y}>
           <PenguinTooltipContent row={hoveredRow} />

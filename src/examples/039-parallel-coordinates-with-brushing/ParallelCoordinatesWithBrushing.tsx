@@ -24,10 +24,7 @@ import { useAxisBrushes } from './useAxisBrushes';
 
 export function ParallelCoordinatesWithBrushing() {
   const { data, error } = useOpenRouterModels();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const marks = useRef<SVGGElement>(null),
     axesLayer = useRef<SVGGElement>(null);
   const baseline = useRef<SVGGElement>(null);
@@ -40,7 +37,9 @@ export function ParallelCoordinatesWithBrushing() {
     [model, filters],
   );
   const scales = useMemo(() => {
-    if (!model || width < 220 || height < top + bottom + 60) return null;
+    if (!model || !dimensions) return null;
+    const { width, height } = dimensions;
+    if (width < 220 || height < top + bottom + 60) return null;
     const x = scalePoint<string>()
       .domain(axes.map((axis) => axis.key))
       .range([side, width - side]);
@@ -48,8 +47,8 @@ export function ParallelCoordinatesWithBrushing() {
       axisScale(axis, model, [height - bottom, top]),
     );
     return { x, ys };
-  }, [model, width, height]);
-  useAxisBrushes(axesLayer, scales, height, width, filters, setFilters);
+  }, [model, dimensions]);
+  useAxisBrushes(axesLayer, scales, dimensions, filters, setFilters);
   useEffect(() => {
     if (!marks.current || !baseline.current || !scales || !model) return;
     const path = line<[number, number]>().defined((point) =>
@@ -77,9 +76,9 @@ export function ParallelCoordinatesWithBrushing() {
   useEffect(() => {
     if (marks.current && selected) highlightLines(marks.current, selected);
   }, [model, scales, selected]);
-  if (error) return <p role="alert">{error}</p>;
   return (
     <main className="flex flex-col w-full h-full">
+      {error && <p role="alert">{error}</p>}
       <header className="p-2 flex flex-wrap gap-2 items-baseline">
         <span className="count">
           {model && selected
@@ -98,8 +97,8 @@ export function ParallelCoordinatesWithBrushing() {
       <div ref={ref} className="relative flex-1 min-h-0">
         <svg
           className="bg-white text-[#222]"
-          width={width}
-          height={height}
+          width={dimensions?.width}
+          height={dimensions?.height}
           role="img"
           aria-label="Parallel coordinates of OpenRouter models: context length, input price and output price, with axis brushes"
         >

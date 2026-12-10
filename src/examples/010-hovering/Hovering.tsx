@@ -8,8 +8,7 @@ import { data } from './config';
 
 export function Hovering() {
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const scales = useScales(width, height);
+  const scales = useScales(dimensions);
   const showVoronoi = useVoronoiToggle();
   const [hoveredCircleId, setHoveredCircleId] = useState<number | null>(null);
 
@@ -20,7 +19,7 @@ export function Hovering() {
         role="group"
         aria-label="Responsive scatter plot showing 10 hoverable data points"
       >
-        {scales && (
+        {dimensions && scales && (
           <>
             <Circles
               data={data}
@@ -30,8 +29,7 @@ export function Hovering() {
             <VoronoiOverlay
               data={data}
               scales={scales}
-              width={width}
-              height={height}
+              {...dimensions}
               setHoveredCircleId={setHoveredCircleId}
               showVoronoi={showVoronoi}
             />

@@ -11,20 +11,20 @@ const { left, right, top, bottom } = margin;
 
 export function StackedBarChart() {
   const { data, error } = useReligionDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const model = useMemo(
     () => (data ? religionPopulations(data) : null),
     [data],
   );
   const scales = useMemo(
     () =>
-      model?.bars.length && width > left + right && height > top + bottom
-        ? makeScales(model, width, height)
+      model?.bars.length &&
+      dimensions &&
+      dimensions.width > left + right &&
+      dimensions.height > top + bottom
+        ? makeScales(model, dimensions.width, dimensions.height)
         : null,
-    [model, width, height],
+    [model, dimensions],
   );
   return (
     <div ref={ref} className="relative w-full h-full">
@@ -34,13 +34,13 @@ export function StackedBarChart() {
         <p>Loading religion data…</p>
       ) : !model?.bars.length ? (
         <p>No religion records</p>
-      ) : scales ? (
+      ) : scales && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
           aria-label={description}
         >
-          <StackedBarPlot {...{ model, scales, width, height }} />
+          <StackedBarPlot {...{ model, scales, ...dimensions }} />
         </svg>
       ) : null}
     </div>

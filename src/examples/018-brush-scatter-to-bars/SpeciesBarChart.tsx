@@ -23,11 +23,9 @@ interface Props {
 export function SpeciesBarChart(props: Props) {
   const { data, filteredData, measure, colorScale, ...hover } = props;
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const view = useBarView({ data, filteredData, ...dimensions, measure });
+  const view = useBarView({ data, filteredData, dimensions, measure });
   const { total, selected, scales, ariaLabel, text } = view;
   const ready = total && selected && scales && colorScale;
-  const axes = { height, yTickFormat: measure.format };
 
   return (
     <div ref={divRef} className="relative flex-1 min-w-0 min-h-0">
@@ -36,7 +34,7 @@ export function SpeciesBarChart(props: Props) {
         role="group"
         aria-label={ariaLabel}
       >
-        {ready && width > 0 && height > 0 && (
+        {ready && dimensions && (
           <>
             <BackgroundBars data={total} {...scales} colorScale={colorScale} />
             <Bars
@@ -45,7 +43,11 @@ export function SpeciesBarChart(props: Props) {
               colorScale={colorScale}
               {...hover}
             />
-            <BarChartAxes scales={scales} {...axes} />
+            <BarChartAxes
+              scales={scales}
+              height={dimensions.height}
+              yTickFormat={measure.format}
+            />
             <Labels {...dimensions} title={barChartTitle} {...text} />
           </>
         )}

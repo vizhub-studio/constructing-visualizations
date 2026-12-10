@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
+export interface Dimensions {
+  width: number;
+  height: number;
+}
+
 export function useDimensions() {
   const ref = useRef<HTMLDivElement>(null);
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+  const [dimensions, setDimensions] = useState<Dimensions | null>(null);
 
   useEffect(() => {
     const div = ref.current;

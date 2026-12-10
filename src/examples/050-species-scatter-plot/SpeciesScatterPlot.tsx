@@ -20,13 +20,11 @@ export function SpeciesScatterPlot() {
   const filteredData = useMemo(() => filterRows(data), [data]);
   const scales = useScales({
     data: filteredData,
-    ...dimensions,
+    dimensions,
     margin,
     xValue,
     yValue,
   });
-  const { width, height } = dimensions;
-  const readyScales = width && height ? scales : null;
 
   return (
     <div className="flex flex-col w-full h-full">
@@ -38,9 +36,13 @@ export function SpeciesScatterPlot() {
           role="img"
           aria-label="Penguin bill length and depth by species"
         >
-          <Marks data={filteredData} scales={readyScales} />
-          <Axes scales={readyScales} height={height} />
-          <Labels width={width} height={height} />
+          {dimensions && scales && (
+            <>
+              <Marks data={filteredData} scales={scales} />
+              <Axes scales={scales} height={dimensions.height} />
+              <Labels {...dimensions} />
+            </>
+          )}
         </svg>
       </div>
     </div>

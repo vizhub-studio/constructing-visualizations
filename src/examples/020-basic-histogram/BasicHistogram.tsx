@@ -18,7 +18,7 @@ export function BasicHistogram() {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const { ref: containerRef, dimensions: size } = useDimensions();
   const bins = useBins(data);
-  const scales = useScales(bins, size.width, size.height);
+  const scales = useScales(bins, size);
 
   return (
     <div ref={containerRef} className="relative w-full h-full">
@@ -28,7 +28,7 @@ export function BasicHistogram() {
         role="img"
         aria-label="Histogram of Palmer Penguins body mass"
       >
-        {bins && scales && (
+        {size && bins && scales && (
           <>
             <Marks bins={bins} scales={scales} />
             <Axes scales={scales} height={size.height} />

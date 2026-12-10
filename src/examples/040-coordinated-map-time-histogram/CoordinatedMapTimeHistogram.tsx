@@ -10,10 +10,7 @@ const noReports = new Map<string, number>();
 
 export function CoordinatedMapTimeHistogram() {
   const { data, error } = useStormDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const [selection, setSelection] = useState<number | null>(null);
   const toggle = useCallback(
     (month: number) =>
@@ -36,7 +33,6 @@ export function CoordinatedMapTimeHistogram() {
       reports: countReports(data.storms),
     };
   }, [data]);
-  const mapHeight = height * 0.62;
   const reports = model?.reports;
   const selected =
     reports &&
@@ -60,11 +56,12 @@ export function CoordinatedMapTimeHistogram() {
         ) : !model || !reports ? (
           <p>Loading storm reports…</p>
         ) : (
-          width >= 180 &&
-          height >= 240 && (
+          dimensions &&
+          dimensions.width >= 180 &&
+          dimensions.height >= 240 && (
             <svg
-              width={width}
-              height={height}
+              width={dimensions.width}
+              height={dimensions.height}
               role="group"
               aria-label="State storm reports and monthly histogram"
             >
@@ -72,8 +69,8 @@ export function CoordinatedMapTimeHistogram() {
                 geometry={model.geometry}
                 states={model.states}
                 maximum={reports.maximum}
-                width={width}
-                height={mapHeight}
+                width={dimensions.width}
+                height={dimensions.height * 0.62}
                 counts={
                   selection === null
                     ? reports.byState
@@ -84,9 +81,9 @@ export function CoordinatedMapTimeHistogram() {
                 counts={reports.byMonth}
                 selection={selection}
                 toggle={toggle}
-                width={width}
-                height={height}
-                top={mapHeight}
+                width={dimensions.width}
+                height={dimensions.height}
+                top={dimensions.height * 0.62}
               />
             </svg>
           )

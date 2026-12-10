@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { useScales } from './useScales';
 import { filterRows } from './filterRows';
@@ -6,14 +7,9 @@ import { scatterAriaLabel } from './columns';
 import { useData } from './DataContext';
 import { useInteraction } from './InteractionContext';
 
-interface Dimensions {
-  width: number;
-  height: number;
-}
-
 // The rows that can be placed on the selected columns, and the scales that
 // depend on the measured dimensions. Data and encodings come from context.
-export function useExplorerScatter({ width, height }: Dimensions) {
+export function useExplorerScatter(dimensions: Dimensions | null) {
   const { data, error } = useData();
   const { xColumn, yColumn } = useInteraction();
   const filteredData = useMemo(
@@ -22,8 +18,7 @@ export function useExplorerScatter({ width, height }: Dimensions) {
   );
   const scales = useScales({
     data: filteredData,
-    width,
-    height,
+    dimensions,
     margin,
     xValue: xColumn.accessor,
     yValue: yColumn.accessor,

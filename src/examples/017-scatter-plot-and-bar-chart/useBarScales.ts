@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { max } from 'd3-array';
 import { scaleBand, scaleLinear } from 'd3-scale';
@@ -8,8 +9,7 @@ import type { Margin } from './margin';
 
 export interface UseBarScalesOptions {
   data: SpeciesDatum[] | null;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   margin: Margin;
   xValue: (datum: SpeciesDatum) => string;
   yValue: (datum: SpeciesDatum) => number;
@@ -22,13 +22,16 @@ export interface BarScales {
 
 export function useBarScales({
   data,
-  width,
-  height,
+  dimensions,
   margin,
   xValue,
   yValue,
 }: UseBarScalesOptions): BarScales | null {
   return useMemo(() => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
+    if (width <= margin.left + margin.right) return null;
+    if (height <= margin.top + margin.bottom) return null;
     if (!data) return null;
 
     // A band scale places one equally wide slot per species, with padding
@@ -46,5 +49,5 @@ export function useBarScales({
       .range([height - margin.bottom, margin.top]);
 
     return { xScale, yScale };
-  }, [data, width, height, margin, xValue, yValue]);
+  }, [data, dimensions, margin, xValue, yValue]);
 }

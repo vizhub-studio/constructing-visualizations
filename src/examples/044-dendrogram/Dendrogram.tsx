@@ -6,10 +6,7 @@ import { buildHierarchy, contentHeight, layoutDendrogram } from './dendrogram';
 
 export function Dendrogram() {
   const { data, error } = useHierarchyDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const model = useMemo(() => {
     if (!data) return null;
@@ -20,11 +17,13 @@ export function Dendrogram() {
     }
   }, [data]);
   const leafCount = model?.root?.leaves().length ?? 0;
-  const svgHeight = contentHeight(leafCount, height);
+  const svgHeight = dimensions && contentHeight(leafCount, dimensions.height);
   const layout = useMemo(() => {
     if (
       !model?.root ||
-      width <= margin.left + margin.right + 100 ||
+      !dimensions ||
+      svgHeight === null ||
+      dimensions.width <= margin.left + margin.right + 100 ||
       svgHeight <= margin.top + margin.bottom
     )
       return null;
@@ -32,12 +31,12 @@ export function Dendrogram() {
     return {
       root: layoutDendrogram(
         model.root,
-        width - margin.left - margin.right,
+        dimensions.width - margin.left - margin.right,
         breadth,
       ),
       leafSpacing: breadth / leafCount,
     };
-  }, [model, width, svgHeight, leafCount]);
+  }, [model, dimensions, svgHeight, leafCount]);
   useEffect(() => {
     if (layout && layer.current)
       renderDendrogram(layer.current, layout.root, layout.leafSpacing);
@@ -52,12 +51,12 @@ export function Dendrogram() {
       {(error || model?.error) && <p role="alert">{error || model?.error}</p>}
       <div ref={ref} className="relative flex-1 min-h-0 overflow-y-auto">
         <svg
-          width={width}
-          height={svgHeight}
+          width={dimensions?.width}
+          height={svgHeight ?? undefined}
           role="img"
           aria-label="Dendrogram of the UN M49 hierarchy of world regions and countries"
         >
-          <g ref={layer} />
+          {layout && <g ref={layer} />}
         </svg>
       </div>
     </main>

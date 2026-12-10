@@ -14,10 +14,9 @@ import { Labels } from './Labels';
 // measurement).
 export function SpeciesBarChart() {
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
   const menu = useMeasureState();
   const { measure } = menu;
-  const bars = useSpeciesBars({ ...dimensions, measure });
+  const bars = useSpeciesBars({ dimensions, measure });
   const { data, error, aggregated, scales } = bars;
   const ariaLabel = `Bar chart of ${title} by species showing ${measure.label}`;
   const format = measure.format;
@@ -32,10 +31,10 @@ export function SpeciesBarChart() {
           role="img"
           aria-label={ariaLabel}
         >
-          {aggregated && scales && width > 0 && height > 0 && (
+          {aggregated && scales && dimensions && (
             <>
               <Bars data={aggregated} scales={scales} />
-              <Axes scales={scales} height={height} yTickFormat={format} />
+              <Axes scales={scales} height={dimensions.height} yTickFormat={format} />
               <Labels
                 {...dimensions}
                 xAxisLabel={xAxisLabel}

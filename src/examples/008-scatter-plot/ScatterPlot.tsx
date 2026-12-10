@@ -19,13 +19,11 @@ export function ScatterPlot() {
   const filteredData = useMemo(() => filterRows(data), [data]);
   const scales = useScales({
     data: filteredData,
-    ...dimensions,
+    dimensions,
     margin,
     xValue,
     yValue,
   });
-  const { width, height } = dimensions;
-  const readyScales = width && height ? scales : null;
 
   return (
     <div ref={divRef} className="relative w-full h-full">
@@ -35,9 +33,13 @@ export function ScatterPlot() {
         role="img"
         aria-label="Scatter plot of Palmer Penguins bill length and bill depth"
       >
-        <Marks data={filteredData} scales={readyScales} />
-        <Axes scales={readyScales} height={height} />
-        <Labels width={width} height={height} />
+        {dimensions && scales && (
+          <>
+            <Marks data={filteredData} scales={scales} />
+            <Axes scales={scales} height={dimensions.height} />
+            <Labels {...dimensions} />
+          </>
+        )}
       </svg>
     </div>
   );

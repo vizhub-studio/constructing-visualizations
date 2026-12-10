@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
@@ -9,8 +10,7 @@ type Accessor = (row: PenguinRow) => number;
 
 export interface UseScatterScalesOptions {
   data: PenguinRow[] | null;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   margin: Margin;
   xValue: Accessor;
   yValue: Accessor;
@@ -23,13 +23,16 @@ export interface ScatterScales {
 
 export function useScatterScales({
   data,
-  width,
-  height,
+  dimensions,
   margin,
   xValue,
   yValue,
 }: UseScatterScalesOptions): ScatterScales | null {
   return useMemo(() => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
+    if (width <= margin.left + margin.right) return null;
+    if (height <= margin.top + margin.bottom) return null;
     // No data yet, so no scales can be constructed.
     if (!data) return null;
 
@@ -45,5 +48,5 @@ export function useScatterScales({
       .range([height - margin.bottom, margin.top]);
 
     return { xScale, yScale };
-  }, [data, width, height, margin, xValue, yValue]);
+  }, [data, dimensions, margin, xValue, yValue]);
 }

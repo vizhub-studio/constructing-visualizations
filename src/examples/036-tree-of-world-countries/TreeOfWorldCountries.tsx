@@ -7,10 +7,7 @@ import { useDimensions } from './useDimensions';
 export function TreeOfWorldCountries() {
   const { data, error } = useHierarchyDataset();
   const [layout, setLayout] = useState<Layout>('cartesian');
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
 
   const model = useMemo(() => {
@@ -26,15 +23,19 @@ export function TreeOfWorldCountries() {
   }, [data]);
 
   const root = useMemo(() => {
-    if (!model?.root || width < 150 || height < 150) return null;
+    if (!dimensions || !model?.root) return null;
+    const { width, height } = dimensions;
+    if (width < 150 || height < 150) return null;
 
     return createTreeLayout(model.root, layout, width, height);
-  }, [model, layout, width, height]);
+  }, [model, layout, dimensions]);
 
   useEffect(() => {
-    if (root && layer.current)
+    if (root && layer.current && dimensions) {
+      const { width, height } = dimensions;
       renderTree(layer.current, root, layout === 'radial', width, height);
-  }, [root, layout, width, height]);
+    }
+  }, [root, layout, dimensions]);
 
   return (
     <main className="flex flex-col w-full h-full">
@@ -70,7 +71,7 @@ export function TreeOfWorldCountries() {
           role="img"
           aria-label={layout + ' tidy tree of world countries'}
         >
-          <g ref={layer} />
+          {root && <g ref={layer} />}
         </svg>
         {(error || model?.error) && <p role="alert">{error || model?.error}</p>}
       </div>

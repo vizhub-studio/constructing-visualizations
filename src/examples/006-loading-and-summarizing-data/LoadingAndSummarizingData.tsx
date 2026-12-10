@@ -13,8 +13,6 @@ export function LoadingAndSummarizingData() {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const summary = useRowsAndColumnsSummary(data);
 
-  const { width, height } = dimensions;
-
   return (
     <div ref={divRef} className="relative w-full h-full">
       <DataStatus data={data} error={error} />
@@ -23,9 +21,14 @@ export function LoadingAndSummarizingData() {
         role="img"
         aria-label="Summary of the Palmer Penguins dataset"
       >
-        {summary && width > 0 && height > 0 && (
-          <text x={width / 2} y={height / 2} textAnchor="middle"
-            dominantBaseline="middle" fontSize={28}>
+        {summary && dimensions && (
+          <text
+            x={dimensions.width / 2}
+            y={dimensions.height / 2}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={28}
+          >
             Rows: {summary.rows}, Columns: {summary.columns}
           </text>
         )}

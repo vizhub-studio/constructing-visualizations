@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useDataset } from './useDataset';
 import { parsePenguinRow } from './parsePenguinRow';
 import type { PenguinRow } from './PenguinRow';
@@ -10,20 +11,18 @@ const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
 interface Options {
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   measure: Measure;
 }
 
 // The data side of the bar chart: load the penguins, aggregate them into one
 // value per species for the selected measure, and build the scales.
-export function useSpeciesBars({ width, height, measure }: Options) {
+export function useSpeciesBars({ dimensions, measure }: Options) {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const aggregated = useAggregatedData(data, measure);
   const scales = useScales({
     data: aggregated,
-    width,
-    height,
+    dimensions,
     margin,
     xValue,
     yValue,

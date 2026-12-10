@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
@@ -9,8 +10,7 @@ export interface Accessor {
 }
 export interface UseScalesOptions {
   data: PenguinRow[] | null;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   margin: Margin;
   xValue: Accessor;
   yValue: Accessor;
@@ -21,13 +21,16 @@ export interface Scales {
 }
 export function useScales({
   data,
-  width,
-  height,
+  dimensions,
   margin,
   xValue,
   yValue,
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
+    if (width <= margin.left + margin.right) return null;
+    if (height <= margin.top + margin.bottom) return null;
     if (!data?.length) return null;
     const valid = data.filter(
       (d) => Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)),
@@ -48,5 +51,5 @@ export function useScales({
       .domain([yMin, yMax])
       .range([height - margin.bottom, margin.top]);
     return { xScale, yScale };
-  }, [data, width, height, margin, xValue, yValue]);
+  }, [data, dimensions, margin, xValue, yValue]);
 }

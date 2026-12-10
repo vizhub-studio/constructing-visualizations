@@ -13,7 +13,6 @@ import { TooltipLayer } from './TooltipLayer';
 // semantic state (data, hover, encodings) travels through context instead.
 export function Explorer() {
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
   const { data, error, filteredData, scales, ariaLabel, axisLabels } =
     useExplorerScatter(dimensions);
 
@@ -27,7 +26,7 @@ export function Explorer() {
           role="group"
           aria-label={ariaLabel}
         >
-          {filteredData && scales && width > 0 && height > 0 && (
+          {filteredData && scales && dimensions && (
             <>
               <Marks data={filteredData} scales={scales} />
               <VoronoiOverlay
@@ -35,7 +34,7 @@ export function Explorer() {
                 scales={scales}
                 {...dimensions}
               />
-              <Axes scales={scales} height={height} />
+              <Axes scales={scales} height={dimensions.height} />
               <Labels {...dimensions} {...axisLabels} />
             </>
           )}

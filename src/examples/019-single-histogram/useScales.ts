@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { max } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
@@ -8,8 +9,7 @@ import type { Margin } from './margin';
 
 export interface UseScalesOptions {
   bins: HistogramBin[] | null;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   margin: Margin;
 }
 
@@ -20,11 +20,12 @@ export interface Scales {
 
 export function useScales({
   bins,
-  width,
-  height,
+  dimensions,
   margin,
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
     // Draw only with data and a positive plot area.
     if (
       !bins?.length ||
@@ -45,5 +46,5 @@ export function useScales({
       .range([height - margin.bottom, margin.top]);
 
     return { xScale, yScale };
-  }, [bins, width, height, margin]);
+  }, [bins, dimensions, margin]);
 }

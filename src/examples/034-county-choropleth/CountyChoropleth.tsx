@@ -11,10 +11,7 @@ import { CountyChoroplethView } from './CountyChoroplethView';
 export function CountyChoropleth() {
   const { data: geometry, error: geometryError } = useCountyGeometry();
   const { data: rows, error: incomeError } = useCountyIncome();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const lookup = useMemo(() => rows && incomeLookup(rows), [rows]);
   const matched = useMemo(
@@ -25,8 +22,8 @@ export function CountyChoropleth() {
     [geometry, lookup],
   );
   const path = useMemo(
-    () => makePath(geometry, width, height),
-    [geometry, width, height],
+    () => dimensions && makePath(geometry, dimensions.width, dimensions.height),
+    [geometry, dimensions],
   );
   useEffect(() => {
     if (geometry && path && lookup && layer.current)
@@ -35,7 +32,7 @@ export function CountyChoropleth() {
   const error = geometryError || incomeError;
   return (
     <CountyChoroplethView
-      {...{ geometry, width, height, matched, error, layer, ref }}
+      {...{ geometry, dimensions, matched, error, layer, ref }}
       ready={path !== null}
     />
   );

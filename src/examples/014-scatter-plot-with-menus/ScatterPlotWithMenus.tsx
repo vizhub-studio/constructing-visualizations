@@ -10,12 +10,11 @@ import { Labels } from './Labels';
 
 export function ScatterPlotWithMenus() {
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
   // The two menus drive which columns are mapped to the x and y axes.
   const encoding = useEncodingState();
   const { xColumn, yColumn } = encoding;
   const { data, error, filteredData, scales } = useMenuScatter({
-    ...dimensions,
+    dimensions,
     xColumn,
     yColumn,
   });
@@ -31,10 +30,10 @@ export function ScatterPlotWithMenus() {
           role="img"
           aria-label={scatterAriaLabel(xColumn, yColumn)}
         >
-          {filteredData && scales && width > 0 && height > 0 && (
+          {filteredData && scales && dimensions && (
             <>
               <Marks data={filteredData} scales={scales} {...values} />
-              <Axes scales={scales} height={height} />
+              <Axes scales={scales} height={dimensions.height} />
               <Labels
                 {...dimensions}
                 xAxisLabel={xColumn.label}

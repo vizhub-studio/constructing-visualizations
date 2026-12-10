@@ -10,26 +10,25 @@ import { CensusProblems } from './CensusProblems';
 
 export function RankedLanguagesByCensusPopulation() {
   const { data, error } = useLanguageCensusDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const ranked = useMemo(
     () => (data ? selectRankedLanguages(data) : null),
     [data],
   );
   const scales = useMemo(
-    () => makeScales(ranked?.languages, width, height),
-    [ranked, width, height],
+    () =>
+      dimensions &&
+      makeScales(ranked?.languages, dimensions.width, dimensions.height),
+    [ranked, dimensions],
   );
-  if (error) return <p role="alert">{error}</p>;
   return (
     <div ref={ref} className="relative w-full h-full">
+      {error && <p role="alert">{error}</p>}
       {!ranked ? (
         <p>Loading language census…</p>
       ) : !ranked.languages.length ? (
         <p>No matching census records</p>
-      ) : scales ? (
+      ) : scales && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
@@ -38,7 +37,7 @@ export function RankedLanguagesByCensusPopulation() {
           <CensusDescription {...ranked} />
           <RankedLanguagePlot
             rows={ranked.languages}
-            {...{ scales, width, height }}
+            {...{ scales, ...dimensions }}
           />
         </svg>
       ) : null}

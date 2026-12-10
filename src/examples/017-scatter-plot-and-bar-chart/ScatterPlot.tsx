@@ -21,8 +21,7 @@ interface Props {
 export function ScatterPlot(props: Props) {
   const { data, colorScale, hoveredSpecies, ...columns } = props;
   const { ref: divRef, dimensions } = useDimensions();
-  const { width, height } = dimensions;
-  const view = useScatterView({ data, ...dimensions, ...columns });
+  const view = useScatterView({ data, dimensions, ...columns });
   const { filteredData, scales, ariaLabel, text, values } = view;
   const marks = { ...values, hoveredSpecies };
 
@@ -33,7 +32,7 @@ export function ScatterPlot(props: Props) {
         role="img"
         aria-label={ariaLabel}
       >
-        {filteredData && scales && colorScale && width > 0 && height > 0 && (
+        {filteredData && scales && colorScale && dimensions && (
           <>
             <Marks
               data={filteredData}
@@ -41,7 +40,7 @@ export function ScatterPlot(props: Props) {
               colorScale={colorScale}
               {...marks}
             />
-            <ScatterAxes scales={scales} height={height} />
+            <ScatterAxes scales={scales} height={dimensions.height} />
             <Labels {...dimensions} title={scatterTitle} {...text} />
           </>
         )}

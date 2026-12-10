@@ -22,10 +22,7 @@ const palette = [
 ];
 export function CirclePacking() {
   const { data, error } = usePopulationDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const model = useMemo(() => {
     if (!data) return null;
@@ -39,11 +36,13 @@ export function CirclePacking() {
     }
   }, [data]);
   const root = useMemo(() => {
-    if (!model?.value?.root.value || width < 100 || height < 100) return null;
+    if (!dimensions || !model?.value?.root.value) return null;
+    const { width, height } = dimensions;
+    if (width < 100 || height < 100) return null;
     return pack<PopulationNode>().size([width, height]).padding(5)(
       model.value.root.copy(),
     );
-  }, [model, width, height]);
+  }, [model, dimensions]);
   const color = useMemo(
     () =>
       scaleOrdinal<string, string>()

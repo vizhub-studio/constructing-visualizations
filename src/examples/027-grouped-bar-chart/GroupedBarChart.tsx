@@ -6,10 +6,7 @@ import { GroupedBarPlot } from './GroupedBarPlot';
 
 export function GroupedBarChart() {
   const { data, error } = useReligionDataset();
-  const {
-    ref,
-    dimensions: { width, height },
-  } = useDimensions();
+  const { ref, dimensions } = useDimensions();
   const model = useMemo(
     () => (data ? religionPopulations(data) : null),
     [data],
@@ -22,15 +19,15 @@ export function GroupedBarChart() {
         <p>Loading religion data…</p>
       ) : !model?.bars.length ? (
         <p>No religion records</p>
-      ) : (
+      ) : dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
           aria-label="Estimated religious populations in 2020"
         >
-          <GroupedBarPlot {...{ width, height, model }} />
+          <GroupedBarPlot {...{ ...dimensions, model }} />
         </svg>
-      )}
+      ) : null}
     </div>
   );
 }

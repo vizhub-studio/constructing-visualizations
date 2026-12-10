@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { margin } from './config';
@@ -5,10 +6,11 @@ import type { HistogramBin } from './renderMarks';
 
 export function useScales(
   bins: HistogramBin[] | null,
-  width: number,
-  height: number,
+  dimensions: Dimensions | null,
 ) {
   return useMemo(() => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
     if (
       !bins?.length ||
       width <= margin.left + margin.right ||
@@ -23,7 +25,7 @@ export function useScales(
       .nice()
       .range([height - margin.bottom, margin.top]);
     return { xScale, yScale };
-  }, [bins, width, height]);
+  }, [bins, dimensions]);
 }
 
 export type Scales = NonNullable<ReturnType<typeof useScales>>;

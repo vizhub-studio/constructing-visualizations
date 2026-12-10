@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
 import { useScatterScales } from './useScatterScales';
 import { filterRows } from './filterRows';
@@ -8,8 +9,7 @@ import type { PenguinRow } from './PenguinRow';
 
 interface Options {
   data: PenguinRow[] | null;
-  width: number;
-  height: number;
+  dimensions: Dimensions | null;
   xColumn: NumericColumn;
   yColumn: NumericColumn;
   brushRange: DomainRect | null;
@@ -20,7 +20,7 @@ interface Options {
 // and the brush predicate. The parent filters with the same predicate, so the
 // marks and the bars always agree on what is selected.
 export function useScatterView(options: Options) {
-  const { data, width, height, xColumn, yColumn, brushRange } = options;
+  const { data, dimensions, xColumn, yColumn, brushRange } = options;
   const { hoveredSpecies } = options;
   const xValue = xColumn.accessor;
   const yValue = yColumn.accessor;
@@ -30,8 +30,7 @@ export function useScatterView(options: Options) {
   );
   const scales = useScatterScales({
     data: filteredData,
-    width,
-    height,
+    dimensions,
     margin,
     xValue,
     yValue,

@@ -1,3 +1,4 @@
+import type { Dimensions } from './useDimensions';
 import {
   useEffect,
   useRef,
@@ -34,14 +35,14 @@ interface AxisBrush {
 export function useAxisBrushes(
   axesLayer: RefObject<SVGGElement | null>,
   scales: { x: ScalePoint<string>; ys: (AxisScale | null)[] } | null,
-  height: number,
-  width: number,
+  dimensions: Dimensions | null,
   filters: Filters,
   setFilters: Dispatch<SetStateAction<Filters>>,
 ) {
   const brushes = useRef<AxisBrush[]>([]);
   useEffect(() => {
-    if (!scales || !axesLayer.current) return;
+    if (!scales || !axesLayer.current || !dimensions) return;
+    const { width, height } = dimensions;
     const groups = select(axesLayer.current)
       .selectAll<SVGGElement, (typeof axes)[number]>('g.axis')
       .data(axes, (axis) => axis.key)
@@ -108,7 +109,7 @@ export function useAxisBrushes(
       for (const brush of installed) select(brush.layer).on('.brush', null);
       brushes.current = [];
     };
-  }, [scales, height, width, axesLayer, setFilters]);
+  }, [scales, dimensions, axesLayer, setFilters]);
   useEffect(() => {
     for (const { key, layer, behavior, y } of brushes.current) {
       const range = filters[key];
