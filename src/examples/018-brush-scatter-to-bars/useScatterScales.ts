@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
 import type { ScaleLinear } from 'd3-scale';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Margin } from './margin';
 
 type Accessor = (row: PenguinRow) => number;

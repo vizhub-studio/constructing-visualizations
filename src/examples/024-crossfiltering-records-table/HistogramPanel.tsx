@@ -1,6 +1,6 @@
 import { Histogram } from './Histogram';
 import type { attributes, Interval } from './config';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   attribute: (typeof attributes)[number];

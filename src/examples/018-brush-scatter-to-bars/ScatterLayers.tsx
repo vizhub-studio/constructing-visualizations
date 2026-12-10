@@ -6,7 +6,7 @@ import { BrushOverlay } from './BrushOverlay';
 import { scatterTitle } from './config';
 import type { DomainRect } from './brushPredicate';
 import type { ScatterScales } from './useScatterScales';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[];

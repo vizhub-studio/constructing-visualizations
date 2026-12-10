@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { scaleLinear, type ScaleLinear } from 'd3-scale';
 import { histogramBins, selectedBins } from './bins';
 import { margin } from './plotStyle';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export interface Plot {
   x: ScaleLinear<number, number>;

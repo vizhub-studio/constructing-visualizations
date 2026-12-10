@@ -6,7 +6,7 @@ import { BarChartAxes } from './BarChartAxes';
 import { Labels } from './Labels';
 import { barChartTitle } from './config';
 import type { Measure } from './measures';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[] | null;

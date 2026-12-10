@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { bin } from 'd3-array';
 import { binValue, targetBinCount } from './config';
 import type { HistogramBin } from './renderMarks';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 // d3.bin turns continuous measurements into intervals containing rows.
 export function useBins(data: PenguinRow[] | null) {

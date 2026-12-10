@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Margin } from './margin';
 
 // Shared configuration for the two coordinated views. Keeping every tweakable

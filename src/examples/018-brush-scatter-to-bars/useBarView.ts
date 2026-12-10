@@ -3,7 +3,7 @@ import { useBarScales } from './useBarScales';
 import { margin } from './config';
 import { barXValue, barYValue } from './speciesDatum';
 import type { Measure } from './measures';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Options {
   data: PenguinRow[] | null;

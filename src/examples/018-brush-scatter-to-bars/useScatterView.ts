@@ -4,7 +4,7 @@ import { filterRows } from './filterRows';
 import { createBrushPredicate, type DomainRect } from './brushPredicate';
 import { margin } from './config';
 import type { NumericColumn } from './columns';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Options {
   data: PenguinRow[] | null;

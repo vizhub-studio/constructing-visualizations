@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export interface Summary {
   rows: number;

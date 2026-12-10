@@ -1,5 +1,5 @@
 import { mean } from 'd3-array';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 import { integerFormat, oneDecimalFormat } from './formats';
 

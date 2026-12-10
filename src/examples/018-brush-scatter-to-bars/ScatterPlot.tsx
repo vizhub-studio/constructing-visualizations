@@ -4,7 +4,7 @@ import { useScatterView } from './useScatterView';
 import { ScatterLayers } from './ScatterLayers';
 import type { DomainRect } from './brushPredicate';
 import type { NumericColumn } from './columns';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[] | null;

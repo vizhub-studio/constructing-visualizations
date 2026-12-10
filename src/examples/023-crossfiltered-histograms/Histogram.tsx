@@ -2,7 +2,7 @@ import type { Interval } from './config';
 import { HistogramPlot } from './HistogramPlot';
 import { useDimensions } from './useDimensions';
 import { useHistogramScales } from './useHistogramScales';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[];

@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import type { PenguinRow } from './PenguinRow';
 import { useDimensions } from './useDimensions';
 import { useHistogramBins } from './useHistogramBins';
 import { useHistogramControls } from './useHistogramControls';
@@ -9,12 +11,15 @@ import { HistogramPlot } from './HistogramPlot';
 import { margin } from './config';
 import { DataStatus } from './DataStatus';
 
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
+
 // A single histogram: one quantitative attribute is cut into intervals and the
 // rows in each interval are counted. The menu changes which attribute is binned
 // and the slider changes how many intervals d3.bin manufactures. Hovering a bar
 // exposes the interval boundaries behind it.
 export function SingleHistogram() {
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const controls = useHistogramControls();
   const { attribute, binCount } = controls;
 

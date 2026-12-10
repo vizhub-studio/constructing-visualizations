@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { rollup } from 'd3-array';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { SpeciesDatum } from './config';
 import type { Measure } from './measures';
 

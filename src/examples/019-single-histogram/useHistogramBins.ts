@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { bin } from 'd3-array';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { HistogramBin } from './binAccessors';
 import type { NumericAttribute } from './NumericAttribute';
 

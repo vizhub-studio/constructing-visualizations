@@ -3,7 +3,7 @@ import { select } from 'd3-selection';
 import { renderMarks } from './renderMarks';
 import { useData } from './DataContext';
 import { useInteraction } from './InteractionContext';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
 
 interface Props {

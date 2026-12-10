@@ -1,5 +1,5 @@
 import { Delaunay } from 'd3-delaunay';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
 import { margin } from './config';
 

@@ -1,8 +1,13 @@
 import { useMemo } from 'react';
 import { Histogram } from './Histogram';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import type { PenguinRow } from './PenguinRow';
 import { prepareHistograms } from './prepareHistograms';
 import { DataStatus } from './DataStatus';
+
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
 const gridClasses = [
   'grid min-h-full w-full auto-rows-[minmax(310px,1fr)]',
@@ -11,7 +16,7 @@ const gridClasses = [
 
 // Repeat the same chart for four quantitative projections of one dataset.
 export function SmallMultiplesHistograms() {
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
 
   const prepared = useMemo(
     () => (data === null ? null : prepareHistograms(data)),

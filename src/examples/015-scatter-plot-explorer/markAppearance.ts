@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import {
   colorValue,
   fadedOpacity,

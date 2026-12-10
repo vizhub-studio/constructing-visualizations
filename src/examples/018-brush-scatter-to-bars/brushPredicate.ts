@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 // A brush selection expressed in data space rather than pixels. Each interval
 // is stored low-to-high, so it reads like a numeric range even though the y

@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 // Each attribute is one quantitative column the histogram can summarize. The
 // accessor, label, unit, and number format travel together so the menu, scales,

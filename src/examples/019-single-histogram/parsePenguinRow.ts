@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import { parseMeasurement } from './parseMeasurement';
 
 export function parsePenguinRow(

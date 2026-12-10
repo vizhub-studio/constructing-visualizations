@@ -7,7 +7,8 @@ const dir = 'src/examples/';
 const read = (path) => readFileSync(dir + path, 'utf8');
 const examples = readdirSync(dir).filter((name) => /^\d{3}-/.test(name));
 const loaderFiles = [
-  'usePenguinsDataset.ts',
+  'useDataset.ts',
+  'PenguinRow.ts',
   'parseMeasurement.ts',
   'parsePenguinRow.ts',
   'DataStatus.tsx',
@@ -15,9 +16,9 @@ const loaderFiles = [
 
 test('every penguin example copies the loader, parser and status of 006', () => {
   const penguinExamples = examples.filter((example) =>
-    existsSync(dir + example + '/usePenguinsDataset.ts'),
+    existsSync(dir + example + '/useDataset.ts'),
   );
-  assert.ok(penguinExamples.length >= 17, String(penguinExamples.length));
+  assert.equal(penguinExamples.length, 19);
   for (const file of loaderFiles) {
     const reference = read('006-loading-and-summarizing-data/' + file);
     for (const example of penguinExamples) {
@@ -32,8 +33,8 @@ test('every penguin loader caller reads the error state', () => {
       if (!/\.tsx?$/.test(file)) continue;
       const source = read(example + '/' + file);
       assert.ok(
-        !source.includes('= usePenguinsDataset()') ||
-          source.includes('{ data, error } = usePenguinsDataset()'),
+        !source.includes('useDataset<PenguinRow>(') ||
+          /\{ data, error \} =\s*useDataset<PenguinRow>\(dataURL, parsePenguinRow\)/.test(source),
         example + '/' + file,
       );
     }

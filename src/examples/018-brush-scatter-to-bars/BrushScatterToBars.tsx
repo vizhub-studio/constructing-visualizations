@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import type { PenguinRow } from './PenguinRow';
 import { useColorScale } from './useColorScale';
 import { useEncodingState } from './useEncodingState';
 import { useMeasureState } from './useMeasureState';
@@ -9,13 +11,16 @@ import { DataStatus } from './DataStatus';
 import { ScatterPlot } from './ScatterPlot';
 import { SpeciesBarChart } from './SpeciesBarChart';
 
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
+
 // A brush turns a region of the scatter plot into a filter. The parent owns
 // the selection, converts it to a predicate over the rows, and feeds the
 // matching rows to the bar chart, which re-aggregates them. This is the first
 // example where an interaction in one view changes the data another view is
 // built from.
 export function BrushScatterToBars() {
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const colorScale = useColorScale(data);
   const encoding = useEncodingState();
   const menu = useMeasureState();

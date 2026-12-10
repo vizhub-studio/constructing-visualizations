@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import { barColorValue, type SpeciesDatum } from './speciesDatum';
 import { colorValue, fadedOpacity } from './config';
 

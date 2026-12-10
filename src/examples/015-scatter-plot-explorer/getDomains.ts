@@ -1,5 +1,5 @@
 import { extent } from 'd3-array';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export interface Accessor {
   (row: PenguinRow): number;

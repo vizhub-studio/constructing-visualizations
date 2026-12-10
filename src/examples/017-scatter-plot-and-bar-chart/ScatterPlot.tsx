@@ -6,7 +6,7 @@ import { ScatterAxes } from './ScatterAxes';
 import { Labels } from './Labels';
 import { scatterTitle } from './config';
 import type { NumericColumn } from './columns';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   data: PenguinRow[] | null;

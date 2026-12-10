@@ -3,11 +3,16 @@ import { HistogramPanel } from './HistogramPanel';
 import { RecordsTable } from './RecordsTable';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import type { PenguinRow } from './PenguinRow';
 import { DataStatus } from './DataStatus';
 
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
+
 export function CrossfilteringRecordsTable() {
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const { filters, filteredData, change, clear } = useFilters(data);
   const rowIds = useMemo(
     () => new Map(data?.map((row, index) => [row, index])),

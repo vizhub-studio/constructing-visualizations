@@ -2,7 +2,7 @@ import type { Selection } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
 // Importing d3-transition adds the `.transition()` method to selections.
 import 'd3-transition';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Placement } from './voronoiCells';
 import { markOpacityFor, markRadiusFor, type Hover } from './markAppearance';
 import {

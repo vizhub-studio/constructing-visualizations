@@ -4,7 +4,7 @@ import {
   indexedCells,
   type IndexedCell,
 } from './cellPointers';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import { voronoiCells, type Placement } from './voronoiCells';
 import { anchorTooltip } from './anchorTooltip';
 import type { TooltipState } from './Tooltip';

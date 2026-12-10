@@ -3,7 +3,7 @@ import { useScatterScales } from './useScatterScales';
 import { filterRows } from './filterRows';
 import { margin } from './config';
 import type { NumericColumn } from './columns';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Options {
   data: PenguinRow[] | null;

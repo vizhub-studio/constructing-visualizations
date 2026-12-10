@@ -3,7 +3,7 @@ import { useThrottledCallback } from './useThrottledCallback';
 import { filterByBrush, type DomainRect } from './brushPredicate';
 import { brushThrottleInterval } from './brushConfig';
 import type { NumericColumn } from './columns';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 interface Encoding {
   xColumn: NumericColumn;

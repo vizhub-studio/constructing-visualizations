@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export const xValue = (row: PenguinRow) => row.bill_length_mm;
 export const yValue = (row: PenguinRow) => row.bill_depth_mm;

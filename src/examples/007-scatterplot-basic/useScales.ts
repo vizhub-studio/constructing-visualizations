@@ -3,7 +3,7 @@ import { getDomains } from './getDomains';
 import type { Accessor } from './getDomains';
 import { scaleLinear } from 'd3-scale';
 import type { ScaleLinear } from 'd3-scale';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export type { Accessor } from './getDomains';
 

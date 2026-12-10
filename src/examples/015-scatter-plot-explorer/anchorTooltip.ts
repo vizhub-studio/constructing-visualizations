@@ -1,5 +1,5 @@
 import type { IndexedCell } from './cellPointers';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Placement } from './voronoiCells';
 import { toViewportPoint } from './toViewportPoint';
 import type { TooltipState } from './Tooltip';

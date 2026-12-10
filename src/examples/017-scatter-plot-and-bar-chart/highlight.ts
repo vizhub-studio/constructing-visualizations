@@ -1,7 +1,7 @@
 import type { Selection } from 'd3-selection';
 // Importing d3-transition adds the `.transition()` method to selections.
 import 'd3-transition';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import {
   colorValue,
   fadedOpacity,

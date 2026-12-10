@@ -2,7 +2,7 @@ import type { Selection } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
 // Importing d3-transition augments selections with the `.transition()` method.
 import 'd3-transition';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { ScatterScales } from './useScatterScales';
 import { markOpacity } from './focus';
 import {

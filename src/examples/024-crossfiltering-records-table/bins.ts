@@ -1,6 +1,6 @@
 import { bin, extent, type Bin, type HistogramGeneratorNumber } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export const targetBinCount = 20;
 export type HistogramBin = Bin<PenguinRow, number> & { x0: number; x1: number };

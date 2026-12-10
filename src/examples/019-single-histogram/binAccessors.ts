@@ -1,6 +1,6 @@
 import type { Bin } from 'd3-array';
 import type { NumericAttribute } from './NumericAttribute';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 // `d3.bin` returns arrays of rows with the interval attached. These accessors
 // name the channels the histogram encodes, so the scales and bars agree on

@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import type { PenguinRow } from './PenguinRow';
 import { useColorScale } from './useColorScale';
 import { useEncodingState } from './useEncodingState';
 import { useMeasureState } from './useMeasureState';
@@ -8,13 +10,16 @@ import { DataStatus } from './DataStatus';
 import { ScatterPlot } from './ScatterPlot';
 import { SpeciesBarChart } from './SpeciesBarChart';
 
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
+
 // Two views of one dataset. The parent loads the rows once, builds the shared
 // color scale once, and owns the shared interaction state (`hoveredSpecies`).
 // Each child view then applies its own transformation and its own scales.
 // This is the first example where a single set of records drives two
 // coordinated visualizations.
 export function ScatterPlotAndBarChart() {
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const colorScale = useColorScale(data);
   const encoding = useEncodingState();
   const menu = useMeasureState();

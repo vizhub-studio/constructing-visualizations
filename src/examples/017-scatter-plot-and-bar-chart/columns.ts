@@ -1,4 +1,4 @@
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 // The numeric columns the menus can map to the x and y axes. Each column
 // carries its own accessor and axis label so the chart derives everything it

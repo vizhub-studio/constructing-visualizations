@@ -13,7 +13,7 @@ test('011 and 012 share every file except the tooltip contrast', () => {
     'Axes.tsx', 'config.ts', 'DataStatus.tsx', 'Labels.tsx', 'margin.ts',
     'Marks.tsx', 'parseMeasurement.ts', 'PenguinTooltipContent.tsx',
     'renderAxes.ts', 'renderMarks.ts', 'ScatterLayers.tsx',
-    'useDimensions.ts', 'usePenguinScatter.ts', 'usePenguinsDataset.ts',
+    'useDimensions.ts', 'usePenguinScatter.ts', 'useDataset.ts', 'PenguinRow.ts',
     'useScales.ts', 'useVoronoiToggle.ts', 'voronoiCells.ts',
   ];
   for (const file of shared) {
@@ -36,7 +36,7 @@ test('004 introduces the same useDimensions every later example copies', () => {
 });
 
 test('the penguin loader and status match Example 008', () => {
-  for (const file of ['usePenguinsDataset.ts', 'parseMeasurement.ts', 'DataStatus.tsx']) {
+  for (const file of ['useDataset.ts', 'PenguinRow.ts', 'parseMeasurement.ts', 'DataStatus.tsx']) {
     for (const example of ['011-tooltips', '012-vanilla-tooltips']) {
       assert.equal(read(example + '/' + file), read('008-scatter-plot/' + file), example + '/' + file);
     }

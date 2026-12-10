@@ -1,6 +1,6 @@
 import { bin } from 'd3-array';
 import type { HistogramBin } from './renderMarks';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import { histogramDefinitions } from './histogramDefinitions';
 
 const targetBinCount = 20;

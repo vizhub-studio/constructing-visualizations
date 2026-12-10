@@ -5,7 +5,7 @@ import {
 } from './cellPointers';
 import { margin } from './config';
 import type { Selection } from 'd3-selection';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
 import { voronoiCells } from './voronoiCells';
 import { toViewportPoint } from './toViewportPoint';

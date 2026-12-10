@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { scaleOrdinal } from 'd3-scale';
 import type { ScaleOrdinal } from 'd3-scale';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 import { colorRange, colorValue } from './config';
 
 // The species color scale is built once and shared by both views. Sharing the

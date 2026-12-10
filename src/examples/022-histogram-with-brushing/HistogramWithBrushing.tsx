@@ -1,11 +1,16 @@
 import { HistogramPanel } from './HistogramPanel';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
-import { usePenguinsDataset } from './usePenguinsDataset';
+import { useDataset } from './useDataset';
+import { parsePenguinRow } from './parsePenguinRow';
+import type { PenguinRow } from './PenguinRow';
 import { DataStatus } from './DataStatus';
 
+const dataURL =
+  import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
+
 export function HistogramWithBrushing() {
-  const { data, error } = usePenguinsDataset();
+  const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
   const { filters, filteredData, change, clear } = useFilters(data);
   if (error || !data?.length || !filteredData) {
     return (

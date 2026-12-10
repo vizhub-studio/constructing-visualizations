@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { matches, type Filters, type Interval, type Key } from './config';
-import type { PenguinRow } from './usePenguinsDataset';
+import type { PenguinRow } from './PenguinRow';
 
 export function useFilters(data: PenguinRow[] | null) {
   const [filters, setFilters] = useState<Filters>({});
