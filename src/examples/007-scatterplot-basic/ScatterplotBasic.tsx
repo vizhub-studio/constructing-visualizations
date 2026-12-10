@@ -12,6 +12,7 @@ export function ScatterplotBasic() {
   const { ref: divRef, dimensions } = useDimensions();
   const { data, error } = usePenguinsDataset();
   const filteredData = useMemo(() => filterRows(data), [data]);
+  const { width, height } = dimensions;
   const scales = useScales({
     data: filteredData,
     ...dimensions,
@@ -21,7 +22,6 @@ export function ScatterplotBasic() {
 
   useEffect(() => {
     const marks = marksRef.current;
-    const { width, height } = dimensions;
     if (!marks || !width || !height || !filteredData?.length || !scales) return;
 
     renderCircles(select(marks), {
@@ -31,7 +31,7 @@ export function ScatterplotBasic() {
       xValue,
       yValue,
     });
-  }, [dimensions, filteredData, scales]);
+  }, [width, height, filteredData, scales]);
 
   return (
     <div ref={divRef} className="relative w-full h-full">
@@ -41,7 +41,7 @@ export function ScatterplotBasic() {
         role="img"
         aria-label="Scatter plot of penguin bill length and bill depth"
       >
-        {filteredData?.length && scales ? (
+        {width && height && filteredData?.length && scales ? (
           <g ref={marksRef} className="marks" />
         ) : null}
       </svg>

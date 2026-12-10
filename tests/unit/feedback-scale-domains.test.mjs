@@ -8,7 +8,11 @@ import vm from 'node:vm';
 for (const dir of ["007-scatterplot-basic","008-scatter-plot","011-tooltips","012-vanilla-tooltips","013-interactive-color-legend","014-scatter-plot-with-menus","015-scatter-plot-explorer"]) test(dir + ' finite paired domains', () => {
   const source = readFileSync(new URL('../../src/examples/' + dir + '/useScales.ts', import.meta.url), 'utf8');
   const js = ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
-  const context = {exports:{}, require: name => ({react:{useMemo: fn=>fn()}, 'd3-array':{extent}, 'd3-scale':{scaleLinear}}[name])};
+  const dependencies = {react:{useMemo: fn=>fn()}, 'd3-array':{extent}, 'd3-scale':{scaleLinear}};
+  const helperSource = readFileSync(new URL('../../src/examples/' + dir + '/getDomains.ts', import.meta.url), 'utf8');
+  const helper = {exports:{}, require: name => dependencies[name]};
+  vm.runInNewContext(ts.transpileModule(helperSource, {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText, helper);
+  const context = {exports:{}, require: name => name === './getDomains' ? helper.exports : dependencies[name]};
   vm.runInNewContext(js, context);
   const run = data => context.exports.useScales({data,width:100,height:100,margin:{left:10,right:10,top:10,bottom:10},xValue:d=>d.x,yValue:d=>d.y});
   for (const data of [null, [], [{x:NaN,y:2}], [{x:1,y:Infinity}], [{x:1,y:NaN},{x:NaN,y:2}]]) assert.equal(run(data),null);

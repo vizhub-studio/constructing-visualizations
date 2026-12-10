@@ -80,7 +80,7 @@
     113
   ],
   "src/examples/022-histogram-with-brushing/Histogram.tsx": [
-    196,
+    144,
     94
   ],
   "src/examples/022-histogram-with-brushing/renderMarks.ts": [
@@ -96,7 +96,7 @@
     82
   ],
   "src/examples/023-crossfiltered-histograms/Histogram.tsx": [
-    196,
+    144,
     94
   ],
   "src/examples/023-crossfiltered-histograms/renderMarks.ts": [
@@ -112,7 +112,7 @@
     80
   ],
   "src/examples/024-crossfiltering-records-table/Histogram.tsx": [
-    196,
+    144,
     94
   ],
   "src/examples/024-crossfiltering-records-table/RecordsTable.tsx": [

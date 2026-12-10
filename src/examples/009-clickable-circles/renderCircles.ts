@@ -25,7 +25,7 @@ export function renderCircles(
     options;
 
   selection
-    .selectAll('circle')
+    .selectAll<SVGCircleElement, CircleDataPoint>('circle')
     .data(data, (d) => d.id)
     .join('circle')
     .attr('cx', (d) => xScale(d.x))

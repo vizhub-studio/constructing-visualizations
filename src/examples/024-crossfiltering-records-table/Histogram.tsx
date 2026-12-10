@@ -1,24 +1,19 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
-import {
-  brushX,
-  brushSelection,
-  type BrushBehavior,
-  type D3BrushEvent,
-} from 'd3-brush';
-import { scaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
 import { useDimensions } from './useDimensions';
 import { renderMarks } from './renderMarks';
-import { histogramBins, selectedBins } from './bins';
 import { motionTiming, transitionName } from './transitions';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 import type { PenguinRow } from './usePenguinsDataset';
 
-export type Interval = [number, number];
-const margin = { top: 28, right: 12, bottom: 44, left: 54 };
-const baselineColor = '#d0d0d0';
-const selectedColor = '#000';
+import {
+  margin, baselineColor, selectedColor, type Interval,
+} from './histogramConfig';
+import { useHistogramPlot } from './useHistogramPlot';
+import { useBrush } from './useBrush';
+
+export type { Interval } from './histogramConfig';
 
 interface Props {
   data: PenguinRow[];
@@ -46,39 +41,21 @@ export function Histogram({
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
   const brushLayer = useRef<SVGGElement>(null);
-  const onIntervalRef = useRef(onInterval);
-  useEffect(() => {
-    onIntervalRef.current = onInterval;
-  }, [onInterval]);
-  const behaviorRef = useRef<BrushBehavior<unknown> | null>(null);
   const renderedPlot = useRef<object | null>(null);
   const timing = motionTiming(usePrefersReducedMotion());
-  const bins = useMemo(() => histogramBins(data, value), [data, value]);
-  const plot = useMemo(() => {
-    if (
-      !bins ||
-      width <= margin.left + margin.right ||
-      height <= margin.top + margin.bottom
-    )
-      return null;
-    const x = scaleLinear()
-      .domain(bins.domain)
-      .range([margin.left, width - margin.right]);
-    const y = scaleLinear()
-      .domain([0, Math.max(1, ...bins.baseline.map((b) => b.length))])
-      .nice()
-      .range([height - margin.bottom, margin.top]);
-    return { x, y };
-  }, [bins, width, height]);
-  const selected = useMemo(
-    () => (bins ? selectedBins(bins.generator, filteredData, value) : null),
-    [bins, filteredData, value],
+  const { bins, plot, selected } = useHistogramPlot(
+    data, filteredData, value, width, height,
   );
 
   // Background bins use the full data, so they are redrawn only when data or
   // size changes, never on a brush event.
   useEffect(() => {
-    if (!plot || !bins || !baselineLayer.current) return;
+    if (!baselineLayer.current) return;
+    if (!plot || !bins) {
+      select(baselineLayer.current).selectAll('rect')
+        .interrupt(transitionName).remove();
+      return;
+    }
     renderMarks(select(baselineLayer.current), {
       ...plot,
       bins: bins.baseline,
@@ -92,7 +69,12 @@ export function Histogram({
   // Highlighted bins follow every active filter. They animate when the filter
   // changes and snap when the plot itself changed (resize).
   useEffect(() => {
-    if (!plot || !selected || !selectedLayer.current) return;
+    if (!selectedLayer.current) return;
+    if (!plot || !selected) {
+      select(selectedLayer.current).selectAll('rect')
+        .interrupt(transitionName).remove();
+      return;
+    }
     renderMarks(select(selectedLayer.current), {
       ...plot,
       bins: selected,
@@ -105,7 +87,12 @@ export function Histogram({
   }, [plot, selected, timing]);
 
   useEffect(() => {
-    if (!plot || !xAxis.current || !yAxis.current) return;
+    if (!xAxis.current || !yAxis.current) return;
+    if (!plot) {
+      select(xAxis.current).selectAll('*').remove();
+      select(yAxis.current).selectAll('*').remove();
+      return;
+    }
     select(xAxis.current).call(axisBottom(plot.x).ticks(5));
     select(yAxis.current).call(axisLeft(plot.y).ticks(4));
   }, [plot]);
@@ -119,46 +106,7 @@ export function Histogram({
     };
   }, []);
 
-  // Install the brush once per plot size, reading the latest callback from a
-  // ref so re-renders with new selected records do not rebuild the behavior.
-  useEffect(() => {
-    if (!plot || !brushLayer.current) return;
-    const layer = select(brushLayer.current);
-    const behavior = brushX<unknown>()
-      .extent([
-        [margin.left, margin.top],
-        [width - margin.right, height - margin.bottom],
-      ])
-      .on('brush end', (event: D3BrushEvent<unknown>) => {
-        if (!event.sourceEvent) return;
-        const pixels = event.selection as Interval | null;
-        onIntervalRef.current(
-          pixels ? [plot.x.invert(pixels[0]), plot.x.invert(pixels[1])] : null,
-        );
-      });
-    behaviorRef.current = behavior;
-    layer.call(behavior);
-    return () => {
-      layer.on('.brush', null);
-      behaviorRef.current = null;
-    };
-  }, [plot, width, height]);
-  // Move the overlay only when a resize or external state update changes it.
-  useEffect(() => {
-    const behavior = behaviorRef.current;
-    if (!behavior || !plot || !brushLayer.current) return;
-    const layer = select(brushLayer.current);
-    const current = brushSelection(brushLayer.current) as Interval | null;
-    const next = interval ? (interval.map(plot.x) as Interval) : null;
-    if (current === null && next === null) return;
-    if (
-      current &&
-      next &&
-      current.every((v, i) => Math.abs(v - next[i]) < 0.001)
-    )
-      return;
-    layer.call(behavior.move, next);
-  }, [plot, interval]);
+  useBrush(brushLayer, plot, width, height, interval, onInterval);
 
   return (
     <div ref={ref} className="relative w-full h-full min-h-[180px]">
