@@ -1,11 +1,10 @@
 import { useMemo } from 'react';
-import { Histogram } from './Histogram';
+import { HistogramPanel } from './HistogramPanel';
+import { RecordsTable } from './RecordsTable';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
 import { usePenguinsDataset } from './usePenguinsDataset';
 import { DataStatus } from './DataStatus';
-
-import { RecordsTable } from './RecordsTable';
 
 export function CrossfilteringRecordsTable() {
   const { data, error } = usePenguinsDataset();
@@ -35,25 +34,17 @@ export function CrossfilteringRecordsTable() {
     flex-[2_1_0%] min-h-0 gap-2 overflow-auto"
       >
         {attributes.map((attribute) => (
-          <section key={attribute.key} className="flex flex-col min-h-[200px]">
-            <button
-              className="text-sm self-end"
-              onClick={() => change(attribute.key, null)}
-            >
-              Clear {attribute.label}
-            </button>
-            <Histogram
-              data={data}
-              filteredData={filteredData}
-              value={attribute.value}
-              label={attribute.label}
-              interval={filters[attribute.key] ?? null}
-              onInterval={(range) => change(attribute.key, range)}
-            />
-          </section>
+          <HistogramPanel
+            key={attribute.key}
+            attribute={attribute}
+            data={data}
+            filteredData={filteredData}
+            interval={filters[attribute.key] ?? null}
+            onChange={(range) => change(attribute.key, range)}
+          />
         ))}
       </div>
-      <RecordsTable {...{ filteredData, rowIds }} />
+      <RecordsTable filteredData={filteredData} rowIds={rowIds} />
     </main>
   );
 }
