@@ -3,11 +3,9 @@ import { group } from 'd3-array';
 import { scaleOrdinal } from 'd3-scale';
 import { stack, stackOffsetNone, stackOffsetSilhouette } from 'd3-shape';
 import type { Minute } from './renderAreas';
-import type { useActivityDataset } from './useActivityDataset';
+import type { Activity } from './parseActivity';
 
-export function prepareModel(
-  data: NonNullable<ReturnType<typeof useActivityDataset>['data']>,
-) {
+export function prepareModel(data: Activity[]) {
   const labels = new Map(data.map((row) => [row.tier_code, row.tier_label]));
   const keys = [...labels.keys()].sort();
   const color = scaleOrdinal<string, string>()

@@ -1,4 +1,3 @@
-import type { MacroRow } from './useMacroDataset';
+import type { MacroRow } from './parseMacroRow';
 
-export const date = (row: MacroRow) => new Date(row.date + 'T00:00:00Z');
 export const unemployment = (row: MacroRow) => row.unemployment_rate;

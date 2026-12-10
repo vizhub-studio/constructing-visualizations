@@ -1,7 +1,8 @@
 import { select } from 'd3-selection';
 import { line } from 'd3-shape';
-import type { MacroRow } from './useMacroDataset';
-import { date, unemployment } from './config';
+import type { MacroRow } from './parseMacroRow';
+import { unemployment } from './config';
+import { date } from './datedRows';
 import type { Scales } from './scales';
 
 export function renderLine(

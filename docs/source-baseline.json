@@ -43,42 +43,6 @@
     55,
     80
   ],
-  "src/examples/030-simple-line-chart/Labels.tsx": [
-    50,
-    86
-  ],
-  "src/examples/030-simple-line-chart/SimpleLineChart.tsx": [
-    78,
-    80
-  ],
-  "src/examples/030-simple-line-chart/useMacroDataset.ts": [
-    53,
-    80
-  ],
-  "src/examples/031-multi-line-chart/Labels.tsx": [
-    50,
-    86
-  ],
-  "src/examples/031-multi-line-chart/MultiLineChart.tsx": [
-    87,
-    80
-  ],
-  "src/examples/031-multi-line-chart/useMacroDataset.ts": [
-    53,
-    80
-  ],
-  "src/examples/032-stacked-area-and-streamgraph/Labels.tsx": [
-    50,
-    86
-  ],
-  "src/examples/032-stacked-area-and-streamgraph/StackedAreaAndStreamgraph.tsx": [
-    119,
-    80
-  ],
-  "src/examples/032-stacked-area-and-streamgraph/useActivityDataset.ts": [
-    75,
-    86
-  ],
   "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
     59,
     89
@@ -157,18 +121,6 @@
   ],
   "src/examples/040-coordinated-map-time-histogram/useStormDataset.ts": [
     79,
-    80
-  ],
-  "src/examples/041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip.tsx": [
-    187,
-    84
-  ],
-  "src/examples/041-quantized-voronoi-tooltip/renderOverlay.ts": [
-    66,
-    80
-  ],
-  "src/examples/041-quantized-voronoi-tooltip/useMacroDataset.ts": [
-    53,
     80
   ],
   "src/examples/044-dendrogram/dendrogram.ts": [

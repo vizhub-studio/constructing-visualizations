@@ -8,6 +8,7 @@ const yAxisLabelOffset = 50;
 
 export function Labels({ width, height }: { width: number; height: number }) {
   const plotCenterX = left + (width - left - right) / 2;
+  const labelX = left - yAxisLabelOffset;
   const plotCenterY = top + (height - top - bottom) / 2;
   return (
     <g className="labels">
@@ -31,7 +32,7 @@ export function Labels({ width, height }: { width: number; height: number }) {
       </text>
       <text
         className="y-axis-label"
-        transform={`translate(${left - yAxisLabelOffset},${plotCenterY}) rotate(-90)`}
+        transform={`translate(${labelX},${plotCenterY}) rotate(-90)`}
         textAnchor="middle"
         fontSize={axisLabelFontSize}
       >

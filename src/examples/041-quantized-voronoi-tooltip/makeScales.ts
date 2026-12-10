@@ -1,7 +1,8 @@
 import { extent } from 'd3-array';
 import { scaleUtc, scaleLinear } from 'd3-scale';
-import type { MacroRow } from './useMacroDataset';
-import { left, right, top, bottom, date, series } from './config';
+import type { MacroRow } from './parseMacroRow';
+import { left, right, top, bottom, series } from './config';
+import { date } from './datedRows';
 
 export function makeScales(rows: MacroRow[], width: number, height: number) {
   const [first, last] = extent(rows, date);
