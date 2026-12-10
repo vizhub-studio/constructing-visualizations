@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { bin } from 'd3-array';
 import type { PenguinRow } from './usePenguinsDataset';
-import type { HistogramBin, NumericAttribute } from './config';
+import type { HistogramBin } from './binAccessors';
+import type { NumericAttribute } from './NumericAttribute';
 
 // The transformation at the center of this example: continuous measurements
 // become a manufactured set of intervals, and each interval becomes a count.
@@ -24,7 +25,7 @@ export function useHistogramBins(
 
     // Stamp every bin with a join key from the actual bin count and the bin's
     // index. When two targets produce the same number of bins, the keys match,
-    // so the bars update in place instead of pointlessly exiting and re-entering.
+    // so the bars update in place instead of exiting and re-entering.
     const actualBinCount = bins.length;
 
     return bins.map((bin, index) =>

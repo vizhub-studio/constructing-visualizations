@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { max } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
 import type { ScaleLinear } from 'd3-scale';
-import { binEnd, binFrequency, binStart, type HistogramBin } from './config';
+import { binEnd, binFrequency, binStart } from './binAccessors';
+import type { HistogramBin } from './binAccessors';
 import type { Margin } from './margin';
 
 export interface UseScalesOptions {
