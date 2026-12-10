@@ -1,11 +1,8 @@
 import { max } from 'd3-array';
 import { scaleBand, scaleLinear } from 'd3-scale';
-import {
-  type groupedBars,
-  measureValue,
-  type GroupedCell,
-  type Measure,
-} from './groupedBars';
+import { type groupedBars, measureValue } from './groupedBars';
+import type { GroupedCell } from './GroupedCell';
+import type { Measure } from './groupings';
 import { margin } from './config';
 
 export function makeScales(

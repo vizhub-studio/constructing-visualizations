@@ -1,4 +1,4 @@
-import type { Measure } from './groupedBars';
+import type { Measure } from './groupings';
 import { margin, axisLabelFontSize } from './config';
 
 interface Props {

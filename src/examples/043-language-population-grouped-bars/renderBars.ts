@@ -1,6 +1,8 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleBand, ScaleLinear } from 'd3-scale';
-import { measureValue, type GroupedCell, type Measure } from './groupedBars';
+import { measureValue } from './groupedBars';
+import type { GroupedCell } from './GroupedCell';
+import type { Measure } from './groupings';
 import { cellKey } from './config';
 
 export function renderBars(
