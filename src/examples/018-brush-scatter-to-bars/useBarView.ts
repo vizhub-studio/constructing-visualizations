@@ -23,8 +23,11 @@ export function useBarView(options: Options) {
   const selected = useAggregatedData(filteredData, measure);
   const scales = useBarScales({
     data: total,
-    ...{ width, height, margin },
-    ...{ xValue: barXValue, yValue: barYValue },
+    width,
+    height,
+    margin,
+    xValue: barXValue,
+    yValue: barYValue,
   });
   const ariaLabel =
     `Bar chart of Palmer Penguins showing ${measure.label} by species, ` +

@@ -30,7 +30,11 @@ export function useScatterView(options: Options) {
   );
   const scales = useScatterScales({
     data: filteredData,
-    ...{ width, height, margin, xValue, yValue },
+    width,
+    height,
+    margin,
+    xValue,
+    yValue,
   });
   const isSelected = useMemo(
     () => createBrushPredicate(brushRange, xValue, yValue),

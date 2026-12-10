@@ -24,7 +24,7 @@ export function Explorer() {
         <DataStatus data={data} error={error} />
         <svg
           className="absolute inset-0 w-full h-full"
-          role="img"
+          role="group"
           aria-label={ariaLabel}
         >
           {filteredData && scales && width > 0 && height > 0 && (
@@ -32,10 +32,11 @@ export function Explorer() {
               <Marks data={filteredData} scales={scales} />
               <VoronoiOverlay
                 data={filteredData}
-                {...{ scales, ...dimensions }}
+                scales={scales}
+                {...dimensions}
               />
               <Axes scales={scales} height={height} />
-              <Labels {...{ width, height }} {...axisLabels} />
+              <Labels {...dimensions} {...axisLabels} />
             </>
           )}
         </svg>

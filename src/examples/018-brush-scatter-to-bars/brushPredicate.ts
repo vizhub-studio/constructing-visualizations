@@ -31,7 +31,8 @@ export function createBrushPredicate(
   };
 }
 
-// The rows inside the brushed rectangle, or every row when nothing is brushed.
+// The rows inside the brushed rectangle, or every row when nothing is
+// brushed.
 export function filterByBrush(
   data: PenguinRow[] | null,
   rect: DomainRect | null,

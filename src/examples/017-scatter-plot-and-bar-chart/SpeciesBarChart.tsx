@@ -30,17 +30,23 @@ export function SpeciesBarChart(props: Props) {
     <div ref={divRef} className="relative flex-1 min-w-0 min-h-0">
       <svg
         className="absolute inset-0 w-full h-full"
-        role="img"
+        role="group"
         aria-label={ariaLabel}
       >
         {aggregated && scales && colorScale && width > 0 && height > 0 && (
           <>
-            <Bars data={aggregated} {...{ ...scales, colorScale }} {...hover} />
+            <Bars
+              data={aggregated}
+              {...scales}
+              colorScale={colorScale}
+              {...hover}
+            />
             <BarChartAxes
-              {...{ scales, height }}
+              scales={scales}
+              height={height}
               yTickFormat={measure.format}
             />
-            <Labels {...{ width, height }} title={barChartTitle} {...text} />
+            <Labels {...dimensions} title={barChartTitle} {...text} />
           </>
         )}
       </svg>

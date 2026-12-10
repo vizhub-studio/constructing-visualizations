@@ -25,14 +25,19 @@ export function InteractiveColorLegend() {
       <DataStatus data={data} error={error} />
       <svg
         className="absolute inset-0 w-full h-full"
-        role="img"
+        role="group"
         aria-label={ariaLabel}
       >
         {filteredData && scales && colorScale && width > 0 && height > 0 && (
           <>
-            <Marks data={filteredData} {...{ scales, colorScale }} {...hover} />
+            <Marks
+              data={filteredData}
+              scales={scales}
+              colorScale={colorScale}
+              {...hover}
+            />
             <Axes scales={scales} height={height} />
-            <Labels width={width} height={height} />
+            <Labels {...dimensions} />
             <ColorLegend
               colorScale={colorScale}
               {...legendPosition(colorScale, width, height)}

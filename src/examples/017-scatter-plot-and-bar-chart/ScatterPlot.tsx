@@ -37,11 +37,12 @@ export function ScatterPlot(props: Props) {
           <>
             <Marks
               data={filteredData}
-              {...{ ...scales, colorScale }}
+              {...scales}
+              colorScale={colorScale}
               {...marks}
             />
             <ScatterAxes scales={scales} height={height} />
-            <Labels {...{ width, height }} title={scatterTitle} {...text} />
+            <Labels {...dimensions} title={scatterTitle} {...text} />
           </>
         )}
       </svg>

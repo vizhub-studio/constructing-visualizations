@@ -25,20 +25,24 @@ export function ScatterPlot(props: Props) {
   const { width, height } = dimensions;
   const view = useScatterView({ ...rest, ...dimensions, brushRange });
   const { filteredData, scales, ariaLabel, text, marks } = view;
-  const brush = { brushRange, onBrush };
 
   return (
     <div ref={divRef} className="relative flex-1 min-w-0 min-h-0">
       <svg
         className="absolute inset-0 w-full h-full"
-        role="img"
+        role="group"
         aria-label={ariaLabel}
       >
         {filteredData && scales && colorScale && width > 0 && height > 0 && (
           <ScatterLayers
             data={filteredData}
-            {...{ scales, colorScale, marks, text, width, height }}
-            {...brush}
+            scales={scales}
+            colorScale={colorScale}
+            marks={marks}
+            text={text}
+            {...dimensions}
+            brushRange={brushRange}
+            onBrush={onBrush}
           />
         )}
       </svg>

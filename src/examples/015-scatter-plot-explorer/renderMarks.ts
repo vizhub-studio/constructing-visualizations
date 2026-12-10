@@ -1,6 +1,6 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleOrdinal } from 'd3-scale';
-// Importing d3-transition augments selections with the `.transition()` method.
+// Importing d3-transition adds the `.transition()` method to selections.
 import 'd3-transition';
 import type { PenguinRow } from './usePenguinsDataset';
 import type { Placement } from './voronoiCells';
@@ -32,9 +32,9 @@ export function renderMarks(
     .join('circle')
     .attr('fill', (d) => colorScale(colorValue(d)));
 
-  // Positions use their own named transition so a slow, staggered move between
-  // encodings can coexist with the quick hover response below. Because these
-  // transitions target different attributes, they run concurrently.
+  // Positions use their own named transition, so a slow, staggered move
+  // between encodings coexists with the quick hover response below. The two
+  // transitions target different attributes, so they run concurrently.
   circles
     .transition('position')
     .delay((_d, i) => i * delayPerItem)

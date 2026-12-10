@@ -32,7 +32,7 @@ export function ClickableCircles() {
       <svg
         ref={svgRef}
         className="absolute inset-0 w-full h-full"
-        role="img"
+        role="group"
         aria-label="Responsive scatter plot showing 6 clickable data points"
       ></svg>
     </div>

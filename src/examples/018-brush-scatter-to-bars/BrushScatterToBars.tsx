@@ -9,10 +9,11 @@ import { DataStatus } from './DataStatus';
 import { ScatterPlot } from './ScatterPlot';
 import { SpeciesBarChart } from './SpeciesBarChart';
 
-// A brush turns a region of the scatter plot into a filter. The parent owns the
-// selection, converts it to a predicate over the rows, and feeds the matching
-// rows to the bar chart, which re-aggregates them. This is the first example
-// where an interaction in one view changes the data another view is built from.
+// A brush turns a region of the scatter plot into a filter. The parent owns
+// the selection, converts it to a predicate over the rows, and feeds the
+// matching rows to the bar chart, which re-aggregates them. This is the first
+// example where an interaction in one view changes the data another view is
+// built from.
 export function BrushScatterToBars() {
   const { data, error } = usePenguinsDataset();
   const colorScale = useColorScale(data);
@@ -31,7 +32,8 @@ export function BrushScatterToBars() {
         <DataStatus data={data} error={error} />
         <ScatterPlot
           {...shared}
-          {...{ xColumn, yColumn }}
+          xColumn={xColumn}
+          yColumn={yColumn}
           brushRange={brush.brushRange}
           onBrush={brush.onBrush}
         />

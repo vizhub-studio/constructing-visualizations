@@ -21,7 +21,7 @@ export function ScatterLayers(props: Props) {
   return (
     <svg
       className="absolute inset-0 w-full h-full"
-      role="img"
+      role="group"
       aria-label={ariaLabel}
     >
       <Marks data={data} scales={scales} hoveredIndex={hoveredIndex} />
