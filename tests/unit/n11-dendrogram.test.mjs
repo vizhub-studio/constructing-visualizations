@@ -75,7 +75,7 @@ test('registered as 044 for V910 in registry, curriculum, runtime index and mani
     title: 'Dendrogram',
     directory: 'src/examples/044-dendrogram',
     component: 'Dendrogram',
-    chapter: 10,
+    chapter: 11,
     teachingOrder: 100,
     vizhub: { id: null, url: null, status: 'not-published' },
     dagNodeId: 'V910',

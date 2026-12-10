@@ -118,7 +118,7 @@ test('registered as 043 for V78 in registry, curriculum, runtime index and manif
     directory: 'src/examples/043-language-population-grouped-bars',
     component: 'LanguagePopulationGroupedBars',
     chapter: 8,
-    teachingOrder: 100,
+    teachingOrder: 60,
     vizhub: { id: null, url: null, status: 'not-published' },
     dagNodeId: 'V78',
     prerequisites: ['V56', 'A027'],

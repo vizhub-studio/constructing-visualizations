@@ -501,8 +501,8 @@
     "title": "Simple Line Chart",
     "directory": "src/examples/030-simple-line-chart",
     "component": "SimpleLineChart",
-    "chapter": 8,
-    "teachingOrder": 60,
+    "chapter": 9,
+    "teachingOrder": 10,
     "vizhub": {
       "id": null,
       "url": null,
@@ -519,8 +519,8 @@
     "title": "Multiple-Line Chart",
     "directory": "src/examples/031-multi-line-chart",
     "component": "MultiLineChart",
-    "chapter": 8,
-    "teachingOrder": 70,
+    "chapter": 9,
+    "teachingOrder": 20,
     "vizhub": {
       "id": null,
       "url": null,
@@ -537,8 +537,8 @@
     "title": "Stacked Area and Streamgraph",
     "directory": "src/examples/032-stacked-area-and-streamgraph",
     "component": "StackedAreaAndStreamgraph",
-    "chapter": 8,
-    "teachingOrder": 90,
+    "chapter": 9,
+    "teachingOrder": 40,
     "vizhub": {
       "id": null,
       "url": null,
@@ -555,7 +555,7 @@
     "title": "Simple County Map",
     "directory": "src/examples/033-simple-county-map",
     "component": "SimpleCountyMap",
-    "chapter": 9,
+    "chapter": 10,
     "teachingOrder": 10,
     "vizhub": {
       "id": null,
@@ -572,7 +572,7 @@
     "title": "County Choropleth",
     "directory": "src/examples/034-county-choropleth",
     "component": "CountyChoropleth",
-    "chapter": 9,
+    "chapter": 10,
     "teachingOrder": 20,
     "vizhub": {
       "id": null,
@@ -590,7 +590,7 @@
     "title": "Force-Directed Network",
     "directory": "src/examples/035-force-directed-network",
     "component": "ForceDirectedNetwork",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 10,
     "vizhub": {
       "id": null,
@@ -607,7 +607,7 @@
     "title": "Tree of World Countries",
     "directory": "src/examples/036-tree-of-world-countries",
     "component": "TreeOfWorldCountries",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 90,
     "vizhub": {
       "id": null,
@@ -624,7 +624,7 @@
     "title": "Treemap",
     "directory": "src/examples/037-treemap",
     "component": "Treemap",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 110,
     "vizhub": {
       "id": null,
@@ -677,7 +677,7 @@
     "title": "Coordinated Map and Time Histogram",
     "directory": "src/examples/040-coordinated-map-time-histogram",
     "component": "CoordinatedMapTimeHistogram",
-    "chapter": 9,
+    "chapter": 13,
     "teachingOrder": 30,
     "vizhub": {
       "id": null,
@@ -695,8 +695,8 @@
     "title": "Quantized Voronoi Tooltip",
     "directory": "src/examples/041-quantized-voronoi-tooltip",
     "component": "QuantizedVoronoiTooltip",
-    "chapter": 8,
-    "teachingOrder": 80,
+    "chapter": 9,
+    "teachingOrder": 30,
     "vizhub": {
       "id": null,
       "url": null,
@@ -731,7 +731,7 @@
     "directory": "src/examples/043-language-population-grouped-bars",
     "component": "LanguagePopulationGroupedBars",
     "chapter": 8,
-    "teachingOrder": 100,
+    "teachingOrder": 60,
     "vizhub": {
       "id": null,
       "url": null,
@@ -748,7 +748,7 @@
     "title": "Dendrogram",
     "directory": "src/examples/044-dendrogram",
     "component": "Dendrogram",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 100,
     "vizhub": {
       "id": null,
@@ -765,7 +765,7 @@
     "title": "Circle Packing",
     "directory": "src/examples/045-circle-packing",
     "component": "CirclePacking",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 120,
     "vizhub": {
       "id": null,
@@ -782,7 +782,7 @@
     "title": "Interactive Star Wars Network",
     "directory": "src/examples/046-interactive-star-wars-network",
     "component": "InteractiveStarWarsNetwork",
-    "chapter": 10,
+    "chapter": 11,
     "teachingOrder": 20,
     "vizhub": {
       "id": null,
@@ -800,7 +800,7 @@
     "title": "D3 Color Scale Types",
     "directory": "src/examples/047-color-scale-types",
     "component": "ColorScaleTypes",
-    "chapter": 11,
+    "chapter": 12,
     "teachingOrder": 11,
     "vizhub": {
       "id": null,
@@ -817,7 +817,7 @@
     "title": "D3 Color Scheme Gallery",
     "directory": "src/examples/048-color-scheme-gallery",
     "component": "ColorSchemeGallery",
-    "chapter": 11,
+    "chapter": 12,
     "teachingOrder": 12,
     "vizhub": {
       "id": null,
@@ -834,7 +834,7 @@
     "title": "Color Vision Deficiency Simulation",
     "directory": "src/examples/049-color-vision-simulation",
     "component": "ColorVisionSimulation",
-    "chapter": 11,
+    "chapter": 12,
     "teachingOrder": 13,
     "vizhub": {
       "id": null,
