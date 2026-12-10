@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { filterRows } from '../../src/examples/011-tooltips/config.ts';
 import { pointRect } from '../../src/examples/011-tooltips/useVirtualReference.ts';
 import { toViewportPoint } from '../../src/examples/012-vanilla-tooltips/toViewportPoint.ts';
@@ -29,9 +29,13 @@ test('the V-key hook is identical in 010, 011 and 012', () => {
 
 test('004 introduces the same useDimensions every later example copies', () => {
   const hook = read('005-responsive-pseudo-scatter-plot/useDimensions.ts');
-  for (const example of ['004-responding-to-resize', '010-hovering', '011-tooltips', '012-vanilla-tooltips']) {
-    assert.equal(read(example + '/useDimensions.ts'), hook, example);
-  }
+  const copies = readdirSync(dir)
+    .filter((name) => /^\d{3}-/.test(name))
+    .map((name) => name + '/useDimensions.ts')
+    .filter((path) => existsSync(dir + path));
+  assert.ok(copies.length >= 44);
+  assert.match(hook, /useState<Dimensions \| null>\(null\)/);
+  for (const path of copies) assert.equal(read(path), hook, path);
   assert.ok(!read('004-responding-to-resize/RespondingToResize.tsx').includes('ResizeObserver'));
 });
 
