@@ -19,8 +19,28 @@
     65,
     80
   ],
+  "src/examples/013-interactive-color-legend/InteractiveColorLegend.tsx": [
+    51,
+    80
+  ],
   "src/examples/015-scatter-plot-explorer/cellPointers.ts": [
     57,
+    80
+  ],
+  "src/examples/017-scatter-plot-and-bar-chart/ScatterPlot.tsx": [
+    51,
+    80
+  ],
+  "src/examples/017-scatter-plot-and-bar-chart/SpeciesBarChart.tsx": [
+    55,
+    80
+  ],
+  "src/examples/018-brush-scatter-to-bars/ScatterPlot.tsx": [
+    51,
+    80
+  ],
+  "src/examples/018-brush-scatter-to-bars/SpeciesBarChart.tsx": [
+    55,
     80
   ],
   "src/examples/026-ranked-population-bar-chart/RankedPopulationBarChart.tsx": [
