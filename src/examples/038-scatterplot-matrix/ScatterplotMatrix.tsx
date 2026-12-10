@@ -3,12 +3,8 @@ import { scaleLinear } from 'd3-scale';
 import type { Window } from './selection';
 import { useDimensions } from './useDimensions';
 import { useCountyIndicatorsDataset } from './useCountyIndicatorsDataset';
-import {
-  fieldDomain,
-  fields,
-  joinCounties,
-  matrixCells,
-} from './countyIndicators';
+import { fieldDomain, fields, joinCounties, matrixCells }
+  from './countyIndicators';
 import { gap, titleBand, formatCount } from './config';
 import { renderCells } from './renderCells';
 
@@ -78,10 +74,12 @@ export function ScatterplotMatrix() {
           >
             US county indicators
           </text>
-          <g
-            ref={layer}
-            transform={`translate(${(width - matrixSize) / 2},${titleBand + (height - titleBand - matrixSize) / 2})`}
-          />
+          {model && scales && size > 2 * gap && (
+            <g
+              ref={layer}
+              transform={`translate(${(width - matrixSize) / 2},${titleBand + (height - titleBand - matrixSize) / 2})`}
+            />
+          )}
         </svg>
         {!model && !error && (
           <p className="absolute top-12 left-2">Loading county indicators…</p>

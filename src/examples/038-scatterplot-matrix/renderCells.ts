@@ -5,13 +5,8 @@ import { selectedCountyIds, type Window } from './selection';
 import { createHighlight } from './createHighlight';
 import { scheduleHighlight } from './scheduleHighlight';
 import type { Cell, County } from './countyIndicators';
-import {
-  gap,
-  pointColor,
-  pointRadius,
-  pointOpacity,
-  formatCount,
-} from './config';
+import { gap, pointColor, pointRadius, pointOpacity, formatCount }
+  from './config';
 
 export function renderCells(
   layer: SVGGElement,
@@ -128,5 +123,8 @@ export function renderCells(
   });
   highlight = createHighlight(layer, pointOpacity);
   scheduler.flush();
-  return scheduler.cancel;
+  return () => {
+    scheduler.cancel();
+    groups.selectAll('g.brush').on('.brush', null);
+  };
 }

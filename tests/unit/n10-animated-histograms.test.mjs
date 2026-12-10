@@ -16,7 +16,7 @@ const data = csvParse(await read('public/datasets/palmer-penguins/penguins.csv')
 }));
 
 const examples = ['022-histogram-with-brushing', '024-crossfiltering-records-table'];
-const moduleFiles = ['transitions.ts', 'bins.ts', 'renderMarks.ts', 'usePrefersReducedMotion.ts', 'Histogram.tsx'];
+const moduleFiles = ['transitions.ts', 'bins.ts', 'renderMarks.ts', 'usePrefersReducedMotion.ts', 'Histogram.tsx', 'histogramConfig.ts', 'useHistogramPlot.ts', 'useBrush.ts', 'useBrushSelection.ts'];
 
 for (const example of examples) {
   const base = `../../src/examples/${example}/`;

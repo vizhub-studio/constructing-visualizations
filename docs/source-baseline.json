@@ -247,16 +247,12 @@
     50,
     94
   ],
-  "src/examples/038-scatterplot-matrix/countyIndicators.ts": [
-    201,
-    99
-  ],
   "src/examples/038-scatterplot-matrix/renderCells.ts": [
-    132,
+    130,
     80
   ],
   "src/examples/038-scatterplot-matrix/ScatterplotMatrix.tsx": [
-    92,
+    90,
     264
   ],
   "src/examples/039-parallel-coordinates-with-brushing/openRouterModels.ts": [
