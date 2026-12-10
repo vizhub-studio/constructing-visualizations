@@ -34,7 +34,6 @@ export function useScales({
     return {
       // The domain maps data space, and the range maps to screen space.
       xScale: scaleLinear()
-
         .domain(domains.xDomain)
         .range([0, width]),
       yScale: scaleLinear()

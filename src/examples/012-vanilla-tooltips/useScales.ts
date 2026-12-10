@@ -36,7 +36,6 @@ export function useScales({
 
     // Inset the ranges to leave room for axes and labels.
     const xScale = scaleLinear()
-
       .domain(domains.xDomain)
       .range([margin.left, width - margin.right]);
 
