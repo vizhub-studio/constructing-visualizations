@@ -14,6 +14,11 @@ test('activity legend has reserved space and highlights bands in both modes', as
     await ticks.first().dispatchEvent('mouseleave');
     await expect(marks.nth(1)).toHaveAttribute('opacity','1');
   }
+  await page.setViewportSize({width:800,height:1250});
+  const legend = page.getByLabel('Activity legend');
+  await expect.poll(() => legend.evaluate(
+    element => element.clientHeight >= element.scrollHeight,
+  )).toBe(true);
   await page.setViewportSize({width:375,height:650});
   await expect(ticks.first()).toBeVisible();
   await ticks.last().focus();

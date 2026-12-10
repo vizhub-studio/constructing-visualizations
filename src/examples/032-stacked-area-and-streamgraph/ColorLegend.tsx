@@ -23,7 +23,8 @@ export function ColorLegend(props: LegendOptions) {
     <aside
       aria-label="Activity legend"
       className="shrink-0 overflow-auto
-      max-h-[30%] lg:max-h-none lg:w-64 flex flex-col"
+      max-h-[30%] min-[650px]:max-h-[50%] lg:max-h-none
+      lg:w-64 flex flex-col"
     >
       <svg
         className="my-auto shrink-0"
