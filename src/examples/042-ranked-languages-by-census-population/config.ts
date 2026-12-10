@@ -1,7 +1,7 @@
-import { census } from './languageCensus';
+import { census } from './census';
 
 export const title =
-  `Population by language, ${census.country} census ${census.year}`;
+  'Population by language, ' + `${census.country} census ${census.year}`;
 export const titleFontSize = 20;
 export const axisLabelFontSize = 14;
 export const noteFontSize = 12;

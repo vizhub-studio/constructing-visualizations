@@ -1,5 +1,6 @@
+import { GroupLegend } from './GroupLegend';
 import { EncodingMenu } from './EncodingMenu';
-import { groupings, type GroupingKey, type Measure } from './groupedBars';
+import { groupings, type GroupingKey, type Measure } from './groupings';
 
 interface Props {
   groupingKey: GroupingKey;
@@ -11,11 +12,18 @@ interface Props {
 }
 
 export function Controls({
-  groupingKey, setGroupingKey, measure, setMeasure, grouping, color,
+  groupingKey,
+  setGroupingKey,
+  measure,
+  setMeasure,
+  grouping,
+  color,
 }: Props) {
   return (
-    <header className="flex flex-wrap items-center gap-6 px-4 py-3
-        border-b border-gray-200">
+    <header
+      className="flex flex-wrap items-center gap-6 px-4 py-3
+        border-b border-gray-200"
+    >
       <EncodingMenu
         label="Group by"
         value={groupingKey}
@@ -31,17 +39,7 @@ export function Controls({
         ]}
         onChange={(key) => setMeasure(key as Measure)}
       />
-      <ul className="legend flex gap-3 ml-auto">
-        {grouping.groups.map((group) => (
-          <li key={group} className="flex items-center gap-1">
-            <span
-              className="inline-block w-3 h-3"
-              style={{ background: color(group) }}
-            />
-            {group}
-          </li>
-        ))}
-      </ul>
+      <GroupLegend groups={grouping.groups} color={color} />
     </header>
   );
 }

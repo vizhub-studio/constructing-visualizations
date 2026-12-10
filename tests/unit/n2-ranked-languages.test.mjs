@@ -3,9 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
-import {
-  census, languageLabel, parseLanguageCensusRow, selectRankedLanguages,
-} from '../../src/examples/042-ranked-languages-by-census-population/languageCensus.ts';
+import { languageLabel } from '../../src/examples/042-ranked-languages-by-census-population/census.ts';
+import { parseLanguageCensusRow } from '../../src/examples/042-ranked-languages-by-census-population/parseLanguageCensusRow.ts';
+import { rankedCensusSlice as census, selectRankedLanguages } from '../../src/examples/042-ranked-languages-by-census-population/selectRankedLanguages.ts';
 import { validateRegistryCurriculum } from '../../scripts/course-curriculum.mjs';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
