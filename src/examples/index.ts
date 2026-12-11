@@ -64,6 +64,8 @@ import { MigrantDeathsExplorer } from './052-migrant-deaths-explorer/MigrantDeat
 
 import { MusicStreamgraph } from './053-riaa-music-format-streamgraph/MusicStreamgraph';
 
+import { ColorScaleLaboratory } from './054-color-scale-laboratory/ColorScaleLaboratory';
+
 export interface Example {
   id: string;
   name: string;
@@ -266,6 +268,11 @@ export const examples: Example[] = [
   },
   { id: '52', name: 'Migrant Deaths Explorer', component: MigrantDeathsExplorer },
   { id: '53', name: 'RIAA Music Format Streamgraph', component: MusicStreamgraph },
+  {
+    id: '54',
+    name: 'Color-Scale Laboratory',
+    component: ColorScaleLaboratory,
+  },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));
