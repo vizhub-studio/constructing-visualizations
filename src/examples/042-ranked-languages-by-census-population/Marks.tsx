@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import { renderBars } from './renderBars';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
-import type { makeScales } from './makeScales';
+import { renderBars } from './renderBars.ts';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
+import type { makeScales } from './makeScales.ts';
 
 export function Marks({ rows, scales }: {
   rows: LanguageCensusRow[];

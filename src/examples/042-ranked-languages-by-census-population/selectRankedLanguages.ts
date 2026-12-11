@@ -1,5 +1,5 @@
 import { census, totalArea, bothSexes, totalLanguage } from './census.ts';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
 
 export const language = (row: LanguageCensusRow) => row.language;
 export const population = (row: LanguageCensusRow) => row.population;

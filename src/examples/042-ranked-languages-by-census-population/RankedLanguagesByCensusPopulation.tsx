@@ -1,13 +1,13 @@
-import { DataStatus } from './DataStatus';
+import { DataStatus } from './DataStatus.tsx';
 import { useMemo } from 'react';
-import { makeScales } from './makeScales';
-import { useDimensions } from './useDimensions';
-import { useLanguageCensusDataset } from './useLanguageCensusDataset';
-import { selectRankedLanguages } from './selectRankedLanguages';
-import { title } from './config';
-import { RankedLanguagePlot } from './RankedLanguagePlot';
-import { CensusDescription } from './CensusDescription';
-import { CensusProblems } from './CensusProblems';
+import { makeScales } from './makeScales.ts';
+import { useDimensions } from './useDimensions.ts';
+import { useLanguageCensusDataset } from './useLanguageCensusDataset.ts';
+import { selectRankedLanguages } from './selectRankedLanguages.ts';
+import { title } from './config.ts';
+import { RankedLanguagePlot } from './RankedLanguagePlot.tsx';
+import { CensusDescription } from './CensusDescription.tsx';
+import { CensusProblems } from './CensusProblems.tsx';
 
 export function RankedLanguagesByCensusPopulation() {
   const { data, error } = useLanguageCensusDataset();
