@@ -30,7 +30,7 @@ The [December 5 manual review](DEC05_MANUAL_COURSE_REVIEW.md) adds visual/intera
 | -------- | --------------------------------------------------------------------------- |
 | N46      | After N53 (016) and N54 (018)                                               |
 | N47      | After N56 (019) and N57 (024 layout only); N14 still gates transition logic |
-| N48      | After N55 (042) and N59 (043)                                               |
+| N48      | Merged (#179); N55 (042) and N59 (043) applied                              |
 | N49      | After N58 (032)                                                             |
 | N50      | After N60 (033) and N61 (034)                                               |
 | N51      | Remains ready; N62 (036), N63 (037), N64 (045) follow it                    |
