@@ -642,6 +642,7 @@
       "title": "Color-Scale Laboratory",
       "chapter": 12,
       "teachingOrder": 10,
+      "exampleId": "054",
       "prerequisites": [
         "A013",
         "A025"

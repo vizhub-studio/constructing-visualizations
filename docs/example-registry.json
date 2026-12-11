@@ -915,5 +915,23 @@
     "prerequisites": [
       "A032"
     ]
+  },
+  {
+    "id": "054",
+    "title": "Color-Scale Laboratory",
+    "directory": "src/examples/054-color-scale-laboratory",
+    "component": "ColorScaleLaboratory",
+    "chapter": 12,
+    "teachingOrder": 10,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V101",
+    "prerequisites": [
+      "A013",
+      "A025"
+    ]
   }
 ]
