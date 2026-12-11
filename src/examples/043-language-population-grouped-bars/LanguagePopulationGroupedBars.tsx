@@ -32,8 +32,12 @@ export function LanguagePopulationGroupedBars() {
         }}
       />
       <div ref={ref} className="relative flex-1 min-h-0">
-        <DataStatus data={data} error={error}
-        loadingMessage="Loading language census…" emptyMessage="No matching census records" />
+        <DataStatus
+          data={data}
+          error={error}
+          loadingMessage="Loading language census…"
+          emptyMessage="No matching census records"
+        />
         {!error && data?.length && dimensions ? (
           <GroupedLanguagePlot
             {...dimensions}

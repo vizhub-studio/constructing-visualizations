@@ -29,8 +29,12 @@ export function NormalizedStackedBarChart() {
   );
   return (
     <div ref={ref} className="relative w-full h-full">
-      <DataStatus data={model?.bars ?? null} error={error}
-        loadingMessage="Loading religion data…" emptyMessage="No religion records" />
+      <DataStatus
+        data={model?.bars ?? null}
+        error={error}
+        loadingMessage="Loading religion data…"
+        emptyMessage="No religion records"
+      />
       {!error && model && scales && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"

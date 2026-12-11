@@ -11,8 +11,12 @@ export function RankedPopulationBarChart() {
   const rows = useMemo(() => (data ? rankCountries(data) : null), [data]);
   return (
     <div ref={ref} className="relative w-full h-full">
-      <DataStatus data={rows} error={error}
-        loadingMessage="Loading population…" emptyMessage="No matching country records" />
+      <DataStatus
+        data={rows}
+        error={error}
+        loadingMessage="Loading population…"
+        emptyMessage="No matching country records"
+      />
       {!error && rows?.length && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"

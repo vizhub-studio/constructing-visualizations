@@ -24,8 +24,12 @@ export function RankedLanguagesByCensusPopulation() {
   );
   return (
     <div ref={ref} className="relative w-full h-full">
-      <DataStatus data={ranked?.languages ?? null} error={error}
-        loadingMessage="Loading language census…" emptyMessage="No matching census records" />
+      <DataStatus
+        data={ranked?.languages ?? null}
+        error={error}
+        loadingMessage="Loading language census…"
+        emptyMessage="No matching census records"
+      />
       {!error && ranked?.languages.length && scales && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"

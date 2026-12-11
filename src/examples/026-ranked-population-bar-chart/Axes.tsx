@@ -18,10 +18,14 @@ export function Axes({ scales, left, bottom, height, rows }: {
     if (!xAxis.current || !yAxis.current) return;
     const format = scales.x.tickFormat(4, '~s');
     select(xAxis.current).call(
-      axisBottom(scales.x).ticks(4).tickFormat(value => format(value).replace('G', 'B')),
+      axisBottom(scales.x)
+        .ticks(4)
+        .tickFormat((value) => format(value).replace('G', 'B')),
     );
     const names = new Map(rows.map(row => [country(row), row.location]));
-    select(yAxis.current).call(axisLeft(scales.y).tickFormat(code => names.get(code) ?? code));
+    select(yAxis.current).call(
+      axisLeft(scales.y).tickFormat((code) => names.get(code) ?? code),
+    );
   }, [scales, rows]);
   return (
     <>

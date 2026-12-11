@@ -14,8 +14,12 @@ export function GroupedBarChart() {
   );
   return (
     <div ref={ref} className="relative w-full h-full">
-      <DataStatus data={model?.bars ?? null} error={error}
-        loadingMessage="Loading religion data…" emptyMessage="No religion records" />
+      <DataStatus
+        data={model?.bars ?? null}
+        error={error}
+        loadingMessage="Loading religion data…"
+        emptyMessage="No religion records"
+      />
       {!error && model?.bars.length && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"

@@ -1,11 +1,8 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
+import type { CircleDataPoint } from './CircleDataPoint';
+import { bindCircleInteraction } from './bindCircleInteraction';
 
-export interface CircleDataPoint {
-  id: number;
-  x: number;
-  y: number;
-}
 
 export interface RenderCirclesOptions {
   data: CircleDataPoint[];
@@ -34,25 +31,5 @@ export function renderCircles(
     .attr('fill', (d) => (d.id === selectedCircleId ? 'white' : 'black'))
     .attr('stroke', (d) => (d.id === selectedCircleId ? 'black' : 'none'))
     .attr('stroke-width', 5)
-    .attr('tabindex', 0)
-    .attr('role', 'button')
-    .attr('aria-label', (d) => `Point ${d.id + 1}: ${d.x}, ${d.y}`)
-    .attr('aria-pressed', (d) => String(d.id === selectedCircleId))
-    .style('cursor', 'pointer')
-    .on('focus', function () {
-      this.style.outline = '2px solid #2563eb';
-      this.style.outlineOffset = '3px';
-    })
-    .on('blur', function () {
-      this.style.outline = '';
-      this.style.outlineOffset = '';
-    })
-    .on('keydown', (event: KeyboardEvent, d) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      setSelectedCircleId(d.id);
-    })
-    .on('click', (_event, d) => {
-      setSelectedCircleId(d.id);
-    });
+    .call(bindCircleInteraction, selectedCircleId, setSelectedCircleId);
 }
