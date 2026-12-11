@@ -60,6 +60,8 @@ import { SpeciesScatterPlot } from './050-species-scatter-plot/SpeciesScatterPlo
 
 import { AccessibleScatterPlot } from './051-accessible-scatter-plot/AccessibleScatterPlot';
 
+import { MigrantDeathsExplorer } from './052-migrant-deaths-explorer/MigrantDeathsExplorer';
+
 export interface Example {
   id: string;
   name: string;
@@ -260,6 +262,7 @@ export const examples: Example[] = [
     name: 'Accessible Scatter Plot',
     component: AccessibleScatterPlot,
   },
+  { id: '52', name: 'Migrant Deaths Explorer', component: MigrantDeathsExplorer },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));
