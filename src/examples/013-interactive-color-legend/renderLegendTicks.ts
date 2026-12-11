@@ -22,10 +22,16 @@ export function renderLegendTicks(
       return tick;
     })
     .attr('transform', (_d, i) => `translate(0, ${i * legendTickSpacing})`)
+    .attr('tabindex', 0)
+    .attr('aria-label', (d) => d)
+    .on('focus', (_event, d) => setHoveredSpecies(d))
+    .on('blur', () => setHoveredSpecies(null))
     .style('cursor', 'pointer')
     .style('user-select', 'none')
     .on('mouseover', (_event, d) => setHoveredSpecies(d))
-    .on('mouseout', () => setHoveredSpecies(null));
+    .on('mouseout', function () {
+      if (!this.matches(':focus')) setHoveredSpecies(null);
+    });
 
   ticks
     .select('circle')

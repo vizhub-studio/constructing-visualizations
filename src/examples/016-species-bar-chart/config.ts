@@ -1,12 +1,12 @@
 import type { Margin } from './margin';
 
-export const margin: Margin = { top: 60, right: 30, bottom: 60, left: 80 };
+export const margin: Margin = { top: 60, right: 30, bottom: 60, left: 88 };
 export const title = 'Palmer Penguins';
 export const titleFontSize = 20;
 export const axisLabelFontSize = 14;
 export const xAxisLabel = 'Species';
 export const xAxisLabelOffset = 40;
-export const yAxisLabelOffset = 40;
+export const yAxisLabelOffset = 52;
 
 export const barDuration = 800;
 export const barStaggerMaxDelay = 300;

@@ -6,5 +6,8 @@ export function useEncodingState() {
   const [yKey, setYKey] = useState(defaultYKey);
   const xColumn = useMemo(() => getColumn(xKey), [xKey]);
   const yColumn = useMemo(() => getColumn(yKey), [yKey]);
-  return { xKey, setXKey, yKey, setYKey, xColumn, yColumn };
+  return useMemo(
+    () => ({ xKey, setXKey, yKey, setYKey, xColumn, yColumn }),
+    [xKey, yKey, xColumn, yColumn],
+  );
 }
