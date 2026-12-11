@@ -18,7 +18,7 @@ export function CountySvg({ width, height, layer }: Props) {
         BLS Local Area Unemployment Statistics, annual mean of the available
         months. Counties without a matching record are gray.
       </desc>
-      <g ref={layer} stroke="white" strokeWidth={0.25} />
+      <g ref={layer} />
     </svg>
   );
 }
