@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { renderCells } from './renderCells';
-import { PopulationFooter } from './PopulationFooter';
 import { useDimensions } from './useDimensions';
 import { usePopulationDataset } from './usePopulationDataset';
 import { useTreemapRoot } from './useTreemapRoot';
@@ -14,7 +13,6 @@ export function Treemap() {
   useEffect(() => {
     if (root && layer.current) renderCells(layer.current, root, color);
   }, [root, color]);
-  const missing = model?.value?.missing ?? [];
   return (
     <main className="flex flex-col w-full h-full">
       <header className="p-2 text-center text-xl">{rootLabel}</header>
@@ -29,7 +27,6 @@ export function Treemap() {
         {(error || model?.error) && <p role="alert">{error || model?.error}</p>}
         {!data && !error && <p>Loading population…</p>}
       </div>
-      <PopulationFooter missing={missing} />
     </main>
   );
 }
