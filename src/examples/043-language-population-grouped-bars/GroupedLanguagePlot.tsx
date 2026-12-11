@@ -28,7 +28,7 @@ export function GroupedLanguagePlot({
     height,
   );
   const title = chartTitle(grouping.label);
-  if (!model) return <p>Loading language census…</p>;
+  if (!model) return null;
   return (
     <>
       {scales && cells && (

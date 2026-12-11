@@ -1,3 +1,4 @@
+import { DataStatus } from './DataStatus';
 import { useMemo } from 'react';
 import { useDimensions } from './useDimensions';
 import { useReligionDataset } from './useReligionDataset';
@@ -13,13 +14,9 @@ export function GroupedBarChart() {
   );
   return (
     <div ref={ref} className="relative w-full h-full">
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : data === null ? (
-        <p>Loading religion data…</p>
-      ) : !model?.bars.length ? (
-        <p>No religion records</p>
-      ) : dimensions ? (
+      <DataStatus data={model?.bars ?? null} error={error}
+        loadingMessage="Loading religion data…" emptyMessage="No religion records" />
+      {!error && model?.bars.length && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"

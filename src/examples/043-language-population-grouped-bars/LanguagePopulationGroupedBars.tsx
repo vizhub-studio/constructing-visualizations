@@ -1,3 +1,4 @@
+import { DataStatus } from './DataStatus';
 import { useMemo, useState } from 'react';
 import { scaleOrdinal } from 'd3-scale';
 import { Controls } from './Controls';
@@ -20,7 +21,6 @@ export function LanguagePopulationGroupedBars() {
   );
   return (
     <main className="flex flex-col w-full h-full">
-      {error && <p role="alert">{error}</p>}
       <Controls
         {...{
           groupingKey,
@@ -32,12 +32,14 @@ export function LanguagePopulationGroupedBars() {
         }}
       />
       <div ref={ref} className="relative flex-1 min-h-0">
-        {dimensions && (
+        <DataStatus data={data} error={error}
+        loadingMessage="Loading language census…" emptyMessage="No matching census records" />
+        {!error && data?.length && dimensions ? (
           <GroupedLanguagePlot
             {...dimensions}
             {...{ data, grouping, measure, color }}
           />
-        )}
+        ) : null}
       </div>
     </main>
   );

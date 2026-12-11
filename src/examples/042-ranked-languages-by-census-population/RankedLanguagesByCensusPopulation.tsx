@@ -1,3 +1,4 @@
+import { DataStatus } from './DataStatus';
 import { useMemo } from 'react';
 import { makeScales } from './makeScales';
 import { useDimensions } from './useDimensions';
@@ -23,12 +24,9 @@ export function RankedLanguagesByCensusPopulation() {
   );
   return (
     <div ref={ref} className="relative w-full h-full">
-      {error && <p role="alert">{error}</p>}
-      {!ranked ? (
-        <p>Loading language census…</p>
-      ) : !ranked.languages.length ? (
-        <p>No matching census records</p>
-      ) : scales && dimensions ? (
+      <DataStatus data={ranked?.languages ?? null} error={error}
+        loadingMessage="Loading language census…" emptyMessage="No matching census records" />
+      {!error && ranked?.languages.length && scales && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
