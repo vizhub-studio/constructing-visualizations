@@ -16,7 +16,8 @@ export function Axes({ scales, left, bottom, height }: {
     select(xAxis.current).call(axisBottom(scales.x));
     const format = scales.y.tickFormat(5, '~s');
     select(yAxis.current).call(axisLeft(scales.y).ticks(5)
-      .tickFormat((value) => Number(value) === 0 ? '0' : format(value).replace('G', 'B')));
+      .tickFormat((value) =>
+        Number(value) === 0 ? '0' : format(value).replace('G', 'B')));
   }, [scales]);
   return (
     <>

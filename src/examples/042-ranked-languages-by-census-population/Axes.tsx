@@ -16,8 +16,12 @@ export function Axes({ scales, left, bottom, height }: {
     if (!xAxis.current || !yAxis.current) return;
     const format = scales.x.tickFormat(5, '~s');
     select(xAxis.current).call(axisBottom(scales.x).ticks(5)
-      .tickFormat((value) => Number(value) === 0 ? '0' : format(value).replace('G', 'B'))).attr('font-size', 12);
-    select(yAxis.current).call(axisLeft(scales.y).tickFormat(languageLabel)).attr('font-size', 12);
+      .tickFormat((value) =>
+        Number(value) === 0 ? '0' : format(value).replace('G', 'B')))
+      .attr('font-size', 12);
+    select(yAxis.current)
+      .call(axisLeft(scales.y).tickFormat(languageLabel))
+      .attr('font-size', 12);
   }, [scales]);
   return (
     <g className="axes">

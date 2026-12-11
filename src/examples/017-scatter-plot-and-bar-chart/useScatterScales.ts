@@ -1,6 +1,6 @@
 import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
-import { extent } from 'd3-array';
+import { getDomains } from './getDomains';
 import { scaleLinear } from 'd3-scale';
 import type { ScaleLinear } from 'd3-scale';
 import type { PenguinRow } from './PenguinRow';
@@ -33,21 +33,15 @@ export function useScatterScales({
     const { width, height } = dimensions;
     if (width <= margin.left + margin.right) return null;
     if (height <= margin.top + margin.bottom) return null;
-    if (!data?.length) return null;
-    const valid = data.filter(d => Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)));
-    if (!valid.length) return null;
-    const padded = (accessor: Accessor) => {
-      const [min = 0, max = 0] = extent(valid, accessor);
-      const padding = (max - min) * 0.03 || Math.abs(min) * 0.03 || 1;
-      return [min - padding, max + padding];
-    };
+    const domains = getDomains(data, xValue, yValue);
+    if (!domains) return null;
 
     const xScale = scaleLinear()
-      .domain(padded(xValue))
+      .domain(domains.xDomain)
       .range([margin.left, width - margin.right]);
 
     const yScale = scaleLinear()
-      .domain(padded(yValue))
+      .domain(domains.yDomain)
       .range([height - margin.bottom, margin.top]);
 
     return { xScale, yScale };

@@ -28,7 +28,8 @@ export function selectRankedLanguages(
   // Match groupedCells: retain the first record for a repeated key.
   const firstByLanguage = new Map<string, LanguageCensusRow>();
   for (const row of filteredData) {
-    if (!firstByLanguage.has(row.language)) firstByLanguage.set(row.language, row);
+    if (!firstByLanguage.has(row.language))
+      firstByLanguage.set(row.language, row);
   }
   const parts = [...firstByLanguage.values()].filter(
     (row) => row.language !== totalLanguage,

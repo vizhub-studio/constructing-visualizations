@@ -5,7 +5,6 @@ import { growBars, type BarGeometry } from './growBars';
 import { barColorValue, barXValue, type SpeciesDatum } from './speciesDatum';
 import { barOpacity } from './focus';
 import { transitionDuration } from './config';
-
 export interface RenderBarsOptions extends BarGeometry {
   data: SpeciesDatum[];
   baseOpacity: number;

@@ -20,7 +20,8 @@ export function Axes({ scales, left, bottom, height, rows }: {
     select(xAxis.current).call(
       axisBottom(scales.x)
         .ticks(4)
-        .tickFormat((value) => Number(value) === 0 ? '0' : format(value).replace('G', 'B')),
+        .tickFormat((value) =>
+        Number(value) === 0 ? '0' : format(value).replace('G', 'B')),
     );
     const names = new Map(rows.map(row => [country(row), row.location]));
     select(yAxis.current).call(
