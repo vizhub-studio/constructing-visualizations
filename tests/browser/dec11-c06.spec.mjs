@@ -17,3 +17,13 @@ for (const id of [26,27,28,42]) {
     expect(ticks.some(t => /^0[BGk]$|G$/.test(t))).toBe(false);
   });
 }
+
+for (const id of [17,18]) {
+  test(id + ' species bars accept keyboard focus', async ({ page }) => {
+    await page.goto('?hideSidebar=true&example=' + id);
+    const bar = page.locator('rect[tabindex="0"]').first();
+    await expect(bar).toBeVisible();
+    await bar.focus();
+    await expect(bar).toBeFocused();
+  });
+}
