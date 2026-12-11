@@ -1,20 +1,19 @@
 import { scaleSequential } from 'd3-scale';
-import { interpolateBlues } from 'd3-scale-chromatic';
 import type { ColorScale } from './ColorScale';
-import { rampSteps } from './config';
 
-// Continuous: every value gets its own color along the interpolator.
-export function sequentialScale(min: number, max: number): ColorScale {
-  const color = scaleSequential(interpolateBlues).domain([min, max]);
-  const samples = Array.from(
-    { length: rampSteps },
-    (_, i) => min + ((max - min) * i) / (rampSteps - 1),
-  );
+// Continuous: every value gets its own color; 'steps' slices approximate it.
+export function sequentialScale(
+  min: number,
+  max: number,
+  interpolate: (t: number) => string,
+  steps: number,
+): ColorScale {
+  const color = scaleSequential(interpolate).domain([min, max]);
+  const step = (max - min) / steps;
+  const at = (i: number) => min + step * i;
   return {
     color,
-    legend: {
-      colors: samples.map((value) => color(value)),
-      edges: [min, max],
-    },
+    colors: Array.from({ length: steps }, (_, i) => color(at(i + 0.5))),
+    thresholds: Array.from({ length: steps - 1 }, (_, i) => at(i + 1)),
   };
 }

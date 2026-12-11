@@ -1,17 +1,28 @@
-import type { PenguinRow } from './PenguinRow';
+import type { LausRow } from './lausRow';
+import type { ScaleChoice } from './types';
 
-export const colorValue = (row: PenguinRow) => row.body_mass_g;
+export const rateValue = (row: LausRow) => row.unemployment_rate;
 
-export const title = 'Penguins sorted by body mass (g), one stripe each';
-export const titleFontSize = 18;
-export const margin = { top: 70, right: 40, bottom: 110, left: 40 };
+export const title = 'County unemployment rate, 2016 annual average';
+export const xLabel = 'Unemployment rate (%)';
+export const year = 2016;
 
 export const classCounts = [3, 4, 5, 6, 7];
-export const defaultClassCount = 5;
+export const defaultChoice: ScaleChoice = {
+  kind: 'quantile',
+  classCount: 4,
+  palette: 'inferno',
+};
 export const rampSteps = 60;
-export const seamOverlap = 0.5;
+export const binCount = 40;
 
-export const legendGap = 30;
-export const legendHeight = 24;
-export const legendLabelOffset = 18;
-export const legendFontSize = 12;
+export const missingColor = '#ccc';
+export const dimmedOpacity = 0.15;
+export const barGap = 1;
+export const seamOverlap = 0.5;
+export const maskId = 'rate-histogram-mask';
+
+export const valueTickSpacing = 70;
+export const countTicks = 4;
+export const labelFontSize = 13;
+export const xLabelOffset = 6;

@@ -1,46 +1,44 @@
 import { classCounts } from './config';
-import { scaleKinds, scaleLabels } from './scaleKinds';
-import type { ScaleKind } from './scaleKinds';
+import { MenuSelect } from './MenuSelect';
+import { paletteOptions } from './palettes';
+import { kindOptions } from './scaleKinds';
+import type { ScaleChoice } from './types';
+
+const countOptions = classCounts.map((count) => ({
+  value: String(count),
+  label: String(count),
+}));
 
 interface Props {
-  kind: ScaleKind;
-  setKind: (kind: ScaleKind) => void;
-  classCount: number;
-  setClassCount: (classCount: number) => void;
+  choice: ScaleChoice;
+  onChange: (choice: ScaleChoice) => void;
 }
 
-export function ScaleMenu(props: Props) {
-  const { kind, setKind, classCount, setClassCount } = props;
+export function ScaleMenu({ choice, onChange }: Props) {
+  const update = (change: Partial<ScaleChoice>) =>
+    onChange({ ...choice, ...change });
 
   return (
-    <div className="absolute top-2 left-2 z-10 flex gap-4 text-sm">
-      <label>
-        Scale{' '}
-        <select
-          value={kind}
-          onChange={(event) => setKind(event.target.value as ScaleKind)}
-        >
-          {scaleKinds.map((option) => (
-            <option key={option} value={option}>
-              {scaleLabels[option]}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Classes{' '}
-        <select
-          value={classCount}
-          disabled={kind === 'sequential'}
-          onChange={(event) => setClassCount(Number(event.target.value))}
-        >
-          {classCounts.map((count) => (
-            <option key={count} value={count}>
-              {count}
-            </option>
-          ))}
-        </select>
-      </label>
+    <div className="flex flex-wrap justify-center gap-4 py-1 text-sm">
+      <MenuSelect
+        label="Scale"
+        value={choice.kind}
+        options={kindOptions}
+        onChange={(kind) => update({ kind })}
+      />
+      <MenuSelect
+        label="Classes"
+        value={String(choice.classCount)}
+        options={countOptions}
+        onChange={(count) => update({ classCount: Number(count) })}
+        disabled={choice.kind === 'sequential'}
+      />
+      <MenuSelect
+        label="Palette"
+        value={choice.palette}
+        options={paletteOptions}
+        onChange={(palette) => update({ palette })}
+      />
     </div>
   );
 }

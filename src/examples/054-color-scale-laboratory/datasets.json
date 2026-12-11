@@ -1,1 +1,4 @@
-["datasets/palmer-penguins/penguins.csv"]
+[
+  "datasets/us-county-geometry/geojson-counties-fips.json",
+  "datasets/bls-laus/bls_laus_county.csv"
+]
