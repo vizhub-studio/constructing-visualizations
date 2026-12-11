@@ -19,12 +19,7 @@ export function renderNetwork(
   lines
     .selectAll('title')
     .data((link) => [
-      link.source.id +
-        ' – ' +
-        link.target.id +
-        ': ' +
-        link.scenes +
-        ' shared scenes',
+      `${link.source.id} – ${link.target.id}: ${link.scenes} shared scenes`,
     ])
     .join('title')
     .text((text) => text);
@@ -34,8 +29,8 @@ export function renderNetwork(
     .join('circle')
     .attr('r', (node) => radius(node.scenes))
     .attr('fill', nodeColor);
-  const circleTitles = circles.selectAll('title');
-  circleTitles
+  circles
+    .selectAll('title')
     .data((node) => [node.id + ': ' + node.scenes + ' scenes'])
     .join('title')
     .text((text) => text);
