@@ -1,4 +1,4 @@
-import { attributes } from './config';
+import { columnLabel, cellClass, formatCell } from './formatCell';
 import { columns } from './columns';
 import type { PenguinRow } from './PenguinRow';
 
@@ -19,8 +19,7 @@ export function RecordsTable({ filteredData, rowIds }: Props) {
           <tr>
             {columns.map((key) => (
               <th key={key} className="text-left p-1">
-                {attributes.find((a) => a.key === key)?.label ??
-                  key.charAt(0).toUpperCase() + key.slice(1)}
+                {columnLabel(key)}
               </th>
             ))}
           </tr>
@@ -29,24 +28,8 @@ export function RecordsTable({ filteredData, rowIds }: Props) {
           {shown.map((row) => (
             <tr key={rowIds.get(row)} className="border-t">
               {columns.map((column) => (
-                <td
-                  key={column}
-                  className={
-                    typeof row[column] === 'number'
-                      ? 'p-1 text-right tabular-nums'
-                      : 'p-1'
-                  }
-                >
-                  {typeof row[column] === 'number'
-                    ? Number.isFinite(row[column])
-                      ? Number(row[column]).toLocaleString('en-US', {
-                          minimumFractionDigits: column.startsWith('bill_')
-                            ? 1
-                            : 0,
-                          maximumFractionDigits: 1,
-                        })
-                      : '—'
-                    : row[column]}
+                <td key={column} className={cellClass(row[column])}>
+                  {formatCell(column, row[column])}
                 </td>
               ))}
             </tr>
