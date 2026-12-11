@@ -22,17 +22,17 @@ export function Axes({ scales, left, bottom, height, rows }: {
         .ticks(4)
         .tickFormat((value) =>
         Number(value) === 0 ? '0' : format(value).replace('G', 'B')),
-    );
+    ).attr('font-size', 12);
     const names = new Map(rows.map(row => [country(row), row.location]));
     select(yAxis.current).call(
       axisLeft(scales.y).tickFormat((code) => names.get(code) ?? code),
-    );
+    ).attr('font-size', 12);
   }, [scales, rows]);
   return (
     <>
-      <g ref={xAxis} className="x-axis text-xs"
+      <g ref={xAxis} className="x-axis"
         transform={`translate(0,${height - bottom})`} />
-      <g ref={yAxis} className="y-axis text-xs"
+      <g ref={yAxis} className="y-axis"
         transform={`translate(${left},0)`} />
     </>
   );

@@ -1,14 +1,14 @@
-import { select } from 'd3-selection';
+import type { Selection } from 'd3-selection';
 import type { Model } from './model.ts';
 import type { makeScales } from './scales.ts';
 
 export function renderBars(
-  layer: SVGGElement,
+  selection: Selection<SVGGElement, unknown, null, undefined>,
   model: Model,
   scales: ReturnType<typeof makeScales>,
 ) {
   const { x, y, color } = scales;
-  select(layer)
+  selection
     .selectAll<SVGRectElement, Model['bars'][number]>('rect')
     .data(model.bars, (bar) => bar.group + ':' + bar.key)
     .join('rect')

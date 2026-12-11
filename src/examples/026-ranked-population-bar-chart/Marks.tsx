@@ -1,3 +1,4 @@
+import { select } from 'd3-selection';
 import { useEffect, useRef } from 'react';
 import { renderBars } from './renderBars.ts';
 import type { Population } from './parsePopulation.ts';
@@ -10,7 +11,7 @@ export function Marks({ rows, scales }: {
   const ref = useRef<SVGGElement>(null);
   useEffect(() => {
     if (!ref.current) return;
-    renderBars(ref.current, rows, scales.x, scales.y);
+    renderBars(select(ref.current), rows, scales.x, scales.y);
   }, [rows, scales]);
   return <g ref={ref} className="marks" />;
 }
