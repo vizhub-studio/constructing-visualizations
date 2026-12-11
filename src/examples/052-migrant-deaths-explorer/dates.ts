@@ -1,8 +1,6 @@
 import type { DateRange, Incident, MonthBin } from './types';
 
 export const day = 86_400_000;
-export const dateLabel = (time: number) =>
-  new Date(time).toISOString().slice(0, 10);
 
 export function matchesDate(date: number | null, selected: DateRange | null) {
   return selected === null || (date !== null &&
