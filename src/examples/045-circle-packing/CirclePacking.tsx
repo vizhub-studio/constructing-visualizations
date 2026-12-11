@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import { renderCircles } from './renderCircles';
-import { PopulationFooter } from './PopulationFooter';
 import { useDimensions } from './useDimensions';
 import { usePackedRoot } from './usePackedRoot';
 import { usePopulationDataset } from './usePopulationDataset';
@@ -16,7 +15,6 @@ export function CirclePacking() {
     if (root && layer.current)
       renderCircles(select(layer.current), root, color);
   }, [root, color]);
-  const missing = model?.value?.missing ?? [];
   return (
     <main className="flex flex-col w-full h-full">
       <header className="p-2 text-center text-xl">{rootLabel}</header>
@@ -31,7 +29,6 @@ export function CirclePacking() {
         {(error || model?.error) && <p role="alert">{error || model?.error}</p>}
         {!data && !error && <p>Loading population…</p>}
       </div>
-      <PopulationFooter missing={missing} />
     </main>
   );
 }
