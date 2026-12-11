@@ -30,7 +30,6 @@ export function TimeHistogram({
       renderHistogram(marks.current, time.current, count.current, bins, scales);
     }
   }, [bins, scales]);
-
   return (
     <div ref={ref} className="min-h-[160px] flex-1 w-full">
       {dimensions && scales && (

@@ -3,7 +3,7 @@ import { brushX, type BrushBehavior, type D3BrushEvent } from 'd3-brush';
 import { select } from 'd3-selection';
 import { bottom, left, right, top } from './histogramScales';
 import type { HistogramScales } from './histogramScales';
-import { day } from './dates';
+import { dateBrushRange } from './dateBrushRange';
 import type { DateRange } from './types';
 
 export function useTimeBrush(
@@ -27,14 +27,7 @@ export function useTimeBrush(
         if (!event.sourceEvent) return;
         dragging.current = event.type !== 'end';
         const pixels = event.selection as [number, number] | null;
-        onChange(
-          pixels
-            ? [
-                Math.floor(+x.invert(pixels[0]) / day) * day,
-                Math.ceil(+x.invert(pixels[1]) / day) * day,
-              ]
-            : null,
-        );
+        onChange(dateBrushRange(x, pixels));
       });
     behavior.current = brush;
     group.call(brush);

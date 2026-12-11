@@ -5,7 +5,8 @@ import { orientCountries, type Countries } from './mapGeometry';
 import type { Incident } from './types';
 
 const csvPath =
-  'datasets/migrant-deaths/MissingMigrants-Global-2019-10-08T09-47-14-subset.csv';
+  'datasets/migrant-deaths/' +
+  'MissingMigrants-Global-2019-10-08T09-47-14-subset.csv';
 const mapPath = 'datasets/world-country-geometry/countries-110m.geojson';
 
 export function useIncidentDataset() {
