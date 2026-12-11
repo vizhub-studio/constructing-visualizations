@@ -60,6 +60,8 @@ import { SpeciesScatterPlot } from './050-species-scatter-plot/SpeciesScatterPlo
 
 import { AccessibleScatterPlot } from './051-accessible-scatter-plot/AccessibleScatterPlot';
 
+import { MigrantDeathsExplorer } from './052-migrant-deaths-explorer/MigrantDeathsExplorer';
+
 import { MusicStreamgraph } from './053-riaa-music-format-streamgraph/MusicStreamgraph';
 
 export interface Example {
@@ -262,6 +264,7 @@ export const examples: Example[] = [
     name: 'Accessible Scatter Plot',
     component: AccessibleScatterPlot,
   },
+  { id: '52', name: 'Migrant Deaths Explorer', component: MigrantDeathsExplorer },
   { id: '53', name: 'RIAA Music Format Streamgraph', component: MusicStreamgraph },
 ];
 
