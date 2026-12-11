@@ -15,7 +15,10 @@ export function renderLabels(
     .join('text')
     .attr('font-size', 14)
     .attr('font-weight', 600)
-    .attr('fill', 'white')
+    .attr('fill', '#111')
+    .attr('stroke', 'white')
+    .attr('stroke-width', 0.7)
+    .attr('paint-order', 'stroke')
     .attr('pointer-events', 'none')
     .text((d) => d.key)
     .each(function (d) {
@@ -27,8 +30,3 @@ export function renderLabels(
     });
 }
 
-export function highlightLabels(layer: SVGGElement, active: string | null) {
-  select(layer)
-    .selectAll<SVGTextElement, MusicModel['layers'][number]>('text')
-    .attr('opacity', (d) => active === null || active === d.key ? 1 : 0.18);
-}

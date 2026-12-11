@@ -2,12 +2,12 @@ import { stack, stackOffsetWiggle, stackOrderInsideOut } from 'd3-shape';
 import type { Revenue } from './parseRevenue';
 
 const groupColors = new Map([
-  ['Disc', '#27586b'],
-  ['Tape', '#926044'],
-  ['Vinyl', '#914c5c'],
-  ['Other', '#62718a'],
-  ['Download', '#755599'],
-  ['Streaming', '#42755d'],
+  ['Disc', '#25a9e0'],
+  ['Tape', '#ff9f1c'],
+  ['Vinyl', '#f15b83'],
+  ['Other', '#b4a7d6'],
+  ['Download', '#a57aff'],
+  ['Streaming', '#39cf80'],
 ]);
 
 export interface AnnualRevenue {
@@ -36,7 +36,7 @@ export function prepareMusic(rows: Revenue[]) {
     .order(stackOrderInsideOut)
     .offset(stackOffsetWiggle)(years);
   const color = (format: string) => groupColors.get(groups.get(format)!) ??
-    '#62718a';
+    '#b4a7d6';
   return { years, formats, layers, color };
 }
 
