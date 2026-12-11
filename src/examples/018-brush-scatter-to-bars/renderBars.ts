@@ -33,6 +33,7 @@ export function renderBars(
   if (onHoverSpecies) {
     rects
       .attr('tabindex', 0)
+    .classed('focus-visible:outline-2', true)
       .attr('aria-label', (d) => barColorValue(d))
       .on('focus', (_event, d) => onHoverSpecies(barColorValue(d)))
       .on('blur', () => onHoverSpecies(null))

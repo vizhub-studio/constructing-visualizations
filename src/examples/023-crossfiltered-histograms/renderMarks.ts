@@ -1,10 +1,10 @@
 import type { ScaleLinear } from 'd3-scale';
 import type { Selection } from 'd3-selection';
 import type { HistogramBin } from './bins';
-import { binGeometry } from './binGeometry';
+import { binGeometry, type Rects } from './binGeometry';
 import { growEntering, moveUpdating } from './enterAndUpdate';
 import { shrinkExiting, snapToFinal } from './exitAndSnap';
-import { binKey, type MotionTiming } from './transitions';
+import { binKey, transitionName, type MotionTiming } from './transitions';
 
 interface Options {
   x: ScaleLinear<number, number>;
@@ -21,24 +21,30 @@ export function renderMarks(
   { x, y, bins, className, color, timing, immediate }: Options,
 ) {
   const geometry = binGeometry(y);
-  const update = selection
+  selection
     .selectAll<SVGRectElement, HistogramBin>('rect.' + className)
-    .data(bins, binKey);
-  const exit = update.exit<HistogramBin>().attr('class', className + '-exit');
-  const enter = update
-    .enter()
-    .append('rect')
-    .attr('class', className)
-    .attr('y', geometry.baseline)
-    .attr('height', 0);
-  enter
-    .merge(update)
+    .data(bins, binKey)
+    .join(
+      (enter) => {
+        const bars = enter.append('rect').attr('class', className);
+        bars.attr('y', geometry.baseline).attr('height', 0);
+        if (timing) growEntering(bars, geometry, timing);
+        else snapToFinal(bars, geometry);
+        return bars;
+      },
+      (update) => {
+        if (timing) moveUpdating(update, geometry, timing, immediate);
+        else snapToFinal(update, geometry);
+        return update;
+      },
+      (exit) => {
+        const bars = exit.attr('class', className + '-exit');
+        if (timing) shrinkExiting(bars as Rects, geometry, timing);
+        else bars.interrupt(transitionName).remove();
+      },
+    )
     .attr('data-key', binKey)
     .attr('fill', color)
     .attr('x', (bin) => x(bin.x0))
     .attr('width', (bin) => Math.max(0, x(bin.x1) - x(bin.x0) - 1));
-  if (!timing) return snapToFinal({ enter, update, exit }, geometry);
-  growEntering(enter, geometry, timing);
-  moveUpdating(update, geometry, timing, immediate);
-  shrinkExiting(exit, geometry, timing);
 }

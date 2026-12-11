@@ -1,3 +1,4 @@
+import { clearButton } from './clearButton';
 import { HistogramPanel } from './HistogramPanel';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
@@ -25,7 +26,9 @@ export function CrossfilteredHistograms() {
     <main className="w-full h-full flex flex-col p-3 gap-2 overflow-auto">
       <header className="flex justify-between items-center">
         <h1 className="font-semibold">Crossfiltered Histograms</h1>
-        <button onClick={clear}>Clear filters</button>
+        <button className={clearButton} onClick={clear}>
+          Clear filters
+        </button>
       </header>
       <p>
         {filteredData.length} of {data.length} matching records

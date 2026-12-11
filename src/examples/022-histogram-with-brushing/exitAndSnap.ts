@@ -19,13 +19,11 @@ export function shrinkExiting(
 }
 
 export function snapToFinal(
-  { enter, update, exit }: { enter: Rects; update: Rects; exit: Rects },
+  bars: Rects,
   { top, height }: BinGeometry,
 ) {
-  enter
-    .merge(update)
+  bars
     .interrupt(transitionName)
     .attr('y', top)
     .attr('height', height);
-  exit.interrupt(transitionName).remove();
 }
