@@ -882,6 +882,24 @@
     ]
   },
   {
+    "id": "052",
+    "title": "Migrant Deaths Explorer",
+    "directory": "src/examples/052-migrant-deaths-explorer",
+    "component": "MigrantDeathsExplorer",
+    "chapter": 13,
+    "teachingOrder": 40,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V121",
+    "prerequisites": [
+      "V85",
+      "A024"
+    ]
+  },
+  {
     "id": "053",
     "title": "RIAA Music Format Streamgraph",
     "directory": "src/examples/053-riaa-music-format-streamgraph",

@@ -730,6 +730,7 @@
       "title": "Migrant Deaths Explorer",
       "chapter": 13,
       "teachingOrder": 40,
+      "exampleId": "052",
       "prerequisites": [
         "V85",
         "A024"
