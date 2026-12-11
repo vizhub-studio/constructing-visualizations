@@ -1,28 +1,26 @@
 import { select } from 'd3-selection';
-import type { ColorScale } from './ColorScale';
-import { missingColor } from './config';
-import { countyId, type CountyFeature } from './geo';
+import type { CountyFill } from './countyFills';
+import type { Interval } from './types';
 
-const paths = (layer: SVGGElement) =>
-  select(layer).selectAll<SVGPathElement, CountyFeature>('path');
+const isInside = (value: number, [low, high]: Interval) =>
+  value >= low && value <= high;
 
-// The color of every county, computed once per scale/data change. This is the
-// expensive channel, so it is memoized by the caller and only applied here.
-export function colorByCounty(
-  lookup: Map<string, number>,
-  colorScale: ColorScale,
+// Counties without a rate keep their gray; the others fade outside the brush.
+export function fillFor(
+  { value, color, dimmed }: CountyFill,
+  brushed: Interval | null,
 ) {
-  const { color } = colorScale;
-  const fillColors = new Map<string, string>();
-  for (const [geoid, value] of lookup) fillColors.set(geoid, color(value));
-  return fillColors;
+  const outside = brushed && value !== undefined && !isInside(value, brushed);
+  return outside ? dimmed : color;
 }
 
-export function renderFillColors(
+// The fills are in feature order, which is also the order of the paths.
+export function renderFills(
   layer: SVGGElement,
-  fillColors: Map<string, string>,
+  fills: CountyFill[],
+  brushed: Interval | null,
 ) {
-  paths(layer).attr('fill', (feature) => {
-    return fillColors.get(countyId(feature)) ?? missingColor;
-  });
+  select(layer)
+    .selectAll('path')
+    .attr('fill', (_, i) => fillFor(fills[i], brushed));
 }

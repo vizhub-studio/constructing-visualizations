@@ -1,14 +1,14 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { brushX, type BrushBehavior, type D3BrushEvent } from 'd3-brush';
 import { select } from 'd3-selection';
-import { margin } from './histogramScales';
-import type { HistogramScales } from './histogramScales';
+import { brushThrottleMs } from './config';
+import { margin, type HistogramScales } from './histogramScales';
+import { throttle } from './throttle';
 import type { Interval } from './types';
 
 export function useValueBrush(
   layer: RefObject<SVGGElement | null>,
   scales: HistogramScales,
-  brushed: Interval | null,
   onChange: (interval: Interval | null) => void,
 ) {
   const behavior = useRef<BrushBehavior<unknown> | null>(null);
@@ -18,6 +18,7 @@ export function useValueBrush(
     if (!layer.current) return;
     const { x, width, height } = scales;
     const group = select(layer.current);
+    const update = throttle(onChange, brushThrottleMs);
     const brush = brushX<unknown>()
       .extent([
         [margin.left, margin.top],
@@ -27,23 +28,22 @@ export function useValueBrush(
         if (!event.sourceEvent) return;
         dragging.current = event.type !== 'end';
         const pixels = event.selection as [number, number] | null;
-        onChange(pixels && [x.invert(pixels[0]), x.invert(pixels[1])]);
+        const interval: Interval | null =
+          pixels && [x.invert(pixels[0]), x.invert(pixels[1])];
+        if (event.type === 'end') update.flush(interval);
+        else update(interval);
       });
     behavior.current = brush;
     group.call(brush);
     return () => {
+      update.cancel();
       dragging.current = false;
       behavior.current = null;
       group.on('.brush', null);
     };
   }, [layer, scales, onChange]);
 
-  useEffect(() => {
-    if (!layer.current || !behavior.current || dragging.current) return;
-    const { x } = scales;
-    const pixels: [number, number] | null = brushed
-      ? [x(brushed[0]), x(brushed[1])]
-      : null;
-    behavior.current.move(select(layer.current), pixels);
-  }, [layer, scales, brushed]);
+  return { behavior, dragging };
 }
+
+export type BrushState = ReturnType<typeof useValueBrush>;
