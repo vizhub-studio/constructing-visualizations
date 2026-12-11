@@ -37,6 +37,6 @@ export function renderPoints(group: SVGGElement, points: Point[]) {
     .attr('cx', (d) => d.x)
     .attr('cy', (d) => d.y)
     .attr('r', (d) => d.r)
-    .attr('fill', '#a44132')
+    .attr('fill', '#252525')
     .attr('opacity', 0.66);
 }

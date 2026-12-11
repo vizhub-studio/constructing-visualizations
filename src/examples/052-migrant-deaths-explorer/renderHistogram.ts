@@ -21,5 +21,5 @@ export function renderHistogram(
     .attr('y', (d) => y(d.total))
     .attr('width', (d) => Math.max(0, x(d.end) - x(d.start) - 1))
     .attr('height', (d) => y(0) - y(d.total))
-    .attr('fill', '#52718b');
+    .attr('fill', '#555555');
 }

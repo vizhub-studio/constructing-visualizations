@@ -12,8 +12,8 @@ export function renderCounties(
     .join('path')
     .attr('d', path)
     .attr('fill', '#d0d0d0')
-    .attr('stroke', 'white')
-    .attr('stroke-width', 0.25)
+    .attr('stroke', 'black')
+    .attr('stroke-width', 0.2)
     .on('mouseenter', function () {
       select(this).attr('fill', 'black');
     })
