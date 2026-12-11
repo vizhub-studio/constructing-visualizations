@@ -26,7 +26,7 @@ export function TimeHistogram({ bins, selected, onChange }: {
   }, [bins, scales]);
 
   return (
-    <div ref={ref} className="h-[190px] w-full">
+    <div ref={ref} className="min-h-[160px] flex-1 w-full">
       {dimensions && scales && (
         <svg width={dimensions.width} height={dimensions.height}
           role="img" aria-label="Monthly total reported dead and missing">

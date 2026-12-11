@@ -21,7 +21,7 @@ export function MigrantDeathsExplorer() {
   }
   if (!data) return <p role="status" className="p-3">Loading incidents…</p>;
   return (
-    <main className="h-full w-full overflow-y-auto p-3">
+    <main className="flex h-full w-full flex-col overflow-y-auto p-3">
       <IncidentMap {...data} selected={selected} unlocated={unlocated} />
       {bins.length > 0 && (
         <TimeHistogram bins={bins} selected={selected} onChange={setSelected} />

@@ -28,7 +28,7 @@ export function IncidentMap({ countries, incidents, selected, unlocated }: {
   }, [model, selected]);
 
   return (
-    <div ref={ref} className="h-[clamp(220px,48vh,520px)] w-full">
+    <div ref={ref} className="min-h-[220px] flex-[2_1_0%] w-full">
       {model && dimensions && (
         <svg width={dimensions.width} height={dimensions.height}
           role="img" aria-label="Map of reported migrant incidents">
@@ -37,8 +37,8 @@ export function IncidentMap({ countries, incidents, selected, unlocated }: {
             Recorded incidents are not a complete count. {unlocated} records
             lack usable coordinates and are not mapped.
           </desc>
-          <path d={model.sphere} fill="#eaf1f5" />
-          <g fill="#cbd5dc" stroke="white" strokeWidth={0.5}>
+          <path d={model.sphere} fill="#f5f5f5" />
+          <g fill="#d4d4d4" stroke="white" strokeWidth={0.5}>
             {model.land.map((path, i) => <path key={i} d={path} />)}
           </g>
           <g ref={marks} />
