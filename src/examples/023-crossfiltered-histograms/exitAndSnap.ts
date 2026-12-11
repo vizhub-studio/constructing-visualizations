@@ -1,13 +1,20 @@
 import 'd3-transition';
+import type { Selection } from 'd3-selection';
 import { easeLinear } from 'd3-ease';
 import type { BinGeometry, Rects } from './binGeometry';
 import { transitionName, type MotionTiming } from './transitions';
 
-export function shrinkExiting(
-  exit: Rects,
+type ExitRects = Selection<SVGRectElement, unknown, SVGGElement, unknown>;
+
+export function finishExit(
+  exit: ExitRects,
   { baseline }: BinGeometry,
-  motion: MotionTiming,
+  motion: MotionTiming | null,
 ) {
+  if (!motion) {
+    exit.interrupt(transitionName).remove();
+    return;
+  }
   exit
     .interrupt(transitionName)
     .transition(transitionName)

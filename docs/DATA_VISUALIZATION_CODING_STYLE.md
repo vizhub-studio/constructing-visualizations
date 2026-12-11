@@ -217,3 +217,14 @@ local ResizeObserver ownership, document-wide selection and CSS overrides.
 Its static-inline-style report is advisory: data-driven styles and intentional
 pedagogical differences are valid. Browser specs require the existing
 Playwright setup documented in COURSE_CI.md.
+
+## Reading conventions across the course
+
+Pass a selected group to mark renderers and use a keyed join when records
+have stable identities. Set axis typography after calling the axis generator.
+Use pointer enter/leave for hover and focus/blur for keyboard access. Keep
+TypeScript extensions on imports that Node resolves directly in the unit
+suite; bundler-only examples also support extensionless local imports.
+For long-lived brush listeners, read the latest callback through a ref so a
+render during a drag preserves the gesture. Memoize a callback when its
+identity itself is a dependency.

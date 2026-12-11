@@ -1,20 +1,10 @@
-import type { ScaleLinear } from 'd3-scale';
+import type { Options } from './renderOptions';
 import type { Selection } from 'd3-selection';
 import type { HistogramBin } from './bins';
-import { binGeometry, type Rects } from './binGeometry';
+import { binGeometry } from './binGeometry';
 import { growEntering, moveUpdating } from './enterAndUpdate';
-import { shrinkExiting, snapToFinal } from './exitAndSnap';
-import { binKey, transitionName, type MotionTiming } from './transitions';
-
-interface Options {
-  x: ScaleLinear<number, number>;
-  y: ScaleLinear<number, number>;
-  bins: HistogramBin[];
-  className: string;
-  color: string;
-  timing: MotionTiming | null;
-  immediate: boolean;
-}
+import { finishExit, snapToFinal } from './exitAndSnap';
+import { binKey } from './transitions';
 
 export function renderMarks(
   selection: Selection<SVGGElement, unknown, null, undefined>,
@@ -39,8 +29,7 @@ export function renderMarks(
       },
       (exit) => {
         const bars = exit.attr('class', className + '-exit');
-        if (timing) shrinkExiting(bars as Rects, geometry, timing);
-        else bars.interrupt(transitionName).remove();
+        finishExit(bars, geometry, timing);
       },
     )
     .attr('data-key', binKey)
