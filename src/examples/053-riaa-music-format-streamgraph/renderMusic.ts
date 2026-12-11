@@ -43,7 +43,3 @@ export function renderMusic(
   renderLabels(labels, layers, shape);
 }
 
-export function highlightMusic(marks: SVGGElement, active: string | null) {
-  select(marks).selectAll<SVGPathElement, MusicModel['layers'][number]>('path')
-    .attr('opacity', (d) => active === null || active === d.key ? 1 : 0.22);
-}

@@ -1,13 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { highlightMusic, renderMusic } from './renderMusic';
-import { highlightLabels } from './renderLabels';
+import { renderMusic } from './renderMusic';
 import type { MusicModel } from './musicModel';
 import type { Dimensions } from './useDimensions';
 
-export function MusicPlot({ model, dimensions, active }: {
+export function MusicPlot({ model, dimensions }: {
   model: MusicModel;
   dimensions: Dimensions;
-  active: string | null;
 }) {
   const marks = useRef<SVGGElement>(null);
   const labels = useRef<SVGGElement>(null);
@@ -18,10 +16,6 @@ export function MusicPlot({ model, dimensions, active }: {
       renderMusic(marks.current, labels.current, axis.current, model, width, height);
     }
   }, [model, width, height]);
-  useEffect(() => {
-    if (marks.current) highlightMusic(marks.current, active);
-    if (labels.current) highlightLabels(labels.current, active);
-  }, [active, model, width, height]);
 
   return (
     <svg width={width} height={height} role="img"
