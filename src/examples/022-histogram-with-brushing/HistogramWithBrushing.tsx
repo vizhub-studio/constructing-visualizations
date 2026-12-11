@@ -29,7 +29,7 @@ export function HistogramWithBrushing() {
       <p>
         {filteredData.length} of {data.length} matching records
       </p>
-      <div className="flex-1 min-h-[240px]">
+      <div className="flex-1 min-h-[220px]">
         <HistogramPanel
           attribute={attribute}
           data={data}

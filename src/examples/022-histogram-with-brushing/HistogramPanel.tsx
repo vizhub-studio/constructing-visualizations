@@ -13,7 +13,7 @@ interface Props {
 export function HistogramPanel(props: Props) {
   const { attribute, data, filteredData, interval, onChange } = props;
   return (
-    <section className="flex flex-col min-h-[200px]">
+    <section className="flex h-full flex-col min-h-[200px]">
       <button className="text-sm self-end" onClick={() => onChange(null)}>
         Clear {attribute.label}
       </button>

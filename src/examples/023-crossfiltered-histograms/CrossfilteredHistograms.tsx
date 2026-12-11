@@ -9,7 +9,7 @@ import { DataStatus } from './DataStatus';
 const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
-const grid = 'grid grid-cols-1 sm:grid-cols-2 flex-1 min-h-[440px] gap-2';
+const grid = 'grid grid-cols-1 sm:grid-cols-2 flex-1 min-h-[400px] gap-2';
 
 export function CrossfilteredHistograms() {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);

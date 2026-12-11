@@ -9,7 +9,7 @@ const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
 
 const gridClasses = [
-  'grid min-h-full w-full auto-rows-[minmax(310px,1fr)]',
+  'grid min-h-full w-full auto-rows-[minmax(220px,1fr)]',
   'grid-cols-1 gap-4 p-4 sm:grid-cols-2',
 ].join(' ');
 
@@ -34,7 +34,7 @@ export function SmallMultiplesHistograms() {
         {prepared.histograms.map(({ id, title, xAxisLabel, bins }) => (
           <div
             key={id}
-            className="min-h-[310px] min-w-0 rounded border border-gray-200"
+            className="min-h-[220px] min-w-0 rounded border border-gray-200"
           >
             <Histogram
               title={title}
