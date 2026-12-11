@@ -14,7 +14,7 @@ interface Data {
   hierarchy: HierarchyRow[];
 }
 
-export function usePackedRoot(data: Data | null, dimensions: Dimensions | null) {
+export function usePackedRoot(data: Data | null, size: Dimensions | null) {
   const model = useMemo(() => {
     if (!data) return null;
     try {
@@ -27,13 +27,13 @@ export function usePackedRoot(data: Data | null, dimensions: Dimensions | null) 
     }
   }, [data]);
   const root = useMemo(() => {
-    if (!dimensions || !model?.value?.root.value) return null;
-    const { width, height } = dimensions;
+    if (!size || !model?.value?.root.value) return null;
+    const { width, height } = size;
     if (width < 100 || height < 100) return null;
     return pack<PopulationNode>().size([width, height]).padding(5)(
       model.value.root.copy(),
     );
-  }, [model, dimensions]);
+  }, [model, size]);
   const color = useMemo(
     () => regionColor(model?.value?.regionTotals.keys() ?? []),
     [model],

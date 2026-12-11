@@ -14,7 +14,7 @@ interface Data {
   hierarchy: HierarchyRow[];
 }
 
-export function useTreemapRoot(data: Data | null, dimensions: Dimensions | null) {
+export function useTreemapRoot(data: Data | null, size: Dimensions | null) {
   const model = useMemo(() => {
     if (!data) return null;
     try {
@@ -28,15 +28,15 @@ export function useTreemapRoot(data: Data | null, dimensions: Dimensions | null)
   }, [data]);
   const root = useMemo(() => {
     const value = model?.value;
-    if (!dimensions || !value?.root.value) return null;
-    const { width, height } = dimensions;
+    if (!size || !value?.root.value) return null;
+    const { width, height } = size;
     if (width < 100 || height < 100) return null;
     return treemap<TreemapNode>()
       .size([width, height])
       .paddingOuter(3)
       .paddingTop((node) => (node.depth <= 1 ? 20 : 2))
       .paddingInner(2)(value.root.copy());
-  }, [model, dimensions]);
+  }, [model, size]);
   const color = useMemo(
     () => regionColor(model?.value?.regionTotals.keys() ?? []),
     [model],
