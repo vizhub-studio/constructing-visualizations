@@ -19,12 +19,7 @@ export function renderNetwork(
   lines
     .selectAll('title')
     .data((link) => [
-      link.source.id +
-        ' – ' +
-        link.target.id +
-        ': ' +
-        link.scenes +
-        ' shared scenes',
+      `${link.source.id} – ${link.target.id}: ${link.scenes} shared scenes`,
     ])
     .join('title')
     .text((text) => text);
