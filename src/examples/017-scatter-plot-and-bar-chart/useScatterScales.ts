@@ -33,14 +33,21 @@ export function useScatterScales({
     const { width, height } = dimensions;
     if (width <= margin.left + margin.right) return null;
     if (height <= margin.top + margin.bottom) return null;
-    if (!data) return null;
+    if (!data?.length) return null;
+    const valid = data.filter(d => Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)));
+    if (!valid.length) return null;
+    const padded = (accessor: Accessor) => {
+      const [min = 0, max = 0] = extent(valid, accessor);
+      const padding = (max - min) * 0.03 || Math.abs(min) * 0.03 || 1;
+      return [min - padding, max + padding];
+    };
 
     const xScale = scaleLinear()
-      .domain(extent(data, xValue) as [number, number])
+      .domain(padded(xValue))
       .range([margin.left, width - margin.right]);
 
     const yScale = scaleLinear()
-      .domain(extent(data, yValue) as [number, number])
+      .domain(padded(yValue))
       .range([height - margin.bottom, margin.top]);
 
     return { xScale, yScale };

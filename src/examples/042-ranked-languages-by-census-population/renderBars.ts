@@ -15,7 +15,7 @@ export function renderBars(
     .data(rows, language)
     .join('rect')
     .attr('x', x(0))
-    .attr('y', (row) => y(language(row))!)
+    .attr('y', (row) => y(language(row)) ?? 0)
     .attr('height', y.bandwidth())
     .attr('width', (row) => x(population(row)) - x(0))
     .attr('fill', 'black');
@@ -25,7 +25,7 @@ export function renderBars(
     .join('text')
     .attr('class', 'value')
     .attr('x', (row) => x(population(row)) + 6)
-    .attr('y', (row) => y(language(row))! + y.bandwidth() / 2)
+    .attr('y', (row) => (y(language(row)) ?? 0) + y.bandwidth() / 2)
     .attr('dy', '0.35em')
     .attr('font-size', noteFontSize)
     .text((row) => formatCount(population(row)));

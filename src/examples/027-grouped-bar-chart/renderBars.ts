@@ -8,7 +8,7 @@ export function renderBars(layer: SVGGElement, model: Model, scales: Scales) {
     .selectAll<SVGRectElement, Model['bars'][number]>('rect')
     .data(model.bars, (bar) => bar.group + ':' + bar.key)
     .join('rect')
-    .attr('x', (bar) => x(bar.group)! + withinCountry(bar.key)!)
+    .attr('x', (bar) => (x(bar.group) ?? 0) + (withinCountry(bar.key) ?? 0))
     .attr('width', withinCountry.bandwidth())
     .attr('y', (bar) => y(bar.high))
     .attr('height', (bar) => y(bar.low) - y(bar.high))
