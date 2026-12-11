@@ -1,5 +1,5 @@
-import type { Model } from './model';
-import { margin, type makeScales } from './scales';
+import type { Model } from './model.ts';
+import { margin, type makeScales } from './scales.ts';
 
 export function Legend({
   keys,

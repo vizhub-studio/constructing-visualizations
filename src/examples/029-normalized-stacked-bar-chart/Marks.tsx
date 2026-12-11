@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { renderBars } from './renderBars';
-import type { Model } from './model';
-import type { makeScales } from './scales';
+import { renderBars } from './renderBars.ts';
+import type { Model } from './model.ts';
+import type { makeScales } from './scales.ts';
 
 export function Marks({ model, scales }: {
   model: Model;
