@@ -1,13 +1,10 @@
 import 'd3-transition';
-import type { Selection } from 'd3-selection';
 import { easeLinear } from 'd3-ease';
 import type { BinGeometry, Rects } from './binGeometry';
 import { transitionName, type MotionTiming } from './transitions';
 
-type ExitRects = Selection<SVGRectElement, unknown, SVGGElement, unknown>;
-
 export function finishExit(
-  exit: ExitRects,
+  exit: Rects,
   { baseline }: BinGeometry,
   motion: MotionTiming | null,
 ) {
@@ -25,12 +22,6 @@ export function finishExit(
     .remove();
 }
 
-export function snapToFinal(
-  bars: Rects,
-  { top, height }: BinGeometry,
-) {
-  bars
-    .interrupt(transitionName)
-    .attr('y', top)
-    .attr('height', height);
+export function snapToFinal(bars: Rects, { top, height }: BinGeometry) {
+  bars.interrupt(transitionName).attr('y', top).attr('height', height);
 }

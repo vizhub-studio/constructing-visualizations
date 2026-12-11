@@ -34,8 +34,8 @@ export function renderBars(
     .attr('aria-label', (d) => barColorValue(d))
     .on('focus', (_event, d) => onHoverSpecies(barColorValue(d)))
     .on('blur', () => onHoverSpecies(null))
-    .on('mouseenter', (_event, d) => onHoverSpecies(barColorValue(d)))
-    .on('mouseleave', function () {
+    .on('pointerenter', (_event, d) => onHoverSpecies(barColorValue(d)))
+    .on('pointerleave', function () {
       if (!this.matches(':focus')) onHoverSpecies(null);
     });
 
