@@ -1,4 +1,3 @@
-import { memo } from 'react';
 import { classCounts } from './config';
 import { MenuSelect } from './MenuSelect';
 import { paletteOptions } from './palettes';
@@ -15,8 +14,7 @@ interface Props {
   onChange: (choice: ScaleChoice) => void;
 }
 
-// Choice only changes when the menu changes, so skip brushing re-renders.
-export const ScaleMenu = memo(function ScaleMenu({ choice, onChange }: Props) {
+export function ScaleMenu({ choice, onChange }: Props) {
   const update = (change: Partial<ScaleChoice>) =>
     onChange({ ...choice, ...change });
 
@@ -43,4 +41,4 @@ export const ScaleMenu = memo(function ScaleMenu({ choice, onChange }: Props) {
       />
     </div>
   );
-});
+}

@@ -10,7 +10,5 @@ export function renderCounties(
     .selectAll<SVGPathElement, CountyFeature>('path')
     .data(features, countyId)
     .join('path')
-    .attr('d', path)
-    .attr('stroke', 'white')
-    .attr('stroke-width', 0.25);
+    .attr('d', path);
 }

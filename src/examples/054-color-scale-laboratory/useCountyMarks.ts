@@ -1,11 +1,11 @@
 import { useEffect, useMemo, type RefObject } from 'react';
 import type { GeoPath } from 'd3-geo';
 import type { ColorScale } from './ColorScale';
+import { countyFills } from './countyFills';
 import type { Counties } from './geo';
 import { renderCounties } from './renderCounties';
-import { colorByCounty } from './renderFills';
+import { renderFills } from './renderFills';
 import type { Interval } from './types';
-import { useCountyHighlights } from './useCountyHighlights';
 
 interface Options {
   geometry: Counties | null;
@@ -19,14 +19,22 @@ export function useCountyMarks(
   layer: RefObject<SVGGElement | null>,
   { geometry, path, lookup, colorScale, brushed }: Options,
 ) {
-  // Expensive per-county color work happens only when data or scale changes.
-  const fillColors = useMemo(
-    () => (lookup && colorScale ? colorByCounty(lookup, colorScale) : null),
-    [lookup, colorScale],
+  // The costly per-county work reruns only when the data or the scale changes.
+  const fills = useMemo(
+    () =>
+      geometry && lookup && colorScale
+        ? countyFills(geometry.features, lookup, colorScale.color)
+        : null,
+    [geometry, lookup, colorScale],
   );
+
   useEffect(() => {
     if (!geometry || !path || !layer.current) return;
     renderCounties(layer.current, geometry.features, path);
   }, [layer, geometry, path]);
-  useCountyHighlights(layer, { path, lookup, fillColors, brushed });
+
+  useEffect(() => {
+    if (!path || !fills || !layer.current) return;
+    renderFills(layer.current, fills, brushed);
+  }, [layer, path, fills, brushed]);
 }

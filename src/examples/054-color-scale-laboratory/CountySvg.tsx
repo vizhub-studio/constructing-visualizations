@@ -1,4 +1,4 @@
-import { memo, type RefObject } from 'react';
+import type { RefObject } from 'react';
 
 interface Props {
   width: number;
@@ -6,12 +6,7 @@ interface Props {
   layer: RefObject<SVGGElement | null>;
 }
 
-// Stable SVG shell; D3 owns the paths inside the single layer group.
-export const CountySvg = memo(function CountySvg({
-  width,
-  height,
-  layer,
-}: Props) {
+export function CountySvg({ width, height, layer }: Props) {
   return (
     <svg
       width={width}
@@ -26,4 +21,4 @@ export const CountySvg = memo(function CountySvg({
       <g ref={layer} />
     </svg>
   );
-});
+}
