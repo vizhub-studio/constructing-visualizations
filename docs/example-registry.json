@@ -933,5 +933,41 @@
       "A013",
       "A025"
     ]
+  },
+  {
+    "id": "055",
+    "title": "Choropleth Color Design",
+    "directory": "src/examples/055-choropleth-color-design",
+    "component": "ChoroplethColorDesign",
+    "chapter": 12,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V102",
+    "prerequisites": [
+      "V101",
+      "A034"
+    ]
+  },
+  {
+    "id": "056",
+    "title": "Visual Encoding Laboratory",
+    "directory": "src/examples/056-visual-encoding-laboratory",
+    "component": "VisualEncodingLaboratory",
+    "chapter": 12,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V103",
+    "prerequisites": [
+      "A025",
+      "V101"
+    ]
   }
 ]

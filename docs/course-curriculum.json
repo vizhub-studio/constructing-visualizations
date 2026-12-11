@@ -653,6 +653,7 @@
       "title": "Choropleth Color Design",
       "chapter": 12,
       "teachingOrder": 20,
+      "exampleId": "055",
       "prerequisites": [
         "V101",
         "A034"
@@ -663,6 +664,7 @@
       "title": "Visual Encoding Laboratory",
       "chapter": 12,
       "teachingOrder": 30,
+      "exampleId": "056",
       "prerequisites": [
         "A025",
         "V101"
