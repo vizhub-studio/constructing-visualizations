@@ -664,6 +664,7 @@
       "title": "Visual Encoding Laboratory",
       "chapter": 12,
       "teachingOrder": 30,
+      "exampleId": "056",
       "prerequisites": [
         "A025",
         "V101"

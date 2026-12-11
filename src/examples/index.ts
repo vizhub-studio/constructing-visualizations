@@ -68,6 +68,8 @@ import { ColorScaleLaboratory } from './054-color-scale-laboratory/ColorScaleLab
 
 import { ChoroplethColorDesign } from './055-choropleth-color-design/ChoroplethColorDesign';
 
+import { VisualEncodingLaboratory } from './056-visual-encoding-laboratory/VisualEncodingLaboratory';
+
 export interface Example {
   id: string;
   name: string;
@@ -279,6 +281,11 @@ export const examples: Example[] = [
     id: '55',
     name: 'Choropleth Color Design',
     component: ChoroplethColorDesign,
+  },
+  {
+    id: '56',
+    name: 'Visual Encoding Laboratory',
+    component: VisualEncodingLaboratory,
   },
 ];
 
