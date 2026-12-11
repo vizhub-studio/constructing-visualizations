@@ -60,6 +60,8 @@ import { SpeciesScatterPlot } from './050-species-scatter-plot/SpeciesScatterPlo
 
 import { AccessibleScatterPlot } from './051-accessible-scatter-plot/AccessibleScatterPlot';
 
+import { MusicStreamgraph } from './053-riaa-music-format-streamgraph/MusicStreamgraph';
+
 export interface Example {
   id: string;
   name: string;
@@ -260,6 +262,7 @@ export const examples: Example[] = [
     name: 'Accessible Scatter Plot',
     component: AccessibleScatterPlot,
   },
+  { id: '53', name: 'RIAA Music Format Streamgraph', component: MusicStreamgraph },
 ];
 
 export const examplesMap = new Map(examples.map((ex) => [ex.id, ex]));

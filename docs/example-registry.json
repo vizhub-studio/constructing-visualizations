@@ -880,5 +880,22 @@
     "prerequisites": [
       "A012"
     ]
+  },
+  {
+    "id": "053",
+    "title": "RIAA Music Format Streamgraph",
+    "directory": "src/examples/053-riaa-music-format-streamgraph",
+    "component": "MusicStreamgraph",
+    "chapter": 9,
+    "teachingOrder": 50,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A053",
+    "prerequisites": [
+      "A032"
+    ]
   }
 ]
