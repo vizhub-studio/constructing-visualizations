@@ -23,7 +23,8 @@ export function ActivityPanel({ stream }: { stream: boolean }) {
         ) : !model ? (
           <p>Loading activity shares…</p>
         ) : (
-          dimensions && layers && (
+          dimensions &&
+          layers && (
             <ActivityPlot {...plot} {...dimensions} {...{ model, layers }} />
           )
         )}

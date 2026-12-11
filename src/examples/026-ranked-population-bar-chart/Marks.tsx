@@ -4,7 +4,10 @@ import { renderBars } from './renderBars.ts';
 import type { Population } from './parsePopulation.ts';
 import type { makeScales } from './makeScales.ts';
 
-export function Marks({ rows, scales }: {
+export function Marks({
+  rows,
+  scales,
+}: {
   rows: Population[];
   scales: NonNullable<ReturnType<typeof makeScales>>;
 }) {

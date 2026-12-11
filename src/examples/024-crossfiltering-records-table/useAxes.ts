@@ -11,9 +11,7 @@ export function useAxes(plot: Plot | null) {
     select(xAxis.current)
       .call(axisBottom(plot.x).ticks(5))
       .attr('font-size', 12);
-    select(yAxis.current)
-      .call(axisLeft(plot.y).ticks(4))
-      .attr('font-size', 12);
+    select(yAxis.current).call(axisLeft(plot.y).ticks(4)).attr('font-size', 12);
   }, [plot]);
   return { xAxis, yAxis };
 }

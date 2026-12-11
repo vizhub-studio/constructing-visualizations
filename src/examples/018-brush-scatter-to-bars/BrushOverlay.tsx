@@ -30,7 +30,9 @@ export function BrushOverlay({ scales, width, height, range, onBrush }: Props) {
       range: rangeRef.current,
       onBrush,
     });
-    return () => { group.on('.brush', null); };
+    return () => {
+      group.on('.brush', null);
+    };
   }, [scales, width, height, onBrush]);
 
   return <g ref={ref} className="brush-overlay" />;

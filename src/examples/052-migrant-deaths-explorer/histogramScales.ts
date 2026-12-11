@@ -7,7 +7,9 @@ export const bottom = 34;
 export const left = 54;
 
 export function histogramScales(
-  bins: MonthBin[], width: number, height: number,
+  bins: MonthBin[],
+  width: number,
+  height: number,
 ) {
   const first = bins[0];
   const last = bins.at(-1);

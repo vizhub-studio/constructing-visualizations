@@ -22,7 +22,8 @@ export function RatePanel({
         ) : !rows ? (
           <p>Loading rates…</p>
         ) : (
-          dimensions && scales && (
+          dimensions &&
+          scales && (
             <QuantizedRatePlot
               {...dimensions}
               points={rates.points}

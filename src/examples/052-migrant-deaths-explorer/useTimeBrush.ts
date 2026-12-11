@@ -19,15 +19,22 @@ export function useTimeBrush(
     const { x, width, height } = scales;
     const group = select(layer.current);
     const brush = brushX<unknown>()
-      .extent([[left, top], [width - right, height - bottom]])
+      .extent([
+        [left, top],
+        [width - right, height - bottom],
+      ])
       .on('start brush end', (event: D3BrushEvent<unknown>) => {
         if (!event.sourceEvent) return;
         dragging.current = event.type !== 'end';
         const pixels = event.selection as [number, number] | null;
-        onChange(pixels ? [
-          Math.floor(+x.invert(pixels[0]) / day) * day,
-          Math.ceil(+x.invert(pixels[1]) / day) * day,
-        ] : null);
+        onChange(
+          pixels
+            ? [
+                Math.floor(+x.invert(pixels[0]) / day) * day,
+                Math.ceil(+x.invert(pixels[1]) / day) * day,
+              ]
+            : null,
+        );
       });
     behavior.current = brush;
     group.call(brush);

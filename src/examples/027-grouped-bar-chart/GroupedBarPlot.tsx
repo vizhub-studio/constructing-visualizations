@@ -13,9 +13,11 @@ interface Props {
 }
 
 export function GroupedBarPlot({ model, width, height }: Props) {
-  const scales = useMemo(() =>
-    width > left + right && height > top + bottom
-      ? makeScales(model, width, height) : null,
+  const scales = useMemo(
+    () =>
+      width > left + right && height > top + bottom
+        ? makeScales(model, width, height)
+        : null,
     [model, width, height],
   );
   if (!scales) return null;

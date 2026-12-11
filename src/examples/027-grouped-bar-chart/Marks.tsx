@@ -4,7 +4,10 @@ import { renderBars } from './renderBars.ts';
 import type { Model } from './model.ts';
 import type { makeScales } from './scales.ts';
 
-export function Marks({ model, scales }: {
+export function Marks({
+  model,
+  scales,
+}: {
   model: Model;
   scales: NonNullable<ReturnType<typeof makeScales>>;
 }) {

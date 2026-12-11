@@ -5,7 +5,13 @@ import { country } from './rankCountries.ts';
 import type { Population } from './parsePopulation.ts';
 import type { makeScales } from './makeScales.ts';
 
-export function Axes({ scales, left, bottom, height, rows }: {
+export function Axes({
+  scales,
+  left,
+  bottom,
+  height,
+  rows,
+}: {
   scales: NonNullable<ReturnType<typeof makeScales>>;
   left: number;
   bottom: number;
@@ -17,23 +23,28 @@ export function Axes({ scales, left, bottom, height, rows }: {
   useEffect(() => {
     if (!xAxis.current || !yAxis.current) return;
     const format = scales.x.tickFormat(4, '~s');
-    select(xAxis.current).call(
-      axisBottom(scales.x)
-        .ticks(4)
-        .tickFormat((value) =>
-        Number(value) === 0 ? '0' : format(value).replace('G', 'B')),
-    ).attr('font-size', 12);
-    const names = new Map(rows.map(row => [country(row), row.location]));
-    select(yAxis.current).call(
-      axisLeft(scales.y).tickFormat((code) => names.get(code) ?? code),
-    ).attr('font-size', 12);
+    select(xAxis.current)
+      .call(
+        axisBottom(scales.x)
+          .ticks(4)
+          .tickFormat((value) =>
+            Number(value) === 0 ? '0' : format(value).replace('G', 'B'),
+          ),
+      )
+      .attr('font-size', 12);
+    const names = new Map(rows.map((row) => [country(row), row.location]));
+    select(yAxis.current)
+      .call(axisLeft(scales.y).tickFormat((code) => names.get(code) ?? code))
+      .attr('font-size', 12);
   }, [scales, rows]);
   return (
     <>
-      <g ref={xAxis} className="x-axis"
-        transform={`translate(0,${height - bottom})`} />
-      <g ref={yAxis} className="y-axis"
-        transform={`translate(${left},0)`} />
+      <g
+        ref={xAxis}
+        className="x-axis"
+        transform={`translate(0,${height - bottom})`}
+      />
+      <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
     </>
   );
 }

@@ -14,7 +14,8 @@ export function bindCircleInteraction(
     .style('cursor', 'pointer')
     .on('focus', function () {
       this.style.outline = this.matches(':focus-visible')
-        ? '2px solid #2563eb' : 'none';
+        ? '2px solid #2563eb'
+        : 'none';
       this.style.outlineOffset = '3px';
     })
     .on('blur', function () {

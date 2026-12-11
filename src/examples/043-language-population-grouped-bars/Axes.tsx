@@ -5,8 +5,11 @@ import { languageLabel } from './census.ts';
 import { margin } from './config.ts';
 import type { MarksProps } from './Marks.tsx';
 
-export function Axes({ scales, measure, height }: Pick<MarksProps,
-  'scales' | 'measure'> & { height: number }) {
+export function Axes({
+  scales,
+  measure,
+  height,
+}: Pick<MarksProps, 'scales' | 'measure'> & { height: number }) {
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
   useEffect(() => {
@@ -14,23 +17,30 @@ export function Axes({ scales, measure, height }: Pick<MarksProps,
     select(xAxis.current)
       .call(axisBottom(scales.x0).tickFormat(languageLabel))
       .attr('font-size', 12);
-    const axis = axisLeft(scales.y)
-      .ticks(5, measure === 'count' ? '~s' : '.0%');
+    const axis = axisLeft(scales.y).ticks(
+      5,
+      measure === 'count' ? '~s' : '.0%',
+    );
     if (measure === 'count') {
       const format = scales.y.tickFormat(5, '~s');
       axis.tickFormat((value) =>
-        Number(value) === 0 ? '0' : format(value).replace('G', 'B'));
+        Number(value) === 0 ? '0' : format(value).replace('G', 'B'),
+      );
     }
-    select(yAxis.current)
-      .call(axis)
-      .attr('font-size', 12);
+    select(yAxis.current).call(axis).attr('font-size', 12);
   }, [scales, measure]);
   return (
     <>
-      <g ref={xAxis} className="x-axis"
-        transform={`translate(0,${height - margin.bottom})`} />
-      <g ref={yAxis} className="y-axis"
-        transform={`translate(${margin.left},0)`} />
+      <g
+        ref={xAxis}
+        className="x-axis"
+        transform={`translate(0,${height - margin.bottom})`}
+      />
+      <g
+        ref={yAxis}
+        className="y-axis"
+        transform={`translate(${margin.left},0)`}
+      />
     </>
   );
 }

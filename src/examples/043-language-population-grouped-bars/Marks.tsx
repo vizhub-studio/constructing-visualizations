@@ -17,8 +17,13 @@ export function Marks({ cells, scales, measure, color }: MarksProps) {
   useEffect(() => {
     if (!ref.current) return;
     renderBars(
-      select(ref.current), cells, measure,
-      scales.x0, scales.x1, scales.y, color,
+      select(ref.current),
+      cells,
+      measure,
+      scales.x0,
+      scales.x1,
+      scales.y,
+      color,
     );
   }, [cells, scales, measure, color]);
   return <g ref={ref} className="marks" />;

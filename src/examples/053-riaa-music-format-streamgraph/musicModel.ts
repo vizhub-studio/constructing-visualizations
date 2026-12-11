@@ -35,8 +35,8 @@ export function prepareMusic(rows: Revenue[]) {
     .value((row, key) => row.values.get(key)!)
     .order(stackOrderInsideOut)
     .offset(stackOffsetWiggle)(years);
-  const color = (format: string) => groupColors.get(groups.get(format)!) ??
-    '#b4a7d6';
+  const color = (format: string) =>
+    groupColors.get(groups.get(format)!) ?? '#b4a7d6';
   return { years, formats, layers, color };
 }
 

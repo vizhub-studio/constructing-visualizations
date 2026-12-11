@@ -270,8 +270,16 @@ export const examples: Example[] = [
     name: 'Accessible Scatter Plot',
     component: AccessibleScatterPlot,
   },
-  { id: '52', name: 'Migrant Deaths Explorer', component: MigrantDeathsExplorer },
-  { id: '53', name: 'RIAA Music Format Streamgraph', component: MusicStreamgraph },
+  {
+    id: '52',
+    name: 'Migrant Deaths Explorer',
+    component: MigrantDeathsExplorer,
+  },
+  {
+    id: '53',
+    name: 'RIAA Music Format Streamgraph',
+    component: MusicStreamgraph,
+  },
   {
     id: '54',
     name: 'Color-Scale Laboratory',

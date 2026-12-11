@@ -6,12 +6,8 @@ export function renderMarks(
   selection: Selection<SVGGElement, unknown, null, undefined>,
   { width, height }: { width: number; height: number },
 ) {
-  const xScale = scaleLinear()
-    .domain([0, ORIGINAL_WIDTH])
-    .range([0, width]);
-  const yScale = scaleLinear()
-    .domain([0, ORIGINAL_HEIGHT])
-    .range([0, height]);
+  const xScale = scaleLinear().domain([0, ORIGINAL_WIDTH]).range([0, width]);
+  const yScale = scaleLinear().domain([0, ORIGINAL_HEIGHT]).range([0, height]);
 
   selection
     .selectAll('circle')

@@ -16,10 +16,7 @@ const gridClasses = [
 export function SmallMultiplesHistograms() {
   const { data, error } = useDataset(dataURL, parsePenguinRow);
 
-  const prepared = useMemo(
-    () => data && prepareHistograms(data),
-    [data],
-  );
+  const prepared = useMemo(() => data && prepareHistograms(data), [data]);
   if (error || !data?.length || prepared === null) {
     return (
       <div className="relative flex h-full w-full items-center justify-center">

@@ -3,8 +3,10 @@ import type { DateRange, Incident, MonthBin } from './types';
 export const day = 86_400_000;
 
 export function matchesDate(date: number | null, selected: DateRange | null) {
-  return selected === null || (date !== null &&
-    date >= selected[0] && date < selected[1]);
+  return (
+    selected === null ||
+    (date !== null && date >= selected[0] && date < selected[1])
+  );
 }
 
 const monthStart = (date: number, offset = 0) => {

@@ -24,9 +24,10 @@ export function renderLabels(
     .each(function (d) {
       const placement = place.call(this, d);
       select(this)
-        .attr('visibility', placement.failed || placement.scale < 0.8
-          ? 'hidden' : null)
+        .attr(
+          'visibility',
+          placement.failed || placement.scale < 0.8 ? 'hidden' : null,
+        )
         .attr('transform', placement.toString());
     });
 }
-

@@ -11,7 +11,10 @@ export function projectMap(
   height: number,
 ) {
   const projection = geoNaturalEarth1().fitExtent(
-    [[8, 8], [width - 8, height - 8]],
+    [
+      [8, 8],
+      [width - 8, height - 8],
+    ],
     { type: 'Sphere' },
   );
   const path = geoPath(projection);
@@ -22,8 +25,17 @@ export function projectMap(
     land: countries.features.map((feature) => path(feature) ?? ''),
     points: incidents.flatMap((incident, id) => {
       const point = incident.coordinates && projection(incident.coordinates);
-      return point ? [{ id, x: point[0], y: point[1],
-        r: radius(incident.total ?? 0), date: incident.date }] : [];
+      return point
+        ? [
+            {
+              id,
+              x: point[0],
+              y: point[1],
+              r: radius(incident.total ?? 0),
+              date: incident.date,
+            },
+          ]
+        : [];
     }),
   };
 }
@@ -31,7 +43,8 @@ export function projectMap(
 type Point = ReturnType<typeof projectMap>['points'][number];
 
 export function renderPoints(group: SVGGElement, points: Point[]) {
-  select(group).selectAll<SVGCircleElement, Point>('circle')
+  select(group)
+    .selectAll<SVGCircleElement, Point>('circle')
     .data(points, (d) => d.id)
     .join('circle')
     .attr('cx', (d) => d.x)

@@ -1,6 +1,12 @@
 import {
-  title, titleFontSize, axisLabelFontSize, xAxisLabelOffset,
-  top, bottom, right, left,
+  title,
+  titleFontSize,
+  axisLabelFontSize,
+  xAxisLabelOffset,
+  top,
+  bottom,
+  right,
+  left,
 } from './config.ts';
 
 export function Labels({ width, height }: { width: number; height: number }) {
@@ -26,9 +32,7 @@ export function Labels({ width, height }: { width: number; height: number }) {
       </text>
       <text
         className="y-axis-label"
-        transform={
-            `translate(18,${(top + height - bottom) / 2}) rotate(-90)`
-          }
+        transform={`translate(18,${(top + height - bottom) / 2}) rotate(-90)`}
         textAnchor="middle"
         fontSize={axisLabelFontSize}
       >
