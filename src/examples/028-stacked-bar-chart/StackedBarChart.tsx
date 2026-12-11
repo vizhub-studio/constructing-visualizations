@@ -1,10 +1,10 @@
-import { DataStatus } from './DataStatus';
+import { DataStatus } from './DataStatus.tsx';
 import { useMemo } from 'react';
-import { useDimensions } from './useDimensions';
-import { useReligionDataset } from './useReligionDataset';
-import { religionPopulations } from './model';
-import { makeScales, margin } from './scales';
-import { StackedBarPlot } from './StackedBarPlot';
+import { useDimensions } from './useDimensions.ts';
+import { useReligionDataset } from './useReligionDataset.ts';
+import { religionPopulations } from './model.ts';
+import { makeScales, margin } from './scales.ts';
+import { StackedBarPlot } from './StackedBarPlot.tsx';
 
 const description =
   'Stacked bar chart of estimated religious populations in 2020';

@@ -1,9 +1,9 @@
-import { Marks } from './Marks';
-import { Axes } from './Axes';
-import type { Model } from './model';
-import { margin, type makeScales } from './scales';
-import { Labels } from './Labels';
-import { Legend } from './Legend';
+import { Marks } from './Marks.tsx';
+import { Axes } from './Axes.tsx';
+import type { Model } from './model.ts';
+import { margin, type makeScales } from './scales.ts';
+import { Labels } from './Labels.tsx';
+import { Legend } from './Legend.tsx';
 
 export function StackedBarPlot({
   model,

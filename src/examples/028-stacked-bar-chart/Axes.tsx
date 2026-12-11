@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
 import { select } from 'd3-selection';
-import type { makeScales } from './scales';
+import type { makeScales } from './scales.ts';
 
 export function Axes({ scales, left, bottom, height }: {
   scales: NonNullable<ReturnType<typeof makeScales>>;
