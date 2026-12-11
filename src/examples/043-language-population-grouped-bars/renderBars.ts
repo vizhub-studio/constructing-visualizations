@@ -1,9 +1,9 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleBand, ScaleLinear } from 'd3-scale';
-import { measureValue } from './groupedBars';
-import type { GroupedCell } from './GroupedCell';
-import type { Measure } from './groupings';
-import { cellKey } from './config';
+import { measureValue } from './groupedBars.ts';
+import type { GroupedCell } from './GroupedCell.ts';
+import type { Measure } from './groupings.ts';
+import { cellKey } from './config.ts';
 
 export function renderBars(
   selection: Selection<SVGGElement, unknown, null, undefined>,

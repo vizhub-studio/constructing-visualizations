@@ -1,8 +1,8 @@
 import { census, type CensusSelection } from './census.ts';
 import { groupedCells } from './groupedCells.ts';
-import type { GroupedCell } from './GroupedCell';
-import type { Grouping, Measure } from './groupings';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
+import type { GroupedCell } from './GroupedCell.ts';
+import type { Grouping, Measure } from './groupings.ts';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
 import { rankLanguages } from './rankLanguages.ts';
 
 export interface GroupedBars {

@@ -1,8 +1,8 @@
 import { totalLanguage } from './census.ts';
-import type { Grouping } from './groupings';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
+import type { Grouping } from './groupings.ts';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
 
-import type { GroupedCell } from './GroupedCell';
+import type { GroupedCell } from './GroupedCell.ts';
 
 export function groupedCells(
   censusRows: LanguageCensusRow[],
