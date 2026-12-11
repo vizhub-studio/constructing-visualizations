@@ -1,34 +1,28 @@
 import { select } from 'd3-selection';
-import { dimmedOpacity, missingColor } from './config';
+import type { ColorScale } from './ColorScale';
+import { missingColor } from './config';
 import { countyId, type CountyFeature } from './geo';
-import type { Interval } from './types';
 
-export interface RenderFillsOptions {
-  lookup: Map<string, number>;
-  color: (value: number) => string;
-  brushed: Interval | null;
+const paths = (layer: SVGGElement) =>
+  select(layer).selectAll<SVGPathElement, CountyFeature>('path');
+
+// The color of every county, computed once per scale/data change. This is the
+// expensive channel, so it is memoized by the caller and only applied here.
+export function colorByCounty(
+  lookup: Map<string, number>,
+  colorScale: ColorScale,
+) {
+  const { color } = colorScale;
+  const fillColors = new Map<string, string>();
+  for (const [geoid, value] of lookup) fillColors.set(geoid, color(value));
+  return fillColors;
 }
 
-const isBrushed = (value: number, brushed: Interval | null) =>
-  brushed === null || (value >= brushed[0] && value <= brushed[1]);
-
-// Counties outside the brushed interval fade; counties without data stay gray.
-export function renderFills(
+export function renderFillColors(
   layer: SVGGElement,
-  { lookup, color, brushed }: RenderFillsOptions,
+  fillColors: Map<string, string>,
 ) {
-  const rate = (feature: CountyFeature) => lookup.get(countyId(feature));
-
-  select(layer)
-    .selectAll<SVGPathElement, CountyFeature>('path')
-    .attr('fill', (feature) => {
-      const value = rate(feature);
-      return value === undefined ? missingColor : color(value);
-    })
-    .attr('fill-opacity', (feature) => {
-      const value = rate(feature);
-      return value === undefined || isBrushed(value, brushed)
-        ? 1
-        : dimmedOpacity;
-    });
+  paths(layer).attr('fill', (feature) => {
+    return fillColors.get(countyId(feature)) ?? missingColor;
+  });
 }

@@ -17,7 +17,7 @@ export const rampSteps = 60;
 export const binCount = 40;
 
 export const missingColor = '#ccc';
-export const dimmedOpacity = 0.15;
+export const nonHighlightedColor = '#707070';
 export const barGap = 1;
 export const seamOverlap = 0.5;
 export const maskId = 'rate-histogram-mask';
