@@ -5,10 +5,11 @@ import { matchesDate } from './dates';
 import type { Countries } from './mapGeometry';
 import type { DateRange, Incident } from './types';
 
-export function IncidentMap({ countries, incidents, selected }: {
+export function IncidentMap({ countries, incidents, selected, unlocated }: {
   countries: Countries;
   incidents: Incident[];
   selected: DateRange | null;
+  unlocated: number;
 }) {
   const { ref, dimensions } = useDimensions();
   const marks = useRef<SVGGElement>(null);
@@ -31,6 +32,11 @@ export function IncidentMap({ countries, incidents, selected }: {
       {model && dimensions && (
         <svg width={dimensions.width} height={dimensions.height}
           role="img" aria-label="Map of reported migrant incidents">
+          <desc>
+            IOM Missing Migrants Project, archived October 2019 subset.
+            Recorded incidents are not a complete count. {unlocated} records
+            lack usable coordinates and are not mapped.
+          </desc>
           <path d={model.sphere} fill="#eaf1f5" />
           <g fill="#cbd5dc" stroke="white" strokeWidth={0.5}>
             {model.land.map((path, i) => <path key={i} d={path} />)}
