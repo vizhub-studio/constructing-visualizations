@@ -18,7 +18,7 @@ test('every penguin example copies the loader, parser and status of 006', () => 
   const penguinExamples = examples.filter((example) =>
     existsSync(dir + example + '/useDataset.ts'),
   );
-  assert.equal(penguinExamples.length, 19);
+  assert.equal(penguinExamples.length, 20);
   for (const file of loaderFiles) {
     const reference = read('006-loading-and-summarizing-data/' + file);
     for (const example of penguinExamples) {
