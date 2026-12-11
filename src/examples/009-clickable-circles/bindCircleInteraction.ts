@@ -13,7 +13,8 @@ export function bindCircleInteraction(
     .attr('aria-pressed', (d) => String(d.id === selectedCircleId))
     .style('cursor', 'pointer')
     .on('focus', function () {
-      this.style.outline = '2px solid #2563eb';
+      this.style.outline = this.matches(':focus-visible')
+        ? '2px solid #2563eb' : 'none';
       this.style.outlineOffset = '3px';
     })
     .on('blur', function () {

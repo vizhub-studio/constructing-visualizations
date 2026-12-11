@@ -12,10 +12,10 @@ export function useScales(dimensions: Dimensions | null): Scales | null {
   return useMemo(() => {
     if (!dimensions) return null;
     const { width, height } = dimensions;
-    if (!width || !height) return null;
+    if (width <= 68 || height <= 68) return null;
     return {
-      xScale: scaleLinear().domain([0, ORIGINAL_WIDTH]).range([0, width]),
-      yScale: scaleLinear().domain([0, ORIGINAL_HEIGHT]).range([0, height]),
+      xScale: scaleLinear().domain([0, ORIGINAL_WIDTH]).range([34, width - 34]),
+      yScale: scaleLinear().domain([0, ORIGINAL_HEIGHT]).range([34, height - 34]),
     };
   }, [dimensions]);
 }
