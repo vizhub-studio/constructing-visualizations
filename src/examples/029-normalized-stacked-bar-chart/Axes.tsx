@@ -14,7 +14,9 @@ export function Axes({ scales, left, bottom, height }: {
   useEffect(() => {
     if (!xAxis.current || !yAxis.current) return;
     select(xAxis.current).call(axisBottom(scales.x)).attr('font-size', 12);
-    select(yAxis.current).call(axisLeft(scales.y).ticks(5, '.0%')).attr('font-size', 12);
+    select(yAxis.current)
+      .call(axisLeft(scales.y).ticks(5, '.0%'))
+      .attr('font-size', 12);
   }, [scales]);
   return (
     <g className="axes">
