@@ -14,7 +14,7 @@ export interface RenderCirclesOptions {
   hoveredCircleId: number | null;
 }
 
-const RADIUS = 4;
+const RADIUS = 34;
 const FADED_OPACITY = 0.2;
 
 export function renderCircles(

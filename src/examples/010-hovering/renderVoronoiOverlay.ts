@@ -25,6 +25,7 @@ export function renderVoronoiOverlay(
   );
   const voronoi = delaunay.voronoi([0, 0, width, height]);
 
+  group.on('pointerleave', () => setHoveredCircleId(null));
   group
     .selectAll<SVGPathElement, CircleDataPoint>('path')
     .data(data)
@@ -34,10 +35,7 @@ export function renderVoronoiOverlay(
     .attr('stroke', showVoronoi ? 'black' : 'none')
     .attr('stroke-width', 1)
     .attr('pointer-events', 'all')
-    .on('mouseover', (_event, d) => {
+    .on('pointerenter', (_event, d) => {
       setHoveredCircleId(d.id);
-    })
-    .on('mouseout', () => {
-      setHoveredCircleId(null);
     });
 }
