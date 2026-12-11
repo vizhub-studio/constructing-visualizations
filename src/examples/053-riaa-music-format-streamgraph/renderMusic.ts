@@ -42,4 +42,3 @@ export function renderMusic(
     });
   renderLabels(labels, layers, shape);
 }
-

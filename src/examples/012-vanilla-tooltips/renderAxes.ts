@@ -13,10 +13,12 @@ export function renderAxes(
 ) {
   const { xScale, yScale } = options;
 
-  axes.select<SVGGElement>('g.x-axis')
+  axes
+    .select<SVGGElement>('g.x-axis')
     .call(axisBottom(xScale))
     .attr('font-size', 12);
-  axes.select<SVGGElement>('g.y-axis')
+  axes
+    .select<SVGGElement>('g.y-axis')
     .call(axisLeft(yScale))
     .attr('font-size', 12);
 }

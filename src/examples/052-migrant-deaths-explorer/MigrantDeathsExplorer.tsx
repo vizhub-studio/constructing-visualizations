@@ -12,26 +12,29 @@ export function MigrantDeathsExplorer() {
     () => (data ? monthlyTotals(data.incidents) : []),
     [data],
   );
-  const unlocated = useMemo(() =>
-    data?.incidents.filter((row) => !row.coordinates).length ?? 0, [data]);
+  const unlocated = useMemo(
+    () => data?.incidents.filter((row) => !row.coordinates).length ?? 0,
+    [data],
+  );
   if (error) {
     return (
       <p role="alert" className="p-3">
-        Could not load the historical snapshot. Run the dataset downloader
-        from the course repository and reload.
+        Could not load the historical snapshot. Run the dataset downloader from
+        the course repository and reload.
       </p>
     );
   }
-  if (!data) return <p role="status" className="p-3">Loading incidents…</p>;
+  if (!data)
+    return (
+      <p role="status" className="p-3">
+        Loading incidents…
+      </p>
+    );
   return (
     <main className="flex h-full w-full flex-col overflow-y-auto p-3">
       <IncidentMap {...data} selected={selected} unlocated={unlocated} />
       {bins.length > 0 && (
-        <TimeHistogram
-          bins={bins}
-          selected={selected}
-          onChange={setSelected}
-        />
+        <TimeHistogram bins={bins} selected={selected} onChange={setSelected} />
       )}
     </main>
   );

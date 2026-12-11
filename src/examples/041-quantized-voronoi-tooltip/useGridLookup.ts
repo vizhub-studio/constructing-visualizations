@@ -10,19 +10,16 @@ export function useGridLookup(
   cellSize: number,
 ) {
   const [cursor, setCursor] = useState<[number, number] | null>(null);
-  const lookup = useMemo(
-    () => {
-      if (!dimensions) return null;
-      const { width, height } = dimensions;
-      return makeLookup(
-        points,
-        width - left - right,
-        height - top - bottom,
-        cellSize,
-      );
-    },
-    [points, dimensions, cellSize],
-  );
+  const lookup = useMemo(() => {
+    if (!dimensions) return null;
+    const { width, height } = dimensions;
+    return makeLookup(
+      points,
+      width - left - right,
+      height - top - bottom,
+      cellSize,
+    );
+  }, [points, dimensions, cellSize]);
   return {
     sample: cursor && lookup ? lookup(...cursor) : null,
     onPointerMove: (event: PointerEvent<SVGRectElement>) =>

@@ -1,5 +1,8 @@
 import type {
-  FeatureCollection, MultiPolygon, Polygon, Position,
+  FeatureCollection,
+  MultiPolygon,
+  Polygon,
+  Position,
 } from 'geojson';
 
 export type Countries = FeatureCollection<Polygon | MultiPolygon>;

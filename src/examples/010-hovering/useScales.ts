@@ -15,9 +15,11 @@ export function useScales(dimensions: Dimensions | null): Scales | null {
     if (width <= 68 || height <= 68) return null;
     return {
       xScale: scaleLinear()
-        .domain([0, ORIGINAL_WIDTH]).range([34, width - 34]),
+        .domain([0, ORIGINAL_WIDTH])
+        .range([34, width - 34]),
       yScale: scaleLinear()
-        .domain([0, ORIGINAL_HEIGHT]).range([34, height - 34]),
+        .domain([0, ORIGINAL_HEIGHT])
+        .range([34, height - 34]),
     };
   }, [dimensions]);
 }

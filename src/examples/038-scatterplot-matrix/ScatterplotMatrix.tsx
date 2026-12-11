@@ -3,8 +3,12 @@ import { scaleLinear } from 'd3-scale';
 import type { Window } from './selection';
 import { useDimensions } from './useDimensions';
 import { useCountyIndicatorsDataset } from './useCountyIndicatorsDataset';
-import { fieldDomain, fields, joinCounties, matrixCells }
-  from './countyIndicators';
+import {
+  fieldDomain,
+  fields,
+  joinCounties,
+  matrixCells,
+} from './countyIndicators';
 import { gap, titleBand, formatCount } from './config';
 import { renderCells } from './renderCells';
 
@@ -30,7 +34,10 @@ export function ScatterplotMatrix() {
     if (!model || size === null || size <= 2 * gap) return null;
     return model.domains.map((domain) =>
       domain
-        ? scaleLinear().domain(domain).nice().range([gap, size - gap])
+        ? scaleLinear()
+            .domain(domain)
+            .nice()
+            .range([gap, size - gap])
         : null,
     );
   }, [model, size]);
@@ -38,7 +45,8 @@ export function ScatterplotMatrix() {
     dimensions && size !== null
       ? [
           (dimensions.width - size * fields.length) / 2,
-          titleBand + (dimensions.height - titleBand - size * fields.length) / 2,
+          titleBand +
+            (dimensions.height - titleBand - size * fields.length) / 2,
         ]
       : null;
   useEffect(() => {

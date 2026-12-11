@@ -3,7 +3,6 @@ import type { ScaleLinear } from 'd3-scale';
 import type { CircleDataPoint } from './CircleDataPoint';
 import { bindCircleInteraction } from './bindCircleInteraction';
 
-
 export interface RenderCirclesOptions {
   data: CircleDataPoint[];
   xScale: ScaleLinear<number, number>;

@@ -4,7 +4,10 @@ import { renderBars } from './renderBars.ts';
 import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
 import type { makeScales } from './makeScales.ts';
 
-export function Marks({ rows, scales }: {
+export function Marks({
+  rows,
+  scales,
+}: {
   rows: LanguageCensusRow[];
   scales: NonNullable<ReturnType<typeof makeScales>>;
 }) {

@@ -10,11 +10,14 @@ export function renderHistogram(
   bins: MonthBin[],
   { x, y, width, height }: HistogramScales,
 ) {
-  select(timeAxis).attr('transform', `translate(0,${height - bottom})`)
+  select(timeAxis)
+    .attr('transform', `translate(0,${height - bottom})`)
     .call(axisBottom(x).ticks(Math.max(2, Math.floor(width / 100))));
-  select(countAxis).attr('transform', `translate(${left},0)`)
+  select(countAxis)
+    .attr('transform', `translate(${left},0)`)
     .call(axisLeft(y).ticks(4, 'd'));
-  select(marks).selectAll<SVGRectElement, MonthBin>('rect')
+  select(marks)
+    .selectAll<SVGRectElement, MonthBin>('rect')
     .data(bins, (d) => d.start)
     .join('rect')
     .attr('x', (d) => x(d.start))

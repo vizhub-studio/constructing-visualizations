@@ -34,12 +34,8 @@ export function useScales({
     if (!domains) return null;
 
     return {
-      xScale: scaleLinear()
-        .domain(domains.xDomain)
-        .range([0, width]),
-      yScale: scaleLinear()
-        .domain(domains.yDomain)
-        .range([height, 0]),
+      xScale: scaleLinear().domain(domains.xDomain).range([0, width]),
+      yScale: scaleLinear().domain(domains.yDomain).range([height, 0]),
     };
   }, [data, dimensions, xValue, yValue]);
 }

@@ -13,7 +13,8 @@ export function useRevenueDataset() {
     csv(path, { signal: abort.signal })
       .then((rows) => {
         if (
-          !rows.length || columns.some((key) => !rows.columns.includes(key))
+          !rows.length ||
+          columns.some((key) => !rows.columns.includes(key))
         ) {
           throw new Error('Missing RIAA data or columns');
         }

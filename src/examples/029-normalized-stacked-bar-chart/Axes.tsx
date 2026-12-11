@@ -3,7 +3,12 @@ import { axisBottom, axisLeft } from 'd3-axis';
 import { select } from 'd3-selection';
 import type { makeScales } from './scales.ts';
 
-export function Axes({ scales, left, bottom, height }: {
+export function Axes({
+  scales,
+  left,
+  bottom,
+  height,
+}: {
   scales: NonNullable<ReturnType<typeof makeScales>>;
   left: number;
   bottom: number;
@@ -20,10 +25,12 @@ export function Axes({ scales, left, bottom, height }: {
   }, [scales]);
   return (
     <g className="axes">
-      <g ref={xAxis} className="x-axis"
-        transform={`translate(0,${height - bottom})`} />
-      <g ref={yAxis} className="y-axis"
-        transform={`translate(${left},0)`} />
+      <g
+        ref={xAxis}
+        className="x-axis"
+        transform={`translate(0,${height - bottom})`}
+      />
+      <g ref={yAxis} className="y-axis" transform={`translate(${left},0)`} />
     </g>
   );
 }

@@ -10,6 +10,4 @@ export type {
   PopulationNode as TreemapNode,
   PopulationModel as TreemapModel,
 } from './populationTypes.ts';
-export {
-  buildPopulationHierarchy as buildTreemapModel,
-} from './buildPopulationHierarchy.ts';
+export { buildPopulationHierarchy as buildTreemapModel } from './buildPopulationHierarchy.ts';

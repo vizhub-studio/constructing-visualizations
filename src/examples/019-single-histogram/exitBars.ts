@@ -8,17 +8,15 @@ export function exitBars(
   exit: Selection<SVGRectElement, HistogramBin, SVGGElement, unknown>,
   baseline: number,
 ) {
-  return (
-    exit
-      .classed('exiting', true)
-      .raise()
-      .on('mouseenter', null)
-      .on('mouseleave', null)
-      .transition('bars')
-      .ease(easeLinear)
-      .duration(transitionDuration)
-      .attr('y', baseline)
-      .attr('height', 0)
-      .remove()
-  );
+  return exit
+    .classed('exiting', true)
+    .raise()
+    .on('mouseenter', null)
+    .on('mouseleave', null)
+    .transition('bars')
+    .ease(easeLinear)
+    .duration(transitionDuration)
+    .attr('y', baseline)
+    .attr('height', 0)
+    .remove();
 }

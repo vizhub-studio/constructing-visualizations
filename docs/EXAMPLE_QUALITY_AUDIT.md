@@ -13,14 +13,14 @@ December 10, 2026 — PR #175. Base: 837561f4a03cab142f66b9a6e4cc136f94804001.
   ownership/cleanup risks and reports static style candidates. Existing lint,
   manifest, import isolation, unit, and readability gates stay enabled.
 
-| Workstream | Changes and evidence |
-| --- | --- |
-| CQ01 | 034 measurement deadlock; 020 narrow histogram geometry; invalid layers in 005/007/009, 022–024, 027–029, 037/038/045. |
-| CQ02 | Extract brush installation and synchronization; interrupt stale marks; cancel matrix scheduler/listeners; discard stale throttle work. |
-| CQ03 | Dedicated groups in 005/007/009, React text in 006; remove accidental nested SVG in 027. |
-| CQ04 | 039 static SVG styles; 012/015 static tooltip layout moved to utilities, preserving dynamic coordinates. |
-| CQ05 | Smaller 020, 022–024, 038, 041–043; preserve source rows/columns in 027–029. Baseline shrinks as measured. |
-| CQ06 | Fix scale test loader; preserve histogram parity and colors; full-directory structural test; registry-wide browser specs and specific responsive regressions. |
+| Workstream | Changes and evidence                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CQ01       | 034 measurement deadlock; 020 narrow histogram geometry; invalid layers in 005/007/009, 022–024, 027–029, 037/038/045.                                        |
+| CQ02       | Extract brush installation and synchronization; interrupt stale marks; cancel matrix scheduler/listeners; discard stale throttle work.                        |
+| CQ03       | Dedicated groups in 005/007/009, React text in 006; remove accidental nested SVG in 027.                                                                      |
+| CQ04       | 039 static SVG styles; 012/015 static tooltip layout moved to utilities, preserving dynamic coordinates.                                                      |
+| CQ05       | Smaller 020, 022–024, 038, 041–043; preserve source rows/columns in 027–029. Baseline shrinks as measured.                                                    |
+| CQ06       | Fix scale test loader; preserve histogram parity and colors; full-directory structural test; registry-wide browser specs and specific responsive regressions. |
 
 ## Validation and limits
 
