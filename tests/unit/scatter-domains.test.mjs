@@ -34,8 +34,8 @@ for (const example of examples) {
     assert.deepEqual(getDomains([
       { x: 4, y: 9 }, { x: 2, y: 12 },
       { x: Infinity, y: -99 }, { x: -100, y: NaN },
-    ], x, y), { xDomain: [2, 4], yDomain: [9, 12] });
+    ], x, y), { xDomain: [2 - .06, 4 + .06], yDomain: [9 - .09, 12 + .09] });
     assert.deepEqual(getDomains([{ x: 4, y: 9 }], x, y),
-      { xDomain: [4, 4], yDomain: [9, 9] });
+      { xDomain: [4 - .12, 4 + .12], yDomain: [9 - .27, 9 + .27] });
   });
 }

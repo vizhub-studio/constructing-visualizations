@@ -25,7 +25,15 @@ export function selectRankedLanguages(
     .sort();
   const total =
     filteredData.find((row) => row.language === totalLanguage) ?? null;
-  const parts = filteredData.filter((row) => row.language !== totalLanguage);
+  // Match groupedCells: retain the first record for a repeated key.
+  const firstByLanguage = new Map<string, LanguageCensusRow>();
+  for (const row of filteredData) {
+    if (!firstByLanguage.has(row.language))
+      firstByLanguage.set(row.language, row);
+  }
+  const parts = [...firstByLanguage.values()].filter(
+    (row) => row.language !== totalLanguage,
+  );
   const missing = parts
     .filter((row) => !Number.isFinite(population(row)))
     .map(language)

@@ -29,8 +29,14 @@ export function renderBars(
         .attr('width', xScale.bandwidth())
         .attr('fill', (d) => colorScale(barColorValue(d))),
     )
+    .attr('tabindex', 0)
+    .attr('aria-label', (d) => barColorValue(d))
+    .on('focus', (_event, d) => onHoverSpecies(barColorValue(d)))
+    .on('blur', () => onHoverSpecies(null))
     .on('mouseenter', (_event, d) => onHoverSpecies(barColorValue(d)))
-    .on('mouseleave', () => onHoverSpecies(null));
+    .on('mouseleave', function () {
+      if (!this.matches(':focus')) onHoverSpecies(null);
+    });
 
   growBars(rects, options);
   rects

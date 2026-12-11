@@ -12,7 +12,7 @@ export function renderBars(
     .selectAll<SVGRectElement, Model['bars'][number]>('rect')
     .data(model.bars, (bar) => bar.group + ':' + bar.key)
     .join('rect')
-    .attr('x', (bar) => x(bar.group)!)
+    .attr('x', (bar) => x(bar.group) ?? 0)
     .attr('width', x.bandwidth())
     .attr('y', (bar) => y(bar.high))
     .attr('height', (bar) => y(bar.low) - y(bar.high))

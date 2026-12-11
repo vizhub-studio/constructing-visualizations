@@ -14,8 +14,15 @@ export function Axes({ scales, measure, height }: Pick<MarksProps,
     select(xAxis.current)
       .call(axisBottom(scales.x0).tickFormat(languageLabel))
       .attr('font-size', 12);
+    const axis = axisLeft(scales.y)
+      .ticks(5, measure === 'count' ? '~s' : '.0%');
+    if (measure === 'count') {
+      const format = scales.y.tickFormat(5, '~s');
+      axis.tickFormat((value) =>
+        Number(value) === 0 ? '0' : format(value).replace('G', 'B'));
+    }
     select(yAxis.current)
-      .call(axisLeft(scales.y).ticks(5, measure === 'count' ? '~s' : '.0%'))
+      .call(axis)
       .attr('font-size', 12);
   }, [scales, measure]);
   return (

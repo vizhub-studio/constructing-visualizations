@@ -22,13 +22,15 @@ export function BrushOverlay({ scales, width, height, range, onBrush }: Props) {
 
   useEffect(() => {
     if (!ref.current) return;
-    renderBrushOverlay(select(ref.current), {
+    const group = select(ref.current);
+    renderBrushOverlay(group, {
       ...scales,
       width,
       height,
       range: rangeRef.current,
       onBrush,
     });
+    return () => { group.on('.brush', null); };
   }, [scales, width, height, onBrush]);
 
   return <g ref={ref} className="brush-overlay" />;

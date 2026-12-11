@@ -23,5 +23,9 @@ export function getDomains(
     yMax === undefined
   )
     return null;
-  return { xDomain: [xMin, xMax], yDomain: [yMin, yMax] };
+  const padded = (min: number, max: number) => {
+    const padding = (max - min) * 0.03 || Math.abs(min) * 0.03 || 1;
+    return [min - padding, max + padding];
+  };
+  return { xDomain: padded(xMin, xMax), yDomain: padded(yMin, yMax) };
 }
