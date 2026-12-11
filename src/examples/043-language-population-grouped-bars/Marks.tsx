@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
-import type { GroupedCell } from './GroupedCell';
-import type { Measure } from './groupings';
-import type { makeScales } from './makeScales';
-import { renderBars } from './renderBars';
+import type { GroupedCell } from './GroupedCell.ts';
+import type { Measure } from './groupings.ts';
+import type { makeScales } from './makeScales.ts';
+import { renderBars } from './renderBars.ts';
 
 export interface MarksProps {
   cells: GroupedCell[];

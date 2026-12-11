@@ -1,12 +1,12 @@
-import { DataStatus } from './DataStatus';
+import { DataStatus } from './DataStatus.tsx';
 import { useMemo, useState } from 'react';
 import { scaleOrdinal } from 'd3-scale';
-import { Controls } from './Controls';
-import { useDimensions } from './useDimensions';
-import { useLanguageCensusDataset } from './useLanguageCensusDataset';
-import { groupings, type GroupingKey, type Measure } from './groupings';
-import { palette } from './config';
-import { GroupedLanguagePlot } from './GroupedLanguagePlot';
+import { Controls } from './Controls.tsx';
+import { useDimensions } from './useDimensions.ts';
+import { useLanguageCensusDataset } from './useLanguageCensusDataset.ts';
+import { groupings, type GroupingKey, type Measure } from './groupings.ts';
+import { palette } from './config.ts';
+import { GroupedLanguagePlot } from './GroupedLanguagePlot.tsx';
 
 export function LanguagePopulationGroupedBars() {
   const { data, error } = useLanguageCensusDataset();

@@ -1,4 +1,4 @@
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
 
 export interface GroupedCell {
   language: string;

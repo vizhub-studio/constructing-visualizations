@@ -1,6 +1,6 @@
-import { GroupLegend } from './GroupLegend';
-import { EncodingMenu } from './EncodingMenu';
-import { groupings, type GroupingKey, type Measure } from './groupings';
+import { GroupLegend } from './GroupLegend.tsx';
+import { EncodingMenu } from './EncodingMenu.tsx';
+import { groupings, type GroupingKey, type Measure } from './groupings.ts';
 
 interface Props {
   groupingKey: GroupingKey;

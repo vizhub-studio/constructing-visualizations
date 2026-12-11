@@ -1,5 +1,5 @@
-import { Marks, type MarksProps } from './Marks';
-import { Axes } from './Axes';
+import { Marks, type MarksProps } from './Marks.tsx';
+import { Axes } from './Axes.tsx';
 
 export function GroupedLanguageMarks({
   height,

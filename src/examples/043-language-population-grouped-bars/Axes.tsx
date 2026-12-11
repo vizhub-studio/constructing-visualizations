@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
 import { select } from 'd3-selection';
-import { languageLabel } from './census';
-import { margin } from './config';
-import type { MarksProps } from './Marks';
+import { languageLabel } from './census.ts';
+import { margin } from './config.ts';
+import type { MarksProps } from './Marks.tsx';
 
 export function Axes({ scales, measure, height }: Pick<MarksProps,
   'scales' | 'measure'> & { height: number }) {

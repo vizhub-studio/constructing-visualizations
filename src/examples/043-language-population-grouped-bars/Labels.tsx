@@ -1,5 +1,5 @@
-import type { Measure } from './groupings';
-import { margin, axisLabelFontSize } from './config';
+import type { Measure } from './groupings.ts';
+import { margin, axisLabelFontSize } from './config.ts';
 
 interface Props {
   title: string;
