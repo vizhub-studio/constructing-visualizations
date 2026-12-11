@@ -1,0 +1,43 @@
+import { useEffect, useMemo, useRef } from 'react';
+import { useDimensions } from './useDimensions';
+import { projectMap, renderPoints } from './renderMap';
+import { matchesDate } from './dates';
+import type { Countries } from './mapGeometry';
+import type { DateRange, Incident } from './types';
+
+export function IncidentMap({ countries, incidents, selected }: {
+  countries: Countries;
+  incidents: Incident[];
+  selected: DateRange | null;
+}) {
+  const { ref, dimensions } = useDimensions();
+  const marks = useRef<SVGGElement>(null);
+  const model = useMemo(() => {
+    if (!dimensions || dimensions.width < 80 || dimensions.height < 80) {
+      return null;
+    }
+    const { width, height } = dimensions;
+    return projectMap(countries, incidents, width, height);
+  }, [countries, incidents, dimensions]);
+  useEffect(() => {
+    if (marks.current && model) {
+      renderPoints(marks.current, model.points.filter((d) =>
+        matchesDate(d.date, selected)));
+    }
+  }, [model, selected]);
+
+  return (
+    <div ref={ref} className="h-[clamp(220px,48vh,520px)] w-full">
+      {model && dimensions && (
+        <svg width={dimensions.width} height={dimensions.height}
+          role="img" aria-label="Map of reported migrant incidents">
+          <path d={model.sphere} fill="#eaf1f5" />
+          <g fill="#cbd5dc" stroke="white" strokeWidth={0.5}>
+            {model.land.map((path, i) => <path key={i} d={path} />)}
+          </g>
+          <g ref={marks} />
+        </svg>
+      )}
+    </div>
+  );
+}
