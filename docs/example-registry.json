@@ -951,5 +951,23 @@
       "V101",
       "A034"
     ]
+  },
+  {
+    "id": "056",
+    "title": "Visual Encoding Laboratory",
+    "directory": "src/examples/056-visual-encoding-laboratory",
+    "component": "VisualEncodingLaboratory",
+    "chapter": 12,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V103",
+    "prerequisites": [
+      "A025",
+      "V101"
+    ]
   }
 ]
