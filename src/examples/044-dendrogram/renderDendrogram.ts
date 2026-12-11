@@ -1,6 +1,7 @@
 import type { HierarchyPointLink, HierarchyPointNode } from 'd3-hierarchy';
 import { select } from 'd3-selection';
-import { ancestry, labelWidth, minLabelSpacing, type Row } from './dendrogram';
+import { ancestry, labelWidth, type Row } from './dendrogram';
+import { renderLabels } from './dendrogramLabels';
 
 export const margin = { top: 16, right: labelWidth, bottom: 16, left: 16 };
 const linkColor = '#aab4bd';
@@ -39,29 +40,5 @@ export function renderDendrogram(
     .data((node) => [ancestry(node)])
     .join('title')
     .text((text) => text);
-  group
-    .selectAll<SVGTextElement, HierarchyPointNode<Row>>('text.group')
-    .data(
-      root.descendants().filter((node) => node.children && node.depth > 0),
-      (node) => node.data.m49_code,
-    )
-    .join('text')
-    .attr('class', 'group')
-    .attr('x', (node) => node.y - 5)
-    .attr('y', (node) => node.x - 5)
-    .attr('text-anchor', 'end')
-    .attr('font-size', 11)
-    .attr('fill', '#333')
-    .text((node) => node.data.name);
-  const leafLabels = leafSpacing >= minLabelSpacing ? root.leaves() : [];
-  group
-    .selectAll<SVGTextElement, HierarchyPointNode<Row>>('text.leaf')
-    .data(leafLabels, (node) => node.data.m49_code)
-    .join('text')
-    .attr('class', 'leaf')
-    .attr('x', (node) => node.y + 6)
-    .attr('y', (node) => node.x)
-    .attr('dy', '0.32em')
-    .attr('font-size', Math.min(11, leafSpacing - 1))
-    .text((node) => node.data.name);
+  renderLabels(group, root, leafSpacing);
 }
