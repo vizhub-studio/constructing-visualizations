@@ -1,11 +1,8 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleLinear } from 'd3-scale';
+import type { CircleDataPoint } from './CircleDataPoint';
+import { bindCircleInteraction } from './bindCircleInteraction';
 
-export interface CircleDataPoint {
-  id: number;
-  x: number;
-  y: number;
-}
 
 export interface RenderCirclesOptions {
   data: CircleDataPoint[];
@@ -34,8 +31,5 @@ export function renderCircles(
     .attr('fill', (d) => (d.id === selectedCircleId ? 'white' : 'black'))
     .attr('stroke', (d) => (d.id === selectedCircleId ? 'black' : 'none'))
     .attr('stroke-width', 5)
-    .style('cursor', 'pointer')
-    .on('click', (_event, d) => {
-      setSelectedCircleId(d.id);
-    });
+    .call(bindCircleInteraction, selectedCircleId, setSelectedCircleId);
 }

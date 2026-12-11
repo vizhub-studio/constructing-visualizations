@@ -1,7 +1,7 @@
 import { scaleBand, scaleLinear } from 'd3-scale';
-import { language, population } from './selectRankedLanguages';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
-import { left, right, top, bottom } from './config';
+import { language, population } from './selectRankedLanguages.ts';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
+import { left, right, top, bottom } from './config.ts';
 
 export function makeScales(
   rows: LanguageCensusRow[] | undefined,

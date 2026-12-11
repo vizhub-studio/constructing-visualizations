@@ -1,8 +1,9 @@
+import { DataStatus } from './DataStatus.tsx';
 import { useMemo } from 'react';
-import { useDimensions } from './useDimensions';
-import { useReligionDataset } from './useReligionDataset';
-import { religionPopulations } from './model';
-import { GroupedBarPlot } from './GroupedBarPlot';
+import { useDimensions } from './useDimensions.ts';
+import { useReligionDataset } from './useReligionDataset.ts';
+import { religionPopulations } from './model.ts';
+import { GroupedBarPlot } from './GroupedBarPlot.tsx';
 
 export function GroupedBarChart() {
   const { data, error } = useReligionDataset();
@@ -13,13 +14,13 @@ export function GroupedBarChart() {
   );
   return (
     <div ref={ref} className="relative w-full h-full">
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : data === null ? (
-        <p>Loading religion data…</p>
-      ) : !model?.bars.length ? (
-        <p>No religion records</p>
-      ) : dimensions ? (
+      <DataStatus
+        data={model?.bars ?? null}
+        error={error}
+        loadingMessage="Loading religion data…"
+        emptyMessage="No religion records"
+      />
+      {!error && model?.bars.length && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"

@@ -1,6 +1,6 @@
 import { schemeTableau10 } from 'd3-scale-chromatic';
 import { scaleBand, scaleLinear, scaleOrdinal } from 'd3-scale';
-import type { Model } from './model';
+import type { Model } from './model.ts';
 
 export const margin = { left: 85, right: 20, top: 100, bottom: 60 };
 const { left, right, top, bottom } = margin;

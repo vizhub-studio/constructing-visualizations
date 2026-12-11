@@ -1,6 +1,6 @@
-import type { Model } from './model';
-import { margin, type Scales } from './scales';
-import { Legend } from './Legend';
+import type { Model } from './model.ts';
+import { margin, type Scales } from './scales.ts';
+import { Legend } from './Legend.tsx';
 const { left, right, top, bottom } = margin;
 
 export function Labels({

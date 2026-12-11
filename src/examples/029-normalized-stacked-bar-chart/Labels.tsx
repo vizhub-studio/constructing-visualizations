@@ -1,4 +1,4 @@
-import { margin } from './scales';
+import { margin } from './scales.ts';
 const { left, right, top, bottom } = margin;
 const titleFontSize = 20;
 const axisLabelFontSize = 14;

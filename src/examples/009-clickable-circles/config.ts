@@ -1,4 +1,4 @@
-import type { CircleDataPoint } from './renderCircles';
+import type { CircleDataPoint } from './CircleDataPoint';
 
 export const data: CircleDataPoint[] = [
   { id: 0, x: 132, y: 391 },

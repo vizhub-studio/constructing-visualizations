@@ -3,7 +3,7 @@ import { csv } from 'd3-fetch';
 import {
   parseLanguageCensusRow,
   type LanguageCensusRow,
-} from './parseLanguageCensusRow';
+} from './parseLanguageCensusRow.ts';
 
 export function useLanguageCensusDataset() {
   const [data, setData] = useState<LanguageCensusRow[] | null>(null);

@@ -1,5 +1,5 @@
 import { bothSexes, totalArea, totalLanguage } from './census.ts';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
 
 export function rankLanguages(censusRows: LanguageCensusRow[]) {
   const overall = new Map<string, number>();

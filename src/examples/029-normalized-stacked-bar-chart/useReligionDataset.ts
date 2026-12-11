@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { csv } from 'd3-fetch';
-import { parseReligionRow, type ReligionRow } from './parseReligionRow';
+import { parseReligionRow, type ReligionRow } from './parseReligionRow.ts';
 
-export type { ReligionRow } from './parseReligionRow';
+export type { ReligionRow } from './parseReligionRow.ts';
 
 export function useReligionDataset() {
   const [data, setData] = useState<ReligionRow[] | null>(null);
