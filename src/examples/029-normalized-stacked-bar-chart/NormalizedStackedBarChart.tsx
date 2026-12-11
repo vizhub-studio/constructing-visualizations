@@ -1,9 +1,10 @@
+import { DataStatus } from './DataStatus.tsx';
 import { useMemo } from 'react';
-import { useDimensions } from './useDimensions';
-import { useReligionDataset } from './useReligionDataset';
-import { religionPopulations } from './model';
-import { makeScales, margin } from './scales';
-import { StackedBarPlot } from './StackedBarPlot';
+import { useDimensions } from './useDimensions.ts';
+import { useReligionDataset } from './useReligionDataset.ts';
+import { religionPopulations } from './model.ts';
+import { makeScales, margin } from './scales.ts';
+import { StackedBarPlot } from './StackedBarPlot.tsx';
 
 const description =
   'Normalized stacked bar chart of religious composition in 2020';
@@ -28,13 +29,13 @@ export function NormalizedStackedBarChart() {
   );
   return (
     <div ref={ref} className="relative w-full h-full">
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : data === null ? (
-        <p>Loading religion data…</p>
-      ) : !model?.bars.length ? (
-        <p>No religion records</p>
-      ) : scales && dimensions ? (
+      <DataStatus
+        data={model?.bars ?? null}
+        error={error}
+        loadingMessage="Loading religion data…"
+        emptyMessage="No religion records"
+      />
+      {!error && model && scales && dimensions ? (
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"

@@ -1,7 +1,7 @@
 import {
   title, titleFontSize, axisLabelFontSize, xAxisLabelOffset,
   top, bottom, right, left,
-} from './config';
+} from './config.ts';
 
 export function Labels({ width, height }: { width: number; height: number }) {
   return (

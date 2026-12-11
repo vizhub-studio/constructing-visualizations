@@ -1,4 +1,4 @@
-import { census } from './census';
+import { census } from './census.ts';
 
 export const title =
   'Population by language, ' + `${census.country} census ${census.year}`;

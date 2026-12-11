@@ -1,10 +1,10 @@
-import type { Grouping, Measure } from './groupings';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
-import { CensusDescription, CensusProblems } from './CensusDetails';
-import { chartTitle } from './config';
-import { GroupedLanguageMarks } from './GroupedLanguageMarks';
-import { Labels } from './Labels';
-import { useGroupedLanguageModel } from './useGroupedLanguageModel';
+import type { Grouping, Measure } from './groupings.ts';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
+import { CensusDescription, CensusProblems } from './CensusDetails.tsx';
+import { chartTitle } from './config.ts';
+import { GroupedLanguageMarks } from './GroupedLanguageMarks.tsx';
+import { Labels } from './Labels.tsx';
+import { useGroupedLanguageModel } from './useGroupedLanguageModel.ts';
 export function GroupedLanguagePlot({
   data,
   grouping,
@@ -28,7 +28,7 @@ export function GroupedLanguagePlot({
     height,
   );
   const title = chartTitle(grouping.label);
-  if (!model) return <p>Loading language census…</p>;
+  if (!model) return null;
   return (
     <>
       {scales && cells && (

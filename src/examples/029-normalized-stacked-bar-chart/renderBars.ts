@@ -1,6 +1,6 @@
 import { select } from 'd3-selection';
-import type { Model } from './model';
-import type { makeScales } from './scales';
+import type { Model } from './model.ts';
+import type { makeScales } from './scales.ts';
 
 export function renderBars(
   layer: SVGGElement,

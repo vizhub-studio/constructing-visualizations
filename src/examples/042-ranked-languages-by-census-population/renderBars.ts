@@ -1,8 +1,8 @@
 import type { Selection } from 'd3-selection';
 import type { ScaleBand, ScaleLinear } from 'd3-scale';
-import { language, population } from './selectRankedLanguages';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
-import { formatCount, noteFontSize } from './config';
+import { language, population } from './selectRankedLanguages.ts';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
+import { formatCount, noteFontSize } from './config.ts';
 
 export function renderBars(
   selection: Selection<SVGGElement, unknown, null, undefined>,

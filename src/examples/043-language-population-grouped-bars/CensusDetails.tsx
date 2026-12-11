@@ -1,4 +1,4 @@
-import type { GroupedBars } from './groupedBars';
+import type { GroupedBars } from './groupedBars.ts';
 
 export function CensusDescription({
   provenance,

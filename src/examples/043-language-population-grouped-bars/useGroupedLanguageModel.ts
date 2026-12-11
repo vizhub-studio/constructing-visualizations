@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { groupedBars, measureValue } from './groupedBars';
-import type { Grouping, Measure } from './groupings';
-import type { LanguageCensusRow } from './parseLanguageCensusRow';
-import { makeScales } from './makeScales';
+import { groupedBars, measureValue } from './groupedBars.ts';
+import type { Grouping, Measure } from './groupings.ts';
+import type { LanguageCensusRow } from './parseLanguageCensusRow.ts';
+import { makeScales } from './makeScales.ts';
 
 export function useGroupedLanguageModel(
   data: LanguageCensusRow[] | null,

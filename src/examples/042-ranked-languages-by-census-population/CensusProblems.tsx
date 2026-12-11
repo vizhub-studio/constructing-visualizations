@@ -1,4 +1,4 @@
-import type { selectRankedLanguages } from './selectRankedLanguages';
+import type { selectRankedLanguages } from './selectRankedLanguages.ts';
 
 export function CensusProblems({
   ranked,

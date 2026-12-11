@@ -1,6 +1,6 @@
-import { bothSexes, totalArea } from './census';
-import { formatCount } from './config';
-import type { selectRankedLanguages } from './selectRankedLanguages';
+import { bothSexes, totalArea } from './census.ts';
+import { formatCount } from './config.ts';
+import type { selectRankedLanguages } from './selectRankedLanguages.ts';
 
 export function CensusDescription({
   total,

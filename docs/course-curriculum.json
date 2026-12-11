@@ -939,6 +939,16 @@
       "prerequisites": [
         "A012"
       ]
+    },
+    {
+      "id": "A053",
+      "title": "RIAA Music Format Streamgraph",
+      "chapter": 9,
+      "teachingOrder": 50,
+      "exampleId": "053",
+      "prerequisites": [
+        "A032"
+      ]
     }
   ]
 }

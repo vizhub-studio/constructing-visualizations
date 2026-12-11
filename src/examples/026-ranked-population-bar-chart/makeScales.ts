@@ -1,7 +1,7 @@
 import { scaleBand, scaleLinear } from 'd3-scale';
-import { country, population } from './rankCountries';
-import { populationMargin } from './margin';
-import type { Population } from './parsePopulation';
+import { country, population } from './rankCountries.ts';
+import { populationMargin } from './margin.ts';
+import type { Population } from './parsePopulation.ts';
 
 export function makeScales(rows: Population[], width: number, height: number) {
   const { left, right, top, bottom } = populationMargin(width);
