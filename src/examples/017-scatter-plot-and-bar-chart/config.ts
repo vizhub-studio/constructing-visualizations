@@ -21,7 +21,7 @@ export const markRadius = 3;
 export const hoveredMarkRadius = 5;
 export const barPadding = 0.25;
 
-export const fadedOpacity = 0.15;
+export const fadedOpacity = 0.25;
 export const transitionDuration = 300;
 
 export const colorRange = ['#4E79A7', '#F28E2B', '#59A14F'];

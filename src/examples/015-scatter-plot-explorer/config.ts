@@ -11,7 +11,7 @@ export const yAxisLabelOffset = 52;
 export const markRadius = 3;
 export const hoveredMarkRadius = 5;
 
-export const fadedOpacity = 0.2;
+export const fadedOpacity = 0.25;
 export const transitionDuration = 300;
 
 export const circleStaggerMaxDelay = 500;
