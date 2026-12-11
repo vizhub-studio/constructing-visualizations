@@ -79,7 +79,8 @@ test('synthetic: other areas, sexes, years and countries are excluded', () => {
 
 test('synthetic: ties sort by name and repeated categories are reported', () => {
   const result = selectRankedLanguages([row('B', '3'), row('A', '3'), row('C', '1'), row('C', '2')], slice);
-  assert.deepEqual(result.languages.map(r => r.language), ['A', 'B', 'C', 'C']);
+  assert.deepEqual(result.languages.map(r => r.language), ['A', 'B', 'C']);
+  assert.equal(result.languages.find(r => r.language === 'C').population, 1);
   assert.deepEqual(result.repeated, ['C']);
 });
 
