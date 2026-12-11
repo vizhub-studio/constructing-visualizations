@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { renderBars } from './renderBars';
-import type { Population } from './parsePopulation';
-import type { makeScales } from './makeScales';
+import { renderBars } from './renderBars.ts';
+import type { Population } from './parsePopulation.ts';
+import type { makeScales } from './makeScales.ts';
 
 export function Marks({ rows, scales }: {
   rows: Population[];

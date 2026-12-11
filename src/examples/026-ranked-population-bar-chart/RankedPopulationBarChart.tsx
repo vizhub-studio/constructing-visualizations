@@ -1,9 +1,9 @@
-import { DataStatus } from './DataStatus';
+import { DataStatus } from './DataStatus.tsx';
 import { useMemo } from 'react';
-import { usePopulationDataset } from './usePopulationDataset';
-import { useDimensions } from './useDimensions';
-import { rankCountries } from './rankCountries';
-import { PopulationPlot } from './PopulationPlot';
+import { usePopulationDataset } from './usePopulationDataset.ts';
+import { useDimensions } from './useDimensions.ts';
+import { rankCountries } from './rankCountries.ts';
+import { PopulationPlot } from './PopulationPlot.tsx';
 
 export function RankedPopulationBarChart() {
   const { data, error } = usePopulationDataset();

@@ -1,7 +1,7 @@
 import { select } from 'd3-selection';
 import type { scaleBand } from 'd3-scale';
-import type { Population } from './parsePopulation';
-import { population, country } from './rankCountries';
+import type { Population } from './parsePopulation.ts';
+import { population, country } from './rankCountries.ts';
 
 export function renderBars(
   layer: SVGGElement,

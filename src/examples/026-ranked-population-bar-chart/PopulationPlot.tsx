@@ -1,10 +1,10 @@
-import { Marks } from './Marks';
-import { Axes } from './Axes';
+import { Marks } from './Marks.tsx';
+import { Axes } from './Axes.tsx';
 import { useMemo } from 'react';
-import { makeScales } from './makeScales';
-import { populationMargin } from './margin';
-import { Labels } from './Labels';
-import type { Population } from './parsePopulation';
+import { makeScales } from './makeScales.ts';
+import { populationMargin } from './margin.ts';
+import { Labels } from './Labels.tsx';
+import type { Population } from './parsePopulation.ts';
 interface Props {
   rows: Population[];
   width: number;

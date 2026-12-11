@@ -1,5 +1,5 @@
-import type { Population } from './parsePopulation';
-import type { usePopulationDataset } from './usePopulationDataset';
+import type { Population } from './parsePopulation.ts';
+import type { usePopulationDataset } from './usePopulationDataset.ts';
 
 const year = 2024;
 export const population = (row: Population) => row.total_population;

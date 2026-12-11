@@ -1,4 +1,4 @@
-import { populationMargin } from './margin';
+import { populationMargin } from './margin.ts';
 
 const title = 'Population, 2024 (World Bank WDI)';
 const titleFontSize = 20;

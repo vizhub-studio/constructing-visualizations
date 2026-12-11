@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
 import { select } from 'd3-selection';
-import { country } from './rankCountries';
-import type { Population } from './parsePopulation';
-import type { makeScales } from './makeScales';
+import { country } from './rankCountries.ts';
+import type { Population } from './parsePopulation.ts';
+import type { makeScales } from './makeScales.ts';
 
 export function Axes({ scales, left, bottom, height, rows }: {
   scales: NonNullable<ReturnType<typeof makeScales>>;

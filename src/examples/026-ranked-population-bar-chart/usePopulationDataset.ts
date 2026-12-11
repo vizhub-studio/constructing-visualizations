@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { csv } from 'd3-fetch';
 
-import { parsePopulation, type Population } from './parsePopulation';
+import { parsePopulation, type Population } from './parsePopulation.ts';
 
 export function usePopulationDataset() {
   const [data, setData] = useState<{
