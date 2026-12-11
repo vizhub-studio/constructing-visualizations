@@ -17,9 +17,13 @@ export function MusicStreamgraph() {
   return (
     <main className="flex h-full w-full flex-col overflow-y-auto p-3">
       <h2 className="font-semibold">U.S. recorded music revenue by format</h2>
-      <p className="text-sm">1973–2019 · Inflation-adjusted U.S. dollars · RIAA</p>
+      <p className="text-sm">
+        1973–2019 · Inflation-adjusted U.S. dollars · RIAA
+      </p>
       {error || (data && !model) ? (
-        <p role="alert">Could not load the RIAA CSV. Run the dataset downloader.</p>
+        <p role="alert">
+          Could not load the RIAA CSV. Run the dataset downloader.
+        </p>
       ) : !data ? (
         <p role="status">Loading historical music revenue…</p>
       ) : null}

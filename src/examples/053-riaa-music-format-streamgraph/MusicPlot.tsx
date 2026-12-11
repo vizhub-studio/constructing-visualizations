@@ -13,7 +13,9 @@ export function MusicPlot({ model, dimensions }: {
   const { width, height } = dimensions;
   useEffect(() => {
     if (marks.current && labels.current && axis.current) {
-      renderMusic(marks.current, labels.current, axis.current, model, width, height);
+      renderMusic(
+        marks.current, labels.current, axis.current, model, width, height,
+      );
     }
   }, [model, width, height]);
 

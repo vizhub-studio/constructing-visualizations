@@ -8,7 +8,10 @@ import type { DateRange } from './types';
 export function MigrantDeathsExplorer() {
   const { data, error } = useIncidentDataset();
   const [selected, setSelected] = useState<DateRange | null>(null);
-  const bins = useMemo(() => (data ? monthlyTotals(data.incidents) : []), [data]);
+  const bins = useMemo(
+    () => (data ? monthlyTotals(data.incidents) : []),
+    [data],
+  );
   const unlocated = useMemo(() =>
     data?.incidents.filter((row) => !row.coordinates).length ?? 0, [data]);
   if (error) {
@@ -24,7 +27,11 @@ export function MigrantDeathsExplorer() {
     <main className="flex h-full w-full flex-col overflow-y-auto p-3">
       <IncidentMap {...data} selected={selected} unlocated={unlocated} />
       {bins.length > 0 && (
-        <TimeHistogram bins={bins} selected={selected} onChange={setSelected} />
+        <TimeHistogram
+          bins={bins}
+          selected={selected}
+          onChange={setSelected}
+        />
       )}
     </main>
   );

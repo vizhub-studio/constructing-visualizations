@@ -12,10 +12,14 @@ export function useRevenueDataset() {
     const abort = new AbortController();
     csv(path, { signal: abort.signal })
       .then((rows) => {
-        if (!rows.length || columns.some((key) => !rows.columns.includes(key))) {
+        if (
+          !rows.length || columns.some((key) => !rows.columns.includes(key))
+        ) {
           throw new Error('Missing RIAA data or columns');
         }
-        const parsed = rows.map((row) => parseRevenue(row as unknown as RevenueRow));
+        const parsed = rows.map((row) =>
+          parseRevenue(row as unknown as RevenueRow),
+        );
         if (!abort.signal.aborted) setData(parsed);
       })
       .catch(() => {

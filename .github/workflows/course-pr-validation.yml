@@ -37,6 +37,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # These two snapshots are generated locally and must not be uploaded
+      # to Pages while redistribution rights remain unconfirmed.
+      - name: Prepare generated datasets for validation
+        if: ${{ matrix.check.name == 'Example validation' || matrix.check.name == 'VizHub registry' }}
+        run: npm run validate:datasets:prepare
       - run: ${{ matrix.check.command }}
   required:
     name: Course CI required
