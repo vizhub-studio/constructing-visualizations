@@ -3,11 +3,15 @@ import { easeLinear } from 'd3-ease';
 import type { BinGeometry, Rects } from './binGeometry';
 import { transitionName, type MotionTiming } from './transitions';
 
-export function shrinkExiting(
+export function finishExit(
   exit: Rects,
   { baseline }: BinGeometry,
-  motion: MotionTiming,
+  motion: MotionTiming | null,
 ) {
+  if (!motion) {
+    exit.interrupt(transitionName).remove();
+    return;
+  }
   exit
     .interrupt(transitionName)
     .transition(transitionName)
@@ -18,14 +22,6 @@ export function shrinkExiting(
     .remove();
 }
 
-export function snapToFinal(
-  { enter, update, exit }: { enter: Rects; update: Rects; exit: Rects },
-  { top, height }: BinGeometry,
-) {
-  enter
-    .merge(update)
-    .interrupt(transitionName)
-    .attr('y', top)
-    .attr('height', height);
-  exit.interrupt(transitionName).remove();
+export function snapToFinal(bars: Rects, { top, height }: BinGeometry) {
+  bars.interrupt(transitionName).attr('y', top).attr('height', height);
 }

@@ -11,9 +11,10 @@ const share = (row: ReligionRow) => row.pct_2020;
 export function religionPopulations(data: ReligionRow[]) {
   const filteredData = filterRows(data);
   const totals = rollup(filteredData, (rows) => population(rows[0]), country);
-  const countries = [...totals.keys()]
-    .sort((a, b) => totals.get(b)! - totals.get(a)! || a.localeCompare(b))
-    .slice(0, 10);
+  const countries = [...totals]
+    .sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
+    .slice(0, 10)
+    .map(([code]) => code);
   const religionKeys = [...new Set(filteredData.map(religion))].sort();
   const counts = rollup(
     filteredData,

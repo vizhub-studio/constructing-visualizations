@@ -14,6 +14,7 @@ export function useBinLayers({ plot, bins, selected }: HistogramView) {
   useSelectedLayer(selectedLayer, plot, selected, timing);
 
   useEffect(() => {
+    // HistogramPlot mounts both groups for its entire lifetime.
     const layers = [baselineLayer.current, selectedLayer.current];
     return () => {
       for (const layer of layers)

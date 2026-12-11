@@ -1,3 +1,4 @@
+import { clearButton } from './clearButton';
 import { Histogram } from './Histogram';
 import type { attributes, Interval } from './config';
 import type { PenguinRow } from './PenguinRow';
@@ -14,7 +15,7 @@ export function HistogramPanel(props: Props) {
   const { attribute, data, filteredData, interval, onChange } = props;
   return (
     <section className="flex h-full flex-col min-h-[200px]">
-      <button className="text-sm self-end" onClick={() => onChange(null)}>
+      <button className={clearButton} onClick={() => onChange(null)}>
         Clear {attribute.label}
       </button>
       <Histogram

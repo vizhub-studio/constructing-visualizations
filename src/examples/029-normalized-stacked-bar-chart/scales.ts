@@ -11,7 +11,6 @@ export function makeScales(model: Model, width: number, height: number) {
     .padding(0.2);
   const y = scaleLinear()
     .domain([0, 1])
-    .nice()
     .range([height - bottom, top]);
   const color = scaleOrdinal<string, string>()
     .domain(model.religionKeys)

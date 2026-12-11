@@ -30,11 +30,12 @@ export function renderBars(
         .attr('fill', (d) => colorScale(barColorValue(d))),
     )
     .attr('tabindex', 0)
+    .classed('focus-visible:outline-2', true)
     .attr('aria-label', (d) => barColorValue(d))
     .on('focus', (_event, d) => onHoverSpecies(barColorValue(d)))
     .on('blur', () => onHoverSpecies(null))
-    .on('mouseenter', (_event, d) => onHoverSpecies(barColorValue(d)))
-    .on('mouseleave', function () {
+    .on('pointerenter', (_event, d) => onHoverSpecies(barColorValue(d)))
+    .on('pointerleave', function () {
       if (!this.matches(':focus')) onHoverSpecies(null);
     });
 

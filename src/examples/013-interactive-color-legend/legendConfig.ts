@@ -1,4 +1,4 @@
-export const fadedOpacity = 0.2;
+export const fadedOpacity = 0.25;
 export const transitionDuration = 300;
 
 export const legendLabel = 'Species';

@@ -13,17 +13,17 @@ export function Axes({ scales, left, bottom, height }: {
   const yAxis = useRef<SVGGElement>(null);
   useEffect(() => {
     if (!xAxis.current || !yAxis.current) return;
-    select(xAxis.current).call(axisBottom(scales.x));
+    select(xAxis.current).call(axisBottom(scales.x)).attr('font-size', 12);
     const format = scales.y.tickFormat(5, '~s');
     select(yAxis.current).call(axisLeft(scales.y).ticks(5)
       .tickFormat((value) =>
-        Number(value) === 0 ? '0' : format(value).replace('G', 'B')));
+        Number(value) === 0 ? '0' : format(value).replace('G', 'B'))).attr('font-size', 12);
   }, [scales]);
   return (
     <>
-      <g ref={xAxis} className="x-axis text-xs"
+      <g ref={xAxis} className="x-axis"
         transform={`translate(0,${height - bottom})`} />
-      <g ref={yAxis} className="y-axis text-xs"
+      <g ref={yAxis} className="y-axis"
         transform={`translate(${left},0)`} />
     </>
   );

@@ -23,13 +23,14 @@ export function renderLegendTicks(
     })
     .attr('transform', (_d, i) => `translate(0, ${i * legendTickSpacing})`)
     .attr('tabindex', 0)
+    .classed('focus-visible:outline-2', true)
     .attr('aria-label', (d) => d)
     .on('focus', (_event, d) => setHoveredSpecies(d))
     .on('blur', () => setHoveredSpecies(null))
     .style('cursor', 'pointer')
     .style('user-select', 'none')
-    .on('mouseover', (_event, d) => setHoveredSpecies(d))
-    .on('mouseout', function () {
+    .on('pointerenter', (_event, d) => setHoveredSpecies(d))
+    .on('pointerleave', function () {
       if (!this.matches(':focus')) setHoveredSpecies(null);
     });
 

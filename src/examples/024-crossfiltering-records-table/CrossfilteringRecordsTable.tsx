@@ -1,3 +1,4 @@
+import { clearButton } from './clearButton';
 import { useMemo } from 'react';
 import { HistogramPanel } from './HistogramPanel';
 import { RecordsTable } from './RecordsTable';
@@ -24,7 +25,9 @@ export function CrossfilteringRecordsTable() {
     <main className="w-full h-full flex flex-col p-3 gap-2 overflow-hidden">
       <header className="flex justify-between items-center">
         <h1 className="font-semibold">Crossfiltering with a Records Table</h1>
-        <button onClick={clear}>Clear filters</button>
+        <button className={clearButton} onClick={clear}>
+          Clear filters
+        </button>
       </header>
       <p>
         {filteredData.length} of {data.length} matching records
