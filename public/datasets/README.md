@@ -66,3 +66,17 @@ To regenerate a specific dataset:
 cd {dataset-name}
 node fetch-{name}.mjs
 ```
+
+## Locally generated validation datasets
+
+The Missing Migrants and RIAA revenue snapshots are intentionally not checked
+in. From a clean checkout, run `npm run validate:datasets:prepare` before
+`npm run validate:examples` or `npm run vizhub:validate`. This downloads the
+pinned snapshots using their existing header-checking scripts. Download or
+schema failures must fail validation rather than silently skip dataset checks.
+
+The reusable course CI workflow prepares these files only in the isolated
+example-validation and registry-validation jobs. The Pages deployment build
+uses a separate checkout and does not publish them. Examples 052 and 053
+require local preparation to display data; public hosting and redistribution
+remain pending release-specific rights clearance. See their dataset READMEs.
