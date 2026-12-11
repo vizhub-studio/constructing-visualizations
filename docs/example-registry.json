@@ -933,5 +933,23 @@
       "A013",
       "A025"
     ]
+  },
+  {
+    "id": "055",
+    "title": "Choropleth Color Design",
+    "directory": "src/examples/055-choropleth-color-design",
+    "component": "ChoroplethColorDesign",
+    "chapter": 12,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "V102",
+    "prerequisites": [
+      "V101",
+      "A034"
+    ]
   }
 ]
