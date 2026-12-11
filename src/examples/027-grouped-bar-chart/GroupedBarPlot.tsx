@@ -1,9 +1,9 @@
-import { Marks } from './Marks';
-import { Axes } from './Axes';
+import { Marks } from './Marks.tsx';
+import { Axes } from './Axes.tsx';
 import { useMemo } from 'react';
-import type { Model } from './model';
-import { makeScales, margin } from './scales';
-import { Labels } from './Labels';
+import type { Model } from './model.ts';
+import { makeScales, margin } from './scales.ts';
+import { Labels } from './Labels.tsx';
 const { left, right, top, bottom } = margin;
 
 interface Props {

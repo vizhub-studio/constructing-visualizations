@@ -1,6 +1,6 @@
-import type { Model } from './model';
-import type { Scales } from './scales';
-import { margin } from './scales';
+import type { Model } from './model.ts';
+import type { Scales } from './scales.ts';
+import { margin } from './scales.ts';
 const { left, right } = margin;
 
 export function Legend({

@@ -1,9 +1,9 @@
-import { DataStatus } from './DataStatus';
+import { DataStatus } from './DataStatus.tsx';
 import { useMemo } from 'react';
-import { useDimensions } from './useDimensions';
-import { useReligionDataset } from './useReligionDataset';
-import { religionPopulations } from './model';
-import { GroupedBarPlot } from './GroupedBarPlot';
+import { useDimensions } from './useDimensions.ts';
+import { useReligionDataset } from './useReligionDataset.ts';
+import { religionPopulations } from './model.ts';
+import { GroupedBarPlot } from './GroupedBarPlot.tsx';
 
 export function GroupedBarChart() {
   const { data, error } = useReligionDataset();
