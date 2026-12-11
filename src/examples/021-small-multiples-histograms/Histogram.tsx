@@ -17,7 +17,7 @@ export function Histogram({ title, xAxisLabel, bins, yMax }: HistogramProps) {
   const scales = useHistogramScales(bins, yMax, size);
 
   return (
-    <div ref={containerRef} className="relative h-full min-h-[310px] w-full">
+    <div ref={containerRef} className="relative h-full min-h-[220px] w-full">
       <svg
         className="absolute inset-0 h-full w-full"
         role="img"

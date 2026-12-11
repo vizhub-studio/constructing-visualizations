@@ -18,7 +18,7 @@ export function Histogram(props: Props) {
   const { ref, dimensions } = useDimensions();
   const view = useHistogramScales({ data, filteredData, value, dimensions });
   return (
-    <div ref={ref} className="relative w-full h-full min-h-[180px]">
+    <div ref={ref} className="relative w-full flex-1 min-h-[180px]">
       {dimensions && view.plot && (
         <HistogramPlot
           label={label}
