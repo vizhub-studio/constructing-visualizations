@@ -66,6 +66,8 @@ import { MusicStreamgraph } from './053-riaa-music-format-streamgraph/MusicStrea
 
 import { ColorScaleLaboratory } from './054-color-scale-laboratory/ColorScaleLaboratory';
 
+import { ChoroplethColorDesign } from './055-choropleth-color-design/ChoroplethColorDesign';
+
 export interface Example {
   id: string;
   name: string;
@@ -272,6 +274,11 @@ export const examples: Example[] = [
     id: '54',
     name: 'Color-Scale Laboratory',
     component: ColorScaleLaboratory,
+  },
+  {
+    id: '55',
+    name: 'Choropleth Color Design',
+    component: ChoroplethColorDesign,
   },
 ];
 

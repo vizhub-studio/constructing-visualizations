@@ -653,6 +653,7 @@
       "title": "Choropleth Color Design",
       "chapter": 12,
       "teachingOrder": 20,
+      "exampleId": "055",
       "prerequisites": [
         "V101",
         "A034"
