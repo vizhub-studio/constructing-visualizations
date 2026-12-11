@@ -23,14 +23,6 @@
     55,
     80
   ],
-  "src/examples/038-scatterplot-matrix/renderCells.ts": [
-    130,
-    80
-  ],
-  "src/examples/038-scatterplot-matrix/ScatterplotMatrix.tsx": [
-    90,
-    264
-  ],
   "src/examples/039-parallel-coordinates-with-brushing/openRouterModels.ts": [
     141,
     80

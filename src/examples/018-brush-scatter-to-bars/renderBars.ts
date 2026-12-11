@@ -5,6 +5,7 @@ import { growBars, type BarGeometry } from './growBars';
 import { barColorValue, barXValue, type SpeciesDatum } from './speciesDatum';
 import { barOpacity } from './focus';
 import { transitionDuration } from './config';
+import { bindBarHover } from './bindBarHover';
 export interface RenderBarsOptions extends BarGeometry {
   data: SpeciesDatum[];
   baseOpacity: number;
@@ -30,18 +31,7 @@ export function renderBars(
         .attr('width', xScale.bandwidth())
         .attr('fill', (d) => colorScale(barColorValue(d))),
     );
-  if (onHoverSpecies) {
-    rects
-      .attr('tabindex', 0)
-      .classed('focus-visible:outline-2', true)
-      .attr('aria-label', (d) => barColorValue(d))
-      .on('focus', (_event, d) => onHoverSpecies(barColorValue(d)))
-      .on('blur', () => onHoverSpecies(null))
-      .on('pointerenter', (_event, d) => onHoverSpecies(barColorValue(d)))
-      .on('pointerleave', function () {
-        if (!this.matches(':focus')) onHoverSpecies(null);
-      });
-  }
+  if (onHoverSpecies) bindBarHover(rects, onHoverSpecies);
   growBars(rects, options);
   rects
     .transition('appearance')

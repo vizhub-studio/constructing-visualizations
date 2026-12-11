@@ -50,9 +50,21 @@ for (const example of examples) {
     }
   });
 
-  test(`${example}: shared modules are identical to 023`, async () => {
+  test(`${example}: shared modules match 023 except explicit single-chart layout`, async () => {
     for (const file of moduleFiles) {
-      assert.equal(await read(`src/examples/${example}/${file}`), await read(`src/examples/023-crossfiltered-histograms/${file}`), file);
+      const actual = await read(`src/examples/${example}/${file}`);
+      let expected = await read(`src/examples/023-crossfiltered-histograms/${file}`);
+      // The single chart fills its container; the small multiples use compact
+      // panels. Require exact copies apart from these explicit layout classes.
+      if (example === '022-histogram-with-brushing') {
+        if (file === 'Histogram.tsx') {
+          expected = expected.replace('min-h-[160px]', 'min-h-[180px]');
+        }
+        if (file === 'HistogramPanel.tsx') {
+          expected = expected.replace('flex flex-col min-h-[190px]', 'flex h-full flex-col min-h-[200px]');
+        }
+      }
+      assert.equal(actual, expected, file);
     }
   });
 }
