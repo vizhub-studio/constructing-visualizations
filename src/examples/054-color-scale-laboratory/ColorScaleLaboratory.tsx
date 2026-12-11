@@ -1,47 +1,36 @@
-import { useState } from 'react';
-import { useDimensions } from './useDimensions';
-import { useColorLab } from './useColorLab';
-import { layout } from './layout';
-import { DataStatus } from './DataStatus';
+import { useMemo, useState } from 'react';
+import { CountyMap } from './CountyMap';
+import { createColorScale } from './createColorScale';
+import { defaultChoice, title } from './config';
 import { ScaleMenu } from './ScaleMenu';
-import { Title } from './Title';
-import { Strip } from './Strip';
-import { Legend } from './Legend';
-import { defaultClassCount } from './config';
-import type { ScaleKind } from './scaleKinds';
-
-const ariaLabel =
-  'Strip of Palmer Penguins sorted by body mass, colored by a selectable ' +
-  'color scale, with a legend of the color classes';
+import type { Interval } from './types';
+import { useRates } from './useRates';
+import { ValueHistogram } from './ValueHistogram';
 
 export function ColorScaleLaboratory() {
-  const { ref: divRef, dimensions } = useDimensions();
-  const [kind, setKind] = useState<ScaleKind>('sequential');
-  const [classCount, setClassCount] = useState(defaultClassCount);
-  const { data, error, filteredData, colorScale } = useColorLab(
-    kind,
-    classCount,
+  const { error, lookup, values } = useRates();
+  const [choice, setChoice] = useState(defaultChoice);
+  const [brushed, setBrushed] = useState<Interval | null>(null);
+  const colorScale = useMemo(
+    () => (values?.length ? createColorScale(values, choice) : null),
+    [values, choice],
   );
-  const size = dimensions && layout(dimensions);
-  const menu = { kind, setKind, classCount, setClassCount };
 
   return (
-    <div ref={divRef} className="relative w-full h-full">
-      <DataStatus data={data} error={error} />
-      <ScaleMenu {...menu} />
-      <svg
-        className="absolute inset-0 w-full h-full"
-        role="img"
-        aria-label={ariaLabel}
-      >
-        <Title />
-        {filteredData && colorScale && size && (
-          <>
-            <Strip data={filteredData} colorScale={colorScale} {...size} />
-            <Legend legend={colorScale.legend} {...size} />
-          </>
-        )}
-      </svg>
-    </div>
+    <main className="flex flex-col w-full h-full">
+      <h1 className="text-center text-xl pt-2">{title}</h1>
+      <ScaleMenu choice={choice} onChange={setChoice} />
+      {error && <p role="alert">{error}</p>}
+      {!values && !error && <p role="status">Loading unemployment rates…</p>}
+      <CountyMap lookup={lookup} colorScale={colorScale} brushed={brushed} />
+      {values && colorScale && (
+        <ValueHistogram
+          values={values}
+          colorScale={colorScale}
+          brushed={brushed}
+          onChange={setBrushed}
+        />
+      )}
+    </main>
   );
 }
