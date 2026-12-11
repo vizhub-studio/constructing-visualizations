@@ -34,7 +34,8 @@ export function RecordsTable({ filteredData, rowIds }: Props) {
                   {typeof row[column] === 'number'
                     ? Number.isFinite(row[column])
                       ? Number(row[column]).toLocaleString('en-US', {
-                          minimumFractionDigits: column.startsWith('bill_') ? 1 : 0,
+                          minimumFractionDigits:
+                            column.startsWith('bill_') ? 1 : 0,
                           maximumFractionDigits: 1,
                         }) : '—'
                     : row[column]}
