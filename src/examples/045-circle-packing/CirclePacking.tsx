@@ -1,55 +1,17 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { pack } from 'd3-hierarchy';
-import { scaleOrdinal } from 'd3-scale';
+import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import { renderCircles } from './renderCircles';
 import { PopulationFooter } from './PopulationFooter';
 import { useDimensions } from './useDimensions';
+import { usePackedRoot } from './usePackedRoot';
 import { usePopulationDataset } from './usePopulationDataset';
-import {
-  buildPopulationModel,
-  rootLabel,
-  type PopulationNode,
-} from './populationModel';
+import { rootLabel } from './populationModel';
 
-const palette = [
-  '#4c78a8',
-  '#f58518',
-  '#54a24b',
-  '#e45756',
-  '#b279a2',
-  '#72b7b2',
-];
 export function CirclePacking() {
   const { data, error } = usePopulationDataset();
   const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
-  const model = useMemo(() => {
-    if (!data) return null;
-    try {
-      return {
-        value: buildPopulationModel(data.population, data.hierarchy),
-        error: '',
-      };
-    } catch (err) {
-      return { value: null, error: String(err) };
-    }
-  }, [data]);
-  const root = useMemo(() => {
-    if (!dimensions || !model?.value?.root.value) return null;
-    const { width, height } = dimensions;
-    if (width < 100 || height < 100) return null;
-    return pack<PopulationNode>().size([width, height]).padding(5)(
-      model.value.root.copy(),
-    );
-  }, [model, dimensions]);
-  const color = useMemo(
-    () =>
-      scaleOrdinal<string, string>()
-        .domain([...(model?.value?.regionTotals.keys() ?? [])].sort())
-        .range(palette),
-    [model],
-  );
+  const { model, root, color } = usePackedRoot(data, dimensions);
   useEffect(() => {
     if (root && layer.current)
       renderCircles(select(layer.current), root, color);

@@ -7,7 +7,7 @@ import { buildTreemapModel, parsePopulation } from '../../src/examples/037-treem
 import { buildPopulationModel } from '../../src/examples/045-circle-packing/populationModel.ts';
 const read = path => readFileSync(new URL('../../'+path,import.meta.url),'utf8');
 test('population model modules are independent identical local copies',()=>{
-  for(const file of ['population.ts','populationTypes.ts','populationByCode.ts','keptAncestors.ts','buildPopulationHierarchy.ts']){
+  for(const file of ['population.ts','populationRow.ts','populationTypes.ts','populationByCode.ts','keptAncestors.ts','buildPopulationHierarchy.ts','regionColor.ts']){
     assert.equal(read('src/examples/037-treemap/'+file),read('src/examples/045-circle-packing/'+file));
   }
   const population=csvParse(read('public/datasets/un-wpp-2024/un_wpp_2024.csv'),parsePopulation);

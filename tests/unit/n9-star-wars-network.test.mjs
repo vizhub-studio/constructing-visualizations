@@ -3,9 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
-import {
-  episode, episodeGraph, pairKey, parseCharacterRow, parseInteractionRow,
-} from '../../src/examples/035-force-directed-network/starWarsNetwork.ts';
+import { episode, episodeGraph, pairKey } from '../../src/examples/035-force-directed-network/starWarsNetwork.ts';
+import { parseCharacterRow, parseInteractionRow } from '../../src/examples/035-force-directed-network/parseRows.ts';
 import { constrainPosition, createNetwork, maxRadius, maxStroke, minRadius, minStroke } from '../../src/examples/035-force-directed-network/network.ts';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
@@ -99,7 +98,7 @@ test('manifest, credit and labels', async () => {
     'datasets/starwars-social-network/starwars_edges.csv',
     'datasets/starwars-social-network/LICENSE.md',
   ]);
-  const source = await read('src/examples/035-force-directed-network/ForceDirectedNetwork.tsx');
+  const source = await read('src/examples/035-force-directed-network/NetworkCredit.tsx');
   assert.match(source, /Evelina Gabasova/);
   assert.match(source, /10\.5281\/zenodo\.1411479/);
   assert.match(source, /creativecommons\.org\/licenses\/by\/3\.0/);

@@ -1,5 +1,6 @@
 import { select } from 'd3-selection';
 import { buildAdjacency, nodeLabel } from './adjacency';
+import { drawHighlight, type HighlightState } from './drawHighlight';
 import type { createNetwork, NetworkNode, NetworkLink } from './network';
 
 export function installHighlight(
@@ -11,52 +12,28 @@ export function installHighlight(
   const lines = group.selectAll<SVGLineElement, NetworkLink>('line');
   const adjacency = buildAdjacency(network.nodes, network.links);
   const label = (node: NetworkNode) => nodeLabel(node, adjacency.get(node.id)!);
-  let hovered: string | null = null;
-  let focused: string | null = null;
-  const draw = () => {
-    const active = hovered ?? focused;
-    const neighbors = active === null ? undefined : adjacency.get(active);
-    circles
-      .attr('opacity', (d) =>
-        active === null || d.id === active || neighbors?.has(d.id) ? 1 : 0.15,
-      )
-      .attr('stroke', (d) => (d.id === active ? '#000' : 'none'))
-      .attr('stroke-width', 2);
-    lines.attr('stroke-opacity', (d) =>
-      active === null || d.source.id === active || d.target.id === active
-        ? 0.6
-        : 0.08,
-    );
+  const state: HighlightState = { hovered: null, focused: null };
+  const draw = () => drawHighlight(circles, lines, adjacency, state);
+  const set = (key: keyof HighlightState, id: string | null) => {
+    state[key] = id;
+    draw();
   };
   circles
     .attr('tabindex', 0)
     .attr('role', 'img')
     .attr('aria-label', label)
-    .on('mouseenter.highlight', (_, d) => {
-      hovered = d.id;
-      draw();
-    })
-    .on('mouseleave.highlight', () => {
-      hovered = null;
-      draw();
-    })
-    .on('focus.highlight', (_, d) => {
-      focused = d.id;
-      draw();
-    })
-    .on('blur.highlight', () => {
-      focused = null;
-      draw();
-    })
+    .on('mouseenter.highlight', (_, d) => set('hovered', d.id))
+    .on('mouseleave.highlight', () => set('hovered', null))
+    .on('focus.highlight', (_, d) => set('focused', d.id))
+    .on('blur.highlight', () => set('focused', null))
     .select<SVGTitleElement>('title')
     .text(label);
   const svg = select(layer.ownerSVGElement!);
   svg.on('keydown.highlight', (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
-      hovered = null;
-      focused = null;
-      draw();
-    }
+    if (event.key !== 'Escape') return;
+    state.hovered = null;
+    state.focused = null;
+    draw();
   });
   draw();
   return () => {

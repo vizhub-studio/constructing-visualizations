@@ -1,4 +1,3 @@
-import { max } from 'd3-array';
 import {
   forceSimulation,
   forceLink,
@@ -6,14 +5,16 @@ import {
   forceCenter,
   forceCollide,
 } from 'd3-force';
-import { scaleLinear, scaleSqrt } from 'd3-scale';
 import type { CharacterRow, InteractionRow } from './parseRows.ts';
 import { networkData } from './networkData.ts';
 import type { NetworkNode, NetworkLink } from './networkData.ts';
+import { maxRadius, networkScales } from './scales.ts';
+export { minRadius, maxRadius, minStroke, maxStroke } from './scales.ts';
 export type { NetworkNode, NetworkLink } from './networkData.ts';
 
-const maxRadius = 18;
 const padding = 4;
+const charge = -220;
+const linkDistanceDivisor = 6;
 
 export function createNetwork(
   characters: CharacterRow[],
@@ -21,21 +22,16 @@ export function createNetwork(
   width: number,
   height: number,
 ) {
-  const radius = scaleSqrt()
-    .domain([0, max(characters, (row) => row.scenes) ?? 1])
-    .range([4, maxRadius]);
-  const strokeWidth = scaleLinear()
-    .domain([1, max(interactions, (row) => row.scenes) ?? 1])
-    .range([1, 6]);
+  const { radius, strokeWidth } = networkScales(characters, interactions);
   const { nodes, links } = networkData(characters, interactions);
   const simulation = forceSimulation(nodes)
     .force(
       'link',
       forceLink<NetworkNode, NetworkLink>(links).distance(
-        Math.min(width, height) / 6,
+        Math.min(width, height) / linkDistanceDivisor,
       ),
     )
-    .force('charge', forceManyBody().strength(-220))
+    .force('charge', forceManyBody().strength(charge))
     .force('center', forceCenter(width / 2, height / 2))
     .force(
       'collision',

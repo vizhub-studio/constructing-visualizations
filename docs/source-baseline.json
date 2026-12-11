@@ -23,50 +23,6 @@
     55,
     80
   ],
-  "src/examples/035-force-directed-network/ForceDirectedNetwork.tsx": [
-    58,
-    89
-  ],
-  "src/examples/035-force-directed-network/network.ts": [
-    83,
-    80
-  ],
-  "src/examples/035-force-directed-network/renderNetwork.ts": [
-    51,
-    80
-  ],
-  "src/examples/035-force-directed-network/starWarsNetwork.ts": [
-    76,
-    80
-  ],
-  "src/examples/036-tree-of-world-countries/renderTree.ts": [
-    63,
-    80
-  ],
-  "src/examples/036-tree-of-world-countries/TreeOfWorldCountries.tsx": [
-    79,
-    80
-  ],
-  "src/examples/036-tree-of-world-countries/useHierarchyDataset.ts": [
-    55,
-    80
-  ],
-  "src/examples/037-treemap/population.ts": [
-    50,
-    89
-  ],
-  "src/examples/037-treemap/renderCells.ts": [
-    68,
-    80
-  ],
-  "src/examples/037-treemap/Treemap.tsx": [
-    72,
-    80
-  ],
-  "src/examples/037-treemap/treemapModel.ts": [
-    50,
-    94
-  ],
   "src/examples/038-scatterplot-matrix/renderCells.ts": [
     130,
     80
@@ -101,50 +57,6 @@
   ],
   "src/examples/040-coordinated-map-time-histogram/useStormDataset.ts": [
     79,
-    80
-  ],
-  "src/examples/044-dendrogram/dendrogram.ts": [
-    71,
-    80
-  ],
-  "src/examples/044-dendrogram/Dendrogram.tsx": [
-    64,
-    144
-  ],
-  "src/examples/044-dendrogram/renderDendrogram.ts": [
-    67,
-    80
-  ],
-  "src/examples/045-circle-packing/CirclePacking.tsx": [
-    75,
-    80
-  ],
-  "src/examples/045-circle-packing/population.ts": [
-    50,
-    89
-  ],
-  "src/examples/045-circle-packing/populationModel.ts": [
-    50,
-    97
-  ],
-  "src/examples/045-circle-packing/renderCircles.ts": [
-    58,
-    80
-  ],
-  "src/examples/046-interactive-star-wars-network/installHighlight.ts": [
-    66,
-    80
-  ],
-  "src/examples/046-interactive-star-wars-network/network.ts": [
-    52,
-    80
-  ],
-  "src/examples/046-interactive-star-wars-network/NetworkCredit.tsx": [
-    50,
-    84
-  ],
-  "src/examples/046-interactive-star-wars-network/renderNetwork.ts": [
-    51,
     80
   ],
   "src/examples/047-color-scale-types/scales.ts": [

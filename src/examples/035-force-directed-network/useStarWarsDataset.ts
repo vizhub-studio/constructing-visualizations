@@ -5,27 +5,28 @@ import {
   parseInteractionRow,
   type CharacterRow,
   type InteractionRow,
-} from './starWarsNetwork';
+} from './parseRows';
+
+interface Dataset {
+  characters: CharacterRow[];
+  interactions: InteractionRow[];
+}
 
 export function useStarWarsDataset() {
-  const [data, setData] = useState<{
-    characters: CharacterRow[];
-    interactions: InteractionRow[];
-  } | null>(null);
+  const [data, setData] = useState<Dataset | null>(null);
   const [error, setError] = useState('');
   useEffect(() => {
     const controller = new AbortController();
     const init = { signal: controller.signal };
+    const base = import.meta.env.BASE_URL;
     Promise.all([
       csv(
-        import.meta.env.BASE_URL +
-          'datasets/starwars-social-network/starwars_nodes.csv',
+        base + 'datasets/starwars-social-network/starwars_nodes.csv',
         init,
         parseCharacterRow,
       ),
       csv(
-        import.meta.env.BASE_URL +
-          'datasets/starwars-social-network/starwars_edges.csv',
+        base + 'datasets/starwars-social-network/starwars_edges.csv',
         init,
         parseInteractionRow,
       ),
