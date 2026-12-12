@@ -5,6 +5,10 @@ import { createScheme } from '../../src/examples/055-choropleth-color-design/sch
 import { divergingDomain } from '../../src/examples/055-choropleth-color-design/incomeValues.ts';
 import { quantileLegend } from '../../src/examples/055-choropleth-color-design/quantileLegend.ts';
 import { quantileScale } from '../../src/examples/054-color-scale-laboratory/quantileScale.ts';
+import { createColorScale } from '../../src/examples/054-color-scale-laboratory/createColorScale.ts';
+import { binValues } from '../../src/examples/054-color-scale-laboratory/bins.ts';
+import { renderMarks } from '../../src/examples/049-color-vision-simulation/renderMarks.ts';
+import { data } from '../../src/examples/049-color-vision-simulation/data.ts';
 import { throttle } from '../../src/examples/054-color-scale-laboratory/throttle.ts';
 import { original, alternative } from '../../src/examples/049-color-vision-simulation/data.ts';
 import { simulate } from '../../src/examples/049-color-vision-simulation/simulate.ts';
@@ -75,4 +79,49 @@ test('original vision preserves both palettes and simulations produce colors', (
       assert.match(simulate(color, 'Deuteranopia'), /^#[0-9a-f]{6}$/);
     }
   }
+});
+
+test('constant and invalid rates have safe color and histogram domains', () => {
+  for (const kind of ['sequential', 'quantize', 'quantile']) {
+    const choice = { kind, classCount: 4, palette: 'viridis' };
+    assert.equal(createColorScale([NaN, Infinity], choice), null);
+    const scale = createColorScale([4, 4, NaN], choice);
+    assert.equal(scale.colors.length, 1);
+    assert.deepEqual(scale.thresholds, []);
+    assert.equal(scale.color(4), scale.colors[0]);
+  }
+  const bins = binValues([4, 4, NaN]);
+  assert.equal(bins.reduce((sum, bin) => sum + bin.count, 0), 2);
+  assert.ok(bins.at(-1).x1 > bins[0].x0);
+  assert.deepEqual(binValues([NaN]), []);
+});
+
+test('palette and redundant shapes change separate mark attributes', () => {
+  function render(palette, redundant) {
+    const attrs = {};
+    const selection = {
+      selectAll: () => selection,
+      data: (points) => {
+        assert.deepEqual(points, data);
+        return selection;
+      },
+      join: () => selection,
+      attr: (name, value) => {
+        attrs[name] = data.map((d, i) =>
+          typeof value === 'function' ? value(d, i) : value);
+        return selection;
+      },
+    };
+    renderMarks(selection, { vision: 'Original', palette, redundant });
+    return attrs;
+  }
+  const base = render(original, false);
+  const recolor = render(alternative, false);
+  const reshaped = render(original, true);
+  assert.deepEqual(base.transform, recolor.transform);
+  assert.deepEqual(base.transform, reshaped.transform);
+  assert.deepEqual(base.d, recolor.d);
+  assert.notDeepEqual(base.fill, recolor.fill);
+  assert.deepEqual(base.fill, reshaped.fill);
+  assert.notDeepEqual(base.d, reshaped.d);
 });
