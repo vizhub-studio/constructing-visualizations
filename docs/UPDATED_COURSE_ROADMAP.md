@@ -18,19 +18,19 @@ This roadmap is a narrative and keeps the chapter numbers it was written with. T
 
 | Heading below | Curriculum chapter |
 | ------------- | ------------------ |
-| Chapter 5 — Finish Penguins | 5 Legends, Menus, and Aggregation (013 to 016) and 6 Coordinated Views (017, 018) |
+| Chapter 5 — Finish Penguins | 5 Legends, Menus, and Aggregation (Interactive Color Legend through Species Bar Chart) and 6 Coordinated Views (Scatter Plot and Bar Chart, Brush Scatter to Bars) |
 | Chapter 6 — Histograms, small multiples, cross-filtering | 7 Histograms and Crossfiltering |
 | Chapter 7 — Composition and temporal visualization | 8 Composition (bars) and 9 Time Series (lines, streamgraphs) |
-| Chapter 8 — Geographic visualization and Migrant Deaths | 10 Geography; 040 moved to 13 |
+| Chapter 8 — Geographic visualization and Migrant Deaths | 10 Geography; Coordinated Map and Time Histogram moved to 13 |
 | Chapter 9 — Networks, flows, drill-down, hierarchy | 11 Networks, Flows and Hierarchy |
 | Chapter 10 — Color and perceptual encoding | 12 Color and Perception |
-| Chapter 11 — Scaling cross-filtering | 13 Exploratory Applications (V111 to V114) |
+| Chapter 11 — Scaling cross-filtering | 13 Exploratory Applications (Performance Benchmark through Server-Side Aggregation) |
 | Chapter 12 — Coordinated exploratory applications | 13 Exploratory Applications |
 | Chapter 13 — Embeddings | 14 Embeddings and Semantic Space |
-| Chapter 14 — Focus + context | 15 Focus and Context (V141 to V143) |
-| Chapter 15 — Integration | 15 Focus and Context (V151 to V153) |
+| Chapter 14 — Focus + context | 15 Focus and Context (Overview and Detail Time Series, Zoomable Hierarchy, Semantic Zoom) |
+| Chapter 15 — Integration | 15 Focus and Context (From Dataset to Visualization System, Refactoring a Substantial Application, Visualization Architecture Ladder) |
 
-The numbered examples below (Example 5.1, 7.4 and so on) are roadmap names, not registry IDs. Registry IDs are 001 to 056.
+The numbered examples below (Example 5.1, 7.4 and so on) are roadmap names, not registry IDs. The course names examples by title.
 
 ---
 
@@ -256,7 +256,7 @@ This establishes the fundamental abstraction:
 
 ## Example 6.4 — Cross-filtered histogram small multiples
 
-Implemented: the staggered entrance and rapid brushing transitions from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) were ported into 023 (#97) and then 022 and 024 (#102), retaining the Penguins and React/D3 architecture. The browser check of those transitions (N14) has no recorded result in the course docs.
+Implemented: the staggered entrance and rapid brushing transitions from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) were ported into Crossfiltered Histograms (#97) and then Histogram with Brushing and Matching Records Table (#102), retaining the Penguins and React/D3 architecture. The browser check of those transitions (N14) has no recorded result in the course docs.
 
 Make every histogram brushable.
 
@@ -350,7 +350,7 @@ This is a highly reusable dashboard pattern:
 
 ## Part A — Grouped and stacked bars with Pew religion data
 
-**Current execution decision (2026-12-02):** #79, #80 and #82 migrated 027–029 to the existing checked-in Pew snapshot. Updating to a newer dataset remains blocked on licensing. Existing zeros may include suppressed values; normalized bars represent shares of the included estimates.
+**Current execution decision (2026-12-02):** #79, #80 and #82 migrated Grouped Bar Chart, Stacked Bar Chart and Normalized Stacked Bar Chart to the existing checked-in Pew snapshot. Updating to a newer dataset remains blocked on licensing. Existing zeros may include suppressed values; normalized bars represent shares of the included estimates.
 
 The important structure is roughly:
 
@@ -483,7 +483,7 @@ Introduce:
 
 ## Example 7.6 — Quantized Voronoi tooltip for multiple lines
 
-Implemented as registered example 041 in #72. Runtime verification remains deferred.
+Implemented as Quantized Voronoi Tooltip in #72. Runtime verification remains deferred.
 
 Add richer interaction to the multi-line visualization.
 
@@ -2009,6 +2009,6 @@ So by the end of _Constructing Visualizations_, students have moved well beyond 
 
 ## Current execution state (2026-12-12)
 
-Course `main` at `ed563c7` has 56 registered examples (001 to 056) and 33 planned lessons across 89 curriculum nodes in 15 chapters. Chapters 1 to 12 are fully registered except the planned lessons listed in the [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md): V79, V83 to V86, V93 to V98, V913 and V914. Chapter 13 has 038, 039, 040 and 052 registered; the explorers V122 to V124 and the Scalable Computation lessons V111 to V114 are planned. Chapters 14 and 15 are entirely planned, except that V121 (052) is the prerequisite of the integration lessons V151 and V152.
+Course `main` at `ed563c7` has 56 registered examples and 33 planned lessons across 89 curriculum nodes in 15 chapters. Chapters 1 to 7, 9 and 12 are fully registered. The planned lessons are Linguistic Composition (chapter 8); the three Migrant Deaths lessons and Geographic Distribution of Languages (chapter 10); Reorderable Adjacency Matrix, County Migration Flows, Interactive Migration Arcs, Global Airport Network, US State Choropleth, State-to-County Drill-Down, Icicle and Sunburst (chapter 11); County Migration Explorer, Global Airport Explorer, Language Population Explorer and the four Scalable Computation lessons (chapter 13); and every lesson in chapters 14 and 15. In chapter 13, Scatterplot Matrix, Parallel Coordinates with Brushing, Coordinated Map and Time Histogram and Migrant Deaths Explorer are registered. The Migrant Deaths Explorer is also the prerequisite of From Dataset to Visualization System and Refactoring a Substantial Application in chapter 15.
 
-The [next wave](POST_CLEANUP_PR_WAVE.md) lists the lessons that are ready (V86, V94, V141, V913, V93), the lessons that are held on data or rights gates, and their specifications. [Chapter 13 readiness](CHAPTER_13_UPSTREAM_READINESS.md) records what the course still owes the book's chapter 13. Pew refresh remains blocked on licensing, and Star Wars licensing is resolved for the verified CC BY 3.0 dataset (retain attribution in every downstream lesson). No runtime, recording or publication acceptance is inferred from registration.
+The [next wave](POST_CLEANUP_PR_WAVE.md) lists the lessons that are ready (Geographic Distribution of Languages, County Migration Flows, Overview and Detail Time Series, Icicle and Reorderable Adjacency Matrix), the lessons held on data or rights gates, and their specifications. [Chapter 13 readiness](CHAPTER_13_UPSTREAM_READINESS.md) records what the course still owes the book's chapter 13. Pew refresh remains blocked on licensing, and Star Wars licensing is resolved for the verified CC BY 3.0 dataset (retain attribution in every downstream lesson). No runtime, recording or publication acceptance is inferred from registration.
