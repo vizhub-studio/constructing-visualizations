@@ -1,5 +1,5 @@
 import type { Dimensions } from './useDimensions';
-import { margin, markPadding } from './config';
+import { margin, markPadding } from './config.ts';
 
 export function layout(
   { width, height }: Dimensions,
