@@ -1,6 +1,6 @@
 # Example directory slugs: migration plan
 
-Status: proposed (docs-only planning). Inspected main 7f3753dc25b003b3e190340abaf95f79df976a37 on 2026-12-12.
+Status: **implemented.** Planned in #207 and implemented by CV-SLUG-01 in #208 (merged 2026-12-12). The acceptance-gate results and the post-merge deployment check for #208 were not re-read when this status was recorded. Planning inspected main 7f3753dc25b003b3e190340abaf95f79df976a37 on 2026-12-12.
 
 ## Objective and contract
 
@@ -29,4 +29,4 @@ Keep registry IDs (e.g. `008`), runtime IDs (e.g. `8`), chapter/teachingOrder, D
 
 ## Sequence and rollback
 
-Planning merge → CV-SLUG-01 implementation from latest main → validation and deployment verification. This is an engineering-only migration; no pedagogical DAG edges or canonical lesson counts change. A single revert of the implementation commit restores paths and consumers together if deployment fails. Do not split directory moves and consumers into independently mergeable changes.
+Planning merge (#207) → CV-SLUG-01 implementation (#208, done) → validation and deployment verification (not re-read here). This is an engineering-only migration; no pedagogical DAG edges or canonical lesson counts change. A single revert of the implementation commit restores paths and consumers together if deployment fails. Do not split directory moves and consumers into independently mergeable changes.
