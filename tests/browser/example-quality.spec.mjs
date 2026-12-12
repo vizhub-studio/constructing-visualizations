@@ -89,3 +89,14 @@ test('012 preserves hover, touch dismissal and the Voronoi toggle', async ({ pag
   await page.locator('body').dispatchEvent('pointerdown', { pointerType: 'touch' });
   await expect(tooltip).toHaveCount(0);
 });
+
+test('055 defaults to median-centered RdBu and retains scheme choices', async ({ page }) => {
+  await page.goto(example(55));
+  const scheme = page.getByRole('combobox', { name: 'Color scheme' });
+  await expect(scheme).toHaveValue('diverging');
+  await expect(scheme.locator('option')).toHaveCount(4);
+  await scheme.selectOption('sequential');
+  await expect(scheme).toHaveValue('sequential');
+  await page.reload();
+  await expect(scheme).toHaveValue('diverging');
+});
