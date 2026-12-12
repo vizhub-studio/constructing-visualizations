@@ -8,7 +8,6 @@ export function quantizeScale(
   colors: string[],
 ): ColorScale {
   const color = scaleQuantize<string>().domain([min, max]).range(colors);
-  const step = (max - min) / colors.length;
-  const thresholds = colors.slice(1).map((_, i) => min + step * (i + 1));
+  const thresholds = color.thresholds();
   return { color, colors, thresholds };
 }

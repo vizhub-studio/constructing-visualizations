@@ -17,15 +17,19 @@ export function VisualEncodingLaboratory() {
   const { ref, dimensions } = useDimensions();
   const [datasetId, setDatasetId] = useState<DatasetId>('spread');
   const [showValues, setShowValues] = useState(false);
-  const size = dimensions && layout(dimensions, itemCount, channels.length);
+  const measured = dimensions && {
+    width: Math.max(400, dimensions.width),
+    height: Math.max(330, dimensions.height),
+  };
+  const size = measured && layout(measured, itemCount, channels.length);
   const { values } = datasets[datasetId];
   const controls = { datasetId, setDatasetId, showValues, setShowValues };
 
   return (
-    <div ref={ref} className="relative w-full h-full">
+    <div ref={ref} className="relative w-full h-full overflow-auto">
       <Controls {...controls} />
       <svg
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0 min-w-[400px] min-h-[330px] w-full h-full"
         role="img"
         aria-label={ariaLabel}
       >

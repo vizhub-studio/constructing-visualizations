@@ -1,6 +1,6 @@
 import { scaleSequential } from 'd3-scale';
 import type { CellOptions, CellsSelection } from './RenderCells';
-import { barFraction, markPadding, valueDomain } from './config';
+import { barFraction, markPadding, valueDomain } from './config.ts';
 
 // Same hue and saturation everywhere: only the lightness carries the value.
 const interpolate = (t: number) => `hsl(212, 60%, ${94 - 65 * t}%)`;

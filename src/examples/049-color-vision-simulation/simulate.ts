@@ -1,5 +1,5 @@
 import { rgb } from 'd3-color';
-import { matrices, type Vision } from './matrices';
+import { matrices, type Vision } from './matrices.ts';
 
 const linear = (value: number) => {
   const t = value / 255;

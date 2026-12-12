@@ -5,17 +5,26 @@ import { VisionPanel } from './VisionPanel';
 
 export function ColorVisionSimulation() {
   const [redundant, setRedundant] = useState(false);
-  const palette = redundant ? alternative : original;
+  const [alternate, setAlternate] = useState(false);
+  const palette = alternate ? alternative : original;
   const visions = Object.keys(matrices) as Vision[];
   return (
     <main className="h-full overflow-auto p-3 space-y-2">
       <label className="flex gap-2 items-center">
         <input
           type="checkbox"
+          checked={alternate}
+          onChange={(e) => setAlternate(e.target.checked)}
+        />
+        Alternative palette
+      </label>
+      <label className="flex gap-2 items-center">
+        <input
+          type="checkbox"
           checked={redundant}
           onChange={(e) => setRedundant(e.target.checked)}
         />
-        Alternative palette and distinct shapes
+        Distinct shapes
       </label>
       <div className="grid sm:grid-cols-2 gap-2">
         {visions.map((vision) => (

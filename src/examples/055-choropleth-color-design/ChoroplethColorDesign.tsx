@@ -36,7 +36,8 @@ export function ChoroplethColorDesign() {
     <ChoroplethColorView
       {...{ ref, layer, dimensions, scheme, schemeId, setSchemeId }}
       error={geometryError || incomeError}
-      ready={path !== null}
+      ready={path !== null && lookup !== null}
+      empty={!!lookup && (!lookup.size || geometry?.features.length === 0)}
     />
   );
 }

@@ -27,17 +27,18 @@ export function ScaleRow({
       >
         <g ref={ref} />
         {labels.map((label, i) => {
-          const x = (i * 560) / Math.max(1, labels.length - 1);
+          const ordinal = name === 'scaleOrdinal';
+          const x = ordinal
+            ? ((i + 0.5) * 560) / labels.length
+            : (i * 560) / Math.max(1, labels.length - 1);
+          const anchor =
+            ordinal || (i > 0 && i < labels.length - 1)
+              ? 'middle'
+              : i === 0
+                ? 'start'
+                : 'end';
           return (
-            <text
-              key={i}
-              x={x}
-              y={34}
-              fontSize={12}
-              textAnchor={
-                i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'
-              }
-            >
+            <text key={i} x={x} y={34} fontSize={12} textAnchor={anchor}>
               {label}
             </text>
           );

@@ -1,7 +1,7 @@
 import { scaleSequential } from 'd3-scale';
 import type { Scheme } from './Scheme';
-import { incomeDomain, incomeTicks } from './config';
-import { rampSwatches } from './swatches';
+import { incomeDomain, incomeTicks } from './config.ts';
+import { rampSwatches } from './swatches.ts';
 
 // Continuous, clamped to one fixed domain so the schemes compare fairly.
 export function sequentialScheme(interpolator: (t: number) => string): Scheme {
