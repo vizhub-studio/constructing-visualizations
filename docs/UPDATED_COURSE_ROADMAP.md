@@ -12,6 +12,28 @@ A good production rule remains **two core examples per chapter/week**, with addi
 
 ---
 
+## Chapter numbers: this roadmap versus the curriculum (2026-12-12)
+
+This roadmap is a narrative and keeps the chapter numbers it was written with. The course curriculum ([course-curriculum.json](course-curriculum.json)) was renumbered to match the book in #172 and #181. Use the curriculum for chapter numbers and the [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md) for status.
+
+| Heading below | Curriculum chapter |
+| ------------- | ------------------ |
+| Chapter 5 — Finish Penguins | 5 Legends, Menus, and Aggregation (013 to 016) and 6 Coordinated Views (017, 018) |
+| Chapter 6 — Histograms, small multiples, cross-filtering | 7 Histograms and Crossfiltering |
+| Chapter 7 — Composition and temporal visualization | 8 Composition (bars) and 9 Time Series (lines, streamgraphs) |
+| Chapter 8 — Geographic visualization and Migrant Deaths | 10 Geography; 040 moved to 13 |
+| Chapter 9 — Networks, flows, drill-down, hierarchy | 11 Networks, Flows and Hierarchy |
+| Chapter 10 — Color and perceptual encoding | 12 Color and Perception |
+| Chapter 11 — Scaling cross-filtering | 13 Exploratory Applications (V111 to V114) |
+| Chapter 12 — Coordinated exploratory applications | 13 Exploratory Applications |
+| Chapter 13 — Embeddings | 14 Embeddings and Semantic Space |
+| Chapter 14 — Focus + context | 15 Focus and Context (V141 to V143) |
+| Chapter 15 — Integration | 15 Focus and Context (V151 to V153) |
+
+The numbered examples below (Example 5.1, 7.4 and so on) are roadmap names, not registry IDs. Registry IDs are 001 to 056.
+
+---
+
 # Chapter 5 — Finish Penguins: interaction, aggregation, and the first coordinated view
 
 **Core idea:** finish the current scatter-plot sequence, introduce aggregation, then immediately connect two different views of the same records.
@@ -234,7 +256,7 @@ This establishes the fundamental abstraction:
 
 ## Example 6.4 — Cross-filtered histogram small multiples
 
-Upcoming refinement: port the staggered entrance and rapid brushing transitions from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) into 023, retaining the existing Penguins and React/D3 architecture. See [N1 scope](POST_CLEANUP_PR_WAVE.md).
+Implemented: the staggered entrance and rapid brushing transitions from [Multidimensional Filtering](https://vizhub.com/curran/multidimensional-filtering) were ported into 023 (#97) and then 022 and 024 (#102), retaining the Penguins and React/D3 architecture. The browser check of those transitions (N14) has no recorded result in the course docs.
 
 Make every histogram brushable.
 
@@ -1335,7 +1357,7 @@ Interaction:
 
 → `selected county`
 
-→ simultaneously update all linked views
+→ `simultaneously update all linked views`
 
 This is particularly valuable because the raw structure is relational rather than simply tabular.
 
@@ -1985,10 +2007,8 @@ naive browser filtering
 
 So by the end of _Constructing Visualizations_, students have moved well beyond implementing a set of canonical D3 charts. They've encountered most of the major **data abstractions, spatial representations, interaction patterns, and application architectures** involved in constructing modern interactive visualization systems.
 
-## Current execution priorities (2026-12-02)
+## Current execution state (2026-12-12)
 
-Q1–Q13 merged in #58–#70. The [next PR wave](POST_CLEANUP_PR_WAVE.md) prioritizes V76 and five independent data reviews. The [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md) tracks what each review unlocks. Pew remains blocked on licensing.
+Course `main` at `ed563c7` has 56 registered examples (001 to 056) and 33 planned lessons across 89 curriculum nodes in 15 chapters. Chapters 1 to 12 are fully registered except the planned lessons listed in the [unified DAG](UNIFIED_COURSE_EXAMPLE_DAG.md): V79, V83 to V86, V93 to V98, V913 and V914. Chapter 13 has 038, 039, 040 and 052 registered; the explorers V122 to V124 and the Scalable Computation lessons V111 to V114 are planned. Chapters 14 and 15 are entirely planned, except that V121 (052) is the prerequisite of the integration lessons V151 and V152.
 
-## December 2 execution reconciliation
-
-PRs #58–#88 are merged. Source registration is 41 examples (42 planned of 83). V76 is 041; sidebar navigation, layout follow-ups, existing-snapshot Pew migration and world population treemap are merged. See [execution DAG](UNIFIED_COURSE_EXAMPLE_DAG.md), [dataset matrix](DATASET_EXAMPLE_MATRIX.md) and [next PR wave](POST_CLEANUP_PR_WAVE.md) for current gates. No runtime or publication acceptance is inferred. Star Wars licensing is resolved for the verified CC BY 3.0 dataset; retain attribution in every downstream lesson. Newer Pew refresh remains held. N6 is complete, leaving six upcoming scopes.
+The [next wave](POST_CLEANUP_PR_WAVE.md) lists the lessons that are ready (V86, V94, V141, V913, V93), the lessons that are held on data or rights gates, and their specifications. [Chapter 13 readiness](CHAPTER_13_UPSTREAM_READINESS.md) records what the course still owes the book's chapter 13. Pew refresh remains blocked on licensing, and Star Wars licensing is resolved for the verified CC BY 3.0 dataset (retain attribution in every downstream lesson). No runtime, recording or publication acceptance is inferred from registration.
