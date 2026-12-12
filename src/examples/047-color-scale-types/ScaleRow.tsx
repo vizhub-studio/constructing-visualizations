@@ -31,18 +31,14 @@ export function ScaleRow({
           const x = ordinal
             ? ((i + 0.5) * 560) / labels.length
             : (i * 560) / Math.max(1, labels.length - 1);
+          const anchor =
+            ordinal || (i > 0 && i < labels.length - 1)
+              ? 'middle'
+              : i === 0
+                ? 'start'
+                : 'end';
           return (
-            <text
-              key={i}
-              x={x}
-              y={34}
-              fontSize={12}
-              textAnchor={
-                ordinal || (i > 0 && i < labels.length - 1)
-                  ? 'middle'
-                  : i === 0 ? 'start' : 'end'
-              }
-            >
+            <text key={i} x={x} y={34} fontSize={12} textAnchor={anchor}>
               {label}
             </text>
           );
