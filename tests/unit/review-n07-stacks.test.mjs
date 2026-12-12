@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rankCountries } from '../../src/examples/026-ranked-population-bar-chart/rankCountries.ts';
-import { religionPopulations as counts } from '../../src/examples/028-stacked-bar-chart/model.ts';
-import { religionPopulations as shares } from '../../src/examples/029-normalized-stacked-bar-chart/model.ts';
+import { rankCountries } from '../../src/examples/ranked-population-bar-chart/rankCountries.ts';
+import { religionPopulations as counts } from '../../src/examples/stacked-bar-chart/model.ts';
+import { religionPopulations as shares } from '../../src/examples/normalized-stacked-bar-chart/model.ts';
 
 test('ranking uses country membership, year, positive population and stable ISO tie', () => {
   const row = (iso_code, total_population, year = 2024) => ({iso_code, total_population, year});

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { scaleLinear } from 'd3-scale';
-import { toBounds, toPixels } from '../../src/examples/038-scatterplot-matrix/brushCoordinates.ts';
-import { matrixSummary } from '../../src/examples/038-scatterplot-matrix/matrixSummary.ts';
+import { toBounds, toPixels } from '../../src/examples/scatterplot-matrix/brushCoordinates.ts';
+import { matrixSummary } from '../../src/examples/scatterplot-matrix/matrixSummary.ts';
 
 test('matrix brush bounds round-trip across viewport scales', () => {
   const x = scaleLinear().domain([0, 10]).range([10, 90]);

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterRows } from '../../src/examples/008-scatter-plot/config.ts';
-import { scalesForSize } from '../../src/examples/009-clickable-circles/scales.ts';
-import { channels } from '../../src/examples/025-labeled-marks-and-channels/channelConfig.ts';
+import { filterRows } from '../../src/examples/scatter-plot/config.ts';
+import { scalesForSize } from '../../src/examples/clickable-circles/scales.ts';
+import { channels } from '../../src/examples/labeled-marks-and-channels/channelConfig.ts';
 
 test('scatter filtering preserves null and finite row identity', () => {
   const valid = {bill_length_mm:40,bill_depth_mm:18};
