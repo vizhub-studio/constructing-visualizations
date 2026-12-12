@@ -1,35 +1,23 @@
-// Calls fn at once, then at most once per window. Calls made inside a window
-// are coalesced: the latest arguments run when the window closes. flush runs
-// fn now with the final arguments; cancel drops whatever is waiting.
-export function throttle<Args extends unknown[]>(
-  fn: (...args: Args) => void,
-  wait: number,
-) {
-  let timer: ReturnType<typeof setTimeout> | undefined;
+// Coalesce calls into one update per animation frame, using the latest
+// arguments. flush applies the final value now; cancel drops pending work.
+export function throttle<Args extends unknown[]>(fn: (...args: Args) => void) {
+  let frame: number | undefined;
   let pending: Args | undefined;
 
-  const cancel = () => {
-    clearTimeout(timer);
-    timer = undefined;
-    pending = undefined;
-  };
-  const open = () => {
-    timer = setTimeout(() => {
-      timer = undefined;
-      if (!pending) return;
+  const throttled = (...args: Args) => {
+    pending = args;
+    if (frame !== undefined) return;
+    frame = requestAnimationFrame(() => {
+      frame = undefined;
       const args = pending;
       pending = undefined;
-      fn(...args);
-      open();
-    }, wait);
+      if (args) fn(...args);
+    });
   };
-  const throttled = (...args: Args) => {
-    if (timer !== undefined) {
-      pending = args;
-      return;
-    }
-    fn(...args);
-    open();
+  const cancel = () => {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
+    pending = undefined;
   };
   const flush = (...args: Args) => {
     cancel();

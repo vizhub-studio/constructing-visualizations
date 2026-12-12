@@ -1,7 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { brushX, type BrushBehavior, type D3BrushEvent } from 'd3-brush';
 import { select } from 'd3-selection';
-import { brushThrottleMs } from './config';
 import { margin, type HistogramScales } from './histogramScales';
 import { throttle } from './throttle';
 import type { Interval } from './types';
@@ -18,7 +17,7 @@ export function useValueBrush(
     if (!layer.current) return;
     const { x, width, height } = scales;
     const group = select(layer.current);
-    const update = throttle(onChange, brushThrottleMs);
+    const update = throttle(onChange);
     const brush = brushX<unknown>()
       .extent([
         [margin.left, margin.top],

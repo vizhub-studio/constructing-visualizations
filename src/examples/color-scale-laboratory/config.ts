@@ -19,8 +19,6 @@ export const binCount = 40;
 export const missingColor = '#ccc';
 // How far counties outside the brush are mixed toward white, from 0 to 1.
 export const tintAmount = 0.8;
-// Brush moves reach the map at most this often; release always applies at once.
-export const brushThrottleMs = 200;
 export const barGap = 1;
 export const seamOverlap = 0.5;
 export const maskId = 'rate-histogram-mask';
