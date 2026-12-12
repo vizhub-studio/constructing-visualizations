@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 831.6 186" width="832" role="img" aria-label="Coordinates: data space (x, y) values map through D3 scales to local SVG space, then through getScreenCTM to viewport CSS pixels, which position an HTML tooltip.">
+  <title>Coordinate transformations</title>
+  <desc>Coordinates: data space (x, y) values map through D3 scales to local SVG space, then through getScreenCTM to viewport CSS pixels, which position an HTML tooltip.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; font-size: 14px; fill: #222; }
+    .note text { font-size: 12px; fill: #555; }
+    text[font-family], tspan[font-family] { font-family: "DejaVu Sans Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+  </defs>
+
+  <g stroke="#222" stroke-width="1.4" fill="none" marker-end="url(#ah3)">
+    <line x1="252" y1="70.6" x2="306" y2="70.6"/>
+    <line x1="525.6" y1="70.6" x2="579.6" y2="70.6"/>
+  </g>
+
+  <g fill="#fff" stroke="#222" stroke-width="1.2">
+    <rect x="32.4" y="32.4" width="219.6" height="76.3" rx="3"/>
+    <rect x="306" y="32.4" width="219.6" height="76.3" rx="3"/>
+    <rect x="579.6" y="32.4" width="219.6" height="76.3" rx="3"/>
+  </g>
+
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="142.2" y="62.6">Data space</text>
+    <text x="142.2" y="78.6">(x, y) values</text>
+    <text x="415.8" y="62.6">Local SVG space</text>
+    <text x="415.8" y="78.6">scaled coordinates</text>
+    <text x="689.4" y="62.6">Viewport</text>
+    <text x="689.4" y="78.6">CSS pixels</text>
+  </g>
+
+  <g class="note" text-anchor="middle" dominant-baseline="central">
+    <text x="142.2" y="146">D3 scales</text>
+    <text x="415.8" y="146" font-family="ui-monospace,Menlo,Consolas,monospace">getScreenCTM()</text>
+    <text x="689.4" y="146">Position HTML tooltip</text>
+  </g>
+</svg>

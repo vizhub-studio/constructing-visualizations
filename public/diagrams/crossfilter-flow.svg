@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 702 435" width="702" role="img" aria-label="Crossfilter flow: a brush in any panel updates useFilters intervals, which select filtered rows from all rows using matches. All rows produce baseline bins, filtered rows produce selected bins, and both feed each histogram panel. A dashed line returns from the panel to the brush.">
+  <title>Crossfilter data flow</title>
+  <desc>Crossfilter flow: a brush in any panel updates useFilters intervals, which select filtered rows from all rows using matches. All rows produce baseline bins, filtered rows produce selected bins, and both feed each histogram panel. A dashed line returns from the panel to the brush.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; font-size: 14px; fill: #222; }
+    .note text { font-size: 12px; fill: #555; }
+    text[font-family], tspan[font-family] { font-family: "DejaVu Sans Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+  </defs>
+
+  <g stroke="#222" stroke-width="1.4" fill="none" marker-end="url(#ah4)">
+    <line x1="309.6" y1="78.5" x2="309.6" y2="104.4"/>
+    <line x1="378.5" y1="150.4" x2="464.4" y2="179"/>
+    <line x1="136.8" y1="199.4" x2="464.4" y2="199.4"/>
+    <line x1="93.6" y1="222.5" x2="93.6" y2="262.8"/>
+    <line x1="525.6" y1="222.5" x2="525.6" y2="262.8"/>
+    <line x1="146.7" y1="308.8" x2="256.5" y2="356.4"/>
+    <line x1="472.5" y1="308.8" x2="362.7" y2="356.4"/>
+  </g>
+
+  <path d="M489.6,379.4 L669.6,379.4 L669.6,55.4 L388.8,55.4" stroke="#222" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#ah4)"/>
+
+  <g fill="#fff" stroke="#222" stroke-width="1.2">
+    <rect x="230.4" y="32.4" width="158.4" height="46.1" rx="3"/>
+    <rect x="219.6" y="104.4" width="180" height="46.1" rx="3"/>
+    <rect x="50.4" y="176.4" width="86.4" height="46.1" rx="3"/>
+    <rect x="464.4" y="176.4" width="122.4" height="46.1" rx="3"/>
+    <rect x="32.4" y="262.8" width="122.4" height="46.1" rx="3"/>
+    <rect x="464.4" y="262.8" width="122.4" height="46.1" rx="3"/>
+    <rect x="129.6" y="356.4" width="360" height="46.1" rx="3"/>
+  </g>
+
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="309.6" y="55.4">Brush in any panel</text>
+    <text x="309.6" y="127.4"><tspan font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13">useFilters</tspan>: intervals</text>
+    <text x="93.6" y="199.4">All rows</text>
+    <text x="525.6" y="199.4">Filtered rows</text>
+    <text x="93.6" y="285.8">Baseline bins</text>
+    <text x="525.6" y="285.8">Selected bins</text>
+    <text x="309.6" y="379.4">Each histogram panel</text>
+  </g>
+
+  <g class="note" text-anchor="middle" dominant-baseline="central">
+    <text x="300.6" y="185" font-family="ui-monospace,Menlo,Consolas,monospace">matches</text>
+  </g>
+</svg>

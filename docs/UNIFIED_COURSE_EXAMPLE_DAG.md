@@ -501,3 +501,15 @@ The labels N25 to N28 were assigned on December 2 to four planned lessons. On De
 ## Validation
 
 Read from main at `ed563c7`: `docs/course-curriculum.json` has 89 unique nodes in 15 chapters. 56 nodes carry an `exampleId` and match the 56 entries of `docs/example-registry.json`; every registry `dagNodeId` appears in the curriculum. 33 nodes have no `exampleId`. The sidebar in `src/App.tsx` shows only each example's title. The Mermaid graph and the prerequisite lines above were transcribed by hand from the curriculum JSON and were not machine-checked; the JSON is authoritative and the curriculum tests in CI check identities and prerequisites. No runtime, browser or Mermaid render checks were performed in this reconciliation.
+
+## Conceptual diagram assets (separate from numbered examples)
+
+DG-01 adds the five standalone SVGs and a gallery, independently of the
+curriculum graph. See [diagram conventions](DIAGRAMS.md).
+
+```mermaid
+flowchart LR
+  Prototype["VizHub prototype: five SVGs"] --> DG01["DG-01 canonical assets and gallery"]
+```
+
+Registration does not imply browser or publication validation.
