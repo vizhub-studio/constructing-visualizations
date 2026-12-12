@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "previousRevision": "7f3753dc25b003b3e190340abaf95f79df976a37",
+  "entries": [
+    {
+      "id": "001",
+      "oldDirectory": "src/examples/001-pseudo-scatter-plot",
+      "directory": "src/examples/pseudo-scatter-plot",
+      "originalTree": "4a09056be2cdcaced2ff174457a7c839fe39cb59"
+    },
+    {
+      "id": "002",
+      "oldDirectory": "src/examples/002-pseudo-bar-chart",
+      "directory": "src/examples/pseudo-bar-chart",
+      "originalTree": "a807818cfce5555bc93193107800f5d0ebf1b391"
+    },
+    {
+      "id": "003",
+      "oldDirectory": "src/examples/003-pseudo-line-chart",
+      "directory": "src/examples/pseudo-line-chart",
+      "originalTree": "896ff1875ab74d0cf9e5bb52b431145abe17907b"
+    },
+    {
+      "id": "004",
+      "oldDirectory": "src/examples/004-responding-to-resize",
+      "directory": "src/examples/responding-to-resize",
+      "originalTree": "42641d13a447d54d3b4107f9fc86876a06de2fe3"
+    },
+    {
+      "id": "005",
+      "oldDirectory": "src/examples/005-responsive-pseudo-scatter-plot",
+      "directory": "src/examples/responsive-pseudo-scatter-plot",
+      "originalTree": "9e406982a9446990b76386df1de4c24e86be354b"
+    },
+    {
+      "id": "006",
+      "oldDirectory": "src/examples/006-loading-and-summarizing-data",
+      "directory": "src/examples/loading-and-summarizing-data",
+      "originalTree": "e6e4d5f739551946c6f0ba3cb3323795169d54a6"
+    },
+    {
+      "id": "007",
+      "oldDirectory": "src/examples/007-scatterplot-basic",
+      "directory": "src/examples/scatterplot-basic",
+      "originalTree": "f0f6811faaa7ab5c9aa19d5ad9e0c87772849f5d"
+    },
+    {
+      "id": "008",
+      "oldDirectory": "src/examples/008-scatter-plot",
+      "directory": "src/examples/scatter-plot",
+      "originalTree": "0ee1510e8e6043db3b0f604df837daffd81683b7"
+    },
+    {
+      "id": "009",
+      "oldDirectory": "src/examples/009-clickable-circles",
+      "directory": "src/examples/clickable-circles",
+      "originalTree": "63e679cc4ebea95851158e0104d9bb96c50e693d"
+    },
+    {
+      "id": "010",
+      "oldDirectory": "src/examples/010-hovering",
+      "directory": "src/examples/hovering",
+      "originalTree": "d86ba82dde00c2decba25595f313f010d33892e8"
+    },
+    {
+      "id": "011",
+      "oldDirectory": "src/examples/011-tooltips",
+      "directory": "src/examples/tooltips",
+      "originalTree": "548dab342d6801db5191c545a8d6db02440617eb"
+    },
+    {
+      "id": "012",
+      "oldDirectory": "src/examples/012-vanilla-tooltips",
+      "directory": "src/examples/vanilla-tooltips",
+      "originalTree": "186967c4c2ff13bd99a6b2cbacfdee7afa20279e"
+    },
+    {
+      "id": "013",
+      "oldDirectory": "src/examples/013-interactive-color-legend",
+      "directory": "src/examples/interactive-color-legend",
+      "originalTree": "84c5c8d77ccf0fc84fefb8d7f7b705a8e99fbd73"
+    },
+    {
+      "id": "014",
+      "oldDirectory": "src/examples/014-scatter-plot-with-menus",
+      "directory": "src/examples/scatter-plot-with-menus",
+      "originalTree": "02887948998183c5f3c9a1b654648f742e24184a"
+    },
+    {
+      "id": "015",
+      "oldDirectory": "src/examples/015-scatter-plot-explorer",
+      "directory": "src/examples/scatter-plot-explorer",
+      "originalTree": "d29ec8918a6597f7374aed4c9e567fcf3d0a0046"
+    },
+    {
+      "id": "016",
+      "oldDirectory": "src/examples/016-species-bar-chart",
+      "directory": "src/examples/species-bar-chart",
+      "originalTree": "cc79f6048a240cbfd890dd3de12c08e4047db2f3"
+    },
+    {
+      "id": "017",
+      "oldDirectory": "src/examples/017-scatter-plot-and-bar-chart",
+      "directory": "src/examples/scatter-plot-and-bar-chart",
+      "originalTree": "15323c696753b1de8665cb942cc31411185a5eaa"
+    },
+    {
+      "id": "018",
+      "oldDirectory": "src/examples/018-brush-scatter-to-bars",
+      "directory": "src/examples/brush-scatter-to-bars",
+      "originalTree": "af7e45ddefedc82474050c42eefa02a6e2fd2c36"
+    },
+    {
+      "id": "019",
+      "oldDirectory": "src/examples/019-single-histogram",
+      "directory": "src/examples/single-histogram",
+      "originalTree": "06e643a32d9f93561c510563110604e6306f26f6"
+    },
+    {
+      "id": "020",
+      "oldDirectory": "src/examples/020-basic-histogram",
+      "directory": "src/examples/basic-histogram",
+      "originalTree": "7fc9ee75aef7ea63ab1dfc733a283e7fe59896ff"
+    },
+    {
+      "id": "021",
+      "oldDirectory": "src/examples/021-small-multiples-histograms",
+      "directory": "src/examples/small-multiples-histograms",
+      "originalTree": "44281f2ddfa806d3a4adccb20d1f15d878c3f15e"
+    },
+    {
+      "id": "022",
+      "oldDirectory": "src/examples/022-histogram-with-brushing",
+      "directory": "src/examples/histogram-with-brushing",
+      "originalTree": "ce86d5a8d96ce69dff6f80685e30bc0a7ff5a2eb"
+    },
+    {
+      "id": "023",
+      "oldDirectory": "src/examples/023-crossfiltered-histograms",
+      "directory": "src/examples/crossfiltered-histograms",
+      "originalTree": "6cbe9ff5291433a2d32503628d8990b17f10777f"
+    },
+    {
+      "id": "024",
+      "oldDirectory": "src/examples/024-crossfiltering-records-table",
+      "directory": "src/examples/crossfiltering-records-table",
+      "originalTree": "ca422f42d63876b7275b1253177d88ebf7d99a4f"
+    },
+    {
+      "id": "025",
+      "oldDirectory": "src/examples/025-labeled-marks-and-channels",
+      "directory": "src/examples/labeled-marks-and-channels",
+      "originalTree": "f3e5746627a435d671e1688d11dcd1aeb21c135b"
+    },
+    {
+      "id": "026",
+      "oldDirectory": "src/examples/026-ranked-population-bar-chart",
+      "directory": "src/examples/ranked-population-bar-chart",
+      "originalTree": "7e8083db09b5f72c66dbdd79257cd7a926395d92"
+    },
+    {
+      "id": "027",
+      "oldDirectory": "src/examples/027-grouped-bar-chart",
+      "directory": "src/examples/grouped-bar-chart",
+      "originalTree": "07055de1596bdee09fba91f2b0f1e8b9e29570ff"
+    },
+    {
+      "id": "028",
+      "oldDirectory": "src/examples/028-stacked-bar-chart",
+      "directory": "src/examples/stacked-bar-chart",
+      "originalTree": "12e8701165f709f0eae4f9837a376c79a8ef9787"
+    },
+    {
+      "id": "029",
+      "oldDirectory": "src/examples/029-normalized-stacked-bar-chart",
+      "directory": "src/examples/normalized-stacked-bar-chart",
+      "originalTree": "7a5c627c9636563907758a96e82b1e602cfbd8c5"
+    },
+    {
+      "id": "030",
+      "oldDirectory": "src/examples/030-simple-line-chart",
+      "directory": "src/examples/simple-line-chart",
+      "originalTree": "275a1009ea4ff50273c338d4586b2a33ea5250a8"
+    },
+    {
+      "id": "031",
+      "oldDirectory": "src/examples/031-multi-line-chart",
+      "directory": "src/examples/multi-line-chart",
+      "originalTree": "ca1f098fa7c7409107dc98bf6025bcee05d9e7af"
+    },
+    {
+      "id": "032",
+      "oldDirectory": "src/examples/032-stacked-area-and-streamgraph",
+      "directory": "src/examples/stacked-area-and-streamgraph",
+      "originalTree": "7222bfb10e7a5b782b9c01971d3a1895fa38c418"
+    },
+    {
+      "id": "033",
+      "oldDirectory": "src/examples/033-simple-county-map",
+      "directory": "src/examples/simple-county-map",
+      "originalTree": "b29be3cbd0655f93b517c58e2ac589a637dca76b"
+    },
+    {
+      "id": "034",
+      "oldDirectory": "src/examples/034-county-choropleth",
+      "directory": "src/examples/county-choropleth",
+      "originalTree": "48728e304cfefb297074a19b89cd6756ce40e238"
+    },
+    {
+      "id": "035",
+      "oldDirectory": "src/examples/035-force-directed-network",
+      "directory": "src/examples/force-directed-network",
+      "originalTree": "f84a8dc17d4df00df4a4ea74b3331ac709e2c047"
+    },
+    {
+      "id": "036",
+      "oldDirectory": "src/examples/036-tree-of-world-countries",
+      "directory": "src/examples/tree-of-world-countries",
+      "originalTree": "981b628d4c8607e7e6453a90a7151bc00b0073e2"
+    },
+    {
+      "id": "037",
+      "oldDirectory": "src/examples/037-treemap",
+      "directory": "src/examples/treemap",
+      "originalTree": "5cf1fc8ceba1869d668b435cdc05e998b13c744e"
+    },
+    {
+      "id": "038",
+      "oldDirectory": "src/examples/038-scatterplot-matrix",
+      "directory": "src/examples/scatterplot-matrix",
+      "originalTree": "3ddde2f76771863abe0bf165e8a55d563e12a8e4"
+    },
+    {
+      "id": "039",
+      "oldDirectory": "src/examples/039-parallel-coordinates-with-brushing",
+      "directory": "src/examples/parallel-coordinates-with-brushing",
+      "originalTree": "4f22eb4a9eb1733caab95121fd2584ab0622789a"
+    },
+    {
+      "id": "040",
+      "oldDirectory": "src/examples/040-coordinated-map-time-histogram",
+      "directory": "src/examples/coordinated-map-time-histogram",
+      "originalTree": "b985438b8317fd357ce8675ba9195289427469db"
+    },
+    {
+      "id": "041",
+      "oldDirectory": "src/examples/041-quantized-voronoi-tooltip",
+      "directory": "src/examples/quantized-voronoi-tooltip",
+      "originalTree": "02524f4ccb727f8de8f900123ce1a6aa1efbf8b1"
+    },
+    {
+      "id": "042",
+      "oldDirectory": "src/examples/042-ranked-languages-by-census-population",
+      "directory": "src/examples/ranked-languages-by-census-population",
+      "originalTree": "7fb7cb4471b14c58ca12320ebd5976fda35266bb"
+    },
+    {
+      "id": "043",
+      "oldDirectory": "src/examples/043-language-population-grouped-bars",
+      "directory": "src/examples/language-population-grouped-bars",
+      "originalTree": "01c2f2aa40e32824d9acf13e3078c2f70104152f"
+    },
+    {
+      "id": "044",
+      "oldDirectory": "src/examples/044-dendrogram",
+      "directory": "src/examples/dendrogram",
+      "originalTree": "5d932b674fd1cbb3181ae6b446746a8776709446"
+    },
+    {
+      "id": "045",
+      "oldDirectory": "src/examples/045-circle-packing",
+      "directory": "src/examples/circle-packing",
+      "originalTree": "728eec894626a5ce08ae3ee3ff3bfb3bb2dbfe0e"
+    },
+    {
+      "id": "046",
+      "oldDirectory": "src/examples/046-interactive-star-wars-network",
+      "directory": "src/examples/interactive-star-wars-network",
+      "originalTree": "45ab9712acaae99f0eb78963144618a2eca91812"
+    },
+    {
+      "id": "047",
+      "oldDirectory": "src/examples/047-color-scale-types",
+      "directory": "src/examples/color-scale-types",
+      "originalTree": "46aef8dabfedbecf7184ebcb617d4320bca02cc1"
+    },
+    {
+      "id": "048",
+      "oldDirectory": "src/examples/048-color-scheme-gallery",
+      "directory": "src/examples/color-scheme-gallery",
+      "originalTree": "395b2c01432fa73660364b36ebc848430edb5848"
+    },
+    {
+      "id": "049",
+      "oldDirectory": "src/examples/049-color-vision-simulation",
+      "directory": "src/examples/color-vision-simulation",
+      "originalTree": "1b22226c2752679930e6fa415eb662eaf334962a"
+    },
+    {
+      "id": "050",
+      "oldDirectory": "src/examples/050-species-scatter-plot",
+      "directory": "src/examples/species-scatter-plot",
+      "originalTree": "2935bf8b1e2c9435beeae3b7bcdd4bdfd53052d3"
+    },
+    {
+      "id": "051",
+      "oldDirectory": "src/examples/051-accessible-scatter-plot",
+      "directory": "src/examples/accessible-scatter-plot",
+      "originalTree": "953431c5915ea4f78ec912c03ab67ac6d5efc68b"
+    },
+    {
+      "id": "052",
+      "oldDirectory": "src/examples/052-migrant-deaths-explorer",
+      "directory": "src/examples/migrant-deaths-explorer",
+      "originalTree": "bd49d11665cc689dbd75f26c0ddec3bfc9457e97"
+    },
+    {
+      "id": "053",
+      "oldDirectory": "src/examples/053-riaa-music-format-streamgraph",
+      "directory": "src/examples/riaa-music-format-streamgraph",
+      "originalTree": "1d897dbd8ee36eccc004fac809d284bbf07bc269"
+    },
+    {
+      "id": "054",
+      "oldDirectory": "src/examples/054-color-scale-laboratory",
+      "directory": "src/examples/color-scale-laboratory",
+      "originalTree": "df8c28618e6742a4c4c546650b083292b2fb802d"
+    },
+    {
+      "id": "055",
+      "oldDirectory": "src/examples/055-choropleth-color-design",
+      "directory": "src/examples/choropleth-color-design",
+      "originalTree": "000b04c687660d23643efe2e334c30f3be3c935f"
+    },
+    {
+      "id": "056",
+      "oldDirectory": "src/examples/056-visual-encoding-laboratory",
+      "directory": "src/examples/visual-encoding-laboratory",
+      "originalTree": "504b79c500e1250dfc7c6524f196b42c618dae8e"
+    }
+  ]
+}

@@ -7,16 +7,16 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const script = fileURLToPath(new URL('../../../scripts/validate-source-readability.mjs',import.meta.url));
-const path = 'src/examples/001-one/nested/marks.ts';
+const path = 'src/examples/one/nested/marks.ts';
 function fixture(t, source, baseline = {}) {
   const cwd = mkdtempSync(join(tmpdir(),'readability-'));
   t.after(() => rmSync(cwd,{recursive:true,force:true}));
-  for (const dir of ['src/examples/001-one/nested','src/examples/002-two','docs']) {
+  for (const dir of ['src/examples/one/nested','src/examples/two','docs']) {
     mkdirSync(join(cwd,dir),{recursive:true});
   }
   writeFileSync(join(cwd,path),source);
   writeFileSync(join(cwd,'src/examples/index.ts'),'x'.repeat(90));
-  writeFileSync(join(cwd,'src/examples/002-two/chart.ts'),'export type Point = number;\n');
+  writeFileSync(join(cwd,'src/examples/two/chart.ts'),'export type Point = number;\n');
   writeFileSync(join(cwd,'docs/source-baseline.json'),JSON.stringify(baseline));
   return spawnSync(process.execPath,[script],{cwd,encoding:'utf8'});
 }
@@ -27,7 +27,7 @@ test('nested source is audited in order and registry is excluded',t=>{
   assert.equal(rows.length,2);
   assert.ok(rows[0].includes(path));
 });
-for(const source of ["export type { Point } from '../../002-two/chart';","import type { Point } from '../../002-two/chart';"]) {
+for(const source of ["export type { Point } from '../../two/chart';","import type { Point } from '../../two/chart';"]) {
   test(source,t=>assert.match(fixture(t,source).stderr,/imports/));
 }
 test('new, worsened, improved and deleted violations',t=>{
@@ -35,5 +35,5 @@ test('new, worsened, improved and deleted violations',t=>{
   assert.match(fixture(t,'x'.repeat(82),{[path]:[50,81]}).stderr,/exceeds/);
   assert.equal(fixture(t,'x'.repeat(81),{[path]:[50,81]}).status,0);
   assert.match(fixture(t,'short',{[path]:[50,81]}).stderr,/reduce baseline/);
-  assert.match(fixture(t,'short',{'src/examples/001-one/gone.ts':[50,90]}).stderr,/obsolete/);
+  assert.match(fixture(t,'short',{'src/examples/one/gone.ts':[50,90]}).stderr,/obsolete/);
 });

@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import ts from 'typescript';
 import { measure } from './source-metrics.mjs';
 const root = 'src/examples';
@@ -17,12 +17,13 @@ function audit(directory,family) {
     if (baseline[path] && (Math.max(50,lines)<budget[0] || Math.max(80,width)<budget[1] || (lines<=50 && width<=80))) errors.push(path+' reduce baseline');
     delete baseline[path];
     for (const {fileName} of ts.preProcessFile(source,true,true).importedFiles) {
-      const target = join(dirname(path),fileName);
-      if (fileName.startsWith('.') && /^src\/examples\/\d{3}-/.test(target) && target.split('/')[2]!==family) errors.push(path+' imports '+fileName);
+      const target = resolve(dirname(path),fileName.replaceAll('\\','/'));
+      const targetFamily = relative(resolve(root),target).split(/[\\/]/)[0];
+      if (fileName.startsWith('.') && !targetFamily.startsWith('..') && targetFamily!==family) errors.push(path+' imports '+fileName);
     }
     console.log([family,path,lines,width].join('\t'));
   }
 }
-for (const family of readdirSync(root).filter(name=>/^\d{3}-/.test(name)).sort()) audit(join(root,family),family);
+for (const family of readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>e.name).sort()) audit(join(root,family),family);
 errors.push(...Object.keys(baseline).map(path=>path+' remove obsolete budget'));
 if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }

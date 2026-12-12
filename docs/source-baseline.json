@@ -1,61 +1,61 @@
 {
-  "src/examples/011-tooltips/cellPointers.ts": [
+  "src/examples/tooltips/cellPointers.ts": [
     57,
     80
   ],
-  "src/examples/011-tooltips/renderVoronoiOverlay.ts": [
+  "src/examples/tooltips/renderVoronoiOverlay.ts": [
     55,
     80
   ],
-  "src/examples/012-vanilla-tooltips/cellPointers.ts": [
+  "src/examples/vanilla-tooltips/cellPointers.ts": [
     57,
     80
   ],
-  "src/examples/015-scatter-plot-explorer/cellPointers.ts": [
+  "src/examples/scatter-plot-explorer/cellPointers.ts": [
     57,
     80
   ],
-  "src/examples/017-scatter-plot-and-bar-chart/SpeciesBarChart.tsx": [
+  "src/examples/scatter-plot-and-bar-chart/SpeciesBarChart.tsx": [
     51,
     80
   ],
-  "src/examples/018-brush-scatter-to-bars/SpeciesBarChart.tsx": [
+  "src/examples/brush-scatter-to-bars/SpeciesBarChart.tsx": [
     55,
     80
   ],
-  "src/examples/039-parallel-coordinates-with-brushing/openRouterModels.ts": [
+  "src/examples/parallel-coordinates-with-brushing/openRouterModels.ts": [
     141,
     80
   ],
-  "src/examples/039-parallel-coordinates-with-brushing/ParallelCoordinatesWithBrushing.tsx": [
+  "src/examples/parallel-coordinates-with-brushing/ParallelCoordinatesWithBrushing.tsx": [
     126,
     129
   ],
-  "src/examples/039-parallel-coordinates-with-brushing/useAxisBrushes.ts": [
+  "src/examples/parallel-coordinates-with-brushing/useAxisBrushes.ts": [
     127,
     80
   ],
-  "src/examples/040-coordinated-map-time-histogram/CoordinatedMapTimeHistogram.tsx": [
+  "src/examples/coordinated-map-time-histogram/CoordinatedMapTimeHistogram.tsx": [
     99,
     80
   ],
-  "src/examples/040-coordinated-map-time-histogram/MonthlyHistogram.tsx": [
+  "src/examples/coordinated-map-time-histogram/MonthlyHistogram.tsx": [
     86,
     80
   ],
-  "src/examples/040-coordinated-map-time-histogram/StateMap.tsx": [
+  "src/examples/coordinated-map-time-histogram/StateMap.tsx": [
     82,
     80
   ],
-  "src/examples/040-coordinated-map-time-histogram/useStormDataset.ts": [
+  "src/examples/coordinated-map-time-histogram/useStormDataset.ts": [
     79,
     80
   ],
-  "src/examples/051-accessible-scatter-plot/AccessibleLayers.tsx": [
+  "src/examples/accessible-scatter-plot/AccessibleLayers.tsx": [
     69,
     80
   ],
-  "src/examples/051-accessible-scatter-plot/AccessibleScatterPlot.tsx": [
+  "src/examples/accessible-scatter-plot/AccessibleScatterPlot.tsx": [
     75,
     80
   ]

@@ -1,74 +1,74 @@
 import type { ComponentType } from 'react';
-import { PseudoScatterPlot } from './001-pseudo-scatter-plot/PseudoScatterPlot';
-import { PseudoBarChart } from './002-pseudo-bar-chart/PseudoBarChart';
-import { PseudoLineChart } from './003-pseudo-line-chart/PseudoLineChart';
-import { RespondingToResize } from './004-responding-to-resize/RespondingToResize';
-import { ResponsivePseudoScatterPlot } from './005-responsive-pseudo-scatter-plot/ResponsivePseudoScatterPlot';
-import { LoadingAndSummarizingData } from './006-loading-and-summarizing-data/LoadingAndSummarizingData';
-import { ScatterplotBasic } from './007-scatterplot-basic/ScatterplotBasic';
-import { ScatterPlot } from './008-scatter-plot/ScatterPlot';
-import { ClickableCircles } from './009-clickable-circles/ClickableCircles';
-import { Hovering } from './010-hovering/Hovering';
-import { Tooltips } from './011-tooltips/Tooltips';
-import { VanillaTooltips } from './012-vanilla-tooltips/VanillaTooltips';
-import { InteractiveColorLegend } from './013-interactive-color-legend/InteractiveColorLegend';
-import { ScatterPlotWithMenus } from './014-scatter-plot-with-menus/ScatterPlotWithMenus';
-import { ScatterPlotExplorer } from './015-scatter-plot-explorer/ScatterPlotExplorer';
-import { SpeciesBarChart } from './016-species-bar-chart/SpeciesBarChart';
-import { ScatterPlotAndBarChart } from './017-scatter-plot-and-bar-chart/ScatterPlotAndBarChart';
-import { BrushScatterToBars } from './018-brush-scatter-to-bars/BrushScatterToBars';
-import { SingleHistogram } from './019-single-histogram/SingleHistogram';
-import { BasicHistogram } from './020-basic-histogram/BasicHistogram';
-import { SmallMultiplesHistograms } from './021-small-multiples-histograms/SmallMultiplesHistograms';
+import { PseudoScatterPlot } from './pseudo-scatter-plot/PseudoScatterPlot';
+import { PseudoBarChart } from './pseudo-bar-chart/PseudoBarChart';
+import { PseudoLineChart } from './pseudo-line-chart/PseudoLineChart';
+import { RespondingToResize } from './responding-to-resize/RespondingToResize';
+import { ResponsivePseudoScatterPlot } from './responsive-pseudo-scatter-plot/ResponsivePseudoScatterPlot';
+import { LoadingAndSummarizingData } from './loading-and-summarizing-data/LoadingAndSummarizingData';
+import { ScatterplotBasic } from './scatterplot-basic/ScatterplotBasic';
+import { ScatterPlot } from './scatter-plot/ScatterPlot';
+import { ClickableCircles } from './clickable-circles/ClickableCircles';
+import { Hovering } from './hovering/Hovering';
+import { Tooltips } from './tooltips/Tooltips';
+import { VanillaTooltips } from './vanilla-tooltips/VanillaTooltips';
+import { InteractiveColorLegend } from './interactive-color-legend/InteractiveColorLegend';
+import { ScatterPlotWithMenus } from './scatter-plot-with-menus/ScatterPlotWithMenus';
+import { ScatterPlotExplorer } from './scatter-plot-explorer/ScatterPlotExplorer';
+import { SpeciesBarChart } from './species-bar-chart/SpeciesBarChart';
+import { ScatterPlotAndBarChart } from './scatter-plot-and-bar-chart/ScatterPlotAndBarChart';
+import { BrushScatterToBars } from './brush-scatter-to-bars/BrushScatterToBars';
+import { SingleHistogram } from './single-histogram/SingleHistogram';
+import { BasicHistogram } from './basic-histogram/BasicHistogram';
+import { SmallMultiplesHistograms } from './small-multiples-histograms/SmallMultiplesHistograms';
 
-import { HistogramWithBrushing } from './022-histogram-with-brushing/HistogramWithBrushing';
-import { CrossfilteredHistograms } from './023-crossfiltered-histograms/CrossfilteredHistograms';
-import { CrossfilteringRecordsTable } from './024-crossfiltering-records-table/CrossfilteringRecordsTable';
+import { HistogramWithBrushing } from './histogram-with-brushing/HistogramWithBrushing';
+import { CrossfilteredHistograms } from './crossfiltered-histograms/CrossfilteredHistograms';
+import { CrossfilteringRecordsTable } from './crossfiltering-records-table/CrossfilteringRecordsTable';
 
-import { LabeledMarksAndChannels } from './025-labeled-marks-and-channels/LabeledMarksAndChannels';
-import { RankedPopulationBarChart } from './026-ranked-population-bar-chart/RankedPopulationBarChart';
-import { GroupedBarChart } from './027-grouped-bar-chart/GroupedBarChart';
-import { StackedBarChart } from './028-stacked-bar-chart/StackedBarChart';
-import { NormalizedStackedBarChart } from './029-normalized-stacked-bar-chart/NormalizedStackedBarChart';
-import { SimpleLineChart } from './030-simple-line-chart/SimpleLineChart';
-import { MultiLineChart } from './031-multi-line-chart/MultiLineChart';
-import { StackedAreaAndStreamgraph } from './032-stacked-area-and-streamgraph/StackedAreaAndStreamgraph';
+import { LabeledMarksAndChannels } from './labeled-marks-and-channels/LabeledMarksAndChannels';
+import { RankedPopulationBarChart } from './ranked-population-bar-chart/RankedPopulationBarChart';
+import { GroupedBarChart } from './grouped-bar-chart/GroupedBarChart';
+import { StackedBarChart } from './stacked-bar-chart/StackedBarChart';
+import { NormalizedStackedBarChart } from './normalized-stacked-bar-chart/NormalizedStackedBarChart';
+import { SimpleLineChart } from './simple-line-chart/SimpleLineChart';
+import { MultiLineChart } from './multi-line-chart/MultiLineChart';
+import { StackedAreaAndStreamgraph } from './stacked-area-and-streamgraph/StackedAreaAndStreamgraph';
 
-import { SimpleCountyMap } from './033-simple-county-map/SimpleCountyMap';
-import { CountyChoropleth } from './034-county-choropleth/CountyChoropleth';
-import { ForceDirectedNetwork } from './035-force-directed-network/ForceDirectedNetwork';
-import { TreeOfWorldCountries } from './036-tree-of-world-countries/TreeOfWorldCountries';
-import { Treemap } from './037-treemap/Treemap';
-import { ScatterplotMatrix } from './038-scatterplot-matrix/ScatterplotMatrix';
-import { ParallelCoordinatesWithBrushing } from './039-parallel-coordinates-with-brushing/ParallelCoordinatesWithBrushing';
-import { CoordinatedMapTimeHistogram } from './040-coordinated-map-time-histogram/CoordinatedMapTimeHistogram';
-import { QuantizedVoronoiTooltip } from './041-quantized-voronoi-tooltip/QuantizedVoronoiTooltip';
-import { RankedLanguagesByCensusPopulation } from './042-ranked-languages-by-census-population/RankedLanguagesByCensusPopulation';
-import { LanguagePopulationGroupedBars } from './043-language-population-grouped-bars/LanguagePopulationGroupedBars';
-import { Dendrogram } from './044-dendrogram/Dendrogram';
-import { CirclePacking } from './045-circle-packing/CirclePacking';
+import { SimpleCountyMap } from './simple-county-map/SimpleCountyMap';
+import { CountyChoropleth } from './county-choropleth/CountyChoropleth';
+import { ForceDirectedNetwork } from './force-directed-network/ForceDirectedNetwork';
+import { TreeOfWorldCountries } from './tree-of-world-countries/TreeOfWorldCountries';
+import { Treemap } from './treemap/Treemap';
+import { ScatterplotMatrix } from './scatterplot-matrix/ScatterplotMatrix';
+import { ParallelCoordinatesWithBrushing } from './parallel-coordinates-with-brushing/ParallelCoordinatesWithBrushing';
+import { CoordinatedMapTimeHistogram } from './coordinated-map-time-histogram/CoordinatedMapTimeHistogram';
+import { QuantizedVoronoiTooltip } from './quantized-voronoi-tooltip/QuantizedVoronoiTooltip';
+import { RankedLanguagesByCensusPopulation } from './ranked-languages-by-census-population/RankedLanguagesByCensusPopulation';
+import { LanguagePopulationGroupedBars } from './language-population-grouped-bars/LanguagePopulationGroupedBars';
+import { Dendrogram } from './dendrogram/Dendrogram';
+import { CirclePacking } from './circle-packing/CirclePacking';
 
-import { InteractiveStarWarsNetwork } from './046-interactive-star-wars-network/InteractiveStarWarsNetwork';
+import { InteractiveStarWarsNetwork } from './interactive-star-wars-network/InteractiveStarWarsNetwork';
 
-import { ColorScaleTypes } from './047-color-scale-types/ColorScaleTypes';
+import { ColorScaleTypes } from './color-scale-types/ColorScaleTypes';
 
-import { ColorSchemeGallery } from './048-color-scheme-gallery/ColorSchemeGallery';
+import { ColorSchemeGallery } from './color-scheme-gallery/ColorSchemeGallery';
 
-import { ColorVisionSimulation } from './049-color-vision-simulation/ColorVisionSimulation';
+import { ColorVisionSimulation } from './color-vision-simulation/ColorVisionSimulation';
 
-import { SpeciesScatterPlot } from './050-species-scatter-plot/SpeciesScatterPlot';
+import { SpeciesScatterPlot } from './species-scatter-plot/SpeciesScatterPlot';
 
-import { AccessibleScatterPlot } from './051-accessible-scatter-plot/AccessibleScatterPlot';
+import { AccessibleScatterPlot } from './accessible-scatter-plot/AccessibleScatterPlot';
 
-import { MigrantDeathsExplorer } from './052-migrant-deaths-explorer/MigrantDeathsExplorer';
+import { MigrantDeathsExplorer } from './migrant-deaths-explorer/MigrantDeathsExplorer';
 
-import { MusicStreamgraph } from './053-riaa-music-format-streamgraph/MusicStreamgraph';
+import { MusicStreamgraph } from './riaa-music-format-streamgraph/MusicStreamgraph';
 
-import { ColorScaleLaboratory } from './054-color-scale-laboratory/ColorScaleLaboratory';
+import { ColorScaleLaboratory } from './color-scale-laboratory/ColorScaleLaboratory';
 
-import { ChoroplethColorDesign } from './055-choropleth-color-design/ChoroplethColorDesign';
+import { ChoroplethColorDesign } from './choropleth-color-design/ChoroplethColorDesign';
 
-import { VisualEncodingLaboratory } from './056-visual-encoding-laboratory/VisualEncodingLaboratory';
+import { VisualEncodingLaboratory } from './visual-encoding-laboratory/VisualEncodingLaboratory';
 
 export interface Example {
   id: string;
