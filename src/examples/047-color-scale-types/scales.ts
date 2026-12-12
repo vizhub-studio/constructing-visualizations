@@ -14,13 +14,15 @@ import {
 import type { Swatch } from './renderSwatches';
 
 const categories = ['A', 'B', 'C', 'D', 'E'];
-const ordinal = scaleOrdinal<string, string>()
+export const ordinal = scaleOrdinal<string, string>()
   .domain(categories)
   .range(schemeCategory10);
-const sequential = scaleSequential(interpolateViridis).domain([0, 100]);
-const diverging = scaleDiverging(interpolateRdBu).domain([-1, 0, 1]);
-const quantize = scaleQuantize<string>().domain([0, 100]).range(schemeBlues[4]);
-const quantile = scaleQuantile<string>()
+export const sequential = scaleSequential(interpolateViridis).domain([0, 100]);
+export const diverging = scaleDiverging(interpolateRdBu).domain([-1, 0, 1]);
+export const quantize = scaleQuantize<string>()
+  .domain([0, 100])
+  .range(schemeBlues[4]);
+export const quantile = scaleQuantile<string>()
   .domain([0, 1, 2, 3, 4, 5, 8, 20, 60, 100])
   .range(schemeBlues[4]);
 const ramp = (a: number, b: number, scale: (x: number) => string) =>
