@@ -16,6 +16,7 @@ interface Props {
   setSchemeId: (id: SchemeId) => void;
   error: string;
   ready: boolean;
+  empty: boolean;
 }
 
 export function ChoroplethColorView(props: Props) {
@@ -30,10 +31,12 @@ export function ChoroplethColorView(props: Props) {
       <div ref={ref} className="relative flex-1 min-h-0">
         {error ? (
           <p role="alert">{error}</p>
+        ) : props.empty ? (
+          <p role="status">No county income observations to map.</p>
         ) : ready && dimensions ? (
           <CountyMap {...dimensions} layer={layer} />
         ) : (
-          <p>Loading counties…</p>
+          <p role="status">Loading counties or waiting for space…</p>
         )}
       </div>
     </main>
