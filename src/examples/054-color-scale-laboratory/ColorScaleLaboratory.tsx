@@ -22,6 +22,9 @@ export function ColorScaleLaboratory() {
       <ScaleMenu choice={choice} onChange={setChoice} />
       {error && <p role="alert">{error}</p>}
       {!values && !error && <p role="status">Loading unemployment rates…</p>}
+      {values?.length === 0 && !error && (
+        <p role="status">No unemployment rates for this year.</p>
+      )}
       <CountyMap lookup={lookup} colorScale={colorScale} brushed={brushed} />
       {values && colorScale && (
         <ValueHistogram
