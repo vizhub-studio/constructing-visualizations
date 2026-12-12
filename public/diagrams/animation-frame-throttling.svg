@@ -4,7 +4,7 @@
   <style>
     text { font-family: "DejaVu Sans", sans-serif; font-size: 15px; fill: #222; }
     .note { font-size: 13px; fill: #444; }
-    .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .mono text { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; }
   </style>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -17,7 +17,7 @@
   <g text-anchor="middle">
     <text x="350" y="28">Frame 1</text>
     <text x="515" y="28">Frame 2</text>
-    <text x="680" y="28">Frame 3</text>
+    <text x="691" y="28" text-anchor="end">Frame 3</text>
   </g>
   <text x="20" y="86">Brush events</text>
   <text x="20" y="158">Scheduled callback</text>
@@ -61,7 +61,7 @@
   <path d="M181 284 H688" stroke="#222" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
   <text x="20" y="289">Time</text>
   <g class="note" text-anchor="middle">
-    <text x="350" y="306">16.7 ms</text><text x="515" y="306">33.3 ms</text>
+    <text x="181" y="306">0 ms</text><text x="350" y="306">16.7 ms</text><text x="515" y="306">33.3 ms</text>
     <text x="675" y="306">50 ms</text>
     <text x="431" y="335">Illustrative 60 Hz display; actual frame spacing may vary.</text>
   </g>
