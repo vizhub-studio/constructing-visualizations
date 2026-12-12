@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 import vm from 'node:vm';
 test('keyboard navigation is bounded and dismissible',()=>{
- const source=readFileSync(new URL('../../src/examples/051-accessible-scatter-plot/navigation.ts',import.meta.url),'utf8');
+ const source=readFileSync(new URL('../../src/examples/accessible-scatter-plot/navigation.ts',import.meta.url),'utf8');
  const ctx={exports:{}};vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,ctx);
  const next=ctx.exports.nextIndex;
  assert.equal(next(null,'ArrowRight',3),0);assert.equal(next(null,'ArrowLeft',3),2);

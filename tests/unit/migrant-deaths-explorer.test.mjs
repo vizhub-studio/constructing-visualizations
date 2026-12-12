@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import vm from 'node:vm';
 
-const root = new URL('../../src/examples/052-migrant-deaths-explorer/', import.meta.url);
+const root = new URL('../../src/examples/migrant-deaths-explorer/', import.meta.url);
 
 function load(name) {
   const source = readFileSync(new URL(name + '.ts', root), 'utf8');
