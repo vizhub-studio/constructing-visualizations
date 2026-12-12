@@ -208,8 +208,9 @@ flowchart TD
   A036 --> V912
   A036 --> V913
   V913 --> V914
-  A013 --> V101
-  A025 --> V101
+  A014 --> V101
+  A022 --> V101
+  A034 --> V101
   V101 --> V102
   A034 --> V102
   A025 --> V103
@@ -252,8 +253,8 @@ flowchart TD
   classDef merged fill:#dcfce7,stroke:#16a34a,color:#14532d
   classDef planned fill:#f3f4f6,stroke:#9ca3af,color:#374151
   class A001,A002,A003,A004,A005,A006,A007,A008,A009,A010,A011,A012,A013,A014,A015,A016,A017,A018,A020,A019,A021 merged
-  class V76,V56,V78,V910,A025,A026,A022,A023,A024,A027,A028,A029,A030,A031,A032,A033,A034,A040,A035,A036,A037,A038,A039,V912 merged
-  class V79,V83,V84,V85,V86,V92,V93,V94,V95,V96,V97,V98,V913,V914,V101,V102,V103,V111,V112,V113,V114,V121,V122,V123,V124,V131,V132,V133,V134,V135,V136,V137,V141,V142,V143,V151,V152,V153 planned
+  class V76,V56,V78,V910,A025,A026,A022,A023,A024,A027,A028,A029,A030,A031,A032,A033,A034,A040,A035,A036,A037,A038,A039,V912,V101,V102,V103 merged
+  class V79,V83,V84,V85,V86,V92,V93,V94,V95,V96,V97,V98,V913,V914,V111,V112,V113,V114,V121,V122,V123,V124,V131,V132,V133,V134,V135,V136,V137,V141,V142,V143,V151,V152,V153 planned
 ```
 
 ## Master checklist and adjacency list
@@ -350,9 +351,9 @@ A check means source merged and registered, not CI, runtime, recording, or publi
 
 ### 10. Color and Perception
 
-- [ ] **V101 — Color-Scale Laboratory** — Planned. Prerequisites: `A013`, `A025`.
-- [ ] **V102 — Choropleth Color Design** — Planned. Prerequisites: `V101`, `A034`.
-- [ ] **V103 — Visual Encoding Laboratory** — Planned. Prerequisites: `A025`, `V101`.
+- [x] **V101 — Color-Scale Laboratory** — Example 054 source merged (#188, #202, #205); prerequisites: `A014`, `A022`, `A034`. Capture and VizHub publication pending.
+- [x] **V102 — Choropleth Color Design** — Example 055 source recovered in #200; prerequisites: `V101`, `A034`. Capture and publication pending.
+- [x] **V103 — Visual Encoding Laboratory** — Example 056 source recovered in #200; prerequisites: `A025`, `V101`. Capture and publication pending.
 
 ### 11. Scalable Computation
 
