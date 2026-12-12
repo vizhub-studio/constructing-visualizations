@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 test('diagram gallery loads independently of examples and supports navigation', async ({ page }) => {
@@ -6,7 +7,7 @@ test('diagram gallery loads independently of examples and supports navigation', 
   await diagrams.click();
   await expect(page).toHaveURL(/page=diagrams/);
   await expect(diagrams).toHaveAttribute('aria-current', 'page');
-  await expect(page.locator('main figure')).toHaveCount(5);
+  await expect(page.locator('main figure')).toHaveCount(JSON.parse(readFileSync('docs/diagram-registry.json', 'utf8')).length);
   for (const image of await page.locator('main figure img').all()) {
     await expect.poll(() => image.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
   }
@@ -16,7 +17,9 @@ test('diagram gallery loads independently of examples and supports navigation', 
   await expect(page.getByRole('heading', { name: 'Diagrams', exact: true })).toBeVisible();
   await page.goto('./?page=diagrams#join-lifecycle');
   await expect(page.locator('#join-lifecycle')).toBeInViewport();
-  const response = await page.request.get('./diagrams/channel-choice.svg');
+  await page.goto('./?page=diagrams#animation-frame-throttling');
+  await expect(page.locator('#animation-frame-throttling')).toBeInViewport();
+  const response = await page.request.get('./diagrams/animation-frame-throttling.svg');
   expect(response.ok()).toBeTruthy();
   expect(await response.text()).toContain('xmlns="http://www.w3.org/2000/svg"');
   await page.keyboard.press('Escape');

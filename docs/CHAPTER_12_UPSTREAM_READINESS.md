@@ -48,7 +48,10 @@ equivalence of every file on every old branch.
 
 - 054: finite, empty, and constant data handling; nondegenerate
   histogram domains; D3-derived quantize thresholds; preserve the
-  current map tint, stroke removal, brush throttling, and palette choices.
+  current map tint, stroke removal, and palette choices. Brush updates now
+  coalesce to the latest interval with requestAnimationFrame; release flushes
+  immediately and cleanup cancels pending work. See the animation-frame
+  throttling diagram in the course gallery.
 - 047: separate the mechanism scales from display rows; document the
   difference between quantitative, ordinal and centered scales.
 - 048: distinguish scheme families and discrete/continuous palettes;

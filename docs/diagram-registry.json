@@ -33,5 +33,12 @@
     "chapter": 3,
     "description": "Join lifecycle: existing elements lead to exit (remove) and update (reuse); new records lead to update (reuse) and enter (create).",
     "filename": "join-lifecycle.svg"
+  },
+  {
+    "id": "animation-frame-throttling",
+    "title": "Animation-frame throttling",
+    "chapter": 12,
+    "description": "Brush events A, B and C arrive before one animation frame; only C reaches the map. Events D and E arrive before the next frame; only E reaches the map. Brush release F flushes immediately and cancels any pending callback. Frame spacing is illustrative, not a fixed 60 Hz limit.",
+    "filename": "animation-frame-throttling.svg"
   }
 ]
