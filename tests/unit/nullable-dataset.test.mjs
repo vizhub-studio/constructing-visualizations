@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
 
 const source = readFileSync(new URL(
-  '../../src/examples/006-loading-and-summarizing-data/useDataset.ts',
+  '../../src/examples/loading-and-summarizing-data/useDataset.ts',
   import.meta.url,
 ), 'utf8');
 const { outputText } = ts.transpileModule(source, {

@@ -25,7 +25,7 @@ The public source tree is the only place to format instructional TypeScript. At 
    shrinks obsolete or improved baseline allowances and never silently
    increases them. If a measured path genuinely needs a larger temporary
    allowance, obtain explicit review, then rerun with
-   `npm run format:publication -- --approve-growth src/examples/NNN-example/file.ts`
+   `npm run format:publication -- --approve-growth src/examples/example-slug/file.ts`
    for each reviewed path. Record the reason in the PR. No blanket approval.
    Commit actual formatted sources, generated audit and reconciled baseline
    together; do not hand-edit measured counts or fabricate execution evidence.
@@ -74,3 +74,5 @@ publication checks.
 Formatter execution and idempotency checks completed; full course CI,
 type/build, package parity and browser/print validation have not been
 established. PR-triggered checks may require approval for the bot commit.
+
+The committed pre-slug audit is historical measurement evidence; rerun the audit on the current tree for current paths. See `example-directory-migration.json` for the exact path mapping.

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { Delaunay } from 'd3-delaunay';
 import ts from 'typescript';
 import vm from 'node:vm';
-for(const dir of ["011-tooltips","012-vanilla-tooltips","015-scatter-plot-explorer"]) test(dir+' retains original indices and skips empty cells',()=>{
+for(const dir of ["tooltips","vanilla-tooltips","scatter-plot-explorer"]) test(dir+' retains original indices and skips empty cells',()=>{
  const source=readFileSync(new URL('../../src/examples/'+dir+'/cellPointers.ts',import.meta.url),'utf8');
  const ctx={exports:{}}; vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,ctx);
  const points=[[1,1],[1,1],[8,8]];

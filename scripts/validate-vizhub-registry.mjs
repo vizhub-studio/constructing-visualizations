@@ -34,7 +34,7 @@ for (const entry of exampleArray.elements) {
 const ids = new Set(), vizIds = new Set(), seenDirs = new Set();
 for (const entry of registry) {
   if (!/^\d{3}$/.test(entry.id) || ids.has(entry.id) || seenDirs.has(entry.directory) ||
-      !dirs.includes(entry.directory) || !entry.directory.split('/').pop().startsWith(entry.id + '-')) {
+      !dirs.includes(entry.directory) || !/^src\/examples\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(entry.directory)) {
     throw new Error('Invalid registry identity ' + entry.id);
   }
   ids.add(entry.id);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cellClass, columnLabel, formatCell } from '../../src/examples/024-crossfiltering-records-table/formatCell.ts';
+import { cellClass, columnLabel, formatCell } from '../../src/examples/crossfiltering-records-table/formatCell.ts';
 
 test('records table formatting preserves values and missing measurements', () => {
   assert.equal(formatCell('bill_length_mm', 42), '42.0');

@@ -2,7 +2,7 @@
   {
     "id": "001",
     "title": "Pseudo Scatter Plot",
-    "directory": "src/examples/001-pseudo-scatter-plot",
+    "directory": "src/examples/pseudo-scatter-plot",
     "component": "PseudoScatterPlot",
     "chapter": 1,
     "teachingOrder": 10,
@@ -17,7 +17,7 @@
   {
     "id": "002",
     "title": "Pseudo Bar Chart",
-    "directory": "src/examples/002-pseudo-bar-chart",
+    "directory": "src/examples/pseudo-bar-chart",
     "component": "PseudoBarChart",
     "chapter": 1,
     "teachingOrder": 20,
@@ -34,7 +34,7 @@
   {
     "id": "003",
     "title": "Pseudo Line Chart",
-    "directory": "src/examples/003-pseudo-line-chart",
+    "directory": "src/examples/pseudo-line-chart",
     "component": "PseudoLineChart",
     "chapter": 1,
     "teachingOrder": 30,
@@ -51,7 +51,7 @@
   {
     "id": "004",
     "title": "Responding to Resize",
-    "directory": "src/examples/004-responding-to-resize",
+    "directory": "src/examples/responding-to-resize",
     "component": "RespondingToResize",
     "chapter": 1,
     "teachingOrder": 40,
@@ -68,7 +68,7 @@
   {
     "id": "005",
     "title": "Responsive Pseudo Scatter Plot",
-    "directory": "src/examples/005-responsive-pseudo-scatter-plot",
+    "directory": "src/examples/responsive-pseudo-scatter-plot",
     "component": "ResponsivePseudoScatterPlot",
     "chapter": 1,
     "teachingOrder": 50,
@@ -85,7 +85,7 @@
   {
     "id": "006",
     "title": "Loading and Summarizing Data",
-    "directory": "src/examples/006-loading-and-summarizing-data",
+    "directory": "src/examples/loading-and-summarizing-data",
     "component": "LoadingAndSummarizingData",
     "chapter": 2,
     "teachingOrder": 10,
@@ -100,7 +100,7 @@
   {
     "id": "007",
     "title": "Basic Scatter Plot",
-    "directory": "src/examples/007-scatterplot-basic",
+    "directory": "src/examples/scatterplot-basic",
     "component": "ScatterplotBasic",
     "chapter": 3,
     "teachingOrder": 10,
@@ -118,7 +118,7 @@
   {
     "id": "008",
     "title": "Scatter Plot",
-    "directory": "src/examples/008-scatter-plot",
+    "directory": "src/examples/scatter-plot",
     "component": "ScatterPlot",
     "chapter": 3,
     "teachingOrder": 20,
@@ -135,7 +135,7 @@
   {
     "id": "009",
     "title": "Clickable Circles",
-    "directory": "src/examples/009-clickable-circles",
+    "directory": "src/examples/clickable-circles",
     "component": "ClickableCircles",
     "chapter": 4,
     "teachingOrder": 10,
@@ -152,7 +152,7 @@
   {
     "id": "010",
     "title": "Hovering",
-    "directory": "src/examples/010-hovering",
+    "directory": "src/examples/hovering",
     "component": "Hovering",
     "chapter": 4,
     "teachingOrder": 20,
@@ -169,7 +169,7 @@
   {
     "id": "011",
     "title": "Tooltips",
-    "directory": "src/examples/011-tooltips",
+    "directory": "src/examples/tooltips",
     "component": "Tooltips",
     "chapter": 4,
     "teachingOrder": 30,
@@ -186,7 +186,7 @@
   {
     "id": "012",
     "title": "Vanilla Tooltips",
-    "directory": "src/examples/012-vanilla-tooltips",
+    "directory": "src/examples/vanilla-tooltips",
     "component": "VanillaTooltips",
     "chapter": 4,
     "teachingOrder": 40,
@@ -203,7 +203,7 @@
   {
     "id": "013",
     "title": "Interactive Color Legend",
-    "directory": "src/examples/013-interactive-color-legend",
+    "directory": "src/examples/interactive-color-legend",
     "component": "InteractiveColorLegend",
     "chapter": 5,
     "teachingOrder": 10,
@@ -221,7 +221,7 @@
   {
     "id": "014",
     "title": "Scatter Plot with Menus",
-    "directory": "src/examples/014-scatter-plot-with-menus",
+    "directory": "src/examples/scatter-plot-with-menus",
     "component": "ScatterPlotWithMenus",
     "chapter": 5,
     "teachingOrder": 20,
@@ -238,7 +238,7 @@
   {
     "id": "015",
     "title": "Scatter Plot Explorer",
-    "directory": "src/examples/015-scatter-plot-explorer",
+    "directory": "src/examples/scatter-plot-explorer",
     "component": "ScatterPlotExplorer",
     "chapter": 5,
     "teachingOrder": 30,
@@ -255,7 +255,7 @@
   {
     "id": "016",
     "title": "Species Bar Chart",
-    "directory": "src/examples/016-species-bar-chart",
+    "directory": "src/examples/species-bar-chart",
     "component": "SpeciesBarChart",
     "chapter": 5,
     "teachingOrder": 40,
@@ -273,7 +273,7 @@
   {
     "id": "017",
     "title": "Scatter Plot and Bar Chart",
-    "directory": "src/examples/017-scatter-plot-and-bar-chart",
+    "directory": "src/examples/scatter-plot-and-bar-chart",
     "component": "ScatterPlotAndBarChart",
     "chapter": 6,
     "teachingOrder": 10,
@@ -291,7 +291,7 @@
   {
     "id": "018",
     "title": "Brush Scatter to Bars",
-    "directory": "src/examples/018-brush-scatter-to-bars",
+    "directory": "src/examples/brush-scatter-to-bars",
     "component": "BrushScatterToBars",
     "chapter": 6,
     "teachingOrder": 20,
@@ -308,7 +308,7 @@
   {
     "id": "019",
     "title": "Interactive Histogram",
-    "directory": "src/examples/019-single-histogram",
+    "directory": "src/examples/single-histogram",
     "component": "SingleHistogram",
     "chapter": 7,
     "teachingOrder": 20,
@@ -325,7 +325,7 @@
   {
     "id": "020",
     "title": "Basic Histogram",
-    "directory": "src/examples/020-basic-histogram",
+    "directory": "src/examples/basic-histogram",
     "component": "BasicHistogram",
     "chapter": 7,
     "teachingOrder": 10,
@@ -342,7 +342,7 @@
   {
     "id": "021",
     "title": "Small Multiples of Histograms",
-    "directory": "src/examples/021-small-multiples-histograms",
+    "directory": "src/examples/small-multiples-histograms",
     "component": "SmallMultiplesHistograms",
     "chapter": 7,
     "teachingOrder": 30,
@@ -359,7 +359,7 @@
   {
     "id": "022",
     "title": "Histogram with Brushing",
-    "directory": "src/examples/022-histogram-with-brushing",
+    "directory": "src/examples/histogram-with-brushing",
     "component": "HistogramWithBrushing",
     "chapter": 7,
     "teachingOrder": 40,
@@ -376,7 +376,7 @@
   {
     "id": "023",
     "title": "Crossfiltered Histograms",
-    "directory": "src/examples/023-crossfiltered-histograms",
+    "directory": "src/examples/crossfiltered-histograms",
     "component": "CrossfilteredHistograms",
     "chapter": 7,
     "teachingOrder": 50,
@@ -394,7 +394,7 @@
   {
     "id": "024",
     "title": "Matching Records Table",
-    "directory": "src/examples/024-crossfiltering-records-table",
+    "directory": "src/examples/crossfiltering-records-table",
     "component": "CrossfilteringRecordsTable",
     "chapter": 7,
     "teachingOrder": 60,
@@ -411,7 +411,7 @@
   {
     "id": "025",
     "title": "Labeled Marks and Channels",
-    "directory": "src/examples/025-labeled-marks-and-channels",
+    "directory": "src/examples/labeled-marks-and-channels",
     "component": "LabeledMarksAndChannels",
     "chapter": 3,
     "teachingOrder": 30,
@@ -430,7 +430,7 @@
   {
     "id": "026",
     "title": "Ranked Population Bar Chart",
-    "directory": "src/examples/026-ranked-population-bar-chart",
+    "directory": "src/examples/ranked-population-bar-chart",
     "component": "RankedPopulationBarChart",
     "chapter": 8,
     "teachingOrder": 10,
@@ -447,7 +447,7 @@
   {
     "id": "027",
     "title": "Grouped Bar Chart",
-    "directory": "src/examples/027-grouped-bar-chart",
+    "directory": "src/examples/grouped-bar-chart",
     "component": "GroupedBarChart",
     "chapter": 8,
     "teachingOrder": 30,
@@ -465,7 +465,7 @@
   {
     "id": "028",
     "title": "Stacked Bar Chart",
-    "directory": "src/examples/028-stacked-bar-chart",
+    "directory": "src/examples/stacked-bar-chart",
     "component": "StackedBarChart",
     "chapter": 8,
     "teachingOrder": 40,
@@ -482,7 +482,7 @@
   {
     "id": "029",
     "title": "Normalized Stacked Bar Chart",
-    "directory": "src/examples/029-normalized-stacked-bar-chart",
+    "directory": "src/examples/normalized-stacked-bar-chart",
     "component": "NormalizedStackedBarChart",
     "chapter": 8,
     "teachingOrder": 50,
@@ -499,7 +499,7 @@
   {
     "id": "030",
     "title": "Simple Line Chart",
-    "directory": "src/examples/030-simple-line-chart",
+    "directory": "src/examples/simple-line-chart",
     "component": "SimpleLineChart",
     "chapter": 9,
     "teachingOrder": 10,
@@ -517,7 +517,7 @@
   {
     "id": "031",
     "title": "Multiple-Line Chart",
-    "directory": "src/examples/031-multi-line-chart",
+    "directory": "src/examples/multi-line-chart",
     "component": "MultiLineChart",
     "chapter": 9,
     "teachingOrder": 20,
@@ -535,7 +535,7 @@
   {
     "id": "032",
     "title": "Stacked Area and Streamgraph",
-    "directory": "src/examples/032-stacked-area-and-streamgraph",
+    "directory": "src/examples/stacked-area-and-streamgraph",
     "component": "StackedAreaAndStreamgraph",
     "chapter": 9,
     "teachingOrder": 40,
@@ -553,7 +553,7 @@
   {
     "id": "033",
     "title": "Simple County Map",
-    "directory": "src/examples/033-simple-county-map",
+    "directory": "src/examples/simple-county-map",
     "component": "SimpleCountyMap",
     "chapter": 10,
     "teachingOrder": 10,
@@ -570,7 +570,7 @@
   {
     "id": "034",
     "title": "County Choropleth",
-    "directory": "src/examples/034-county-choropleth",
+    "directory": "src/examples/county-choropleth",
     "component": "CountyChoropleth",
     "chapter": 10,
     "teachingOrder": 20,
@@ -588,7 +588,7 @@
   {
     "id": "035",
     "title": "Force-Directed Network",
-    "directory": "src/examples/035-force-directed-network",
+    "directory": "src/examples/force-directed-network",
     "component": "ForceDirectedNetwork",
     "chapter": 11,
     "teachingOrder": 10,
@@ -605,7 +605,7 @@
   {
     "id": "036",
     "title": "Tree of World Countries",
-    "directory": "src/examples/036-tree-of-world-countries",
+    "directory": "src/examples/tree-of-world-countries",
     "component": "TreeOfWorldCountries",
     "chapter": 11,
     "teachingOrder": 90,
@@ -622,7 +622,7 @@
   {
     "id": "037",
     "title": "Treemap",
-    "directory": "src/examples/037-treemap",
+    "directory": "src/examples/treemap",
     "component": "Treemap",
     "chapter": 11,
     "teachingOrder": 110,
@@ -639,7 +639,7 @@
   {
     "id": "038",
     "title": "Scatterplot Matrix",
-    "directory": "src/examples/038-scatterplot-matrix",
+    "directory": "src/examples/scatterplot-matrix",
     "component": "ScatterplotMatrix",
     "chapter": 13,
     "teachingOrder": 10,
@@ -657,7 +657,7 @@
   {
     "id": "039",
     "title": "Parallel Coordinates with Brushing",
-    "directory": "src/examples/039-parallel-coordinates-with-brushing",
+    "directory": "src/examples/parallel-coordinates-with-brushing",
     "component": "ParallelCoordinatesWithBrushing",
     "chapter": 13,
     "teachingOrder": 20,
@@ -675,7 +675,7 @@
   {
     "id": "040",
     "title": "Coordinated Map and Time Histogram",
-    "directory": "src/examples/040-coordinated-map-time-histogram",
+    "directory": "src/examples/coordinated-map-time-histogram",
     "component": "CoordinatedMapTimeHistogram",
     "chapter": 13,
     "teachingOrder": 30,
@@ -693,7 +693,7 @@
   {
     "id": "041",
     "title": "Quantized Voronoi Tooltip",
-    "directory": "src/examples/041-quantized-voronoi-tooltip",
+    "directory": "src/examples/quantized-voronoi-tooltip",
     "component": "QuantizedVoronoiTooltip",
     "chapter": 9,
     "teachingOrder": 30,
@@ -711,7 +711,7 @@
   {
     "id": "042",
     "title": "Ranked Languages by Census Population",
-    "directory": "src/examples/042-ranked-languages-by-census-population",
+    "directory": "src/examples/ranked-languages-by-census-population",
     "component": "RankedLanguagesByCensusPopulation",
     "chapter": 8,
     "teachingOrder": 20,
@@ -728,7 +728,7 @@
   {
     "id": "043",
     "title": "Language Population Grouped Bars",
-    "directory": "src/examples/043-language-population-grouped-bars",
+    "directory": "src/examples/language-population-grouped-bars",
     "component": "LanguagePopulationGroupedBars",
     "chapter": 8,
     "teachingOrder": 60,
@@ -746,7 +746,7 @@
   {
     "id": "044",
     "title": "Dendrogram",
-    "directory": "src/examples/044-dendrogram",
+    "directory": "src/examples/dendrogram",
     "component": "Dendrogram",
     "chapter": 11,
     "teachingOrder": 100,
@@ -763,7 +763,7 @@
   {
     "id": "045",
     "title": "Circle Packing",
-    "directory": "src/examples/045-circle-packing",
+    "directory": "src/examples/circle-packing",
     "component": "CirclePacking",
     "chapter": 11,
     "teachingOrder": 120,
@@ -780,7 +780,7 @@
   {
     "id": "046",
     "title": "Interactive Star Wars Network",
-    "directory": "src/examples/046-interactive-star-wars-network",
+    "directory": "src/examples/interactive-star-wars-network",
     "component": "InteractiveStarWarsNetwork",
     "chapter": 11,
     "teachingOrder": 20,
@@ -798,7 +798,7 @@
   {
     "id": "047",
     "title": "D3 Color Scale Types",
-    "directory": "src/examples/047-color-scale-types",
+    "directory": "src/examples/color-scale-types",
     "component": "ColorScaleTypes",
     "chapter": 12,
     "teachingOrder": 11,
@@ -815,7 +815,7 @@
   {
     "id": "048",
     "title": "D3 Color Scheme Gallery",
-    "directory": "src/examples/048-color-scheme-gallery",
+    "directory": "src/examples/color-scheme-gallery",
     "component": "ColorSchemeGallery",
     "chapter": 12,
     "teachingOrder": 12,
@@ -832,7 +832,7 @@
   {
     "id": "049",
     "title": "Color Vision Deficiency Simulation",
-    "directory": "src/examples/049-color-vision-simulation",
+    "directory": "src/examples/color-vision-simulation",
     "component": "ColorVisionSimulation",
     "chapter": 12,
     "teachingOrder": 13,
@@ -849,7 +849,7 @@
   {
     "id": "050",
     "title": "Species Scatter Plot",
-    "directory": "src/examples/050-species-scatter-plot",
+    "directory": "src/examples/species-scatter-plot",
     "component": "SpeciesScatterPlot",
     "chapter": 3,
     "teachingOrder": 40,
@@ -867,7 +867,7 @@
   {
     "id": "051",
     "title": "Accessible Scatter Plot",
-    "directory": "src/examples/051-accessible-scatter-plot",
+    "directory": "src/examples/accessible-scatter-plot",
     "component": "AccessibleScatterPlot",
     "chapter": 4,
     "teachingOrder": 50,
@@ -884,7 +884,7 @@
   {
     "id": "052",
     "title": "Migrant Deaths Explorer",
-    "directory": "src/examples/052-migrant-deaths-explorer",
+    "directory": "src/examples/migrant-deaths-explorer",
     "component": "MigrantDeathsExplorer",
     "chapter": 13,
     "teachingOrder": 40,
@@ -902,7 +902,7 @@
   {
     "id": "053",
     "title": "RIAA Music Format Streamgraph",
-    "directory": "src/examples/053-riaa-music-format-streamgraph",
+    "directory": "src/examples/riaa-music-format-streamgraph",
     "component": "MusicStreamgraph",
     "chapter": 9,
     "teachingOrder": 50,
@@ -919,7 +919,7 @@
   {
     "id": "054",
     "title": "Color-Scale Laboratory",
-    "directory": "src/examples/054-color-scale-laboratory",
+    "directory": "src/examples/color-scale-laboratory",
     "component": "ColorScaleLaboratory",
     "chapter": 12,
     "teachingOrder": 10,
@@ -938,7 +938,7 @@
   {
     "id": "055",
     "title": "Choropleth Color Design",
-    "directory": "src/examples/055-choropleth-color-design",
+    "directory": "src/examples/choropleth-color-design",
     "component": "ChoroplethColorDesign",
     "chapter": 12,
     "teachingOrder": 20,
@@ -956,7 +956,7 @@
   {
     "id": "056",
     "title": "Visual Encoding Laboratory",
-    "directory": "src/examples/056-visual-encoding-laboratory",
+    "directory": "src/examples/visual-encoding-laboratory",
     "component": "VisualEncodingLaboratory",
     "chapter": 12,
     "teachingOrder": 30,

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hues, markArea } from '../../src/examples/025-labeled-marks-and-channels/channels.ts';
+import { hues, markArea } from '../../src/examples/labeled-marks-and-channels/channels.ts';
 test('hues vary only in angle and are displayable', () => {
   assert.equal(hues.length, 5);
   for (const [i, color] of hues.entries()) { assert.equal(color.h, i * 72); assert.equal(color.c, hues[0].c); assert.equal(color.l, 70); assert.ok(color.displayable()); }

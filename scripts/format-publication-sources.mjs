@@ -11,7 +11,7 @@ for(let i=0;i<args.length;i++){
  throw new Error('Expected --apply or --approve-growth PATH');
 }
 if(approved.length&&!apply)throw new Error('Growth approval requires --apply');
-const root='src/examples';
+const registry=JSON.parse(await readFile('docs/example-registry.json','utf8'));
 async function walk(dir){
  const files=[];
  for(const e of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){
@@ -25,8 +25,7 @@ async function walk(dir){
 const baseline=JSON.parse(await readFile('docs/source-baseline.json','utf8'));
 const selection=JSON.parse(await readFile('docs/publication-teaching-modules.json','utf8'));
 const paths=[];
-for(const e of (await readdir(root,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name)))
- if(e.isDirectory()&&/^\d{3}-/.test(e.name))paths.push(...await walk(join(root,e.name)));
+for(const entry of registry) paths.push(...await walk(entry.directory));
 const files=[];
 for(const filepath of paths){
  const path=relative('.',filepath).split(sep).join('/');
@@ -38,7 +37,7 @@ for(const filepath of paths){
  if(await prettier.format(after,options)!==after)throw new Error('Formatter not idempotent: '+path);
  files.push({path,before,after});
 }
-const report=buildFormatAudit(files,baseline,selection,approved);
+const report=buildFormatAudit(files,baseline,selection,approved,registry);
 const json=value=>JSON.stringify(value,null,2)+'\n';
 if(apply){
  // All formatting and approval preflight is complete before changing any file.

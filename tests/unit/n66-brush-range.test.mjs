@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { scaleLinear, scaleLog } from 'd3-scale';
-import { domainInterval } from '../../src/examples/039-parallel-coordinates-with-brushing/brushRange.ts';
+import { domainInterval } from '../../src/examples/parallel-coordinates-with-brushing/brushRange.ts';
 
 test('reversed vertical brush preserves zero and maximum price', () => {
   const y = scaleLinear().domain([0,600]).range([400,40]);

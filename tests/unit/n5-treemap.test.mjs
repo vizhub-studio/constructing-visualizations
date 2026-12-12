@@ -5,7 +5,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
 import {
   buildTreemapModel, credit, observationYear, parsePopulation, populationByCode, rootLabel,
-} from '../../src/examples/037-treemap/treemapModel.ts';
+} from '../../src/examples/treemap/treemapModel.ts';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
 const population = csvParse(await read('public/datasets/un-wpp-2024/un_wpp_2024.csv'), parsePopulation);
@@ -132,17 +132,17 @@ test('parsePopulation keeps blanks as NaN, never zero', () => {
 });
 
 test('manifest lists exactly the files 037 loads and no Penguins loader remains', async () => {
-  const manifest = JSON.parse(await read('src/examples/037-treemap/datasets.json'));
+  const manifest = JSON.parse(await read('src/examples/treemap/datasets.json'));
   assert.deepEqual(manifest, ['datasets/un-wpp-2024/un_wpp_2024.csv', 'datasets/un-m49/un_m49_hierarchy.csv']);
-  const files = await readdir(new URL('../../src/examples/037-treemap/', import.meta.url));
+  const files = await readdir(new URL('../../src/examples/treemap/', import.meta.url));
   assert.ok(!files.includes('usePenguinsDataset.ts'));
   for (const file of files.filter(name => /\.tsx?$/.test(name))) {
-    assert.doesNotMatch(await read('src/examples/037-treemap/' + file), /penguin/i, file);
+    assert.doesNotMatch(await read('src/examples/treemap/' + file), /penguin/i, file);
   }
 });
 
 test('the component uses the shared year and label instead of a hard-coded 2024', async () => {
-  const source = await read('src/examples/037-treemap/Treemap.tsx');
+  const source = await read('src/examples/treemap/Treemap.tsx');
   assert.doesNotMatch(source, /2024/);
   assert.match(source, /rootLabel/);
   assert.doesNotMatch(source, /\?\? 0\) : 0/);

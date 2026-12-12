@@ -52,3 +52,7 @@ Watch:
 ## Book and VizHub synchronization
 
 See [example registry](docs/example-registry.json), [synchronization workflow](docs/VIZHUB_SYNC.md), and [expanded course plan](docs/BOOK_COURSE_RECONCILIATION.md). AI tools are optional.
+
+## Example source paths
+
+Examples use descriptive kebab-case directories under `src/examples/`; their stable numeric IDs, navigation order, and `?example=ID` links are unchanged. See [the directory migration mapping](docs/example-directory-migration.json) for older paths.

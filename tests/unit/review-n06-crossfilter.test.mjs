@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matches as single } from '../../src/examples/022-histogram-with-brushing/config.ts';
-import { matches as multiple } from '../../src/examples/023-crossfiltered-histograms/config.ts';
-import { matches as table } from '../../src/examples/024-crossfiltering-records-table/config.ts';
+import { matches as single } from '../../src/examples/histogram-with-brushing/config.ts';
+import { matches as multiple } from '../../src/examples/crossfiltered-histograms/config.ts';
+import { matches as table } from '../../src/examples/crossfiltering-records-table/config.ts';
 
 for (const match of [single, multiple, table]) {
   test('inclusive boundaries, intersected ranges and clearing', () => {

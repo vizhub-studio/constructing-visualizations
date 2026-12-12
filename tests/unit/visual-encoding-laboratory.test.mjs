@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {
   datasetIds,
   datasets,
-} from '../../src/examples/056-visual-encoding-laboratory/datasets.ts';
+} from '../../src/examples/visual-encoding-laboratory/datasets.ts';
 import {
   itemCount,
   itemLabel,
   valueDomain,
-} from '../../src/examples/056-visual-encoding-laboratory/config.ts';
+} from '../../src/examples/visual-encoding-laboratory/config.ts';
 
 test('every dataset has itemCount values inside the value domain', () => {
   for (const id of datasetIds) {

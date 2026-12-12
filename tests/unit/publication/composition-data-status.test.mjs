@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 import vm from 'node:vm';
 const require = createRequire(import.meta.url);
-for (const dir of ["026-ranked-population-bar-chart","027-grouped-bar-chart","028-stacked-bar-chart","029-normalized-stacked-bar-chart","042-ranked-languages-by-census-population","043-language-population-grouped-bars"]) {
+for (const dir of ["ranked-population-bar-chart","grouped-bar-chart","stacked-bar-chart","normalized-stacked-bar-chart","ranked-languages-by-census-population","language-population-grouped-bars"]) {
   test(dir + ' loading, empty and error states', () => {
     const source = readFileSync(new URL('../../../src/examples/' + dir + '/DataStatus.tsx', import.meta.url), 'utf8');
     const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;

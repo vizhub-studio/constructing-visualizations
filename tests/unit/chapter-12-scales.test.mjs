@@ -1,17 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ordinal, sequential, diverging, quantize, quantile } from '../../src/examples/047-color-scale-types/scales.ts';
-import { createScheme } from '../../src/examples/055-choropleth-color-design/schemes.ts';
-import { divergingDomain } from '../../src/examples/055-choropleth-color-design/incomeValues.ts';
-import { quantileLegend } from '../../src/examples/055-choropleth-color-design/quantileLegend.ts';
-import { quantileScale } from '../../src/examples/054-color-scale-laboratory/quantileScale.ts';
-import { createColorScale } from '../../src/examples/054-color-scale-laboratory/createColorScale.ts';
-import { binValues } from '../../src/examples/054-color-scale-laboratory/bins.ts';
-import { renderMarks } from '../../src/examples/049-color-vision-simulation/renderMarks.ts';
-import { data } from '../../src/examples/049-color-vision-simulation/data.ts';
-import { throttle } from '../../src/examples/054-color-scale-laboratory/throttle.ts';
-import { original, alternative } from '../../src/examples/049-color-vision-simulation/data.ts';
-import { simulate } from '../../src/examples/049-color-vision-simulation/simulate.ts';
+import { ordinal, sequential, diverging, quantize, quantile } from '../../src/examples/color-scale-types/scales.ts';
+import { createScheme } from '../../src/examples/choropleth-color-design/schemes.ts';
+import { divergingDomain } from '../../src/examples/choropleth-color-design/incomeValues.ts';
+import { quantileLegend } from '../../src/examples/choropleth-color-design/quantileLegend.ts';
+import { quantileScale } from '../../src/examples/color-scale-laboratory/quantileScale.ts';
+import { createColorScale } from '../../src/examples/color-scale-laboratory/createColorScale.ts';
+import { binValues } from '../../src/examples/color-scale-laboratory/bins.ts';
+import { renderMarks } from '../../src/examples/color-vision-simulation/renderMarks.ts';
+import { data } from '../../src/examples/color-vision-simulation/data.ts';
+import { throttle } from '../../src/examples/color-scale-laboratory/throttle.ts';
+import { original, alternative } from '../../src/examples/color-vision-simulation/data.ts';
+import { simulate } from '../../src/examples/color-vision-simulation/simulate.ts';
 
 test('scale types encode discrete, continuous and centered domains', () => {
   assert.equal(new Set(ordinal.domain().map(ordinal)).size, 5);

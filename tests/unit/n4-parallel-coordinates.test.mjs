@@ -5,7 +5,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
 import {
   axes, axisScale, isEligible, matchesFilters, parseModelRow, perMillion, prepareModels,
-} from '../../src/examples/039-parallel-coordinates-with-brushing/openRouterModels.ts';
+} from '../../src/examples/parallel-coordinates-with-brushing/openRouterModels.ts';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
 const rows = csvParse(await read('public/datasets/openrouter-models/openrouter_models.csv'), parseModelRow);
@@ -106,11 +106,11 @@ test('synthetic: an all-free set still gets a usable price domain', () => {
 });
 
 test('manifest lists the snapshot and no Penguins code remains', async () => {
-  const manifest = JSON.parse(await read('src/examples/039-parallel-coordinates-with-brushing/datasets.json'));
+  const manifest = JSON.parse(await read('src/examples/parallel-coordinates-with-brushing/datasets.json'));
   assert.deepEqual(manifest, ['datasets/openrouter-models/openrouter_models.csv']);
-  const files = await readdir(new URL('../../src/examples/039-parallel-coordinates-with-brushing/', import.meta.url));
+  const files = await readdir(new URL('../../src/examples/parallel-coordinates-with-brushing/', import.meta.url));
   assert.ok(!files.includes('usePenguinsDataset.ts'));
   for (const file of files.filter(name => /\.tsx?$/.test(name))) {
-    assert.doesNotMatch(await read('src/examples/039-parallel-coordinates-with-brushing/' + file), /penguin/i, file);
+    assert.doesNotMatch(await read('src/examples/parallel-coordinates-with-brushing/' + file), /penguin/i, file);
   }
 });

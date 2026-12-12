@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { renderPosition } from '../../src/examples/056-visual-encoding-laboratory/renderPosition.ts';
-import { renderLength } from '../../src/examples/056-visual-encoding-laboratory/renderLength.ts';
-import { renderArea } from '../../src/examples/056-visual-encoding-laboratory/renderArea.ts';
-import { renderLightness } from '../../src/examples/056-visual-encoding-laboratory/renderLightness.ts';
-import { layout } from '../../src/examples/056-visual-encoding-laboratory/layout.ts';
+import { renderPosition } from '../../src/examples/visual-encoding-laboratory/renderPosition.ts';
+import { renderLength } from '../../src/examples/visual-encoding-laboratory/renderLength.ts';
+import { renderArea } from '../../src/examples/visual-encoding-laboratory/renderArea.ts';
+import { renderLightness } from '../../src/examples/visual-encoding-laboratory/renderLightness.ts';
+import { layout } from '../../src/examples/visual-encoding-laboratory/layout.ts';
 
 const values = [0, 25, 50, 100];
 function marks(render) {

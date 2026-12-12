@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
 import {
   ancestry, buildHierarchy, contentHeight, layoutDendrogram, leafSpacing, parseRow,
-} from '../../src/examples/044-dendrogram/dendrogram.ts';
+} from '../../src/examples/dendrogram/dendrogram.ts';
 import { validateRegistryCurriculum } from '../../scripts/course-curriculum.mjs';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
@@ -73,7 +73,7 @@ test('registered as 044 for V910 in registry, curriculum, runtime index and mani
   assert.deepEqual(registry.find(item => item.id === '044'), {
     id: '044',
     title: 'Dendrogram',
-    directory: 'src/examples/044-dendrogram',
+    directory: 'src/examples/dendrogram',
     component: 'Dendrogram',
     chapter: 11,
     teachingOrder: 100,
@@ -83,7 +83,7 @@ test('registered as 044 for V910 in registry, curriculum, runtime index and mani
   });
   assert.equal(curriculum.nodes.find(node => node.id === 'V910').exampleId, '044');
   const index = await read('src/examples/index.ts');
-  assert.match(index, /import \{ Dendrogram \} from '\.\/044-dendrogram\/Dendrogram';/);
+  assert.match(index, /import \{ Dendrogram \} from '\.\/dendrogram\/Dendrogram';/);
   assert.match(index, /\{ id: '44', name: 'Dendrogram', component: Dendrogram \}/);
-  assert.deepEqual(JSON.parse(await read('src/examples/044-dendrogram/datasets.json')), ['datasets/un-m49/un_m49_hierarchy.csv']);
+  assert.deepEqual(JSON.parse(await read('src/examples/dendrogram/datasets.json')), ['datasets/un-m49/un_m49_hierarchy.csv']);
 });

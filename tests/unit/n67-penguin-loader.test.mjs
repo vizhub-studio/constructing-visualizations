@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
-import { parseMeasurement } from '../../src/examples/006-loading-and-summarizing-data/parseMeasurement.ts';
+import { parseMeasurement } from '../../src/examples/loading-and-summarizing-data/parseMeasurement.ts';
 
 const dir = 'src/examples/';
 const read = (path) => readFileSync(dir + path, 'utf8');
-const examples = readdirSync(dir).filter((name) => /^\d{3}-/.test(name));
+const examples = readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
 const loaderFiles = [
   'useDataset.ts',
   'PenguinRow.ts',
@@ -20,7 +22,7 @@ test('every penguin example copies the loader, parser and status of 006', () => 
   );
   assert.equal(penguinExamples.length, 19);
   for (const file of loaderFiles) {
-    const reference = read('006-loading-and-summarizing-data/' + file);
+    const reference = read('loading-and-summarizing-data/' + file);
     for (const example of penguinExamples) {
       assert.equal(read(example + '/' + file), reference, example + '/' + file);
     }

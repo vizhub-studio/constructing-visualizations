@@ -5,11 +5,11 @@ import { readFileSync } from 'node:fs';
 const dir = 'src/examples/';
 const read = (path) => readFileSync(dir + path, 'utf8');
 
-const menus = '014-scatter-plot-with-menus';
-const explorer = '015-scatter-plot-explorer';
-const bars = '016-species-bar-chart';
-const linked = '017-scatter-plot-and-bar-chart';
-const brushed = '018-brush-scatter-to-bars';
+const menus = 'scatter-plot-with-menus';
+const explorer = 'scatter-plot-explorer';
+const bars = 'species-bar-chart';
+const linked = 'scatter-plot-and-bar-chart';
+const brushed = 'brush-scatter-to-bars';
 
 function sameAs(reference, examples, files) {
   for (const file of files) {
@@ -61,7 +61,7 @@ test('017 and 018 share every file that is not about the brush', () => {
 
 test('015 reuses the tooltip and V-key modules of 012', () => {
   sameAs(
-    '012-vanilla-tooltips',
+    'vanilla-tooltips',
     [explorer],
     [
       'Tooltip.tsx',

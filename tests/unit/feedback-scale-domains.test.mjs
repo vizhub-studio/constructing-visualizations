@@ -5,7 +5,7 @@ import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
 import ts from 'typescript';
 import vm from 'node:vm';
-for (const dir of ["007-scatterplot-basic","008-scatter-plot","011-tooltips","012-vanilla-tooltips","013-interactive-color-legend","014-scatter-plot-with-menus","015-scatter-plot-explorer"]) test(dir + ' finite paired domains', () => {
+for (const dir of ["scatterplot-basic","scatter-plot","tooltips","vanilla-tooltips","interactive-color-legend","scatter-plot-with-menus","scatter-plot-explorer"]) test(dir + ' finite paired domains', () => {
   const source = readFileSync(new URL('../../src/examples/' + dir + '/useScales.ts', import.meta.url), 'utf8');
   const js = ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
   const dependencies = {react:{useMemo: fn=>fn()}, 'd3-array':{extent}, 'd3-scale':{scaleLinear}};

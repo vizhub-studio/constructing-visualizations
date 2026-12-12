@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { changedIds, selectedCountyIds } from '../../src/examples/038-scatterplot-matrix/selection.ts';
+import { changedIds, selectedCountyIds } from '../../src/examples/scatterplot-matrix/selection.ts';
 
 test('diff updates only changed FIPS', () => {
   assert.deepEqual(changedIds(new Set(['001','002']), new Set(['002','003'])),

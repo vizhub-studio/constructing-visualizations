@@ -4,7 +4,9 @@ export const target = [50, 80];
 export const overBudget = ([lines, width]) => lines > target[0] || width > target[1];
 const ceiling = ([lines, width]) => [Math.max(target[0], lines), Math.max(target[1], width)];
 
-export function buildFormatAudit(files, baseline, selection, approved = []) {
+export function buildFormatAudit(files, baseline, selection, approved = [], registry = []) {
+  const directoryIds = new Map(registry.map(e => [e.directory, e.id]));
+  if (directoryIds.size !== registry.length) throw new Error('Duplicate audit directory');
   const teaching = new Set(selection.teachingCandidates);
   const replacements = new Set(selection.excerptReplacementTargets);
   const paths = new Set(files.map(f => f.path));
@@ -30,7 +32,8 @@ export function buildFormatAudit(files, baseline, selection, approved = []) {
     const retained = accepted ? next : next.map((n,i) => Math.min(n,limit[i]));
     if (overBudget(retained)) nextBaseline[f.path] = retained;
     const role = teaching.has(f.path) ? 'teaching-candidate' : replacements.has(f.path) ? 'excerpt-replacement-target' : 'unselected';
-    const example = f.path.split('/')[2].slice(0,3);
+    const example = directoryIds.get(f.path.split('/').slice(0,3).join('/'));
+    if (!example) throw new Error('Unregistered publication source ' + f.path);
     const record = {path:f.path, example, role, before, after, changed:f.before!==f.after,
       previousBudget:limit, proposedBudget:next, growth, approvedGrowth:accepted,
       action:overBudget(after) ? after[0]>50 ? 'review coherent module split' : 'review physical width' : 'within provisional budget'};

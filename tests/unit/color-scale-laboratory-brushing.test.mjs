@@ -1,8 +1,8 @@
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { fillFor } from '../../src/examples/054-color-scale-laboratory/renderFills.ts';
-import { throttle } from '../../src/examples/054-color-scale-laboratory/throttle.ts';
-import { tint } from '../../src/examples/054-color-scale-laboratory/tint.ts';
+import { fillFor } from '../../src/examples/color-scale-laboratory/renderFills.ts';
+import { throttle } from '../../src/examples/color-scale-laboratory/throttle.ts';
+import { tint } from '../../src/examples/color-scale-laboratory/tint.ts';
 
 function setup(t) {
   mock.timers.enable({ apis: ['setTimeout'] });

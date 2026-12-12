@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseMeasurement } from
-  '../../src/examples/006-loading-and-summarizing-data/parseMeasurement.ts';
+  '../../src/examples/loading-and-summarizing-data/parseMeasurement.ts';
 
 test('preserve measured zero and distinguish missing values', () => {
   assert.equal(parseMeasurement('0'), 0);

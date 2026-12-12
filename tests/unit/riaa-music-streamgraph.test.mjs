@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRevenue } from '../../src/examples/053-riaa-music-format-streamgraph/parseRevenue.ts';
-import { prepareMusic } from '../../src/examples/053-riaa-music-format-streamgraph/musicModel.ts';
+import { parseRevenue } from '../../src/examples/riaa-music-format-streamgraph/parseRevenue.ts';
+import { prepareMusic } from '../../src/examples/riaa-music-format-streamgraph/musicModel.ts';
 
 const row = (format, year, revenue) =>
   parseRevenue({ format, group: 'Disc', year, revenue });

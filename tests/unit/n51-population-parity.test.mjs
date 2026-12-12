@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { csvParse } from 'd3-dsv';
 import { treemap, pack } from 'd3-hierarchy';
-import { buildTreemapModel, parsePopulation } from '../../src/examples/037-treemap/treemapModel.ts';
-import { buildPopulationModel } from '../../src/examples/045-circle-packing/populationModel.ts';
+import { buildTreemapModel, parsePopulation } from '../../src/examples/treemap/treemapModel.ts';
+import { buildPopulationModel } from '../../src/examples/circle-packing/populationModel.ts';
 const read = path => readFileSync(new URL('../../'+path,import.meta.url),'utf8');
 test('population model modules are independent identical local copies',()=>{
   for(const file of ['population.ts','populationRow.ts','populationTypes.ts','populationByCode.ts','keptAncestors.ts','buildPopulationHierarchy.ts','regionColor.ts']){
-    assert.equal(read('src/examples/037-treemap/'+file),read('src/examples/045-circle-packing/'+file));
+    assert.equal(read('src/examples/treemap/'+file),read('src/examples/circle-packing/'+file));
   }
   const population=csvParse(read('public/datasets/un-wpp-2024/un_wpp_2024.csv'),parsePopulation);
   const hierarchy=csvParse(read('public/datasets/un-m49/un_m49_hierarchy.csv'));

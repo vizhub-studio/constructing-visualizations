@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { csvParse } from 'd3-dsv';
 import { pack } from 'd3-hierarchy';
-import { buildPopulationModel, parsePopulation } from '../../src/examples/045-circle-packing/populationModel.ts';
+import { buildPopulationModel, parsePopulation } from '../../src/examples/circle-packing/populationModel.ts';
 const read = path => readFileSync(new URL('../../public/datasets/' + path, import.meta.url), 'utf8');
 const population = csvParse(read('un-wpp-2024/un_wpp_2024.csv'), parsePopulation);
 const hierarchy = csvParse(read('un-m49/un_m49_hierarchy.csv'));

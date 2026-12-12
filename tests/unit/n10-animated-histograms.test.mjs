@@ -15,7 +15,7 @@ const data = csvParse(await read('public/datasets/palmer-penguins/penguins.csv')
   body_mass_g: numeric(row.body_mass_g),
 }));
 
-const examples = ['022-histogram-with-brushing', '024-crossfiltering-records-table'];
+const examples = ['histogram-with-brushing', 'crossfiltering-records-table'];
 // Every module of the shared histogram family (N47 split Histogram.tsx and renderMarks.ts into these).
 const moduleFiles = [
   'transitions.ts', 'bins.ts', 'binGeometry.ts', 'enterAndUpdate.ts', 'exitAndSnap.ts', 'renderMarks.ts',
@@ -53,10 +53,10 @@ for (const example of examples) {
   test(`${example}: shared modules match 023 except explicit single-chart layout`, async () => {
     for (const file of moduleFiles) {
       const actual = await read(`src/examples/${example}/${file}`);
-      let expected = await read(`src/examples/023-crossfiltered-histograms/${file}`);
+      let expected = await read(`src/examples/crossfiltered-histograms/${file}`);
       // The single chart fills its container; the small multiples use compact
       // panels. Require exact copies apart from these explicit layout classes.
-      if (example === '022-histogram-with-brushing') {
+      if (example === 'histogram-with-brushing') {
         if (file === 'Histogram.tsx') {
           expected = expected.replace('min-h-[160px]', 'min-h-[180px]');
         }

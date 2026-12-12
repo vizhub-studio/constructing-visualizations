@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
 import { scaleLinear } from 'd3-scale';
-import { histogramBins, selectedBins, targetBinCount } from '../../src/examples/023-crossfiltered-histograms/bins.ts';
+import { histogramBins, selectedBins, targetBinCount } from '../../src/examples/crossfiltered-histograms/bins.ts';
 import {
   binKey, enterDelay, enterDuration, enterStagger, motionTiming, standardMotion, transitionName, updateDuration,
-} from '../../src/examples/023-crossfiltered-histograms/transitions.ts';
-import { attributes, matches } from '../../src/examples/023-crossfiltered-histograms/config.ts';
+} from '../../src/examples/crossfiltered-histograms/transitions.ts';
+import { attributes, matches } from '../../src/examples/crossfiltered-histograms/config.ts';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
 const numeric = text => (text?.trim() ? Number(text) : NaN);
@@ -122,7 +122,7 @@ test('filters intersect, include their bounds and drop missing values only on ac
 });
 
 test('renderMarks follows the reference pattern without d3-rosetta', async () => {
-  const base = 'src/examples/023-crossfiltered-histograms/';
+  const base = 'src/examples/crossfiltered-histograms/';
   // The join, the enter/update motion and the exit/snap motion live in three files.
   const source = (await Promise.all(['renderMarks.ts', 'enterAndUpdate.ts', 'exitAndSnap.ts'].map(file => read(base + file)))).join('\n');
   assert.match(source, /\.data\(bins, binKey\)/);

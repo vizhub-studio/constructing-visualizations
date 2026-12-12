@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { filterRows } from '../../src/examples/011-tooltips/config.ts';
-import { pointRect } from '../../src/examples/011-tooltips/useVirtualReference.ts';
-import { toViewportPoint } from '../../src/examples/012-vanilla-tooltips/toViewportPoint.ts';
+import { filterRows } from '../../src/examples/tooltips/config.ts';
+import { pointRect } from '../../src/examples/tooltips/useVirtualReference.ts';
+import { toViewportPoint } from '../../src/examples/vanilla-tooltips/toViewportPoint.ts';
 
 const dir = 'src/examples/';
 const read = (path) => readFileSync(dir + path, 'utf8');
@@ -17,32 +17,33 @@ test('011 and 012 share every file except the tooltip contrast', () => {
     'useScales.ts', 'useVoronoiToggle.ts', 'voronoiCells.ts',
   ];
   for (const file of shared) {
-    assert.equal(read('012-vanilla-tooltips/' + file), read('011-tooltips/' + file), file);
+    assert.equal(read('vanilla-tooltips/' + file), read('tooltips/' + file), file);
   }
 });
 
 test('the V-key hook is identical in 010, 011 and 012', () => {
-  const hook = read('010-hovering/useVoronoiToggle.ts');
-  assert.equal(read('011-tooltips/useVoronoiToggle.ts'), hook);
-  assert.equal(read('012-vanilla-tooltips/useVoronoiToggle.ts'), hook);
+  const hook = read('hovering/useVoronoiToggle.ts');
+  assert.equal(read('tooltips/useVoronoiToggle.ts'), hook);
+  assert.equal(read('vanilla-tooltips/useVoronoiToggle.ts'), hook);
 });
 
 test('004 introduces the same useDimensions every later example copies', () => {
-  const hook = read('005-responsive-pseudo-scatter-plot/useDimensions.ts');
-  const copies = readdirSync(dir)
-    .filter((name) => /^\d{3}-/.test(name))
+  const hook = read('responsive-pseudo-scatter-plot/useDimensions.ts');
+  const copies = readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
     .map((name) => name + '/useDimensions.ts')
     .filter((path) => existsSync(dir + path));
   assert.ok(copies.length >= 44);
   assert.match(hook, /useState<Dimensions \| null>\(null\)/);
   for (const path of copies) assert.equal(read(path), hook, path);
-  assert.ok(!read('004-responding-to-resize/RespondingToResize.tsx').includes('ResizeObserver'));
+  assert.ok(!read('responding-to-resize/RespondingToResize.tsx').includes('ResizeObserver'));
 });
 
 test('the penguin loader and status match Example 008', () => {
   for (const file of ['useDataset.ts', 'PenguinRow.ts', 'parseMeasurement.ts', 'DataStatus.tsx']) {
-    for (const example of ['011-tooltips', '012-vanilla-tooltips']) {
-      assert.equal(read(example + '/' + file), read('008-scatter-plot/' + file), example + '/' + file);
+    for (const example of ['tooltips', 'vanilla-tooltips']) {
+      assert.equal(read(example + '/' + file), read('scatter-plot/' + file), example + '/' + file);
     }
   }
 });

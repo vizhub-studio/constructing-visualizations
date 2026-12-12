@@ -1,6 +1,6 @@
 # Data Visualization Coding Style Guide
 
-This is the house style for numbered React + D3 examples in `src/examples/`.
+This is the house style for React + D3 examples in `src/examples/`.
 Read this guide and the [example-creation skill](../.pi/skills/example-creation/SKILL.md)
 before adding or refactoring a visualization.
 
@@ -13,7 +13,7 @@ Example `020-basic-histogram` illustrates a minimal static chart,
 ## Load the full dataset; keep it intact
 
 - Each example owns its own `use*Dataset.ts` hook. Copy a useful hook from a
-  previous numbered example rather than importing it across example directories.
+  previous example rather than importing it across example directories.
 - Fetch **all rows and all columns**. Do not keep only the one field currently
   being visualized, and do not throw away the rest of each CSV row.
 - Define a row type for the entire dataset, including unused fields. Convert
@@ -21,7 +21,7 @@ Example `020-basic-histogram` illustrates a minimal static chart,
 - Keep the loaded `data` intact. Filter or transform it _after loading_ for a
   particular visualization; do not change the shared dataset just because
   some measurements are missing.
-- Use a `datasets.json` manifest for every numbered example, as required by
+- Use a `datasets.json` manifest for every example, as required by
   the example-creation skill.
 
 ## Use `null` to signal unavailable or not-yet-loaded data
@@ -79,8 +79,8 @@ Example `020-basic-histogram` illustrates a minimal static chart,
   `useDimensions.ts`** hook for every example that measures its container.
   Do not inline the observer or its effect in the chart component.
 - Copy the existing `useDimensions.ts` from `019-single-histogram` or
-  another numbered example. Every example remains self-contained; do not
-  import another numbered example's implementation.
+  another example. Every example remains self-contained; do not
+  import another example's implementation.
 - Consume the hook directly:
 
   ```tsx
@@ -185,7 +185,7 @@ Example `020-basic-histogram` illustrates a minimal static chart,
 - Confirm the local loader preserves every row and column, the relevant
   data-derived values have accessors, loading state uses `null`, all
   necessary hooks/helpers are local, and data-driven marks use a D3 join.
-- Check the dataset manifest, numbering, and `src/examples/index.ts`.
+- Check the dataset manifest, stable registry ID, descriptive directory, and `src/examples/index.ts`.
 - Run `npm run validate:examples`, lint, build, formatting, and a visual
   check. If a check was not run, say so in the PR description.
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeLookup } from '../../src/examples/041-quantized-voronoi-tooltip/grid.ts';
-import { matchesFilters } from '../../src/examples/039-parallel-coordinates-with-brushing/openRouterModels.ts';
+import { makeLookup } from '../../src/examples/quantized-voronoi-tooltip/grid.ts';
+import { matchesFilters } from '../../src/examples/parallel-coordinates-with-brushing/openRouterModels.ts';
 test('invalid or empty grids and clipped boundary cells', () => {
   const point = (x,y) => ({x,y,date:'2024',series:'A',value:1,color:'black'});
   const a=point(1,1),b=point(9,9);

@@ -3,9 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
-import { languageLabel } from '../../src/examples/042-ranked-languages-by-census-population/census.ts';
-import { parseLanguageCensusRow } from '../../src/examples/042-ranked-languages-by-census-population/parseLanguageCensusRow.ts';
-import { rankedCensusSlice as census, selectRankedLanguages } from '../../src/examples/042-ranked-languages-by-census-population/selectRankedLanguages.ts';
+import { languageLabel } from '../../src/examples/ranked-languages-by-census-population/census.ts';
+import { parseLanguageCensusRow } from '../../src/examples/ranked-languages-by-census-population/parseLanguageCensusRow.ts';
+import { rankedCensusSlice as census, selectRankedLanguages } from '../../src/examples/ranked-languages-by-census-population/selectRankedLanguages.ts';
 import { validateRegistryCurriculum } from '../../scripts/course-curriculum.mjs';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
@@ -92,7 +92,7 @@ test('registered as 042 for V56 in registry, curriculum, runtime index and manif
   assert.deepEqual(entry, {
     id: '042',
     title: 'Ranked Languages by Census Population',
-    directory: 'src/examples/042-ranked-languages-by-census-population',
+    directory: 'src/examples/ranked-languages-by-census-population',
     component: 'RankedLanguagesByCensusPopulation',
     chapter: 8,
     teachingOrder: 20,
@@ -102,9 +102,9 @@ test('registered as 042 for V56 in registry, curriculum, runtime index and manif
   });
   assert.equal(curriculum.nodes.find(node => node.id === 'V56').exampleId, '042');
   const index = await read('src/examples/index.ts');
-  assert.match(index, /import \{ RankedLanguagesByCensusPopulation \} from '\.\/042-ranked-languages-by-census-population\/RankedLanguagesByCensusPopulation';/);
+  assert.match(index, /import \{ RankedLanguagesByCensusPopulation \} from '\.\/ranked-languages-by-census-population\/RankedLanguagesByCensusPopulation';/);
   assert.match(index, /\{ id: '42', name: 'Ranked Languages by Census Population', component: RankedLanguagesByCensusPopulation \}/);
-  const manifest = JSON.parse(await read('src/examples/042-ranked-languages-by-census-population/datasets.json'));
+  const manifest = JSON.parse(await read('src/examples/ranked-languages-by-census-population/datasets.json'));
   assert.deepEqual(manifest, ['datasets/un-population-by-language/un_population_by_language.csv']);
 });
 

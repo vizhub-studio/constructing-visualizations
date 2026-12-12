@@ -11,25 +11,25 @@ const read = path => readFile(new URL(path, root), 'utf8');
 
 const families = {
   'all six bar examples': [
-    ['026-ranked-population-bar-chart', '027-grouped-bar-chart',
-      '028-stacked-bar-chart', '029-normalized-stacked-bar-chart',
-      '042-ranked-languages-by-census-population',
-      '043-language-population-grouped-bars'],
+    ['ranked-population-bar-chart', 'grouped-bar-chart',
+      'stacked-bar-chart', 'normalized-stacked-bar-chart',
+      'ranked-languages-by-census-population',
+      'language-population-grouped-bars'],
     ['DataStatus.tsx', 'useDimensions.ts'],
   ],
   'Pew religion examples': [
-    ['027-grouped-bar-chart', '028-stacked-bar-chart',
-      '029-normalized-stacked-bar-chart'],
+    ['grouped-bar-chart', 'stacked-bar-chart',
+      'normalized-stacked-bar-chart'],
     ['Marks.tsx', 'filterRows.ts', 'parseReligionRow.ts',
       'useReligionDataset.ts'],
   ],
   'stacked bar examples': [
-    ['028-stacked-bar-chart', '029-normalized-stacked-bar-chart'],
+    ['stacked-bar-chart', 'normalized-stacked-bar-chart'],
     ['Legend.tsx', 'StackedBarPlot.tsx'],
   ],
   'language census examples': [
-    ['042-ranked-languages-by-census-population',
-      '043-language-population-grouped-bars'],
+    ['ranked-languages-by-census-population',
+      'language-population-grouped-bars'],
     ['census.ts', 'parseLanguageCensusRow.ts', 'useLanguageCensusDataset.ts'],
   ],
 };

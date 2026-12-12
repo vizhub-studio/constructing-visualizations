@@ -5,7 +5,7 @@ built with React, TypeScript, SVG, and D3.
 
 ## Required guidance for visualization work
 
-When creating or modifying a numbered example under `src/examples/`,
+When creating or modifying a example under `src/examples/`,
 **read and follow both**:
 
 1. [Data Visualization Coding Style Guide](docs/DATA_VISUALIZATION_CODING_STYLE.md)
@@ -14,14 +14,14 @@ When creating or modifying a numbered example under `src/examples/`,
 Treat the coding style guide as the source of truth for React–D3 division of
 responsibility, dataset/loading conventions, accessors, dimensions hooks,
 rendering helpers, naming, and simplicity. Use the example-creation skill for
-numbering, `datasets.json`, index registration, and the creation checklist.
+stable registry IDs, descriptive directory slugs, `datasets.json`, index registration, and the creation checklist.
 If their recommendations appear to conflict, prefer the style guide for code
 organization and update the stale guidance rather than silently diverging.
 
 ## Core conventions
 
-- Keep each numbered example self-contained. Copy reusable hooks into that
-  example; never import source from a different numbered example.
+- Keep each example self-contained. Copy reusable hooks into that
+  example; never import source from a different example.
 - Load and preserve the **entire dataset**: all rows and columns. Define
   named accessors for fields used in calculations or encodings, and name
   filtered subsets `filteredData`.

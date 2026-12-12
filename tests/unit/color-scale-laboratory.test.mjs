@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { colorBands } from '../../src/examples/054-color-scale-laboratory/colorBands.ts';
-import { quantileScale } from '../../src/examples/054-color-scale-laboratory/quantileScale.ts';
-import { quantizeScale } from '../../src/examples/054-color-scale-laboratory/quantizeScale.ts';
-import { sequentialScale } from '../../src/examples/054-color-scale-laboratory/sequentialScale.ts';
+import { colorBands } from '../../src/examples/color-scale-laboratory/colorBands.ts';
+import { quantileScale } from '../../src/examples/color-scale-laboratory/quantileScale.ts';
+import { quantizeScale } from '../../src/examples/color-scale-laboratory/quantizeScale.ts';
+import { sequentialScale } from '../../src/examples/color-scale-laboratory/sequentialScale.ts';
 
 const values = [1, 2, 3, 4, 5, 6, 7, 8, 90];
 const colors = ['a', 'b', 'c'];

@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
-import { parseLanguageCensusRow } from '../../src/examples/043-language-population-grouped-bars/parseLanguageCensusRow.ts';
-import { bothSexes, census, languageLabel, totalArea, totalLanguage } from '../../src/examples/043-language-population-grouped-bars/census.ts';
-import { groupedBars, measureValue } from '../../src/examples/043-language-population-grouped-bars/groupedBars.ts';
-import { groupings } from '../../src/examples/043-language-population-grouped-bars/groupings.ts';
+import { parseLanguageCensusRow } from '../../src/examples/language-population-grouped-bars/parseLanguageCensusRow.ts';
+import { bothSexes, census, languageLabel, totalArea, totalLanguage } from '../../src/examples/language-population-grouped-bars/census.ts';
+import { groupedBars, measureValue } from '../../src/examples/language-population-grouped-bars/groupedBars.ts';
+import { groupings } from '../../src/examples/language-population-grouped-bars/groupings.ts';
 import { validateRegistryCurriculum } from '../../scripts/course-curriculum.mjs';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
@@ -115,7 +115,7 @@ test('registered as 043 for V78 in registry, curriculum, runtime index and manif
   assert.deepEqual(registry.find(item => item.id === '043'), {
     id: '043',
     title: 'Language Population Grouped Bars',
-    directory: 'src/examples/043-language-population-grouped-bars',
+    directory: 'src/examples/language-population-grouped-bars',
     component: 'LanguagePopulationGroupedBars',
     chapter: 8,
     teachingOrder: 60,
@@ -125,15 +125,15 @@ test('registered as 043 for V78 in registry, curriculum, runtime index and manif
   });
   assert.equal(curriculum.nodes.find(node => node.id === 'V78').exampleId, '043');
   const index = await read('src/examples/index.ts');
-  assert.match(index, /import \{ LanguagePopulationGroupedBars \} from '\.\/043-language-population-grouped-bars\/LanguagePopulationGroupedBars';/);
+  assert.match(index, /import \{ LanguagePopulationGroupedBars \} from '\.\/language-population-grouped-bars\/LanguagePopulationGroupedBars';/);
   assert.match(index, /\{ id: '43', name: 'Language Population Grouped Bars', component: LanguagePopulationGroupedBars \}/);
-  const manifest = JSON.parse(await read('src/examples/043-language-population-grouped-bars/datasets.json'));
+  const manifest = JSON.parse(await read('src/examples/language-population-grouped-bars/datasets.json'));
   assert.deepEqual(manifest, ['datasets/un-population-by-language/un_population_by_language.csv']);
 });
 
 test('census constants, parser and loader remain reusable whole-file listings', async () => {
-  const ranked = 'src/examples/042-ranked-languages-by-census-population/';
-  const grouped = 'src/examples/043-language-population-grouped-bars/';
+  const ranked = 'src/examples/ranked-languages-by-census-population/';
+  const grouped = 'src/examples/language-population-grouped-bars/';
   for (const file of ['census.ts', 'parseLanguageCensusRow.ts', 'useLanguageCensusDataset.ts']) {
     assert.equal(await read(ranked + file), await read(grouped + file), file);
   }

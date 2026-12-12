@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { scaleUtc } from 'd3-scale';
-import { dateBrushRange } from '../../src/examples/052-migrant-deaths-explorer/dateBrushRange.ts';
-import { matchesDate } from '../../src/examples/052-migrant-deaths-explorer/dates.ts';
+import { dateBrushRange } from '../../src/examples/migrant-deaths-explorer/dateBrushRange.ts';
+import { matchesDate } from '../../src/examples/migrant-deaths-explorer/dates.ts';
 
 test('time brush rounds to UTC day boundaries and clears', () => {
   const start = Date.UTC(2019, 0, 1);

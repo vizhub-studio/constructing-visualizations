@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const source = readFileSync(new URL('../../src/examples/035-force-directed-network/ForceDirectedNetwork.tsx', import.meta.url), 'utf8');
-const renderer = readFileSync(new URL('../../src/examples/035-force-directed-network/renderNetwork.ts', import.meta.url), 'utf8');
-const creditSource = readFileSync(new URL('../../src/examples/035-force-directed-network/NetworkCredit.tsx', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../src/examples/force-directed-network/ForceDirectedNetwork.tsx', import.meta.url), 'utf8');
+const renderer = readFileSync(new URL('../../src/examples/force-directed-network/renderNetwork.ts', import.meta.url), 'utf8');
+const creditSource = readFileSync(new URL('../../src/examples/force-directed-network/NetworkCredit.tsx', import.meta.url), 'utf8');
 test('network uses black nodes, tooltips and no labels or summary', () => {
   assert.match(renderer, /const nodeColor = '#000'/);
   assert.doesNotMatch(source + renderer, /SVGTextElement|className="summary|<text/);

@@ -1,6 +1,6 @@
 ---
 name: example-creation
-description: How to create a new numbered example in this course repo (src/examples), including updating the examples index, numbering conventions, and the React + D3 code organization preferences. Use whenever adding, scaffolding, or refactoring an example visualization.
+description: How to create a new example in this course repo (src/examples), including updating the examples index, numbering conventions, and the React + D3 code organization preferences. Use whenever adding, scaffolding, or refactoring an example visualization.
 ---
 
 # Example Creation Skill
@@ -15,12 +15,10 @@ accessors, `null` loading states, local hooks, and D3 rendering.
 ## Where examples live
 
 - All examples live under `src/examples/`.
-- Each example is its own directory named with a zero-padded 3-digit number and
-  a kebab-case title: `NNN-kebab-case-title/` (e.g. `010-hovering`,
-  `011-tooltips`).
+- Each example is its own directory named with a unique descriptive kebab-case slug (e.g. `hovering`, `tooltips`).
 - Each directory contains its needed components, render functions, hooks,
   optional config, and a `datasets.json` manifest. Examples are intentionally
-  self-contained: never import source code from another numbered example. If a
+  self-contained: never import source code from another example. If a
   new example builds on an earlier helper such as `useDimensions` or
   `usePenguinsDataset`, copy that helper into the new example.
 
@@ -34,13 +32,8 @@ accessors, `null` loading states, local hooks, and D3 rendering.
 
 ## Numbering
 
-- Examples are numbered sequentially. To create a new example, look at the
-  highest existing number under `src/examples/` and **add one**. Do not reuse or
-  skip numbers.
-- The directory uses the padded form (`012-my-example`) while the `id` in the
-  index is the plain number as a string (`'12'`).
-- For example, if current highest example is `011-tooltips`, the next new example is
-  `012-...`.
+- Allocate the next unused numeric ID from `docs/example-registry.json`, not directory names. Preserve existing IDs.
+- Use the padded ID (`012`) in the registry and the plain ID (`'12'`) in the runtime index. Directory names are independent of IDs.
 
 ## Always update the index
 
@@ -49,7 +42,7 @@ registered there or it will not appear in the app.** Make two edits:
 
 1. Add an import at the top (imports are ordered by example number):
    ```ts
-   import { MyExample } from './012-my-example/MyExample';
+   import { MyExample } from './my-example/MyExample';
    ```
 2. Add an entry to the `examples` array (same order as the imports):
    ```ts
@@ -66,16 +59,16 @@ selected example from this index.
 
 ## React + D3 organization preferences
 
-For a simple chart, start with **`020-basic-histogram`**. For
-interactive, multi-layer charts, see **`010-hovering`** and
-`011-tooltips` (axes, labels, and tooltip). Read the relevant example
+For a simple chart, start with **`basic-histogram`**. For
+interactive, multi-layer charts, see **`hovering`** and
+`tooltips` (axes, labels, and tooltip). Read the relevant example
 before implementing a new one.
 
 ### SVG groups for layers; extract components where useful
 
 - Organize visual layers as named SVG groups (marks, axes, labels, overlays).
   In simple examples, the entry component can own the groups and their
-  effects, as in `020-basic-histogram`. Extract `Circles`, `Axes`,
+  effects, as in `basic-histogram`. Extract `Circles`, `Axes`,
   `Labels`, or other React layer components when that improves clarity
   or isolates interactive logic; do not require a wrapper for every group.
 - When a layer has its own component, render a container group with a ref
@@ -123,7 +116,7 @@ before implementing a new one.
 - **Rendering static, non-dynamic content: use JSX directly.** If there is
   nothing dynamic about it, plain JSX inside the `<g>` is preferred over a D3
   selection. Text overlays are the canonical case — see
-  `011-tooltips/Labels.tsx`, which renders the title and axis labels as JSX
+  `tooltips/Labels.tsx`, which renders the title and axis labels as JSX
   `<text>` elements. Do not spin up a D3 data join just to draw fixed text.
 - Rule of thumb: if D3 is only being used to fill in fixed attributes with no
   data join or per-datum variation, render it with JSX instead. Axes are a
@@ -134,7 +127,7 @@ before implementing a new one.
 - **Always put `ResizeObserver` in a dedicated local `useDimensions.ts`
   hook** when measuring a container; never inline the resize effect in the
   chart component. Copy the established hook into the example directory
-  (for example from `019-single-histogram`).
+  (for example from `single-histogram`).
 - Set up the container as `<div ref={divRef} className="relative w-full h-full">`
   and the `<svg className="absolute inset-0 w-full h-full">`.
 - Guard rendering until dimensions are non-zero and scales exist.
@@ -166,13 +159,12 @@ before implementing a new one.
 ## Checklist for a new example
 
 0. Read the [coding style guide](../../../docs/DATA_VISUALIZATION_CODING_STYLE.md).
-1. Create the example directory using the next number (`highest + 1`, 3-digit
-   padded).
+1. Allocate the next registry ID and create a unique descriptive slug directory.
 2. Copy required reusable helpers locally, including `useDimensions.ts`
    when observing container size.
-3. Do not import another numbered example.
+3. Do not import another example.
 4. Create `datasets.json`.
-5. Register the example in `src/examples/index.ts`.
+5. Register the example in `src/examples/index.ts`, `docs/example-registry.json`, and `docs/course-curriculum.json`.
 6. Run `npm run validate:examples`.
 7. Run lint, build, and Prettier.
 8. Verify the example visually.
