@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { csvParse } from 'd3-dsv';
-import { date, datedRows } from '../../src/examples/030-simple-line-chart/datedRows.ts';
-import { parseMacroRow } from '../../src/examples/030-simple-line-chart/parseMacroRow.ts';
-import { validateActivity } from '../../src/examples/032-stacked-area-and-streamgraph/validateActivity.ts';
+import { date, datedRows } from '../../src/examples/simple-line-chart/datedRows.ts';
+import { parseMacroRow } from '../../src/examples/simple-line-chart/parseMacroRow.ts';
+import { validateActivity } from '../../src/examples/stacked-area-and-streamgraph/validateActivity.ts';
 
-import { series } from '../../src/examples/031-multi-line-chart/config.ts';
-import { prepareModel, makeLayers } from '../../src/examples/032-stacked-area-and-streamgraph/model.ts';
+import { series } from '../../src/examples/multi-line-chart/config.ts';
+import { prepareModel, makeLayers } from '../../src/examples/stacked-area-and-streamgraph/model.ts';
 
 test('UTC parsing and separate series values retain missing observations', () => {
   assert.equal(date({date:'2024-01-01'}).toISOString(), '2024-01-01T00:00:00.000Z');
@@ -54,9 +54,9 @@ test('activity validation requires one full diary with unique tier buckets', () 
 test('macro samples and repeated plot listings remain byte-identical', () => {
   const read = (dir, file) => readFileSync(
     new URL('../../src/examples/' + dir + '/' + file, import.meta.url), 'utf8');
-  const simple = '030-simple-line-chart';
-  const multiple = '031-multi-line-chart';
-  const quantized = '041-quantized-voronoi-tooltip';
+  const simple = 'simple-line-chart';
+  const multiple = 'multi-line-chart';
+  const quantized = 'quantized-voronoi-tooltip';
   for (const file of ['datedRows.ts', 'parseMacroRow.ts', 'useMacroDataset.ts']) {
     assert.equal(read(simple, file), read(multiple, file), file);
     assert.equal(read(simple, file), read(quantized, file), file);

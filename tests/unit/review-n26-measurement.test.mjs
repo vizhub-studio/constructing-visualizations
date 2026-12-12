@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseMeasurement as summary } from '../../src/examples/006-loading-and-summarizing-data/parseMeasurement.ts';
-import { parseMeasurement as scatter } from '../../src/examples/007-scatterplot-basic/parseMeasurement.ts';
-import { parseMeasurement as axes } from '../../src/examples/008-scatter-plot/parseMeasurement.ts';
+import { parseMeasurement as summary } from '../../src/examples/loading-and-summarizing-data/parseMeasurement.ts';
+import { parseMeasurement as scatter } from '../../src/examples/scatterplot-basic/parseMeasurement.ts';
+import { parseMeasurement as axes } from '../../src/examples/scatter-plot/parseMeasurement.ts';
 
 for (const parse of [summary, scatter, axes]) {
   test('missing measurements remain missing; zero is valid', () => {

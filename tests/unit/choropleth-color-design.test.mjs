@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   formatIncome,
   rampSwatches,
-} from '../../src/examples/055-choropleth-color-design/swatches.ts';
+} from '../../src/examples/choropleth-color-design/swatches.ts';
 
 test('income labels are rounded to thousands of dollars', () => {
   assert.equal(formatIncome(25000), '$25k');
