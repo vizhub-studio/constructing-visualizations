@@ -486,7 +486,7 @@ The labels N25 to N28 were assigned on December 2 to the planned lessons V86, V9
 1. **052 and its prerequisites.** Registry and curriculum list `V85` as a prerequisite of 052, but V83 to V85 are not registered. Either register them as stepping stones or change 052's prerequisites in `course-curriculum.json` and `example-registry.json`. This file follows the curriculum as it is.
 2. **Migrant deaths data review.** Record in `data-reviews/migrant-deaths.md` what the fetch-on-demand snapshot of 052 means for the hold.
 3. **N50, N52, N62 to N64, N67.** Confirm whether each is closed, absorbed or open.
-4. **VizHub publication.** 036 registry entries from 021 to 056 are `not-published`; see [VIZHUB_SYNC.md](VIZHUB_SYNC.md).
+4. **VizHub publication.** The 36 registry entries from 021 to 056 are `not-published`; see [VIZHUB_SYNC.md](VIZHUB_SYNC.md).
 
 ## Validation
 
