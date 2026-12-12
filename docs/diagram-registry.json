@@ -1,44 +1,282 @@
 [
   {
+    "id": "marks-and-channels",
+    "title": "Marks and channels",
+    "chapter": 1,
+    "description": "One circle moves, grows or changes hue. Only the first pair shares a positional scale.",
+    "filename": "marks-and-channels.svg"
+  },
+  {
+    "id": "svg-coordinate-system",
+    "title": "SVG coordinates",
+    "chapter": 1,
+    "description": "From the upper left, move right 120 units and down 40 to locate the center.",
+    "filename": "svg-coordinate-system.svg"
+  },
+  {
+    "id": "react-render-cycle",
+    "title": "Rendering after a resize",
+    "chapter": 1,
+    "description": "A centered mark moves from 40 to 60 when the measured width grows from 80 to 120.",
+    "filename": "react-render-cycle.svg"
+  },
+  {
+    "id": "ownership",
+    "title": "Rendering ownership",
+    "chapter": 1,
+    "description": "React creates the SVG and group. D3 joins circles inside the group through a ref.",
+    "filename": "ownership.svg"
+  },
+  {
+    "id": "records-and-attributes",
+    "title": "Records and attributes",
+    "chapter": 2,
+    "description": "The shaded row is one record. The outlined column is one attribute across three illustrative birds.",
+    "filename": "records-and-attributes.svg"
+  },
+  {
+    "id": "data-loading-pipeline",
+    "title": "From CSV to summary",
+    "chapter": 2,
+    "description": "Three CSV fields yield two measurements and a missing value. The two measurements average 42.",
+    "filename": "data-loading-pipeline.svg"
+  },
+  {
+    "id": "missing-value-parsing",
+    "title": "Parsing missing measurements",
+    "chapter": 2,
+    "description": "Testing the trimmed field before conversion preserves a measured zero.",
+    "filename": "missing-value-parsing.svg"
+  },
+  {
     "id": "channel-choice",
     "title": "Channel choice",
     "chapter": 3,
-    "description": "Channel choice: bill length maps to horizontal position, bill depth maps to vertical position, and species maps to hue.",
+    "description": "Bill length sets x, depth sets y and a species key supplies the fill.",
     "filename": "channel-choice.svg"
   },
   {
-    "id": "context-props",
-    "title": "React context vs. props",
-    "chapter": 6,
-    "description": "Context and props: DataProvider, InteractionProvider and Explorer feed Marks and Tooltip. A dashed context read reaches Marks, and a dashed line from InteractionProvider reaches Tooltip. Shared state passes props to ScatterPlot and SpeciesBarChart, each with Layers.",
-    "filename": "context-props.svg"
+    "id": "scale-mapping",
+    "title": "Linear scale mapping",
+    "chapter": 3,
+    "description": "A domain of 30 to 60 mm maps to 0 to 300 pixels. Each 10 mm step spans 100 pixels.",
+    "filename": "scale-mapping.svg"
+  },
+  {
+    "id": "join-lifecycle",
+    "title": "Keyed join",
+    "chapter": 3,
+    "description": "B survives a change in order. A leaves and C enters.",
+    "filename": "join-lifecycle.svg"
+  },
+  {
+    "id": "scatterplot-construction",
+    "title": "Building a scatter plot",
+    "chapter": 3,
+    "description": "Guides locate one record. Repeating the same two lookups places the rest of the sample.",
+    "filename": "scatterplot-construction.svg"
+  },
+  {
+    "id": "margin-convention",
+    "title": "The margin convention",
+    "chapter": 3,
+    "description": "The inset rectangle reserves space around the plot. High values sit at the smaller y coordinate.",
+    "filename": "margin-convention.svg"
+  },
+  {
+    "id": "interaction-state",
+    "title": "Selection state",
+    "chapter": 4,
+    "description": "Changing the stored ID transfers the outline between marks on the next render.",
+    "filename": "interaction-state.svg"
+  },
+  {
+    "id": "voronoi-hit-testing",
+    "title": "Voronoi hit testing",
+    "chapter": 4,
+    "description": "Every position left of the bisector lies closer to A than to B. On the line the two distances tie.",
+    "filename": "voronoi-hit-testing.svg"
   },
   {
     "id": "coordinates",
-    "title": "Coordinate transformations",
+    "title": "Tooltip coordinates",
     "chapter": 4,
-    "description": "Coordinates: data space (x, y) values map through D3 scales to local SVG space, then through getScreenCTM to viewport CSS pixels, which position an HTML tooltip.",
+    "description": "A local SVG point doubles in size, then shifts by the viewport offset.",
     "filename": "coordinates.svg"
+  },
+  {
+    "id": "categorical-color-mapping",
+    "title": "A shared category key",
+    "chapter": 5,
+    "description": "The first and third rows share a species and a color, even though the legend lists that species once.",
+    "filename": "categorical-color-mapping.svg"
+  },
+  {
+    "id": "highlighting-vs-filtering",
+    "title": "Highlight or filter",
+    "chapter": 5,
+    "description": "Highlighting keeps five marks in view. Filtering the input leaves two on the same axes.",
+    "filename": "highlighting-vs-filtering.svg"
+  },
+  {
+    "id": "group-and-aggregate",
+    "title": "Group and count",
+    "chapter": 5,
+    "description": "Grouping collects the two A rows together. Counting each group gives a bar of height two and a bar of height one.",
+    "filename": "group-and-aggregate.svg"
+  },
+  {
+    "id": "shared-interaction-state",
+    "title": "One shared selection",
+    "chapter": 6,
+    "description": "A single species value in the parent drives two views. A gesture in either view can request a change.",
+    "filename": "shared-interaction-state.svg"
+  },
+  {
+    "id": "linked-highlighting",
+    "title": "Linked highlighting",
+    "chapter": 6,
+    "description": "Three outlined points share the key of bar A. The two remaining points contribute to B.",
+    "filename": "linked-highlighting.svg"
+  },
+  {
+    "id": "context-props",
+    "title": "Context and props",
+    "chapter": 6,
+    "description": "A descendant reads a provider directly. Props pass through each intermediate component.",
+    "filename": "context-props.svg"
+  },
+  {
+    "id": "brush-coordinate-inversion",
+    "title": "Inverting a brush",
+    "chapter": 6,
+    "description": "Inverting the horizontal scale turns a screen interval of 100 to 200 pixels into a measurement interval of 40 to 50 mm.",
+    "filename": "brush-coordinate-inversion.svg"
+  },
+  {
+    "id": "histogram-binning",
+    "title": "From values to bins",
+    "chapter": 7,
+    "description": "Values 1, 2, 3, 3 and 5 yield counts of one, three and one at thresholds 2 and 4.",
+    "filename": "histogram-binning.svg"
+  },
+  {
+    "id": "baseline-vs-selected-bins",
+    "title": "Shared bin edges",
+    "chapter": 7,
+    "description": "The same three bins hold 2, 4 and 3 records before filtering and 1, 3 and 0 afterward.",
+    "filename": "baseline-vs-selected-bins.svg"
+  },
+  {
+    "id": "crossfilter-predicates",
+    "title": "Intersecting brushes",
+    "chapter": 7,
+    "description": "A row survives only if it passes both active tests. A passes both, B and C each fail one.",
+    "filename": "crossfilter-predicates.svg"
   },
   {
     "id": "crossfilter-flow",
     "title": "Crossfilter data flow",
     "chapter": 7,
-    "description": "Crossfilter flow: a brush in any panel updates useFilters intervals, which select filtered rows from all rows using matches. All rows produce baseline bins, filtered rows produce selected bins, and both feed each histogram panel. A dashed line returns from the panel to the brush.",
+    "description": "All rows feed the baseline directly and also pass through the brush predicates to produce the selected counts.",
     "filename": "crossfilter-flow.svg"
   },
   {
-    "id": "join-lifecycle",
-    "title": "D3 join lifecycle",
-    "chapter": 3,
-    "description": "Join lifecycle: existing elements lead to exit (remove) and update (reuse); new records lead to update (reuse) and enter (create).",
-    "filename": "join-lifecycle.svg"
+    "id": "nested-bands",
+    "title": "Nested band scales",
+    "chapter": 8,
+    "description": "The same inner offsets repeat from each country origin.",
+    "filename": "nested-bands.svg"
+  },
+  {
+    "id": "stack-bounds",
+    "title": "Reading stack bounds",
+    "chapter": 8,
+    "description": "The second segment starts at 3 and ends at 8. Its value is 5.",
+    "filename": "stack-bounds.svg"
+  },
+  {
+    "id": "composition-comparison",
+    "title": "Three views of composition",
+    "chapter": 8,
+    "description": "Groups A and B contain 4 plus 2 and 2 plus 1. Normalizing reveals identical shares.",
+    "filename": "composition-comparison.svg"
+  },
+  {
+    "id": "time-scale-mapping",
+    "title": "Elapsed time and position",
+    "chapter": 9,
+    "description": "At 80 units per day, January 2 falls one quarter of the way from January 1 to January 5.",
+    "filename": "time-scale-mapping.svg"
+  },
+  {
+    "id": "missing-time-series-values",
+    "title": "A break in a line",
+    "chapter": 9,
+    "description": "The middle date has no measurement. The path ends and restarts on opposite sides of that date.",
+    "filename": "missing-time-series-values.svg"
+  },
+  {
+    "id": "quantized-voronoi",
+    "title": "Quantized nearest point",
+    "chapter": 9,
+    "description": "The square stores the neighbor of its center. A pointer near the right edge inherits that answer.",
+    "filename": "quantized-voronoi.svg"
+  },
+  {
+    "id": "streamgraph-baselines",
+    "title": "Shifting the stack baseline",
+    "chapter": 9,
+    "description": "A varying offset moves each column of the stack intact. The two layers retain their thickness at every date.",
+    "filename": "streamgraph-baselines.svg"
+  },
+  {
+    "id": "projection-pipeline",
+    "title": "From coordinates to a path",
+    "chapter": 10,
+    "description": "Geographic vertices pass through a projection before the path generator closes and fills the outline.",
+    "filename": "projection-pipeline.svg"
+  },
+  {
+    "id": "choropleth-join",
+    "title": "Joining counties to values",
+    "chapter": 10,
+    "description": "County 01001 finds a value by key. County 01003 has no matching row in this illustrative table.",
+    "filename": "choropleth-join.svg"
+  },
+  {
+    "id": "force-simulation",
+    "title": "Simulation ticks",
+    "chapter": 11,
+    "description": "The same three links form a triangle throughout these illustrative steps as the nodes spread apart.",
+    "filename": "force-simulation.svg"
+  },
+  {
+    "id": "hierarchy-layouts",
+    "title": "One hierarchy, three layouts",
+    "chapter": 11,
+    "description": "Leaves A and B share a parent. Links express that relationship in the tree and containment expresses it in the two area layouts.",
+    "filename": "hierarchy-layouts.svg"
+  },
+  {
+    "id": "color-channel-perception",
+    "title": "Identity and order",
+    "chapter": 12,
+    "description": "Hue separates named categories. Decreasing lightness provides a direction for an ordered sequence.",
+    "filename": "color-channel-perception.svg"
+  },
+  {
+    "id": "color-gamut",
+    "title": "A shared chroma limit",
+    "chapter": 12,
+    "description": "The shortest available interval sets a common chroma for five hues at fixed lightness. The limits are schematic.",
+    "filename": "color-gamut.svg"
   },
   {
     "id": "animation-frame-throttling",
     "title": "Animation-frame throttling",
     "chapter": 12,
-    "description": "Brush events A, B and C arrive before one animation frame; only C reaches the map. Events D and E arrive before the next frame; only E reaches the map. Brush release F flushes immediately and cancels any pending callback. Frame spacing is illustrative, not a fixed 60 Hz limit.",
+    "description": "Only C and E reach successive frames. Release F cancels the pending callback and applies the final value immediately.",
     "filename": "animation-frame-throttling.svg"
   }
 ]

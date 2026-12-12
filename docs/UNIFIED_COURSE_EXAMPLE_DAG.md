@@ -510,6 +510,7 @@ curriculum graph. See [diagram conventions](DIAGRAMS.md).
 ```mermaid
 flowchart LR
   Prototype["VizHub prototype: five SVGs"] --> DG01["DG-01 canonical assets and gallery"]
+  DG01 --> DG02["DG-02 chapter gallery and 40 standalone diagrams"]
 ```
 
 Registration does not imply browser or publication validation.
