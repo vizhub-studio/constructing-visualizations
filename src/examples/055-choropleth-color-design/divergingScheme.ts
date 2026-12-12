@@ -1,9 +1,9 @@
 import { scaleDiverging } from 'd3-scale';
 import { interpolateRdBu } from 'd3-scale-chromatic';
 import type { Scheme } from './Scheme';
-import { incomeDomain } from './config';
-import { rampSwatches } from './swatches';
-import { divergingDomain } from './incomeValues';
+import { incomeDomain } from './config.ts';
+import { rampSwatches } from './swatches.ts';
+import { divergingDomain } from './incomeValues.ts';
 
 // Diverging only makes sense around a justified midpoint: here the median.
 export function divergingScheme(values: number[]): Scheme {
