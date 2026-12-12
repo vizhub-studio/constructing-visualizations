@@ -82,7 +82,11 @@ function App() {
     if (id) {
       handleSelectExample(id);
       event.currentTarget
-        .querySelector<HTMLButtonElement>('[data-example-id="' + id + '"]')
+        .querySelector<HTMLButtonElement>(
+          id === diagramPage
+            ? '[data-page-id="diagrams"]'
+            : '[data-example-id="' + id + '"]',
+        )
         ?.focus({ preventScroll: true });
     }
   };
@@ -131,11 +135,11 @@ function App() {
             })}
             <div className="border-t border-gray-300 mt-4 pt-4">
               <button
-                data-example-id={diagramPage}
+                data-page-id={diagramPage}
                 ref={showDiagrams ? selectedButton : undefined}
                 aria-current={showDiagrams ? 'page' : undefined}
                 onClick={() => handleSelectExample(diagramPage)}
-                className={`w-full text-left px-3 py-2 rounded focus-visible:ring-2 focus-visible:ring-gray-800 ${showDiagrams ? 'bg-gray-100 text-black' : 'hover:bg-gray-50'}`}
+                className={`w-full text-left px-3 py-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-800 ${showDiagrams ? 'bg-gray-100 text-black' : 'hover:bg-gray-50'}`}
               >
                 Diagrams
               </button>
