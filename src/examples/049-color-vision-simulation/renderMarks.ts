@@ -1,7 +1,7 @@
 import { symbol, symbolCircle, symbolSquare, symbolTriangle } from 'd3-shape';
 import type { Selection } from 'd3-selection';
-import { data, type Point } from './data';
-import { simulate } from './simulate';
+import { data, type Point } from './data.ts';
+import { simulate } from './simulate.ts';
 import type { Vision } from './matrices';
 
 export function renderMarks(
