@@ -10,7 +10,7 @@ export function Legend({ swatches }: { swatches: Swatch[] }) {
       className="flex flex-wrap justify-center gap-x-4 gap-y-1 px-2 text-sm"
     >
       {all.map(({ color, label }) => (
-        <li key={label} className="flex items-center gap-2">
+        <li key={color + label} className="flex items-center gap-2">
           <span
             aria-hidden="true"
             className="w-3 h-3 rounded-full"
