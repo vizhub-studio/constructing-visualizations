@@ -15,9 +15,34 @@ and throttling branches, and 047–049 review branches compare behind
 main with no unique changed files. The 054 original feature branch has
 one ahead commit but no changed files. The two 052 branches are
 diverged, with historical files also present or superseded on main;
-do not merge them wholesale. No new recovery was justified by this
-targeted audit. The complete historical branch-by-branch ancestry audit
-is not yet established.
+do not merge them wholesale. No new recovery was justified by this targeted audit.
+
+### Historical branch ancestry
+
+Compared all 201 pre-existing non-main branch heads against the base:
+175 have no ahead commits, 26 have ahead commits (one of those has no
+unique changed files). The new C12 branch is excluded.
+
+Twenty divergent branches correspond to merged PRs: cleanup Q1–Q13
+(#58–70), curriculum renumbering (#172), composition (#182), migrant
+dataset and map (#183–184, #186), RIAA (#185), and 054 (#188).
+The three non-main PRs were reconciled above. Do not replay old commits
+over newer source.
+
+The other six branch heads were inspected individually:
+
+| Branch | Decision |
+| --- | --- |
+| `course/dec-10-book-review` | Typography experiment; current source uses the standardized tick sizes and extracted plot modules. No wholesale replay. |
+| `crossfilter-stepladder-docs` | GitHub Pages base-path change already in main's Vite config. |
+| `copilot/nasa-exoplanets-data-visualization` | Unmerged historical example 016 proposal; conflicts with the current 016 Species Bar Chart registry. Not a Chapter 12 recovery. |
+| `copilot/nasa-exoplanets-scatter-plot` | Alternate unmerged 016 proposal; same registry conflict. |
+| `feat/dataset-pew-global-religious-futures` (#54) | Closed unmerged, blocked on authorized source and redistribution verification. Do not recover automatically. |
+| `docs/course-completion-five-video-waves-20261119` (#51) | Closed unmerged historical planning proposal, not missing course code. |
+
+No additional genuinely missing Chapter 12 implementation was found.
+The audit establishes branch ancestry and PR disposition, not semantic
+equivalence of every file on every old branch.
 
 ## C12-02–08: source contract
 
