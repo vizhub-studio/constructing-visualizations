@@ -1,5 +1,5 @@
-import { bin } from 'd3-array';
-import { binCount } from './config';
+import { bin, extent } from 'd3-array';
+import { binCount } from './config.ts';
 
 export interface ValueBin {
   x0: number;
@@ -8,7 +8,12 @@ export interface ValueBin {
 }
 
 export function binValues(values: number[]): ValueBin[] {
-  const bins = bin<number, number>().thresholds(binCount)(values);
+  const finite = values.filter(Number.isFinite);
+  if (!finite.length) return [];
+  const [min, max] = extent(finite) as [number, number];
+  const generator = bin<number, number>().thresholds(binCount);
+  if (min === max) generator.domain([min - 0.5, max + 0.5]);
+  const bins = generator(finite);
   // With nonempty finite input, every bin has finite bounds.
   return bins.map((b) => ({
     x0: b.x0 as number,
