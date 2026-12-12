@@ -25,6 +25,7 @@ const palette = (name: string, colors: readonly string[], label: string) => ({
 export const families = [
   {
     name: 'Categorical',
+    description: 'Distinct colors for unordered groups.',
     palettes: [
       palette('schemeCategory10', schemeCategory10, '10 categories'),
       palette('schemeSet3', schemeSet3, '12 categories'),
@@ -33,6 +34,7 @@ export const families = [
   },
   {
     name: 'Sequential',
+    description: 'Ordered colors from low to high values.',
     palettes: [
       palette('schemeBlues[7]', schemeBlues[7], '7 classes'),
       palette('interpolateViridis', ramp(interpolateViridis), 'Continuous'),
@@ -41,6 +43,7 @@ export const families = [
   },
   {
     name: 'Diverging',
+    description: 'Two directions around a meaningful reference.',
     palettes: [
       palette('schemeRdBu[7]', schemeRdBu[7], '7 classes'),
       palette('schemePiYG[7]', schemePiYG[7], '7 classes'),
