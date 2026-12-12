@@ -1,8 +1,8 @@
 import { interpolateBlues, interpolateViridis } from 'd3-scale-chromatic';
 import type { Scheme } from './Scheme';
-import { divergingScheme } from './divergingScheme';
-import { quantileScheme } from './quantileScheme';
-import { sequentialScheme } from './sequentialScheme';
+import { divergingScheme } from './divergingScheme.ts';
+import { quantileScheme } from './quantileScheme.ts';
+import { sequentialScheme } from './sequentialScheme.ts';
 
 export type SchemeId = 'sequential' | 'viridis' | 'quantile' | 'diverging';
 
