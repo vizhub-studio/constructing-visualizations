@@ -14,7 +14,7 @@ export function ChoroplethColorDesign() {
   const { data: rows, error: incomeError } = useCountyIncome();
   const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
-  const [schemeId, setSchemeId] = useState<SchemeId>('sequential');
+  const [schemeId, setSchemeId] = useState<SchemeId>('diverging');
   const lookup = useMemo(() => rows && incomeLookup(rows), [rows]);
   const scheme = useMemo(
     () => (lookup?.size ? createScheme(schemeId, [...lookup.values()]) : null),
