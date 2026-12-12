@@ -5,7 +5,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
 import {
   fieldDomain, fields, incomeField, isUsable, joinCounties, matrixCells, pairPoints, parseAcsRow, parseCdcRow,
-} from '../../src/examples/038-scatterplot-matrix/countyIndicators.ts';
+} from '../../src/examples/scatterplot-matrix/countyIndicators.ts';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
 const acs = csvParse(await read('public/datasets/acs-5yr-county/acs_5yr_county.csv'), parseAcsRow);
@@ -112,11 +112,11 @@ test('synthetic: out-of-range percentages are unusable; duplicates and unmatched
 });
 
 test('manifest lists the ACS and CDC files and no Penguins code remains', async () => {
-  const manifest = JSON.parse(await read('src/examples/038-scatterplot-matrix/datasets.json'));
+  const manifest = JSON.parse(await read('src/examples/scatterplot-matrix/datasets.json'));
   assert.deepEqual(manifest, ['datasets/acs-5yr-county/acs_5yr_county.csv', 'datasets/cdc-places/cdc_places.csv']);
-  const files = await readdir(new URL('../../src/examples/038-scatterplot-matrix/', import.meta.url));
+  const files = await readdir(new URL('../../src/examples/scatterplot-matrix/', import.meta.url));
   assert.ok(!files.includes('usePenguinsDataset.ts'));
   for (const file of files.filter(name => /\.tsx?$/.test(name))) {
-    assert.doesNotMatch(await read('src/examples/038-scatterplot-matrix/' + file), /penguin/i, file);
+    assert.doesNotMatch(await read('src/examples/scatterplot-matrix/' + file), /penguin/i, file);
   }
 });

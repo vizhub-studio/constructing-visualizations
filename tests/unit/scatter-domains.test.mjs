@@ -4,13 +4,13 @@ import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 
 const examples = [
-  "007-scatterplot-basic",
-  "008-scatter-plot",
-  "011-tooltips",
-  "012-vanilla-tooltips",
-  "013-interactive-color-legend",
-  "014-scatter-plot-with-menus",
-  "015-scatter-plot-explorer"
+  "scatterplot-basic",
+  "scatter-plot",
+  "tooltips",
+  "vanilla-tooltips",
+  "interactive-color-legend",
+  "scatter-plot-with-menus",
+  "scatter-plot-explorer"
 ];
 const x = (d) => d.x;
 const y = (d) => d.y;

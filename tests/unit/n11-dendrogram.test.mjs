@@ -83,7 +83,7 @@ test('registered as 044 for V910 in registry, curriculum, runtime index and mani
   });
   assert.equal(curriculum.nodes.find(node => node.id === 'V910').exampleId, '044');
   const index = await read('src/examples/index.ts');
-  assert.match(index, /import \{ Dendrogram \} from '\.\/044-dendrogram\/Dendrogram';/);
+  assert.match(index, /import \{ Dendrogram \} from '\.\/dendrogram\/Dendrogram';/);
   assert.match(index, /\{ id: '44', name: 'Dendrogram', component: Dendrogram \}/);
   assert.deepEqual(JSON.parse(await read('src/examples/dendrogram/datasets.json')), ['datasets/un-m49/un_m49_hierarchy.csv']);
 });

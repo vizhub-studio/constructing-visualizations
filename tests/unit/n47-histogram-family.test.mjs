@@ -15,7 +15,7 @@ const data = csvParse(await read('public/datasets/palmer-penguins/penguins.csv')
   flipper_length_mm: numeric(row.flipper_length_mm),
   body_mass_g: numeric(row.body_mass_g),
 }));
-const base = '../../src/examples/023-crossfiltered-histograms/';
+const base = '../../src/examples/crossfiltered-histograms/';
 const { histogramBins } = await import(base + 'bins.ts');
 const { attributes, matches } = await import(base + 'config.ts');
 
@@ -51,12 +51,12 @@ test('intervals are closed and several filters intersect', () => {
 
 test('interactive charts are groups; static charts stay images', async () => {
   const roles = {
-    '019-single-histogram/HistogramPlot.tsx': 'group',
-    '020-basic-histogram/BasicHistogram.tsx': 'img',
-    '021-small-multiples-histograms/Histogram.tsx': 'img',
-    '022-histogram-with-brushing/HistogramPlot.tsx': 'group',
-    '023-crossfiltered-histograms/HistogramPlot.tsx': 'group',
-    '024-crossfiltering-records-table/HistogramPlot.tsx': 'group',
+    'single-histogram/HistogramPlot.tsx': 'group',
+    'basic-histogram/BasicHistogram.tsx': 'img',
+    'small-multiples-histograms/Histogram.tsx': 'img',
+    'histogram-with-brushing/HistogramPlot.tsx': 'group',
+    'crossfiltered-histograms/HistogramPlot.tsx': 'group',
+    'crossfiltering-records-table/HistogramPlot.tsx': 'group',
   };
   for (const [file, role] of Object.entries(roles)) {
     assert.match(await read('src/examples/' + file), new RegExp(`role="${role}"`), file);
@@ -64,7 +64,7 @@ test('interactive charts are groups; static charts stay images', async () => {
 });
 
 test('the three small-multiple and crossfilter layouts break at the same width', async () => {
-  for (const file of ['021-small-multiples-histograms/SmallMultiplesHistograms.tsx', '023-crossfiltered-histograms/CrossfilteredHistograms.tsx', '024-crossfiltering-records-table/CrossfilteringRecordsTable.tsx']) {
+  for (const file of ['small-multiples-histograms/SmallMultiplesHistograms.tsx', 'crossfiltered-histograms/CrossfilteredHistograms.tsx', 'crossfiltering-records-table/CrossfilteringRecordsTable.tsx']) {
     const source = await read('src/examples/' + file);
     assert.match(source, /sm:grid-cols-2/, file);
     assert.doesNotMatch(source, /lg:grid-cols-2/, file);
@@ -72,8 +72,8 @@ test('the three small-multiple and crossfilter layouts break at the same width',
 });
 
 test('example 024 passes its props explicitly and shows at most twenty rows', async () => {
-  const main = await read('src/examples/024-crossfiltering-records-table/CrossfilteringRecordsTable.tsx');
+  const main = await read('src/examples/crossfiltering-records-table/CrossfilteringRecordsTable.tsx');
   assert.match(main, /<RecordsTable filteredData=\{filteredData\} rowIds=\{rowIds\} \/>/);
   assert.doesNotMatch(main, /\{\.\.\.\{/);
-  assert.match(await read('src/examples/024-crossfiltering-records-table/RecordsTable.tsx'), /slice\(0, 20\)/);
+  assert.match(await read('src/examples/crossfiltering-records-table/RecordsTable.tsx'), /slice\(0, 20\)/);
 });

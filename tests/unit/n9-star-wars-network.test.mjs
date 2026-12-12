@@ -3,9 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { csvParse } from 'd3-dsv';
-import { episode, episodeGraph, pairKey } from '../../src/examples/035-force-directed-network/starWarsNetwork.ts';
-import { parseCharacterRow, parseInteractionRow } from '../../src/examples/035-force-directed-network/parseRows.ts';
-import { constrainPosition, createNetwork, maxRadius, maxStroke, minRadius, minStroke } from '../../src/examples/035-force-directed-network/network.ts';
+import { episode, episodeGraph, pairKey } from '../../src/examples/force-directed-network/starWarsNetwork.ts';
+import { parseCharacterRow, parseInteractionRow } from '../../src/examples/force-directed-network/parseRows.ts';
+import { constrainPosition, createNetwork, maxRadius, maxStroke, minRadius, minStroke } from '../../src/examples/force-directed-network/network.ts';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
 const characters = csvParse(await read('public/datasets/starwars-social-network/starwars_nodes.csv'), parseCharacterRow);
@@ -92,13 +92,13 @@ test('synthetic: missing endpoints, self-links, repeated pairs and bad weights a
 });
 
 test('manifest, credit and labels', async () => {
-  const manifest = JSON.parse(await read('src/examples/035-force-directed-network/datasets.json'));
+  const manifest = JSON.parse(await read('src/examples/force-directed-network/datasets.json'));
   assert.deepEqual(manifest, [
     'datasets/starwars-social-network/starwars_nodes.csv',
     'datasets/starwars-social-network/starwars_edges.csv',
     'datasets/starwars-social-network/LICENSE.md',
   ]);
-  const source = await read('src/examples/035-force-directed-network/NetworkCredit.tsx');
+  const source = await read('src/examples/force-directed-network/NetworkCredit.tsx');
   assert.match(source, /Evelina Gabasova/);
   assert.match(source, /10\.5281\/zenodo\.1411479/);
   assert.match(source, /creativecommons\.org\/licenses\/by\/3\.0/);
