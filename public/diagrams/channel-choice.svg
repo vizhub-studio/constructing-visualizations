@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 284" width="428" role="img" aria-label="Channel choice: bill length maps to horizontal position, bill depth maps to vertical position, and species maps to hue.">
+  <title>Channel choice</title>
+  <desc>Channel choice: bill length maps to horizontal position, bill depth maps to vertical position, and species maps to hue.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; font-size: 14px; fill: #222; }
+    .note text { font-size: 12px; fill: #555; }
+    text[font-family], tspan[font-family] { font-family: "DejaVu Sans Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+  </defs>
+
+  <g stroke="#222" stroke-width="1.4" fill="none" marker-end="url(#ah)">
+    <line x1="154.8" y1="55.4" x2="225.2" y2="55.4"/>
+    <line x1="154.8" y1="141.8" x2="225.2" y2="141.8"/>
+    <line x1="154.8" y1="228.2" x2="225.2" y2="228.2"/>
+  </g>
+
+  <g fill="#fff" stroke="#222" stroke-width="1.2">
+    <rect x="32.4" y="32.4" width="122.4" height="46" rx="3"/>
+    <rect x="32.4" y="118.8" width="122.4" height="46" rx="3"/>
+    <rect x="32.4" y="205.2" width="122.4" height="46" rx="3"/>
+  </g>
+
+  <g text-anchor="middle" dominant-baseline="central">
+    <text x="93.6" y="55.4">Bill length</text>
+    <text x="93.6" y="141.8">Bill depth</text>
+    <text x="93.6" y="228.2">Species</text>
+    <text x="236" y="55.4" text-anchor="start">Horizontal position</text>
+    <text x="236" y="141.8" text-anchor="start">Vertical position</text>
+    <text x="236" y="228.2" text-anchor="start">Hue</text>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "channel-choice",
+    "title": "Channel choice",
+    "chapter": 3,
+    "description": "Channel choice: bill length maps to horizontal position, bill depth maps to vertical position, and species maps to hue.",
+    "filename": "channel-choice.svg"
+  },
+  {
+    "id": "context-props",
+    "title": "React context vs. props",
+    "chapter": 6,
+    "description": "Context and props: DataProvider, InteractionProvider and Explorer feed Marks and Tooltip. A dashed context read reaches Marks, and a dashed line from InteractionProvider reaches Tooltip. Shared state passes props to ScatterPlot and SpeciesBarChart, each with Layers.",
+    "filename": "context-props.svg"
+  },
+  {
+    "id": "coordinates",
+    "title": "Coordinate transformations",
+    "chapter": 4,
+    "description": "Coordinates: data space (x, y) values map through D3 scales to local SVG space, then through getScreenCTM to viewport CSS pixels, which position an HTML tooltip.",
+    "filename": "coordinates.svg"
+  },
+  {
+    "id": "crossfilter-flow",
+    "title": "Crossfilter data flow",
+    "chapter": 7,
+    "description": "Crossfilter flow: a brush in any panel updates useFilters intervals, which select filtered rows from all rows using matches. All rows produce baseline bins, filtered rows produce selected bins, and both feed each histogram panel. A dashed line returns from the panel to the brush.",
+    "filename": "crossfilter-flow.svg"
+  },
+  {
+    "id": "join-lifecycle",
+    "title": "D3 join lifecycle",
+    "chapter": 3,
+    "description": "Join lifecycle: existing elements lead to exit (remove) and update (reuse); new records lead to update (reuse) and enter (create).",
+    "filename": "join-lifecycle.svg"
+  }
+]
