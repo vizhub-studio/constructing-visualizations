@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Provisional publication selection at public revision 635531f176bb839a0b8bfff8ad3ca61c9b4a0aa0. Selected complete-file candidates, not verified saved exports or approved print layouts. Excerpt replacements identify existing source targets; other modules remain unselected, not automatically support-only.",
+  "note": "Provisional publication selection at public revision 635531f176bb839a0b8bfff8ad3ca61c9b4a0aa0. Selected complete-file candidates, not verified saved exports or approved print layouts. Excerpt replacements identify existing source targets; other modules remain unselected, not automatically support-only. Directory paths migrated; removed obsolete teaching targets and selected the current dataset loader where applicable. No print approval implied.",
   "teachingCandidates": [
     "src/examples/pseudo-scatter-plot/PseudoScatterPlot.tsx",
     "src/examples/pseudo-bar-chart/PseudoBarChart.tsx",
@@ -11,8 +11,6 @@
     "src/examples/responsive-pseudo-scatter-plot/config.ts",
     "src/examples/responsive-pseudo-scatter-plot/renderMarks.ts",
     "src/examples/loading-and-summarizing-data/LoadingAndSummarizingData.tsx",
-    "src/examples/loading-and-summarizing-data/renderTextSummary.ts",
-    "src/examples/loading-and-summarizing-data/usePenguinsDataset.ts",
     "src/examples/loading-and-summarizing-data/useRowsAndColumnsSummary.ts",
     "src/examples/scatterplot-basic/ScatterplotBasic.tsx",
     "src/examples/scatterplot-basic/config.ts",
@@ -76,7 +74,8 @@
     "src/examples/treemap/populationByCode.ts",
     "src/examples/treemap/renderCells.ts",
     "src/examples/dendrogram/renderDendrogram.ts",
-    "src/examples/circle-packing/renderCircles.ts"
+    "src/examples/circle-packing/renderCircles.ts",
+    "src/examples/loading-and-summarizing-data/useDataset.ts"
   ],
   "excerptReplacementTargets": [
     "src/examples/small-multiples-histograms/SmallMultiplesHistograms.tsx",

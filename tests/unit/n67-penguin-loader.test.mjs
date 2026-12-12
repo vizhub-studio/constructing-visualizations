@@ -5,7 +5,9 @@ import { parseMeasurement } from '../../src/examples/loading-and-summarizing-dat
 
 const dir = 'src/examples/';
 const read = (path) => readFileSync(dir + path, 'utf8');
-const examples = readdirSync(dir).filter((name) => /^\d{3}-/.test(name));
+const examples = readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
 const loaderFiles = [
   'useDataset.ts',
   'PenguinRow.ts',

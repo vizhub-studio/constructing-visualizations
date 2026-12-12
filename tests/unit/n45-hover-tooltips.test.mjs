@@ -29,8 +29,9 @@ test('the V-key hook is identical in 010, 011 and 012', () => {
 
 test('004 introduces the same useDimensions every later example copies', () => {
   const hook = read('responsive-pseudo-scatter-plot/useDimensions.ts');
-  const copies = readdirSync(dir)
-    .filter((name) => /^\d{3}-/.test(name))
+  const copies = readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
     .map((name) => name + '/useDimensions.ts')
     .filter((path) => existsSync(dir + path));
   assert.ok(copies.length >= 44);
